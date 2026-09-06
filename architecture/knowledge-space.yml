@@ -1,8 +1,8 @@
 id: aiforworldspace
 name: AIforworld 知识空间
 slogan: AI改变所有
-version: "1.1"
-updated: "2026-09-04"
+version: "1.2"
+updated: "2026-09-06"
 truth: cmsai-sqlite
 
 layers:
@@ -63,9 +63,9 @@ sites:
       - { key: products, name: 产品选型, topic: ai-products }
       - { key: enterprise, name: 企业落地, topic: ai-enterprise }
     types: [topic, thread, concept, glossary, product, compare, guide]
-    start: bash start.sh
-    stop: bash stop.sh
-    verify: bash verify.sh
+    start: bash scripts/start.sh
+    stop: bash scripts/stop.sh
+    verify: bash scripts/verify.sh
   - id: autocar-wiki
     name: Autocar Wiki
     kind: wiki
@@ -82,9 +82,9 @@ sites:
       - { key: cockpit, name: 智能座舱, topic: tech-cockpit }
       - { key: safety, name: 安全设计, topic: tech-safety }
     types: [topic, thread, concept, glossary, product, compare, guide]
-    start: bash start.sh
-    stop: bash stop.sh
-    verify: bash verify.sh
+    start: bash scripts/start.sh
+    stop: bash scripts/stop.sh
+    verify: bash scripts/verify.sh
   - id: fanc-wiki
     name: Fanc Wiki
     kind: wiki
@@ -101,9 +101,9 @@ sites:
       - { key: credit, name: 利率信用与流动性, topic: macro-credit }
       - { key: allocation, name: 估值与资产配置, topic: macro-allocation }
     types: [topic, thread, concept, glossary, asset, compare, guide]
-    start: bash start.sh
-    stop: bash stop.sh
-    verify: bash verify.sh
+    start: bash scripts/start.sh
+    stop: bash scripts/stop.sh
+    verify: bash scripts/verify.sh
   - id: resume
     name: 个人履历
     kind: resume

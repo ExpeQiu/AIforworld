@@ -103,7 +103,7 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
 
   program
     .command("health")
-    .description("库可达与四站路径")
+    .description("库可达与登记表站点路径")
     .action(async () => {
       const data = await healthCheck(demoOf(program));
       done(emitOk(io, "health", data, formatOf(program)));
@@ -112,13 +112,13 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
   const sites = program.command("sites").description("站点");
   sites
     .command("list")
-    .description("列出四站与路径是否存在")
+    .description("列出登记表内容站点与路径是否存在")
     .action(async () => done(emitOk(io, "sites-list", listSites(), formatOf(program))));
 
   const space = program.command("space").description("知识空间登记表");
   space
     .command("show")
-    .description("打印五站分层、领域与跨站桥")
+    .description("打印知识空间分层、六站与跨站桥")
     .action(async () => {
       try {
         done(emitOk(io, "space-show", describeKnowledgeSpace(demoOf(program)), formatOf(program)));

@@ -12,11 +12,12 @@
 | 百科 | `AI-Wiki/` · `Autocar-Wiki/` · `Fanc-Wiki/` | :4321 / :4322 / :4323 |
 
 架构说明：[guide/知识架构.md](guide/知识架构.md)  
-登记表：`architecture/knowledge-space.yml`
+登记表：`architecture/knowledge-space.yml`  
+CLI：[guide/CLI.md](guide/CLI.md)
 
 ```bash
-bash scripts/start.sh
-bash scripts/start.sh --resume
-bash scripts/verify.sh
-bash scripts/stop.sh
+bin/space start
+bin/space start --site resume
+bin/space verify
+bin/space stop
 ```

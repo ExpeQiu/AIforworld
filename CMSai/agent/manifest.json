@@ -10,7 +10,7 @@
   "commands": [
     {
       "name": "health",
-      "description": "库可达与四站路径",
+      "description": "库可达与登记表站点路径",
       "cli_template": "cmsai health --format json",
       "agent_safe": true,
       "interactive": false,
@@ -21,7 +21,7 @@
     },
     {
       "name": "sites-list",
-      "description": "列出四站与路径是否配置",
+      "description": "列出内容站点与路径是否配置",
       "cli_template": "cmsai sites list --format json",
       "agent_safe": true,
       "interactive": false,
@@ -32,7 +32,7 @@
     },
     {
       "name": "space-show",
-      "description": "打印知识空间分层、五站与跨站桥",
+      "description": "打印知识空间分层、六站与跨站桥",
       "cli_template": "cmsai space show --format json",
       "agent_safe": true,
       "interactive": false,

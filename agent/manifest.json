@@ -1,0 +1,113 @@
+{
+  "$schema": "https://compo.dev/schemas/cli-agent-manifest/v1",
+  "name": "space",
+  "version": "0.1.0",
+  "cli": {
+    "command": "space",
+    "install": "chmod +x bin/space",
+    "verify": "bin/space verify --format json"
+  },
+  "commands": [
+    {
+      "name": "sites",
+      "description": "列出登记表全部站点",
+      "cli_template": "bin/space sites --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {},
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "show",
+      "description": "打印知识空间分层、站点与跨站桥",
+      "cli_template": "bin/space show --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {},
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "status",
+      "description": "探测站点 local_url 是否 200",
+      "cli_template": "bin/space status --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string", "description": "站点 id，可重复" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "1": "unhealthy", "3": "not_found" }
+    },
+    {
+      "name": "verify",
+      "description": "校验登记表与 CLI 列站一致，并跑 CMS 单测",
+      "cli_template": "bin/space verify --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 120,
+      "params": {},
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "5": "verify" }
+    },
+    {
+      "name": "verify-full",
+      "description": "再跑各站 verify.sh（长任务）",
+      "cli_template": "bin/space verify --full --format json",
+      "agent_safe": "background_only",
+      "interactive": false,
+      "timeout_sec": 0,
+      "spawn_hint": "sessions_spawn | cron",
+      "reason": "各站 verify 可能数分钟，禁止 Agent 前台同步等待",
+      "params": {
+        "site": { "type": "string" }
+      },
+      "exit_codes": { "0": "success", "5": "verify" }
+    },
+    {
+      "name": "logs",
+      "description": "查看站点日志路径与可选尾部",
+      "cli_template": "bin/space logs --site {site} --tail {tail} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {
+        "site": { "type": "string" },
+        "tail": { "type": "integer", "default": 80 }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "start",
+      "description": "按登记表启动站点，默认 CMSai + 门户",
+      "cli_template": "bin/space start --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 180,
+      "params": {
+        "site": { "type": "string" },
+        "layer": { "type": "string", "enum": ["ops", "portal", "wiki", "person"] }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "1": "error", "3": "not_found" }
+    },
+    {
+      "name": "stop",
+      "description": "停止站点，默认全部已登记站",
+      "cli_template": "bin/space stop --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": { "type": "string" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "1": "error" }
+    }
+  ]
+}

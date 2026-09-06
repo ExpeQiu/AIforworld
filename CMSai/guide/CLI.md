@@ -1,6 +1,6 @@
 # CMSai CLI
 
-命令 `cmsai`。给本机脚本与 OpenClaw 等 Agent 用。库仍是真源，契约见 [SKILL.md](../SKILL.md) 与 [agent/manifest.json](../agent/manifest.json)。
+命令 `cmsai`。给本机脚本与 OpenClaw 等 Agent 用。库仍是真源，契约见 [SKILL.md](../SKILL.md) 与 [agent/manifest.json](../agent/manifest.json)。进程启停见工作区 [`bin/space`](../../guide/CLI.md)，不要用本命令管端口。
 
 ```bash
 npx tsx src/cli/index.ts --help
@@ -13,9 +13,9 @@ npm run cmsai -- health --format json --demo
 
 | 命令 | 说明 |
 |------|------|
-| `health` | 库与四站路径 |
-| `sites list` | 站点 |
-| `space show` | 知识空间分层、五站与跨站桥 |
+| `health` | 库与登记表站点路径 |
+| `sites list` | 内容站点（门户与三 Wiki） |
+| `space show` | 知识空间分层、六站与跨站桥 |
 | `schema show --site` | 该站 frontmatter 字段 |
 | `docs list/get/validate` | 只读 |
 | `docs upsert --file` | 按 slug 创建或更新 |

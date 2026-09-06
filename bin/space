@@ -1,0 +1,439 @@
+#!/usr/bin/env bash
+# 知识空间工作区 CLI：启停、健康、验收、日志。内容读写走 cmsai。
+set -euo pipefail
+
+SPACE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=../scripts/lib/space-registry.sh
+source "${SPACE_ROOT}/scripts/lib/space-registry.sh"
+
+SPACE_VERSION="0.1.0"
+COMMAND=""
+SITES=()
+LAYERS=()
+FORMAT="json"
+SPACE_VERBOSE=0
+SPACE_QUIET=0
+DRY_RUN=0
+ALL=0
+FULL=0
+TAIL_N=0
+RESUME=0
+WIKIS=0
+
+usage() {
+  cat <<EOF
+space ${SPACE_VERSION} — 知识空间工作区 CLI
+
+用法:
+  bin/space start  [--site <id>]... [--layer ops|portal|wiki|person] [--all] [--dry-run]
+  bin/space stop   [--site <id>]... [--layer ...] [--all] [--dry-run]
+  bin/space status [--site <id>]...
+  bin/space verify [--site <id>]... [--full]
+  bin/space logs   --site <id> [--tail N]
+  bin/space sites
+  bin/space show
+
+默认 start/status：ops + portal（cmsai + aiforworld）。
+默认 stop：全部已登记站。
+兼容：start --resume / --wikis。
+
+全局：--format json|table（默认 json）  -v/-q  --dry-run
+退出码：0 成功；2 参数/登记表；3 未知站点；5 verify 失败；其它 1。
+内容命令请用 cmsai，见 guide/CLI.md。
+EOF
+}
+
+fail() {
+  local code="$1"
+  local command="$2"
+  local error="$3"
+  local data="${4:-}"
+  if [[ -n "$data" ]]; then
+    space_reg emit-fail --command "$command" --error "$error" --code "$code" --data "$data"
+  else
+    space_reg emit-fail --command "$command" --error "$error" --code "$code"
+  fi
+  case "$code" in
+    validation) exit 2 ;;
+    not_found) exit 3 ;;
+    verify) exit 5 ;;
+    *) exit 1 ;;
+  esac
+}
+
+ok() {
+  local command="$1"
+  local data="$2"
+  space_reg emit-ok --command "$command" --data "$data" --format "$FORMAT"
+}
+
+init_log() {
+  local action="$1"
+  local log_dir="${SPACE_ROOT}/logs"
+  mkdir -p "$log_dir"
+  SPACE_LOG_FILE="${log_dir}/space-${action}-$(date +%Y%m%d-%H%M%S).log"
+  space_log "begin command=${COMMAND} format=${FORMAT} dry_run=${DRY_RUN} log=${SPACE_LOG_FILE}"
+}
+
+resolve_json() {
+  local profile="$1"
+  local args=()
+  local sid lid
+  for sid in "${SITES[@]+"${SITES[@]}"}"; do
+    args+=(--site "$sid")
+  done
+  for lid in "${LAYERS[@]+"${LAYERS[@]}"}"; do
+    args+=(--layer "$lid")
+  done
+  if [[ "$ALL" == "1" ]]; then
+    args+=(--all)
+  fi
+  if [[ "$RESUME" == "1" ]]; then
+    args+=(--resume)
+  fi
+  if [[ "$WIKIS" == "1" ]]; then
+    args+=(--wikis)
+  fi
+  case "$profile" in
+    start|status) args+=(--default-start) ;;
+    stop) args+=(--all-if-empty) ;;
+    verify-full) args+=(--all-if-empty) ;;
+  esac
+  space_reg resolve --command "${COMMAND:-$profile}" "${args[@]}"
+}
+
+load_resolve() {
+  local profile="$1"
+  local rc=0
+  RESOLVE_JSON="$(resolve_json "$profile")" || rc=$?
+  if [[ "$rc" -ne 0 ]]; then
+    printf '%s\n' "$RESOLVE_JSON"
+    exit "$rc"
+  fi
+}
+
+ensure_wiki_logs() {
+  local dir="$1"
+  if [[ -d "${SPACE_ROOT}/${dir}/scripts" ]]; then
+    mkdir -p "${SPACE_ROOT}/${dir}/scripts/logs"
+  fi
+}
+
+run_site_cmd() {
+  local action="$1"
+  local dir="$2"
+  local cmd="$3"
+  local port="$4"
+  space_log "${action} dir=${dir} cmd=${cmd} port=${port}"
+  ensure_wiki_logs "$dir"
+  (
+    cd "${SPACE_ROOT}/${dir}"
+    PORT="$port" bash -c "$cmd"
+  ) >>"${SPACE_LOG_FILE}" 2>&1
+}
+
+probe_url() {
+  local url="$1"
+  if ! command -v curl >/dev/null 2>&1; then
+    echo "000"
+    return 0
+  fi
+  local code
+  code="$(curl -sS -o /dev/null -w "%{http_code}" --connect-timeout 2 --max-time 5 "$url" 2>/dev/null || true)"
+  if [[ -z "$code" ]]; then
+    echo "000"
+  else
+    echo "$code"
+  fi
+}
+
+cmd_start() {
+  init_log "start"
+  load_resolve start
+  space_debug "resolve=${RESOLVE_JSON}"
+  if [[ "$DRY_RUN" == "1" ]]; then
+    ok start "$(python3 -c 'import json,sys; print(json.dumps({"dry_run":True,"sites":json.loads(sys.argv[1])},ensure_ascii=False))' "$RESOLVE_JSON")"
+    return 0
+  fi
+  local rows="[]"
+  local sid dir cmd port name
+  local count=0
+  while IFS=$'\t' read -r sid dir cmd port name; do
+    [[ -z "$sid" ]] && continue
+    count=$((count + 1))
+    if ! run_site_cmd "start" "$dir" "$cmd" "$port"; then
+      rows="$(python3 -c 'import json,sys
+rows=json.loads(sys.argv[1])
+rows.append({"id":sys.argv[2],"ok":False,"action":"start"})
+print(json.dumps({"sites":rows,"log":sys.argv[3]},ensure_ascii=False))' "$rows" "$sid" "$SPACE_LOG_FILE")"
+      fail unknown start "${name:-$sid} 启动失败，见 ${SPACE_LOG_FILE}" "$rows"
+    fi
+    rows="$(python3 -c 'import json,sys
+rows=json.loads(sys.argv[1])
+rows.append({"id":sys.argv[2],"ok":True,"action":"start","url":sys.argv[3]})
+print(json.dumps(rows,ensure_ascii=False))' "$rows" "$sid" "http://127.0.0.1:${port}")"
+    space_log "ok ${sid}"
+  done < <(python3 -c 'import json,sys
+for s in json.loads(sys.argv[1]):
+    print("\t".join([s["id"], s["dir"], s["start"], str(s["port"]), s.get("name") or ""]))
+' "$RESOLVE_JSON")
+  if [[ "$count" -eq 0 ]]; then
+    fail validation start "未解析到任何站点"
+  fi
+  local payload
+  payload="$(python3 -c 'import json,sys; print(json.dumps({"sites":json.loads(sys.argv[1]),"log":sys.argv[2]},ensure_ascii=False))' "$rows" "$SPACE_LOG_FILE")"
+  space_log "done log=${SPACE_LOG_FILE}"
+  ok start "$payload"
+}
+
+cmd_stop() {
+  init_log "stop"
+  load_resolve stop
+  if [[ "$DRY_RUN" == "1" ]]; then
+    ok stop "$(python3 -c 'import json,sys; print(json.dumps({"dry_run":True,"sites":json.loads(sys.argv[1])},ensure_ascii=False))' "$RESOLVE_JSON")"
+    return 0
+  fi
+  local rows="[]"
+  local any_fail=0
+  local sid dir cmd port
+  while IFS=$'\t' read -r sid dir cmd port; do
+    [[ -z "$sid" ]] && continue
+    local site_ok=true
+    if ! run_site_cmd "stop" "$dir" "$cmd" "$port"; then
+      site_ok=false
+      any_fail=1
+      space_log "FAIL ${sid}"
+    else
+      space_log "ok ${sid}"
+    fi
+    rows="$(python3 -c 'import json,sys
+rows=json.loads(sys.argv[1])
+rows.append({"id":sys.argv[2],"ok":sys.argv[3]=="true","action":"stop"})
+print(json.dumps(rows,ensure_ascii=False))' "$rows" "$sid" "$site_ok")"
+  done < <(python3 -c 'import json,sys
+for s in json.loads(sys.argv[1]):
+    print("\t".join([s["id"], s["dir"], s["stop"], str(s["port"])]))
+' "$RESOLVE_JSON")
+  local payload
+  payload="$(python3 -c 'import json,sys; print(json.dumps({"sites":json.loads(sys.argv[1]),"log":sys.argv[2]},ensure_ascii=False))' "$rows" "$SPACE_LOG_FILE")"
+  space_log "done log=${SPACE_LOG_FILE}"
+  if [[ "$any_fail" == "1" ]]; then
+    fail unknown stop "部分站点停止失败，见 ${SPACE_LOG_FILE}" "$payload"
+  fi
+  ok stop "$payload"
+}
+
+cmd_status() {
+  init_log "status"
+  load_resolve status
+  local payload="$RESOLVE_JSON"
+  local rows="[]"
+  local all_ok=1
+  local sid url
+  while IFS=$'\t' read -r sid url; do
+    [[ -z "$sid" ]] && continue
+    local code
+    code="$(probe_url "$url")"
+    local site_ok=false
+    if [[ "$code" =~ ^[23][0-9][0-9]$ ]]; then
+      site_ok=true
+    else
+      all_ok=0
+    fi
+    space_log "status ${sid} code=${code} url=${url}"
+    rows="$(python3 -c 'import json,sys
+rows=json.loads(sys.argv[1])
+rows.append({"id":sys.argv[2],"ok":sys.argv[3]=="true","code":sys.argv[4],"url":sys.argv[5]})
+print(json.dumps(rows,ensure_ascii=False))' "$rows" "$sid" "$site_ok" "$code" "$url")"
+  done < <(python3 -c 'import json,sys
+for s in json.loads(sys.argv[1]):
+    print(s["id"]+"\t"+s["local_url"])
+' "$payload")
+  local data
+  data="$(python3 -c 'import json,sys; print(json.dumps({"sites":json.loads(sys.argv[1]),"log":sys.argv[2]},ensure_ascii=False))' "$rows" "$SPACE_LOG_FILE")"
+  if [[ "$all_ok" != "1" ]]; then
+    fail unknown status "存在未健康站点" "$data"
+  fi
+  ok status "$data"
+}
+
+cmd_verify() {
+  init_log "verify"
+  local yml
+  yml="$(space_yml)"
+  if [[ ! -f "$yml" ]]; then
+    fail validation verify "缺少 ${yml}"
+  fi
+
+  local cli_ids yml_ids
+  if ! cli_ids="$(space_reg ids)"; then
+    printf '%s\n' "$cli_ids"
+    exit 2
+  fi
+  yml_ids="$(space_reg ids)"
+  space_log "registry ids=${yml_ids}"
+  python3 -c 'import json,sys
+cli=json.loads(sys.argv[1])
+need=["cmsai","aiforworld","ai-wiki","autocar-wiki","fanc-wiki","resume"]
+missing=[i for i in need if i not in cli]
+if missing:
+    raise SystemExit("登记表/CLI 缺少: "+", ".join(missing))
+if cli != need:
+    raise SystemExit("CLI 列站与登记表顺序不一致: "+json.dumps(cli,ensure_ascii=False))
+' "$cli_ids" || fail verify verify "yml 与 CLI 列站不一致"
+
+  if [[ -d "${SPACE_ROOT}/CMSai/node_modules" ]]; then
+    space_log "cmsai knowledge-space test"
+    if ! (
+      cd "${SPACE_ROOT}/CMSai"
+      npx vitest run src/lib/knowledge-space.test.ts
+    ) >>"${SPACE_LOG_FILE}" 2>&1; then
+      fail verify verify "CMSai knowledge-space 单测失败，见 ${SPACE_LOG_FILE}"
+    fi
+    space_log "cmsai test ok"
+  else
+    space_log "skip cmsai test（无 node_modules）"
+  fi
+
+  local run_sites=0
+  if [[ "$FULL" == "1" || ${#SITES[@]} -gt 0 || ${#LAYERS[@]} -gt 0 ]]; then
+    run_sites=1
+  fi
+
+  local site_rows="[]"
+  if [[ "$run_sites" == "1" ]]; then
+    if [[ "$FULL" == "1" ]]; then
+      ALL=1
+    fi
+    load_resolve verify
+    local sid dir cmd port
+    while IFS=$'\t' read -r sid dir cmd port; do
+      [[ -z "$sid" ]] && continue
+      space_log "verify ${sid}"
+      if ! run_site_cmd "verify" "$dir" "$cmd" "$port"; then
+        fail verify verify "${sid} verify 失败，见 ${SPACE_LOG_FILE}"
+      fi
+      site_rows="$(python3 -c 'import json,sys
+rows=json.loads(sys.argv[1]); rows.append({"id":sys.argv[2],"ok":True}); print(json.dumps(rows,ensure_ascii=False))' "$site_rows" "$sid")"
+    done < <(python3 -c 'import json,sys
+for s in json.loads(sys.argv[1]):
+    print("\t".join([s["id"], s["dir"], s["verify"], str(s["port"])]))
+' "$RESOLVE_JSON")
+  fi
+
+  local payload
+  payload="$(python3 -c 'import json,sys
+print(json.dumps({"ids":json.loads(sys.argv[1]),"sites":json.loads(sys.argv[2]),"full":sys.argv[3]=="1","log":sys.argv[4]},ensure_ascii=False))' "$cli_ids" "$site_rows" "$FULL" "$SPACE_LOG_FILE")"
+  space_log "done log=${SPACE_LOG_FILE}"
+  ok verify "$payload"
+}
+
+cmd_logs() {
+  if [[ ${#SITES[@]} -ne 1 ]]; then
+    fail validation logs "logs 需要恰好一个 --site"
+  fi
+  init_log "logs"
+  local data
+  local rc=0
+  data="$(space_reg logs --site "${SITES[0]}" --tail "$TAIL_N")" || rc=$?
+  if [[ "$rc" -ne 0 ]]; then
+    printf '%s\n' "$data"
+    exit "$rc"
+  fi
+  space_log "logs site=${SITES[0]} tail=${TAIL_N}"
+  ok logs "$data"
+}
+
+cmd_sites() {
+  local data
+  data="$(space_reg sites)"
+  ok sites "$data"
+}
+
+cmd_show() {
+  local data
+  data="$(space_reg describe)"
+  ok show "$data"
+}
+
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    start|stop|status|verify|logs|sites|show|help)
+      COMMAND="$1"
+      shift
+      ;;
+    --site)
+      [[ $# -ge 2 ]] || fail validation "${COMMAND:-space}" "--site 需要参数"
+      SITES+=("$2")
+      shift 2
+      ;;
+    --site=*)
+      SITES+=("${1#*=}")
+      shift
+      ;;
+    --layer)
+      [[ $# -ge 2 ]] || fail validation "${COMMAND:-space}" "--layer 需要参数"
+      LAYERS+=("$2")
+      shift 2
+      ;;
+    --layer=*)
+      LAYERS+=("${1#*=}")
+      shift
+      ;;
+    --format)
+      [[ $# -ge 2 ]] || fail validation "${COMMAND:-space}" "--format 需要参数"
+      FORMAT="$2"
+      shift 2
+      ;;
+    --format=*)
+      FORMAT="${1#*=}"
+      shift
+      ;;
+    --tail)
+      [[ $# -ge 2 ]] || fail validation "${COMMAND:-space}" "--tail 需要参数"
+      TAIL_N="$2"
+      shift 2
+      ;;
+    --tail=*)
+      TAIL_N="${1#*=}"
+      shift
+      ;;
+    --all) ALL=1; shift ;;
+    --full) FULL=1; shift ;;
+    --dry-run) DRY_RUN=1; shift ;;
+    --resume) RESUME=1; shift ;;
+    --wikis) WIKIS=1; shift ;;
+    -v|--verbose) SPACE_VERBOSE=1; shift ;;
+    -q|--quiet) SPACE_QUIET=1; shift ;;
+    -h|--help) COMMAND="help"; shift ;;
+    --version)
+      echo "space ${SPACE_VERSION}"
+      exit 0
+      ;;
+    *)
+      fail validation "${COMMAND:-space}" "未知参数 $1"
+      ;;
+  esac
+done
+
+if [[ "$FORMAT" != "json" && "$FORMAT" != "table" ]]; then
+  fail validation "${COMMAND:-space}" "format 只能是 json 或 table"
+fi
+
+export SPACE_VERBOSE SPACE_QUIET
+
+if [[ -z "$COMMAND" || "$COMMAND" == "help" ]]; then
+  usage
+  exit 0
+fi
+
+case "$COMMAND" in
+  start) cmd_start ;;
+  stop) cmd_stop ;;
+  status) cmd_status ;;
+  verify) cmd_verify ;;
+  logs) cmd_logs ;;
+  sites) cmd_sites ;;
+  show) cmd_show ;;
+  *) fail validation space "未知命令 ${COMMAND}" ;;
+esac

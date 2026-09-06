@@ -1,0 +1,18 @@
+services:
+  web:
+    image: node:22-bookworm
+    working_dir: /app
+    command: bash -lc "npm install && npx prisma generate && npx prisma db push && npm run db:seed && npx next dev -H 0.0.0.0 -p 3020"
+    ports:
+      - "3020:3020"
+    env_file:
+      - .env.local
+    environment:
+      DATABASE_URL: file:../storage/cmsai.db
+      NEXTAUTH_URL: http://127.0.0.1:3020
+    volumes:
+      - .:/app
+      - cmsai-node-modules:/app/node_modules
+
+volumes:
+  cmsai-node-modules:

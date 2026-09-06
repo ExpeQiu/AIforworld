@@ -1,0 +1,403 @@
+import { prisma } from "@/lib/prisma";
+import { collectionFromType } from "@/lib/content-path";
+import { missingRelated, parseFrontmatter } from "@/lib/schema/registry";
+import { getSiteDef } from "@/lib/sites-config";
+import { log } from "@/lib/logger";
+import { revalidatePortal } from "@/lib/revalidate-portal";
+import { asRecord, toFrontmatterText, type DocumentStatus } from "@/lib/utils";
+
+export type DocumentInput = {
+  id?: string;
+  slug: string;
+  title: string;
+  body: string;
+  status: DocumentStatus;
+  frontmatter: Record<string, unknown>;
+};
+
+export type ServiceCode = "validation" | "not_found" | "conflict" | "unknown";
+
+export type ServiceError = {
+  ok: false;
+  error: string;
+  code: ServiceCode;
+};
+
+export type PreparedDocument = {
+  ok: true;
+  collection: string;
+  parsed: Record<string, unknown>;
+};
+
+export function prepareDocumentPayload(siteId: string, input: DocumentInput): PreparedDocument | ServiceError {
+  const def = getSiteDef(siteId);
+  if (!def) return { ok: false, error: "未知站点", code: "validation" };
+
+  const fm: Record<string, unknown> = { ...input.frontmatter, title: input.title, slug: input.slug };
+  if (def.kind === "portal") {
+    fm.collection = String(fm.collection || "hub");
+  }
+  const parsed = parseFrontmatter(siteId, fm);
+  if (!parsed.success) return { ok: false, error: parsed.error, code: "validation" };
+
+  const collection =
+    def.kind === "wiki"
+      ? collectionFromType(String((parsed.data as { type: string }).type))
+      : String((parsed.data as { collection: string }).collection);
+
+  return { ok: true, collection, parsed: asRecord(parsed.data) };
+}
+
+async function siblingSlugs(siteId: string, excludeId?: string, extraSlug?: string) {
+  const siblings = await prisma.document.findMany({
+    where: { siteId, ...(excludeId ? { NOT: { id: excludeId } } : {}) },
+    select: { slug: true },
+  });
+  const slugs = new Set(siblings.map((d) => d.slug));
+  if (extraSlug) slugs.add(extraSlug);
+  return slugs;
+}
+
+export async function validateDocument(opts: {
+  siteId: string;
+  input: DocumentInput;
+  skipRelated?: boolean;
+}): Promise<PreparedDocument | ServiceError> {
+  const prepared = prepareDocumentPayload(opts.siteId, opts.input);
+  if (!prepared.ok) return prepared;
+  if (opts.skipRelated) return prepared;
+
+  const slugs = await siblingSlugs(opts.siteId, opts.input.id, opts.input.slug);
+  const related = (prepared.parsed as { related?: string[] }).related;
+  const missing = missingRelated(related, slugs);
+  if (missing.length) {
+    return { ok: false, error: `related 不存在：${missing.join(", ")}`, code: "validation" };
+  }
+  return prepared;
+}
+
+export async function listDocuments(opts: {
+  siteId: string;
+  status?: string;
+  collection?: string;
+  q?: string;
+}) {
+  const where: {
+    siteId: string;
+    status?: string;
+    collection?: string;
+    OR?: Array<{ title?: { contains: string }; slug?: { contains: string } }>;
+  } = { siteId: opts.siteId };
+  if (opts.status) where.status = opts.status;
+  if (opts.collection) where.collection = opts.collection;
+  if (opts.q) {
+    where.OR = [{ title: { contains: opts.q } }, { slug: { contains: opts.q } }];
+  }
+  return prisma.document.findMany({
+    where,
+    orderBy: { updatedAt: "desc" },
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      collection: true,
+      status: true,
+      updatedAt: true,
+    },
+  });
+}
+
+export async function getDocumentBySlug(siteId: string, slug: string) {
+  return prisma.document.findUnique({
+    where: { siteId_slug: { siteId, slug } },
+    include: {
+      versions: {
+        orderBy: { version: "desc" },
+        select: { id: true, version: true, title: true, status: true, createdAt: true },
+      },
+    },
+  });
+}
+
+export async function saveDocument(opts: {
+  siteId: string;
+  actor: string;
+  input: DocumentInput;
+  dryRun?: boolean;
+}): Promise<{ ok: true; id: string; created: boolean; version: number; dryRun?: boolean } | ServiceError> {
+  const prepared = await validateDocument({ siteId: opts.siteId, input: opts.input });
+  if (!prepared.ok) return prepared;
+
+  const data = {
+    siteId: opts.siteId,
+    slug: opts.input.slug,
+    collection: prepared.collection,
+    title: opts.input.title,
+    body: opts.input.body,
+    status: opts.input.status,
+    frontmatter: toFrontmatterText(prepared.parsed),
+  };
+
+  try {
+    if (opts.input.id) {
+      const current = await prisma.document.findUnique({ where: { id: opts.input.id } });
+      if (!current || current.siteId !== opts.siteId) {
+        return { ok: false, error: "文档不存在", code: "not_found" };
+      }
+      const last = await prisma.documentVersion.aggregate({
+        where: { documentId: opts.input.id },
+        _max: { version: true },
+      });
+      const version = (last._max.version ?? 0) + 1;
+      if (opts.dryRun) {
+        return { ok: true, id: opts.input.id, created: false, version, dryRun: true };
+      }
+      await prisma.$transaction([
+        prisma.document.update({ where: { id: opts.input.id }, data }),
+        prisma.documentVersion.create({
+          data: {
+            documentId: opts.input.id,
+            version,
+            title: opts.input.title,
+            body: opts.input.body,
+            status: opts.input.status,
+            frontmatter: toFrontmatterText(prepared.parsed),
+          },
+        }),
+        prisma.auditLog.create({
+          data: {
+            actor: opts.actor,
+            action: "update",
+            siteId: opts.siteId,
+            documentId: opts.input.id,
+            detail: `slug=${opts.input.slug} v=${version}`,
+          },
+        }),
+      ]);
+      log("info", "doc_update", { siteId: opts.siteId, documentId: opts.input.id, slug: opts.input.slug, actor: opts.actor });
+      if (opts.input.status === "PUBLISHED") await revalidatePortal();
+      return { ok: true, id: opts.input.id, created: false, version };
+    }
+
+    if (opts.dryRun) {
+      return { ok: true, id: "dry-run", created: true, version: 1, dryRun: true };
+    }
+
+    const created = await prisma.document.create({ data });
+    await prisma.documentVersion.create({
+      data: {
+        documentId: created.id,
+        version: 1,
+        title: opts.input.title,
+        body: opts.input.body,
+        status: opts.input.status,
+        frontmatter: toFrontmatterText(prepared.parsed),
+      },
+    });
+    await prisma.auditLog.create({
+      data: {
+        actor: opts.actor,
+        action: "create",
+        siteId: opts.siteId,
+        documentId: created.id,
+        detail: `slug=${opts.input.slug}`,
+      },
+    });
+    log("info", "doc_create", { siteId: opts.siteId, documentId: created.id, slug: opts.input.slug, actor: opts.actor });
+    if (opts.input.status === "PUBLISHED") await revalidatePortal();
+    return { ok: true, id: created.id, created: true, version: 1 };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    if (message.includes("Unique constraint")) {
+      return { ok: false, error: "同站 slug 已存在", code: "conflict" };
+    }
+    return { ok: false, error: message, code: "unknown" };
+  }
+}
+
+export async function upsertDocumentBySlug(opts: {
+  siteId: string;
+  actor: string;
+  input: DocumentInput;
+  dryRun?: boolean;
+}) {
+  const existing = await prisma.document.findUnique({
+    where: { siteId_slug: { siteId: opts.siteId, slug: opts.input.slug } },
+    select: { id: true },
+  });
+  return saveDocument({
+    ...opts,
+    input: { ...opts.input, id: existing?.id },
+  });
+}
+
+export async function setDocumentsStatus(opts: {
+  siteId: string;
+  actor: string;
+  ids: string[];
+  status: DocumentStatus;
+  dryRun?: boolean;
+}): Promise<{ ok: true; count: number; dryRun?: boolean } | ServiceError> {
+  if (opts.dryRun) {
+    const count = await prisma.document.count({
+      where: { siteId: opts.siteId, id: { in: opts.ids } },
+    });
+    return { ok: true, count, dryRun: true };
+  }
+  const result = await prisma.document.updateMany({
+    where: { siteId: opts.siteId, id: { in: opts.ids } },
+    data: { status: opts.status },
+  });
+  await prisma.auditLog.create({
+    data: {
+      actor: opts.actor,
+      action: opts.status === "PUBLISHED" ? "publish" : "unpublish",
+      siteId: opts.siteId,
+      detail: `ids=${opts.ids.join(",")} count=${result.count}`,
+    },
+  });
+  log("info", "doc_status", { siteId: opts.siteId, status: opts.status, count: result.count, actor: opts.actor });
+  if (opts.status === "PUBLISHED") await revalidatePortal();
+  return { ok: true, count: result.count };
+}
+
+export async function setDocumentStatusBySlug(opts: {
+  siteId: string;
+  actor: string;
+  slug: string;
+  status: DocumentStatus;
+  dryRun?: boolean;
+}) {
+  const doc = await prisma.document.findUnique({
+    where: { siteId_slug: { siteId: opts.siteId, slug: opts.slug } },
+    select: { id: true },
+  });
+  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
+  return setDocumentsStatus({ ...opts, ids: [doc.id] });
+}
+
+export async function deleteDocuments(opts: {
+  siteId: string;
+  actor: string;
+  ids: string[];
+  dryRun?: boolean;
+}): Promise<{ ok: true; count: number; slugs: string[]; dryRun?: boolean } | ServiceError> {
+  const docs = await prisma.document.findMany({
+    where: { siteId: opts.siteId, id: { in: opts.ids } },
+    select: { id: true, slug: true },
+  });
+  if (opts.dryRun) {
+    return { ok: true, count: docs.length, slugs: docs.map((d) => d.slug), dryRun: true };
+  }
+  await prisma.document.deleteMany({ where: { siteId: opts.siteId, id: { in: docs.map((d) => d.id) } } });
+  await prisma.auditLog.create({
+    data: {
+      actor: opts.actor,
+      action: "delete",
+      siteId: opts.siteId,
+      detail: `slugs=${docs.map((d) => d.slug).join(",")}`,
+    },
+  });
+  log("info", "doc_delete", { siteId: opts.siteId, count: docs.length, actor: opts.actor });
+  return { ok: true, count: docs.length, slugs: docs.map((d) => d.slug) };
+}
+
+export async function deleteDocumentBySlug(opts: {
+  siteId: string;
+  actor: string;
+  slug: string;
+  dryRun?: boolean;
+}) {
+  const doc = await prisma.document.findUnique({
+    where: { siteId_slug: { siteId: opts.siteId, slug: opts.slug } },
+    select: { id: true },
+  });
+  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
+  return deleteDocuments({ ...opts, ids: [doc.id] });
+}
+
+export async function listVersions(siteId: string, slug: string) {
+  const doc = await getDocumentBySlug(siteId, slug);
+  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
+  return { ok: true as const, documentId: doc.id, slug: doc.slug, versions: doc.versions };
+}
+
+export async function restoreVersion(opts: {
+  siteId: string;
+  actor: string;
+  documentId: string;
+  versionId: string;
+  dryRun?: boolean;
+}): Promise<{ ok: true; from: number; to: number; dryRun?: boolean } | ServiceError> {
+  const doc = await prisma.document.findUnique({ where: { id: opts.documentId } });
+  const version = await prisma.documentVersion.findUnique({ where: { id: opts.versionId } });
+  if (!doc || doc.siteId !== opts.siteId || !version || version.documentId !== opts.documentId) {
+    return { ok: false, error: "版本不存在", code: "not_found" };
+  }
+  const last = await prisma.documentVersion.aggregate({
+    where: { documentId: opts.documentId },
+    _max: { version: true },
+  });
+  const next = (last._max.version ?? 0) + 1;
+  if (opts.dryRun) {
+    return { ok: true, from: version.version, to: next, dryRun: true };
+  }
+  await prisma.$transaction([
+    prisma.document.update({
+      where: { id: opts.documentId },
+      data: {
+        title: version.title,
+        body: version.body,
+        status: version.status,
+        frontmatter: version.frontmatter,
+      },
+    }),
+    prisma.documentVersion.create({
+      data: {
+        documentId: opts.documentId,
+        version: next,
+        title: version.title,
+        body: version.body,
+        status: version.status,
+        frontmatter: version.frontmatter,
+      },
+    }),
+    prisma.auditLog.create({
+      data: {
+        actor: opts.actor,
+        action: "restore",
+        siteId: opts.siteId,
+        documentId: opts.documentId,
+        detail: `from_v=${version.version} to_v=${next}`,
+      },
+    }),
+  ]);
+  log("info", "doc_restore", {
+    siteId: opts.siteId,
+    documentId: opts.documentId,
+    from: version.version,
+    to: next,
+    actor: opts.actor,
+  });
+  return { ok: true, from: version.version, to: next };
+}
+
+export async function restoreVersionBySlug(opts: {
+  siteId: string;
+  actor: string;
+  slug: string;
+  version: number;
+  dryRun?: boolean;
+}) {
+  const doc = await getDocumentBySlug(opts.siteId, opts.slug);
+  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
+  const target = doc.versions.find((v) => v.version === opts.version);
+  if (!target) return { ok: false as const, error: "版本不存在", code: "not_found" as const };
+  return restoreVersion({
+    siteId: opts.siteId,
+    actor: opts.actor,
+    documentId: doc.id,
+    versionId: target.id,
+    dryRun: opts.dryRun,
+  });
+}

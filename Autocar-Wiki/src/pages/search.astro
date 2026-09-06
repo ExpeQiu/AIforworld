@@ -1,0 +1,41 @@
+---
+import IndexLayout from '../layouts/IndexLayout.astro';
+---
+
+<IndexLayout title="搜索">
+  <h1 class="mb-6 text-3xl font-bold">搜索 Wiki</h1>
+  <p class="mb-4 text-sm text-zinc-500">可按「专区」筛选：产品（品牌/车型）或技术（概念/指南/域内技术产品等）</p>
+  <div id="search"></div>
+  <div id="search-results" class="mt-6"></div>
+</IndexLayout>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script src="/pagefind/pagefind-ui.js" is:inline></script>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.PagefindUI) {
+      new window.PagefindUI({
+        element: '#search',
+        showImages: false,
+        translations: {
+          placeholder: '搜索概念、品牌、车型、技术产品…',
+          filters_label: '专区',
+          clear_search: '清除',
+          load_more: '加载更多',
+          search_label: '搜索 Wiki',
+          zero_results: '未找到「[SEARCH_TERM]」',
+          many_results: '找到 [COUNT] 条结果',
+          one_result: '找到 1 条结果',
+        },
+      });
+    }
+  });
+</script>
+
+<style>
+  #search {
+    --pagefind-ui-primary: #2563eb;
+    --pagefind-ui-text: inherit;
+    --pagefind-ui-background: transparent;
+  }
+</style>

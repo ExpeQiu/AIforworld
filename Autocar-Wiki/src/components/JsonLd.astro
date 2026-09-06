@@ -1,0 +1,46 @@
+---
+import { stripInlineMarkdown } from '../lib/wiki';
+
+interface Props {
+  schemaType: string;
+  title: string;
+  description: string;
+  url: string;
+  dateModified: string;
+  faqs: Array<{ question: string; answer: string }>;
+}
+
+const { schemaType, title, description, url, dateModified, faqs } = Astro.props;
+
+const base = {
+  '@context': 'https://schema.org',
+  '@type': schemaType,
+  headline: title,
+  description,
+  url,
+  dateModified,
+  author: {
+    '@type': 'Organization',
+    name: 'AI For World',
+  },
+};
+
+const faqSchema =
+  faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqs.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: stripInlineMarkdown(f.answer),
+          },
+        })),
+      }
+    : null;
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(base)} />
+{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}

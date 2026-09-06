@@ -1,0 +1,93 @@
+import type { CmsHubSection, CmsSite, CmsWikiLink } from "@/lib/cms-client";
+
+export const SITE_NAME = "Aiforworld";
+
+export const SITE_SLOGAN = "AI改变所有";
+
+export const SITE_DESCRIPTION =
+  "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、Fanc Wiki，提供知识枢纽、知识体系与知识地图。";
+
+export const SITE_KEYWORDS = [
+  "Aiforworld",
+  "AI改变所有",
+  "AI Wiki",
+  "知识地图",
+  "Agent",
+  "GEO",
+] as const;
+
+export const WIKI_LINKS: CmsWikiLink[] = [
+  {
+    key: "ai-wiki",
+    label: "AI Wiki",
+    href: process.env.NEXT_PUBLIC_AI_WIKI_URL || "https://aiwiki.aiforworld.cn",
+    summary: "通用 AI 概念、产品与工程实践",
+  },
+  {
+    key: "autocar-wiki",
+    label: "Autocar Wiki",
+    href:
+      process.env.NEXT_PUBLIC_AUTOCAR_WIKI_URL || "https://autocar.aiforworld.cn",
+    summary: "汽车智能化与物理 AI 知识库",
+  },
+  {
+    key: "fanc-wiki",
+    label: "Fanc Wiki",
+    href: process.env.NEXT_PUBLIC_FANC_WIKI_URL || "https://fanc.aiforworld.cn",
+    summary: "宏观经济、资产定价与配置框架",
+  },
+];
+
+const ENV_HREF: Record<string, string | undefined> = {
+  "ai-wiki": process.env.NEXT_PUBLIC_AI_WIKI_URL,
+  "autocar-wiki": process.env.NEXT_PUBLIC_AUTOCAR_WIKI_URL,
+  "fanc-wiki": process.env.NEXT_PUBLIC_FANC_WIKI_URL,
+};
+
+export function getSiteUrl(): string {
+  return process.env.NEXT_PUBLIC_SITE_URL || "https://aiforworld.cn";
+}
+
+function applyWikiEnv(links: CmsWikiLink[]): CmsWikiLink[] {
+  return links.map((link) => ({
+    ...link,
+    href: ENV_HREF[link.key] || link.href,
+  }));
+}
+
+export const DEFAULT_HUB_SECTIONS: CmsHubSection[] = [
+  { key: "hub", title: "知识枢纽", collection: "hub", group: "hub", visible: true, order: 1 },
+  { key: "tech-ip", title: "能力 IP", collection: "techIP", group: "tech-ip", visible: true, order: 2 },
+];
+
+export function defaultSiteSettings(): CmsSite {
+  return {
+    name: SITE_NAME,
+    slogan: SITE_SLOGAN,
+    description: SITE_DESCRIPTION,
+    keywords: [...SITE_KEYWORDS],
+    heroCtas: [
+      { label: "进入知识枢纽", href: "/hub" },
+      { label: "知识体系", href: "/space" },
+      { label: "知识地图", href: "/map" },
+    ],
+    wikiLinks: applyWikiEnv(WIKI_LINKS),
+    hubSections: DEFAULT_HUB_SECTIONS,
+  };
+}
+
+export async function getSiteSettings(): Promise<CmsSite> {
+  const { fetchCmsSite, isCmsMockMode } = await import("@/lib/cms-client");
+  if (isCmsMockMode()) return defaultSiteSettings();
+  try {
+    const site = await fetchCmsSite();
+    return {
+      ...site,
+      wikiLinks: applyWikiEnv(site.wikiLinks.length ? site.wikiLinks : WIKI_LINKS),
+      hubSections: site.hubSections?.length ? site.hubSections : DEFAULT_HUB_SECTIONS,
+    };
+  } catch (err) {
+    console.warn("[site] cms fallback", err);
+    return defaultSiteSettings();
+  }
+}

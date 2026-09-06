@@ -1,0 +1,229 @@
+{
+  "$schema": "https://compo.dev/schemas/cli-agent-manifest/v1",
+  "name": "cmsai",
+  "version": "0.1.0",
+  "cli": {
+    "command": "cmsai",
+    "install": "npm install && chmod +x bin/cmsai",
+    "verify": "./scripts/verify.sh"
+  },
+  "commands": [
+    {
+      "name": "health",
+      "description": "库可达与四站路径",
+      "cli_template": "cmsai health --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {},
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "1": "error", "4": "token" }
+    },
+    {
+      "name": "sites-list",
+      "description": "列出四站与路径是否配置",
+      "cli_template": "cmsai sites list --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {},
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success" }
+    },
+    {
+      "name": "space-show",
+      "description": "打印知识空间分层、五站与跨站桥",
+      "cli_template": "cmsai space show --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {},
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "schema-show",
+      "description": "打印站点 frontmatter 字段与枚举",
+      "cli_template": "cmsai schema show --site {site} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {
+        "site": {
+          "type": "string",
+          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"],
+          "description": "站点 id"
+        }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "docs-list",
+      "description": "列出文档",
+      "cli_template": "cmsai docs list --site {site} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"] },
+        "collection": { "type": "string" },
+        "q": { "type": "string" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "docs-get",
+      "description": "读取单篇（含 body 与 frontmatter）",
+      "cli_template": "cmsai docs get --site {site} --slug {slug} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "docs-validate",
+      "description": "校验 Markdown，不写库",
+      "cli_template": "cmsai docs validate --site {site} --file {file} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "file": { "type": "string", "description": "含 frontmatter 的 Markdown 路径" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "docs-upsert",
+      "description": "按 slug 创建或更新",
+      "cli_template": "cmsai docs upsert --site {site} --file {file} --status {status} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": { "type": "string" },
+        "file": { "type": "string" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"], "default": "DRAFT" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+    },
+    {
+      "name": "docs-publish",
+      "description": "发布文档",
+      "cli_template": "cmsai docs publish --site {site} --slug {slug} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "docs-unpublish",
+      "description": "撤稿为草稿",
+      "cli_template": "cmsai docs unpublish --site {site} --slug {slug} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "docs-delete",
+      "description": "删除库中文档（不删仓内 MD）",
+      "cli_template": "cmsai docs delete --site {site} --slug {slug} --force --format json",
+      "agent_safe": false,
+      "interactive": false,
+      "human_required": true,
+      "reason": "破坏性删除，禁止 Agent 自动调用",
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+    },
+    {
+      "name": "versions-list",
+      "description": "列出文档版本",
+      "cli_template": "cmsai versions list --site {site} --slug {slug} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "slug": { "type": "string" }
+      },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "versions-restore",
+      "description": "按版本号回滚",
+      "cli_template": "cmsai versions restore --site {site} --slug {slug} --version {version} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "slug": { "type": "string" },
+        "version": { "type": "integer", "minimum": 1 }
+      },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "export-site",
+      "description": "导出已发布文档到各仓 content/",
+      "cli_template": "cmsai export --site {site} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 120,
+      "params": {
+        "site": { "type": "string" },
+        "includeDraft": { "type": "boolean", "default": false }
+      },
+      "exit_codes": { "0": "success", "5": "export_failed" }
+    },
+    {
+      "name": "export-site-verify",
+      "description": "导出并跑该站 verify.sh（长任务）",
+      "cli_template": "cmsai export --site {site} --verify --format json",
+      "agent_safe": "background_only",
+      "interactive": false,
+      "timeout_sec": 0,
+      "spawn_hint": "sessions_spawn | cron",
+      "reason": "各站 verify 可能数分钟，禁止 Agent 前台同步等待",
+      "params": {
+        "site": { "type": "string" }
+      },
+      "exit_codes": { "0": "success", "5": "export_or_verify_failed" }
+    },
+    {
+      "name": "import-site",
+      "description": "从仓内 Markdown 导入库",
+      "cli_template": "cmsai import --site {site} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 180,
+      "params": {
+        "site": { "type": "string" },
+        "overwrite": { "type": "boolean", "default": false }
+      },
+      "exit_codes": { "0": "success", "2": "validation" }
+    }
+  ]
+}

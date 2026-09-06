@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import WikiPageLayout from '../../layouts/WikiPageLayout.astro';
+import { TYPE_TO_PATH } from '../../lib/wiki';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('wiki');
+  return pages
+    .filter((entry) => entry.data.geo_publish !== false && entry.data.type !== 'topic')
+    .map((entry) => ({
+      params: {
+        section: TYPE_TO_PATH[entry.data.type] ?? entry.data.type,
+        slug: entry.data.slug,
+      },
+      props: { entry },
+    }));
+}
+
+interface Props {
+  entry: import('astro:content').CollectionEntry<'wiki'>;
+}
+
+const { entry } = Astro.props;
+---
+
+<WikiPageLayout entry={entry} />

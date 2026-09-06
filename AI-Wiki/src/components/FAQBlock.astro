@@ -1,0 +1,19 @@
+---
+interface Props {
+  faqs: Array<{ question: string; answer: string }>;
+}
+
+const { faqs } = Astro.props;
+---
+
+<section class="mt-10 border-t border-zinc-200 pt-8 dark:border-zinc-800">
+  <h2 class="mb-4 text-lg font-semibold">FAQ</h2>
+  <div class="space-y-4">
+    {faqs.map((faq) => (
+      <details class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+        <summary class="cursor-pointer font-medium">{faq.question}</summary>
+        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{faq.answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

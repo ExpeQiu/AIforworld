@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import IndexLayout from '../layouts/IndexLayout.astro';
+import { DOMAIN_LABELS, TYPE_TO_PATH, pageUrl } from '../lib/wiki';
+
+const pages = await getCollection('wiki');
+const published = pages.filter((p) => p.data.geo_publish !== false);
+const lastUpdated = published
+  .map((p) => p.data.last_updated)
+  .sort()
+  .reverse()[0] ?? '—';
+
+const byDomain = (domain: string) => published.filter((p) => p.data.domain === domain);
+const byType = (type: string) => published.filter((p) => p.data.type === type);
+
+const domainCards = [
+  { id: 'fundamentals', slug: 'ai-fundamentals' },
+  { id: 'products', slug: 'ai-products' },
+  { id: 'enterprise', slug: 'ai-enterprise' },
+];
+---
+
+<IndexLayout>
+  <div class="mb-10">
+    <h1 class="text-4xl font-bold tracking-tight">Wiki Index</h1>
+    <p class="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
+      概念能讲清 → 产品能选型 → 企业能落地
+    </p>
+    <p class="mt-2 text-sm text-zinc-500">
+      基于 Document 知识库 · {published.length} 公开页 · 更新于 {lastUpdated}
+    </p>
+  </div>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">三域入口</h2>
+    <div class="grid gap-4 sm:grid-cols-3">
+      {domainCards.map(({ id, slug }) => (
+        <a
+          href={`/topics/${slug}/`}
+          class="rounded-xl border border-zinc-200 p-5 hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-500"
+        >
+          <h3 class="font-semibold">{DOMAIN_LABELS[id]}</h3>
+          <p class="mt-2 text-sm text-zinc-500">{byDomain(id).length} 页</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">Concepts（概念）</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-zinc-200 dark:border-zinc-700">
+            <th class="py-2 text-left">概念</th>
+            <th class="py-2 text-left">一句话</th>
+            <th class="py-2 text-left">域</th>
+          </tr>
+        </thead>
+        <tbody>
+          {byType('concept').map((p) => (
+            <tr class="border-b border-zinc-100 dark:border-zinc-800">
+              <td class="py-2">
+                <a href={pageUrl(p.data.type, p.data.slug)} class="font-medium text-blue-600 dark:text-blue-400">
+                  {p.data.title}
+                </a>
+              </td>
+              <td class="py-2 text-zinc-600 dark:text-zinc-400">{p.data.core_takeaway}</td>
+              <td class="py-2">{DOMAIN_LABELS[p.data.domain]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">Compare（对比）</h2>
+    <ul class="space-y-2">
+      {byType('compare').map((p) => (
+        <li>
+          <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
+            {p.data.title}
+          </a>
+          <span class="ml-2 text-sm text-zinc-500">— {p.data.core_takeaway}</span>
+        </li>
+      ))}
+      {byType('compare').length === 0 && <li class="text-zinc-500">待补充</li>}
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">Guides（指南）</h2>
+    <ul class="space-y-2">
+      {byType('guide').map((p) => (
+        <li>
+          <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
+            {p.data.title}
+          </a>
+          <span class="ml-2 text-sm text-zinc-500">— {p.data.core_takeaway}</span>
+        </li>
+      ))}
+      {byType('guide').length === 0 && <li class="text-zinc-500">待补充</li>}
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">统计</h2>
+    <ul class="text-sm text-zinc-600 dark:text-zinc-400">
+      <li>公开页：{published.length}</li>
+      <li>基础概念域：{byDomain('fundamentals').length} 页</li>
+      <li>产品洞察域：{byDomain('products').length} 页</li>
+      <li>企业应用域：{byDomain('enterprise').length} 页</li>
+    </ul>
+  </section>
+</IndexLayout>

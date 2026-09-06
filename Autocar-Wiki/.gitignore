@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+
+# env & runtime
+.env
+.dev.pid
+
+# build output
+dist/
+.astro/
+.npm-cache/
+
+
+# logs
+scripts/logs/
+
+# macOS
+**/._*
+.DS_Store
+
+# jetbrains setting folder
+.idea/

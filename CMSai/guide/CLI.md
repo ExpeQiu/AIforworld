@@ -1,0 +1,35 @@
+# CMSai CLI
+
+命令 `cmsai`。给本机脚本与 OpenClaw 等 Agent 用。库仍是真源，契约见 [SKILL.md](../SKILL.md) 与 [agent/manifest.json](../agent/manifest.json)。
+
+```bash
+npx tsx src/cli/index.ts --help
+# 或
+npm run cmsai -- health --format json --demo
+./bin/cmsai docs list --site ai-wiki --format json
+```
+
+## 命令
+
+| 命令 | 说明 |
+|------|------|
+| `health` | 库与四站路径 |
+| `sites list` | 站点 |
+| `space show` | 知识空间分层、五站与跨站桥 |
+| `schema show --site` | 该站 frontmatter 字段 |
+| `docs list/get/validate` | 只读 |
+| `docs upsert --file` | 按 slug 创建或更新 |
+| `docs publish/unpublish` | 改状态 |
+| `docs delete --force` | 只删库 |
+| `versions list/restore` | 版本 |
+| `export` / `import` | 导出到仓 / 从仓导入 |
+
+全局：`--format json|table`（默认 json）、`--demo`、`--dry-run`（写入）、`-v/-q`、`--token`。
+
+退出码：`0` 成功；`2` 校验；`3` 未找到；`4` token；`5` 导出/verify；其它 `1`。
+
+## Agent
+
+写文：先落 Markdown 文件，再 `docs upsert --file`。禁止交互。`export --verify` 用后台任务。删除不要自动跑。
+
+`CMS_CLI_ACTOR` 写入审计；写操作追加 `logs/cli.log`。

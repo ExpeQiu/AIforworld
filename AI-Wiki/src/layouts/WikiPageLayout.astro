@@ -1,0 +1,47 @@
+---
+import IndexLayout from './IndexLayout.astro';
+import DomainBadge from '../components/DomainBadge.astro';
+import QuickAnswer from '../components/QuickAnswer.astro';
+import RelatedPages from '../components/RelatedPages.astro';
+import FAQBlock from '../components/FAQBlock.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { parseFaqs } from '../lib/wiki';
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'wiki'>;
+}
+
+const { entry } = Astro.props;
+const { title, slug, type, domain, core_takeaway, last_updated, schema_type, related = [] } = entry.data;
+const { Content } = await render(entry);
+const faqs = parseFaqs(entry.body ?? '');
+---
+
+<IndexLayout title={title}>
+  <JsonLd
+    schemaType={schema_type}
+    title={title}
+    description={core_takeaway}
+    url={Astro.url.href}
+    dateModified={last_updated}
+    faqs={faqs}
+  />
+  <article class="wiki-page" data-pagefind-body>
+    <header class="mb-8">
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        <DomainBadge domain={domain} />
+        <span class="text-xs uppercase tracking-wide text-zinc-500">{type}</span>
+      </div>
+      <h1 class="text-3xl font-bold tracking-tight">{title}</h1>
+      <QuickAnswer text={core_takeaway} />
+      <p class="mt-2 text-sm text-zinc-500">更新于 {last_updated}</p>
+    </header>
+    <div class="prose-wiki">
+      <Content />
+    </div>
+    {faqs.length > 0 && <FAQBlock faqs={faqs} />}
+    {related.length > 0 && <RelatedPages slugs={related} currentSlug={slug} />}
+  </article>
+</IndexLayout>

@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-zinc-50 text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100;
+}
+
+.prose-wiki {
+  @apply max-w-none leading-relaxed text-zinc-800 dark:text-zinc-200;
+}
+
+.prose-wiki h2 {
+  @apply mt-10 mb-4 border-b border-zinc-200 pb-2 text-xl font-semibold dark:border-zinc-800;
+}
+
+.prose-wiki h3 {
+  @apply mt-6 mb-2 text-lg font-medium;
+}
+
+.prose-wiki p {
+  @apply my-3;
+}
+
+.prose-wiki table {
+  @apply my-4 w-full border-collapse text-sm;
+}
+
+.prose-wiki th,
+.prose-wiki td {
+  @apply border border-zinc-200 px-3 py-2 text-left dark:border-zinc-700;
+}
+
+.prose-wiki th {
+  @apply bg-zinc-100 font-medium dark:bg-zinc-900;
+}
+
+.prose-wiki a {
+  @apply text-blue-600 underline-offset-2 hover:underline dark:text-blue-400;
+}
+
+.prose-wiki ul {
+  @apply my-3 list-disc pl-6;
+}
+
+.prose-wiki blockquote {
+  @apply my-4 border-l-4 border-zinc-300 pl-4 italic dark:border-zinc-600;
+}
+
+/* 侧边栏 */
+.wiki-sidebar nav::-webkit-scrollbar {
+  width: 4px;
+}
+
+.wiki-sidebar nav::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-zinc-300 dark:bg-zinc-700;
+}
+
+.nav-section summary {
+  user-select: none;
+}
+
+details.nav-section > summary .group-open\:rotate-90 {
+  transform: rotate(0deg);
+}
+
+details.nav-section[open] > summary svg {
+  transform: rotate(90deg);
+}

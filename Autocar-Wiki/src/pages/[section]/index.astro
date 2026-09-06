@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import { DOMAIN_LABELS, filterProductZonePages, SECTION_CONFIG, pageUrl } from '../../lib/wiki';
+
+export async function getStaticPaths() {
+  return Object.keys(SECTION_CONFIG).map((section) => ({ params: { section } }));
+}
+
+const { section } = Astro.params;
+const config = SECTION_CONFIG[section!];
+const pages = await getCollection('wiki');
+const published = pages.filter((p) => p.data.geo_publish !== false);
+
+const isProducts = section === 'products';
+
+const brandTitleBySlug = new Map(
+  published
+    .filter((p) => p.data.type === 'product' && p.data.product_kind === 'brand')
+    .map((p) => [p.data.slug, p.data.title]),
+);
+
+function brandLabel(p: (typeof published)[number]): string {
+  if (p.data.product_kind === 'brand') return p.data.title;
+  if (p.data.brand_slug) return brandTitleBySlug.get(p.data.brand_slug) ?? p.data.brand_slug;
+  return '—';
+}
+
+const items = isProducts
+  ? filterProductZonePages(published)
+      .sort((a, b) => {
+        const kindOrder = (k?: string) => (k === 'brand' ? 0 : 1);
+        const byKind = kindOrder(a.data.product_kind) - kindOrder(b.data.product_kind);
+        if (byKind !== 0) return byKind;
+        return a.data.title.localeCompare(b.data.title, 'zh-CN');
+      })
+  : published.filter((p) => p.data.type === config.type);
+
+const thirdColLabel = isProducts ? '品牌' : '域';
+---
+
+<IndexLayout title={config.title}>
+  <h1 class="mb-6 text-3xl font-bold">{config.title}</h1>
+  {isProducts && (
+    <p class="mb-6 text-sm text-zinc-500">
+      产品专区：品牌与销量 Top20 车型。域内具名技术产品见各技术域入口。
+    </p>
+  )}
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr class="border-b border-zinc-200 dark:border-zinc-700">
+          <th class="py-2 text-left">页面</th>
+          <th class="py-2 text-left">一句话</th>
+          <th class="py-2 text-left">{thirdColLabel}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((p) => (
+          <tr class="border-b border-zinc-100 dark:border-zinc-800">
+            <td class="py-2">
+              <a href={pageUrl(p.data.type, p.data.slug)} class="font-medium text-blue-600 dark:text-blue-400">
+                {p.data.title}
+              </a>
+            </td>
+            <td class="py-2 text-zinc-600 dark:text-zinc-400">{p.data.core_takeaway}</td>
+            <td class="py-2">
+              {isProducts ? brandLabel(p) : DOMAIN_LABELS[p.data.domain]}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {items.length === 0 && <p class="text-zinc-500">暂无页面</p>}
+</IndexLayout>

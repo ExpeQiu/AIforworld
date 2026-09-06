@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# 履历站停止：pid + 端口
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+PORT="${PORT:-3011}"
+PID_FILE="${ROOT}/.resume.pid"
+LOG_DIR="${ROOT}/logs"
+mkdir -p "$LOG_DIR"
+LOG="${LOG_DIR}/resume-stop-$(date +%Y%m%d-%H%M%S).log"
+
+log() {
+  echo "[resume-stop] $*" | tee -a "$LOG"
+}
+
+if [[ -f "$PID_FILE" ]]; then
+  PID="$(cat "$PID_FILE" 2>/dev/null || true)"
+  if [[ -n "${PID}" ]] && kill -0 "$PID" 2>/dev/null; then
+    log "kill pid=${PID}"
+    kill "$PID" 2>/dev/null || true
+    sleep 0.5
+  fi
+  rm -f "$PID_FILE"
+fi
+
+if command -v lsof >/dev/null 2>&1; then
+  for _ in 1 2 3 4 5; do
+    PIDS="$(lsof -tiTCP:"$PORT" -sTCP:LISTEN 2>/dev/null || true)"
+    if [[ -z "${PIDS}" ]]; then
+      break
+    fi
+    log "clearing port ${PORT}: ${PIDS}"
+    # shellcheck disable=SC2086
+    kill ${PIDS} 2>/dev/null || true
+    sleep 0.5
+  done
+  PIDS="$(lsof -tiTCP:"$PORT" -sTCP:LISTEN 2>/dev/null || true)"
+  if [[ -n "${PIDS}" ]]; then
+    # shellcheck disable=SC2086
+    kill -9 ${PIDS} 2>/dev/null || true
+  fi
+fi
+
+log "done"

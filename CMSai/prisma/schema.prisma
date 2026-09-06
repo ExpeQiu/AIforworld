@@ -1,0 +1,177 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  name         String
+  identifier   String   @unique
+  passwordHash String
+  role         String   @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@map("admin_users")
+}
+
+model Site {
+  id            String        @id
+  name          String
+  kind          String
+  rootPath      String
+  contentRoot   String
+  verifyCommand String
+  documents     Document[]
+  exportJobs    ExportJob[]
+  settings      SiteSettings?
+  mapDomains    MapDomain[]
+  mediaAssets   MediaAsset[]
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  @@map("sites")
+}
+
+model SiteSettings {
+  id          String   @id @default(cuid())
+  siteId      String   @unique
+  site        Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  name        String
+  slogan      String   @default("")
+  description String   @default("")
+  keywords    String   @default("[]")
+  heroCtas    String   @default("[]")
+  wikiLinks   String   @default("[]")
+  hubSections String   @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("site_settings")
+}
+
+model MapDomain {
+  id              String          @id @default(cuid())
+  siteId          String
+  site            Site            @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  domainKey       String
+  name            String
+  order           Int             @default(0)
+  backgroundImage String?
+  techniques      MapTechnique[]
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+
+  @@unique([siteId, domainKey])
+  @@index([siteId, order])
+  @@map("map_domains")
+}
+
+model MapTechnique {
+  id            String    @id @default(cuid())
+  domainId      String
+  domain        MapDomain @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  techniqueKey  String
+  name          String
+  description   String    @default("")
+  keyInnovation String?
+  coverImage    String?
+  order         Int       @default(0)
+  parentId      String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@unique([domainId, techniqueKey])
+  @@index([domainId, order])
+  @@map("map_techniques")
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  siteId    String
+  site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  filename  String
+  mime      String
+  path      String
+  size      Int      @default(0)
+  width     Int?
+  height    Int?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([siteId, createdAt])
+  @@map("media_assets")
+}
+
+model Document {
+  id          String            @id @default(cuid())
+  siteId      String
+  site        Site              @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  slug        String
+  collection  String
+  title       String
+  body        String            @default("")
+  status      String            @default("DRAFT")
+  frontmatter String            @default("{}")
+  versions    DocumentVersion[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+
+  @@unique([siteId, slug])
+  @@index([siteId, status])
+  @@index([siteId, collection])
+  @@index([updatedAt])
+  @@map("documents")
+}
+
+model DocumentVersion {
+  id          String   @id @default(cuid())
+  documentId  String
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  version     Int
+  title       String
+  body        String
+  status      String
+  frontmatter String
+  createdAt   DateTime @default(now())
+
+  @@unique([documentId, version])
+  @@index([documentId, createdAt])
+  @@map("document_versions")
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String
+  action     String
+  siteId     String?
+  documentId String?
+  detail     String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([siteId, createdAt])
+  @@map("audit_logs")
+}
+
+model ExportJob {
+  id           String    @id @default(cuid())
+  siteId       String
+  site         Site      @relation(fields: [siteId], references: [id], onDelete: Cascade)
+  status       String    @default("PENDING")
+  includeDraft Boolean   @default(false)
+  runVerify    Boolean   @default(false)
+  logPath      String?
+  verifyCode   Int?
+  error        String?
+  exported     Int       @default(0)
+  createdAt    DateTime  @default(now())
+  finishedAt   DateTime?
+
+  @@index([siteId, createdAt])
+  @@map("export_jobs")
+}

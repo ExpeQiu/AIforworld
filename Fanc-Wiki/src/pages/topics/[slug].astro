@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import QuickAnswer from '../../components/QuickAnswer.astro';
+import RelatedPages from '../../components/RelatedPages.astro';
+import {
+  DOMAIN_LABELS,
+  TOPIC_DOMAINS,
+  filterAssetDomainPages,
+  filterResearchDomainPages,
+  pageUrl,
+} from '../../lib/wiki';
+
+type WikiEntry = CollectionEntry<'wiki'>;
+
+export async function getStaticPaths() {
+  return Object.keys(TOPIC_DOMAINS).map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const domain = TOPIC_DOMAINS[slug!];
+const pages = await getCollection('wiki');
+const published: WikiEntry[] = pages.filter((p: WikiEntry) => p.data.geo_publish !== false);
+const topicEntry = published.find((p: WikiEntry) => p.data.type === 'topic' && p.data.slug === slug);
+const items = filterResearchDomainPages(published, domain);
+const assetItems = filterAssetDomainPages(published, domain);
+const rendered = topicEntry ? await render(topicEntry) : null;
+const related = topicEntry?.data.related ?? [];
+---
+
+<IndexLayout title={DOMAIN_LABELS[domain]}>
+  <header class="mb-8">
+    <h1 class="mb-2 text-3xl font-bold">{DOMAIN_LABELS[domain]}</h1>
+    <p class="text-zinc-600 dark:text-zinc-400">研究页 {items.length} · 资产页 {assetItems.length}</p>
+    {topicEntry && <QuickAnswer text={topicEntry.data.core_takeaway} />}
+  </header>
+
+  {rendered && (
+    <section class="mb-10 prose-wiki">
+      <rendered.Content />
+    </section>
+  )}
+
+  <section class="mb-10">
+    <h2 class="mb-4 text-xl font-semibold">研究页面</h2>
+    <ul class="space-y-3">
+      {items.map((p) => (
+        <li class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+          <a href={pageUrl(p.data.type, p.data.slug)} class="font-medium text-blue-600 dark:text-blue-400">
+            {p.data.title}
+          </a>
+          <p class="mt-1 text-sm text-zinc-500">{p.data.core_takeaway}</p>
+        </li>
+      ))}
+      {items.length === 0 && <li class="text-zinc-500">待补充</li>}
+    </ul>
+  </section>
+
+  <section class="mb-10">
+    <h2 class="mb-4 text-xl font-semibold">相关资产</h2>
+    <ul class="space-y-3">
+      {assetItems.map((p) => (
+        <li class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+          <a href={pageUrl(p.data.type, p.data.slug)} class="font-medium text-blue-600 dark:text-blue-400">
+            {p.data.title}
+          </a>
+          <p class="mt-1 text-sm text-zinc-500">{p.data.core_takeaway}</p>
+        </li>
+      ))}
+      {assetItems.length === 0 && <li class="text-zinc-500">待补充</li>}
+    </ul>
+  </section>
+
+  {related.length > 0 && <RelatedPages slugs={related} currentSlug={slug!} />}
+</IndexLayout>

@@ -1,0 +1,30 @@
+---
+import IndexLayout from '../layouts/IndexLayout.astro';
+---
+
+<IndexLayout title="搜索">
+  <h1 class="mb-6 text-3xl font-bold">搜索 Wiki</h1>
+  <div id="search"></div>
+  <div id="search-results" class="mt-6"></div>
+</IndexLayout>
+
+<link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+<script src="/pagefind/pagefind-ui.js" is:inline></script>
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.PagefindUI) {
+      new window.PagefindUI({
+        element: '#search',
+        showImages: false,
+      });
+    }
+  });
+</script>
+
+<style>
+  #search {
+    --pagefind-ui-primary: #2563eb;
+    --pagefind-ui-text: inherit;
+    --pagefind-ui-background: transparent;
+  }
+</style>

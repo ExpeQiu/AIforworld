@@ -1,0 +1,59 @@
+export type SiteKind = "portal" | "wiki";
+
+export type SiteId = "aiforworld" | "ai-wiki" | "autocar-wiki" | "fanc-wiki";
+
+export type SiteDef = {
+  id: SiteId;
+  name: string;
+  kind: SiteKind;
+  envRoot: string;
+  contentRel: string;
+  verifyCommand: string;
+};
+
+export const SITE_DEFS: SiteDef[] = [
+  {
+    id: "aiforworld",
+    name: "Aiforworld 门户",
+    kind: "portal",
+    envRoot: "SITE_AIFORWORLD_ROOT",
+    contentRel: "content",
+    verifyCommand: "bash scripts/verify.sh",
+  },
+  {
+    id: "ai-wiki",
+    name: "AI Wiki",
+    kind: "wiki",
+    envRoot: "SITE_AI_WIKI_ROOT",
+    contentRel: "content",
+    verifyCommand: "bash verify.sh",
+  },
+  {
+    id: "autocar-wiki",
+    name: "Autocar Wiki",
+    kind: "wiki",
+    envRoot: "SITE_AUTOCAR_WIKI_ROOT",
+    contentRel: "content",
+    verifyCommand: "bash verify.sh",
+  },
+  {
+    id: "fanc-wiki",
+    name: "Fanc Wiki",
+    kind: "wiki",
+    envRoot: "SITE_FANC_WIKI_ROOT",
+    contentRel: "content",
+    verifyCommand: "bash verify.sh",
+  },
+];
+
+export const DEFAULT_SITE_ID: SiteId = "aiforworld";
+
+export function getSiteDef(id: string): SiteDef | undefined {
+  return SITE_DEFS.find((s) => s.id === id);
+}
+
+export function resolveSitePaths(def: SiteDef) {
+  const rootPath = process.env[def.envRoot] || "";
+  const contentRoot = rootPath ? `${rootPath.replace(/\/$/, "")}/${def.contentRel}` : "";
+  return { rootPath, contentRoot, verifyCommand: def.verifyCommand };
+}

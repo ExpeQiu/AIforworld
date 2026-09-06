@@ -1,0 +1,247 @@
+import { logPortal } from "@/lib/portal-log";
+
+export type SpaceRef = {
+  site: string;
+  ref: string;
+};
+
+export type SpaceDomain = {
+  key: string;
+  name: string;
+  topic?: string;
+};
+
+export type SpaceSite = {
+  id: string;
+  name: string;
+  kind: "cms" | "portal" | "wiki" | "resume";
+  dir: string;
+  port: number;
+  public_url?: string;
+  local_url?: string;
+  role: string;
+  collections?: string[];
+  map_domains?: SpaceDomain[];
+  domains?: SpaceDomain[];
+  types?: string[];
+  zones?: string[];
+};
+
+export type SpaceLayer = {
+  id: string;
+  name: string;
+  role: string;
+  site_ids: string[];
+};
+
+export type SpaceBridge = {
+  id: string;
+  title: string;
+  from: SpaceRef;
+  to: SpaceRef;
+  note: string;
+};
+
+export type KnowledgeSpace = {
+  id: string;
+  name: string;
+  slogan: string;
+  version: string;
+  updated: string;
+  truth: string;
+  layers: SpaceLayer[];
+  sites: SpaceSite[];
+  bridges: SpaceBridge[];
+};
+
+export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
+  id: "aiforworldspace",
+  name: "AIforworld 知识空间",
+  slogan: "AI改变所有",
+  version: "1.1",
+  updated: "2026-09-04",
+  truth: "cmsai-sqlite",
+  layers: [
+    { id: "ops", name: "运营层", role: "库为真源。多站 schema、导入导出、Agent CLI。", site_ids: ["cmsai"] },
+    {
+      id: "portal",
+      name: "门户层",
+      role: "品牌入口、知识枢纽、知识地图、知识体系。",
+      site_ids: ["aiforworld"],
+    },
+    {
+      id: "wiki",
+      name: "百科层",
+      role: "领域深挖与 GEO 发布。",
+      site_ids: ["ai-wiki", "autocar-wiki", "fanc-wiki"],
+    },
+    {
+      id: "person",
+      name: "履历层",
+      role: "履历时间轴，项目技能外链百科。",
+      site_ids: ["resume"],
+    },
+  ],
+  sites: [
+    {
+      id: "cmsai",
+      name: "CMSai",
+      kind: "cms",
+      dir: "CMSai",
+      port: 3020,
+      local_url: "http://127.0.0.1:3020",
+      role: "编辑真源与多站导出",
+    },
+    {
+      id: "aiforworld",
+      name: "Aiforworld",
+      kind: "portal",
+      dir: "Aiforworld",
+      port: 3010,
+      public_url: "https://aiforworld.cn",
+      local_url: "http://127.0.0.1:3010",
+      role: "品牌门户与知识体系入口",
+      collections: ["hub", "techIP", "media", "docs"],
+      map_domains: [
+        { key: "domain-agent", name: "Agent 工程" },
+        { key: "domain-knowledge", name: "知识与检索" },
+        { key: "domain-physical", name: "物理与出行 AI" },
+      ],
+    },
+    {
+      id: "ai-wiki",
+      name: "AI Wiki",
+      kind: "wiki",
+      dir: "AI-Wiki",
+      port: 4321,
+      public_url: "https://aiwiki.aiforworld.cn",
+      role: "概念讲清 → 产品选型 → 企业落地",
+      domains: [
+        { key: "fundamentals", name: "基础范式", topic: "ai-fundamentals" },
+        { key: "products", name: "产品选型", topic: "ai-products" },
+        { key: "enterprise", name: "企业落地", topic: "ai-enterprise" },
+      ],
+    },
+    {
+      id: "autocar-wiki",
+      name: "Autocar Wiki",
+      kind: "wiki",
+      dir: "Autocar-Wiki",
+      port: 4322,
+      public_url: "https://autocar.aiforworld.cn",
+      role: "看产品 × 懂技术",
+      zones: ["产品专区", "技术专区"],
+      domains: [
+        { key: "adas", name: "智能驾驶", topic: "tech-adas" },
+        { key: "battery", name: "电池系统", topic: "tech-battery" },
+        { key: "edrive", name: "电驱系统", topic: "tech-edrive" },
+        { key: "cockpit", name: "智能座舱", topic: "tech-cockpit" },
+        { key: "safety", name: "安全设计", topic: "tech-safety" },
+      ],
+    },
+    {
+      id: "fanc-wiki",
+      name: "Fanc Wiki",
+      kind: "wiki",
+      dir: "Fanc-Wiki",
+      port: 4323,
+      public_url: "https://fanc.aiforworld.cn",
+      role: "看宏观机制，懂资产定价",
+      zones: ["研究专区", "资产专区"],
+      domains: [
+        { key: "growth", name: "经济增长与周期", topic: "macro-growth" },
+        { key: "inflation", name: "通胀与商品", topic: "macro-inflation" },
+        { key: "policy", name: "货币与财政政策", topic: "macro-policy" },
+        { key: "credit", name: "利率信用与流动性", topic: "macro-credit" },
+        { key: "allocation", name: "估值与资产配置", topic: "macro-allocation" },
+      ],
+    },
+    {
+      id: "resume",
+      name: "个人履历",
+      kind: "resume",
+      dir: "personal",
+      port: 3011,
+      public_url: "https://resume.aiforworld.cn",
+      local_url: "http://127.0.0.1:3011",
+      role: "以阶段时间轴串联重点项目，技能外链 Wiki",
+      collections: ["profile", "stages", "projects"],
+    },
+  ],
+  bridges: [
+    {
+      id: "agent-loop",
+      title: "Agent 工程",
+      from: { site: "aiforworld", ref: "hub/agent-systems" },
+      to: { site: "ai-wiki", ref: "fundamentals" },
+      note: "门户讲系统形态，Wiki 讲概念与落地",
+    },
+    {
+      id: "rag-knowledge",
+      title: "知识与检索",
+      from: { site: "aiforworld", ref: "hub/rag-knowledge" },
+      to: { site: "ai-wiki", ref: "enterprise" },
+      note: "枢纽讲 RAG 资产，Wiki 讲企业知识落地",
+    },
+    {
+      id: "geo-publish",
+      title: "GEO 结构化发布",
+      from: { site: "aiforworld", ref: "hub/geo-publishing" },
+      to: { site: "ai-wiki", ref: "enterprise" },
+      note: "枢纽讲策略，三 Wiki 共用 GEO 输出",
+    },
+    {
+      id: "physical-ai",
+      title: "物理与出行 AI",
+      from: { site: "aiforworld", ref: "hub/physical-ai" },
+      to: { site: "autocar-wiki", ref: "adas" },
+      note: "门户讲范式，Autocar 讲车端五域",
+    },
+    {
+      id: "auto-cockpit",
+      title: "智能座舱",
+      from: { site: "autocar-wiki", ref: "cockpit" },
+      to: { site: "ai-wiki", ref: "products" },
+      note: "座舱产品与通用 AI 产品交叉",
+    },
+    {
+      id: "ai-capex",
+      title: "AI 资本开支与资产定价",
+      from: { site: "ai-wiki", ref: "products" },
+      to: { site: "fanc-wiki", ref: "allocation" },
+      note: "算力周期进入宏观与配置",
+    },
+    {
+      id: "resume-agent",
+      title: "写作 Agent",
+      from: { site: "resume", ref: "projects/writing-agent" },
+      to: { site: "ai-wiki", ref: "agent-loop" },
+      note: "履历项目外链 Agent Loop 概念",
+    },
+    {
+      id: "resume-cockpit",
+      title: "座舱知识助手",
+      from: { site: "resume", ref: "projects/cockpit-assistant" },
+      to: { site: "autocar-wiki", ref: "smart-cockpit" },
+      note: "履历项目外链智能座舱",
+    },
+    {
+      id: "resume-capex",
+      title: "算力开支笔记",
+      from: { site: "resume", ref: "projects/compute-capex-notes" },
+      to: { site: "fanc-wiki", ref: "ai-capex-and-rates" },
+      note: "履历项目外链算力开支与利率",
+    },
+  ],
+};
+
+export async function getKnowledgeSpace(): Promise<KnowledgeSpace> {
+  const { fetchCmsKnowledgeSpace, isCmsMockMode } = await import("@/lib/cms-client");
+  if (isCmsMockMode()) return FALLBACK_KNOWLEDGE_SPACE;
+  try {
+    return await fetchCmsKnowledgeSpace();
+  } catch (err) {
+    logPortal("warn", "knowledge_space_fallback", { err: String(err) });
+    return FALLBACK_KNOWLEDGE_SPACE;
+  }
+}

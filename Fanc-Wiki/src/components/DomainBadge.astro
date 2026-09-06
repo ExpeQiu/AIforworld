@@ -1,0 +1,15 @@
+---
+import { DOMAIN_LABELS, DOMAIN_COLORS } from '../lib/wiki';
+
+interface Props {
+  domain: string;
+}
+
+const { domain } = Astro.props;
+const label = DOMAIN_LABELS[domain] ?? domain;
+const colorClass = DOMAIN_COLORS[domain] ?? 'bg-zinc-100 text-zinc-800';
+---
+
+<span class={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ${colorClass}`}>
+  {label}
+</span>

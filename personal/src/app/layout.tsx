@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     default: "个人履历",
     template: "%s | 个人履历",
   },
-  description: "以阶段时间轴串联重点项目，技能外链知识空间 Wiki。",
+  description: "以阶段时间轴与主题板块串联重点项目，技能外链知识空间 Wiki。",
   metadataBase: new URL(getSiteUrl()),
 };
 

@@ -4,6 +4,7 @@ slug: cockpit-assistant
 stage: physical-ai
 period: 2023
 highlight: true
+boards: [auto, ai-product]
 summary: 面向智能座舱的领域问答助手，把车端概念接到可检索的知识层。
 skills:
   - { label: 物理与出行 AI, site: aiforworld, type: hub, slug: physical-ai }

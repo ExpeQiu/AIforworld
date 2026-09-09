@@ -1,6 +1,6 @@
 import { Header } from "@/components/web/Header";
 import { Footer } from "@/components/web/Footer";
-import { getSiteSettings } from "@/lib/site";
+import { getAboutMeHref, getSiteSettings } from "@/lib/site";
 
 export default async function PublicLayout({
   children,
@@ -10,9 +10,9 @@ export default async function PublicLayout({
   const site = await getSiteSettings();
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)]">
-      <Header siteName={site.name} wikiLinks={site.wikiLinks} />
+      <Header siteName={site.name} aboutMeHref={getAboutMeHref()} />
       <main className="flex-1 pt-14">{children}</main>
-      <Footer siteName={site.name} slogan={site.slogan} wikiLinks={site.wikiLinks} />
+      <Footer siteName={site.name} wikiLinks={site.wikiLinks} />
     </div>
   );
 }

@@ -48,6 +48,16 @@ export function getSiteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "https://aiforworld.cn";
 }
 
+/** 顶栏 about me：指向 personal 履历首页 */
+export function getAboutMeHref(): string {
+  if (process.env.NEXT_PUBLIC_RESUME_URL) {
+    return process.env.NEXT_PUBLIC_RESUME_URL;
+  }
+  return process.env.NODE_ENV === "development"
+    ? "http://127.0.0.1:3011"
+    : "https://resume.aiforworld.cn";
+}
+
 function applyWikiEnv(links: CmsWikiLink[]): CmsWikiLink[] {
   return links.map((link) => ({
     ...link,

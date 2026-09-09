@@ -4,6 +4,7 @@ slug: compute-capex-notes
 stage: macro-assets
 period: 2021
 highlight: false
+boards: [strategy, foresight]
 summary: 跟踪云与芯片资本开支如何进入利率与资产定价讨论。
 skills:
   - { label: 算力开支与利率, site: fanc-wiki, type: concept, slug: ai-capex-and-rates }

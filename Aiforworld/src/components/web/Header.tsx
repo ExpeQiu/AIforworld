@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
-import type { CmsWikiLink } from "@/lib/cms-client";
 
 const mainNav = [
   { href: "/hub", label: "知识枢纽" },
@@ -22,10 +21,10 @@ function isActive(pathname: string, href: string, matchPaths?: string[]) {
 
 export function Header({
   siteName,
-  wikiLinks,
+  aboutMeHref,
 }: {
   siteName: string;
-  wikiLinks: CmsWikiLink[];
+  aboutMeHref: string;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -67,17 +66,14 @@ export function Header({
         </nav>
 
         <div className="hidden items-center gap-4 md:flex">
-          {wikiLinks.map((wiki) => (
-            <a
-              key={wiki.key}
-              href={wiki.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs text-white/60 transition-colors hover:text-white"
-            >
-              {wiki.label}
-            </a>
-          ))}
+          <a
+            href={aboutMeHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-white/60 transition-colors hover:text-white"
+          >
+            about me
+          </a>
         </div>
 
         <button
@@ -107,18 +103,16 @@ export function Header({
                 </Link>
               </li>
             ))}
-            {wikiLinks.map((wiki) => (
-              <li key={wiki.key}>
-                <a
-                  href={wiki.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block text-sm text-white/70"
-                >
-                  {wiki.label}
-                </a>
-              </li>
-            ))}
+            <li>
+              <a
+                href={aboutMeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block text-sm text-white/70"
+              >
+                about me
+              </a>
+            </li>
           </ul>
         </nav>
       )}

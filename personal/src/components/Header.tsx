@@ -8,6 +8,10 @@ import { Menu, X } from "lucide-react";
 const nav = [
   { href: "/", label: "时间轴" },
   { href: "/skills", label: "技能" },
+  { href: "/boards/auto", label: "汽车" },
+  { href: "/boards/strategy", label: "战略" },
+  { href: "/boards/ai-product", label: "AI产品" },
+  { href: "/boards/foresight", label: "趋势" },
 ];
 
 export function Header() {
@@ -20,7 +24,7 @@ export function Header() {
         <Link href="/" className="text-lg font-semibold tracking-tight text-white">
           个人履历
         </Link>
-        <nav className="hidden items-center gap-8 md:flex" aria-label="主导航">
+        <nav className="hidden items-center gap-5 md:flex" aria-label="主导航">
           {nav.map((item) => {
             const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (

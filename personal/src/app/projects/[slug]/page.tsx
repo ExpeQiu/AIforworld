@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, listProjects } from "@/lib/timeline";
+import { boardsForProject, getProject, listProjects } from "@/lib/timeline";
 import { renderMarkdown } from "@/lib/markdown";
 import { SkillChipList } from "@/components/SkillChip";
+import { BoardChipList } from "@/components/BoardChip";
 
 export function generateStaticParams() {
   return listProjects().map((p) => ({ slug: p.slug }));
@@ -29,6 +30,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       <p className="font-mono text-xs text-slate-400">{project.period}</p>
       <h1 className="mt-2 text-3xl font-semibold text-slate-900">{project.title}</h1>
       {project.summary ? <p className="mt-3 text-lg text-slate-600">{project.summary}</p> : null}
+      <BoardChipList boards={boardsForProject(project)} />
       <SkillChipList skills={project.resolvedSkills} />
       <div className="mt-8">{renderMarkdown(project.body)}</div>
     </article>

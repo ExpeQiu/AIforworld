@@ -45,7 +45,12 @@ check() {
 
 check "/"
 check "/projects/writing-agent"
+check "/projects/skill-platform"
 check "/skills"
+check "/boards/auto"
+check "/boards/strategy"
+check "/boards/ai-product"
+check "/boards/foresight"
 
 HOME_HTML="$(curl -sf "$BASE_URL/")"
 if ! grep -q "Agent 工程实践" <<<"$HOME_HTML"; then
@@ -55,11 +60,40 @@ else
   log "ok stage title"
 fi
 
+if ! grep -q "汽车行业经验" <<<"$HOME_HTML"; then
+  log "FAIL homepage missing board title"
+  fail=1
+else
+  log "ok board title"
+fi
+
 if ! grep -q "agent-loop" <<<"$HOME_HTML"; then
   log "FAIL homepage missing wiki link agent-loop"
   fail=1
 else
   log "ok wiki link agent-loop"
+fi
+
+SKILL_REDIRECT="$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE_URL/skill" || true)"
+if [[ "$SKILL_REDIRECT" != "307 $BASE_URL/skills" && "$SKILL_REDIRECT" != "307 /skills" ]]; then
+  log "FAIL /skill redirect=${SKILL_REDIRECT}"
+  fail=1
+else
+  log "ok /skill -> /skills"
+fi
+
+SKILLS_HTML="$(curl -sf "$BASE_URL/skills")"
+if ! grep -q "技能图谱" <<<"$SKILLS_HTML"; then
+  log "FAIL skills missing atlas title"
+  fail=1
+else
+  log "ok skills atlas title"
+fi
+if ! grep -q "能力矩阵" <<<"$SKILLS_HTML"; then
+  log "FAIL skills missing capability matrix"
+  fail=1
+else
+  log "ok skills matrix"
 fi
 
 log "check skill urls"

@@ -43,37 +43,6 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:px-12">
-        <h2 className="text-sm font-normal uppercase tracking-wider text-slate-400">
-          知识站群
-        </h2>
-        <p className="mt-2 max-w-2xl text-slate-600">
-          门户串联三座 Wiki。分层、领域与跨站桥见{" "}
-          <Link href="/space" className="text-sky-700 hover:underline">
-            知识体系
-          </Link>
-          。
-        </p>
-        <ul className="mt-8 grid gap-6 sm:grid-cols-3">
-          {site.wikiLinks.map((wiki) => (
-            <li key={wiki.key}>
-              <a
-                href={wiki.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block border-t border-slate-200 pt-4 transition hover:border-sky-500"
-              >
-                <h3 className="text-lg font-semibold text-slate-900">{wiki.label}</h3>
-                <p className="mt-2 text-sm text-slate-600">{wiki.summary}</p>
-                <p className="mt-3 font-mono text-xs text-sky-700">
-                  {wiki.href.replace(/^https?:\/\//, "")}
-                </p>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

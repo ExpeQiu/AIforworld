@@ -4,6 +4,7 @@ slug: writing-agent
 stage: agent-engineering
 period: 2024
 highlight: true
+boards: [ai-product]
 summary: 按章节规划、起草与回看的写作 Agent，把 Loop 做成可交付流程。
 skills:
   - { label: Agent 系统, site: aiforworld, type: hub, slug: agent-systems }

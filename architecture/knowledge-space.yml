@@ -1,7 +1,7 @@
 id: aiforworldspace
 name: AIforworld 知识空间
 slogan: AI改变所有
-version: "1.2"
+version: "1.3"
 updated: "2026-09-06"
 truth: cmsai-sqlite
 
@@ -20,7 +20,7 @@ layers:
     site_ids: [ai-wiki, autocar-wiki, fanc-wiki]
   - id: person
     name: 履历层
-    role: 履历时间轴，项目技能外链百科。
+    role: 履历时间轴与主题板块，项目技能外链百科。
     site_ids: [resume]
 
 sites:
@@ -54,10 +54,12 @@ sites:
     name: AI Wiki
     kind: wiki
     dir: AI-Wiki
+    vault: /Users/qiubin/Library/Mobile Documents/iCloud~md~obsidian/Documents/expe/Document/wiki
     port: 4321
     public_url: https://aiwiki.aiforworld.cn
     local_url: http://127.0.0.1:4321
     role: 概念讲清 → 产品选型 → 企业落地
+    note: 信息优先从 Obsidian Vault 获取与更新
     domains:
       - { key: fundamentals, name: 基础范式, topic: ai-fundamentals }
       - { key: products, name: 产品选型, topic: ai-products }
@@ -70,10 +72,12 @@ sites:
     name: Autocar Wiki
     kind: wiki
     dir: Autocar-Wiki
+    vault: /Users/qiubin/Library/Mobile Documents/iCloud~md~obsidian/Documents/expe/openclaw/HermesCenter/技术推广
     port: 4322
     public_url: https://autocar.aiforworld.cn
     local_url: http://127.0.0.1:4322
     role: 看产品 × 懂技术
+    note: 信息优先从 Obsidian Vault 获取与更新
     zones: [产品专区, 技术专区]
     domains:
       - { key: adas, name: 智能驾驶, topic: tech-adas }
@@ -89,10 +93,12 @@ sites:
     name: Fanc Wiki
     kind: wiki
     dir: Fanc-Wiki
+    vault: /Users/qiubin/Library/Mobile Documents/iCloud~md~obsidian/Documents/expe/openclaw/千岛湖团队/理财团队
     port: 4323
     public_url: https://fanc.aiforworld.cn
     local_url: http://127.0.0.1:4323
     role: 看宏观机制，懂资产定价
+    note: 信息优先从 Obsidian Vault 获取与更新
     zones: [研究专区, 资产专区]
     domains:
       - { key: growth, name: 经济增长与周期, topic: macro-growth }
@@ -100,6 +106,7 @@ sites:
       - { key: policy, name: 货币与财政政策, topic: macro-policy }
       - { key: credit, name: 利率信用与流动性, topic: macro-credit }
       - { key: allocation, name: 估值与资产配置, topic: macro-allocation }
+      - { key: strategy, name: 战略与管理, topic: macro-strategy }
     types: [topic, thread, concept, glossary, asset, compare, guide]
     start: bash scripts/start.sh
     stop: bash scripts/stop.sh
@@ -111,8 +118,8 @@ sites:
     port: 3011
     public_url: https://resume.aiforworld.cn
     local_url: http://127.0.0.1:3011
-    role: 以阶段时间轴串联重点项目，技能外链 Wiki
-    collections: [profile, stages, projects]
+    role: 个人时间轴串联职业履历，优势亮点聚合，技能外链 Wiki / 百科
+    collections: [profile, stages, projects, highlights, skills]
     start: bash scripts/start.sh
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh
@@ -163,3 +170,28 @@ bridges:
     from: { site: resume, ref: projects/compute-capex-notes }
     to: { site: fanc-wiki, ref: ai-capex-and-rates }
     note: 履历项目外链算力开支与利率
+  - id: resume-eea
+    title: 电子电气架构地图
+    from: { site: resume, ref: projects/eea-domain-map }
+    to: { site: autocar-wiki, ref: eea-electrical-architecture }
+    note: 履历项目外链电子电气架构
+  - id: resume-skill-platform
+    title: 技能中台
+    from: { site: resume, ref: projects/skill-platform }
+    to: { site: aiforworld, ref: techIP/skill-platform }
+    note: 履历项目外链 Skill 中台
+  - id: resume-value-chain
+    title: AI 价值链拆解
+    from: { site: resume, ref: projects/ai-value-chain-map }
+    to: { site: fanc-wiki, ref: ai-value-chain }
+    note: 履历项目外链 AI 产业链
+  - id: resume-geo
+    title: GEO 结构化发布
+    from: { site: resume, ref: projects/geo-publishing-pipeline }
+    to: { site: aiforworld, ref: hub/geo-publishing }
+    note: 履历项目外链 GEO 发布
+  - id: resume-physical-horizon
+    title: 物理 AI 前瞻
+    from: { site: resume, ref: projects/physical-ai-horizon }
+    to: { site: aiforworld, ref: hub/physical-ai }
+    note: 履历项目外链物理 AI 枢纽

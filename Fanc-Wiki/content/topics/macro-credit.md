@@ -1,15 +1,22 @@
 ---
-title: "利率、信用与流动性"
-slug: "macro-credit"
+title: 利率、信用与流动性
+slug: macro-credit
+core_takeaway: 信用与利率条件决定资金价格和折现率，是资产定价最直接的桥梁。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - yield-curve
+  - duration
+  - term-premium
+  - credit-spread
+  - financial-conditions-index
+  - liquidity-cycle
+  - dollar-liquidity
+  - government-bonds
 type: topic
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "信用与利率条件决定资金价格和折现率，是资产定价最直接的桥梁。"
-last_updated: "2026-08-10"
-related: [yield-curve, duration, term-premium, credit-spread, financial-conditions-index, liquidity-cycle, dollar-liquidity, government-bonds]
 ---
-
 这一域把宏观变量翻译为金融条件，重点看利率曲线、信用利差和流动性松紧。若说增长/通胀是“天气”，信用域就是“路面摩擦力”。
 
 ## 这一域做什么

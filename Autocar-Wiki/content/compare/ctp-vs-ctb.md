@@ -1,12 +1,9 @@
 ---
 title: CTP vs CTB
 slug: ctp-vs-ctb
-type: compare
-domain: battery
 core_takeaway: CTP 去模组化提升体积利用率；CTB 进一步与车身融合，刚度与空间更优，但维修与平台绑定更强。二者是集成层级差异，不是安全标签本身。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - ctp-ctb
   - battery-system
@@ -15,8 +12,10 @@ related:
   - ctb-cell-to-body
   - hv-safety
   - byd-blade-battery
+type: compare
+domain: battery
+schema_type: FAQPage
 ---
-
 # CTP vs CTB
 
 **快速结论**：CTP 优化的是 **pack 内部集成**；CTB 优化的是 **电池与车身结构关系**。买车时把它当成平台工程选择，而不是「更安全」的同义词。

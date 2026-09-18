@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import yaml from "js-yaml";
 import { logResume } from "@/lib/log";
+import { shouldUseLocalWiki } from "@/lib/wiki-mode";
 
 export type WikiSiteId = "aiforworld" | "ai-wiki" | "autocar-wiki" | "fanc-wiki";
 
@@ -94,7 +95,7 @@ function loadSiteBases(): Record<string, { local_url?: string; public_url?: stri
 
 function siteBase(siteId: WikiSiteId, bases: ReturnType<typeof loadSiteBases>) {
   const row = bases[siteId] || FALLBACK_SITES[siteId];
-  const useLocal = process.env.NEXT_PUBLIC_WIKI_LOCAL !== "false";
+  const useLocal = shouldUseLocalWiki();
   const url = useLocal ? row.local_url || row.public_url : row.public_url || row.local_url;
   return (url || "").replace(/\/$/, "");
 }

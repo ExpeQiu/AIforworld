@@ -1,12 +1,9 @@
 ---
 title: 激光雷达 vs 纯视觉
 slug: lidar-vs-pure-vision
-type: compare
-domain: adas
 core_takeaway: 激光雷达提供直接 3D 测距与几何冗余；纯视觉依赖算法与算力、成本与数据飞轮更优。无绝对赢家，只有匹配 ODD 与冗余策略的方案。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - perception-stack
   - lidar
@@ -16,8 +13,10 @@ related:
   - tech-adas
   - tesla-fsd
   - huawei-ads
+type: compare
+domain: adas
+schema_type: FAQPage
 ---
-
 # 激光雷达 vs 纯视觉
 
 **快速结论**：争论「要不要激光雷达」应改成——**在目标 ODD 里，你的冗余够不够、验证够不够、成本能否支撑**。毫米波等传感器在两条路线里都常保留。

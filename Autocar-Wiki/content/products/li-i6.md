@@ -1,15 +1,9 @@
 ---
 title: 理想 i6
 slug: li-i6
-type: product
-product_kind: model
-brand_slug: brand-li-auto
-sales_rank_snapshot: '2026-06'
-domain: adas
 core_takeaway: 理想 i6 是理想汽车最便宜的入门轿车，2026-06 Top20 第13名，定位中大型 SUV 家族中的轿车产品线
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-li-auto
   - adas-overview
@@ -17,8 +11,13 @@ related:
   - smart-cockpit
   - range-extender
   - phev-vs-bev-vs-erev
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-li-auto
+sales_rank_snapshot: 2026-06
 ---
-
 # 理想 i6
 
 **理想 i6** 是理想汽车于 2025 年底正式发布的入门级轿车，归属品牌 **i 纯电系列**，与 L 系列增程家族形成「轿车+SUV、纯电+增程」的双线产品矩阵。2026 年 6 月，理想 i6 以约 4,800 台上险量位列当月新能源 Top20 榜单第 **13** 名，成为理想家族最便宜的入门车型，也是品牌下探 15–20 万元价格带的核心战略车型。

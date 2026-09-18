@@ -1,23 +1,22 @@
 ---
 title: 五菱缤果 Pro
 slug: wuling-bingo-pro
-type: product
-product_kind: model
-brand_slug: brand-wuling
-sales_rank_snapshot: '2026-06'
-domain: battery
 core_takeaway: 五菱缤果 Pro 是上汽通用五菱的入门纯电轿车，2026-06 Top20 第14名，主打5-8万城市通勤代步市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-wuling
   - battery-system
   - electric-drive
   - body-structure-nev
   - byd-seagull
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-wuling
+sales_rank_snapshot: 2026-06
 ---
-
 # 五菱缤果 Pro
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **14** 名

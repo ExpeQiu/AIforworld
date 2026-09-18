@@ -1,12 +1,10 @@
 ---
 title: 热管理
 slug: thermal-management
-type: concept
-domain: battery
-core_takeaway: 电池热管理系统通过精确控温同时守护续航、寿命与安全——低温靠PTC/热泵加热改善可用容量，高温靠液冷/直冷导出热量；快充时80%SOC后降功率是热保护的正常逻辑，而非故障。
+core_takeaway: >-
+  电池热管理系统通过精确控温同时守护续航、寿命与安全——低温靠PTC/热泵加热改善可用容量，高温靠液冷/直冷导出热量；快充时80%SOC后降功率是热保护的正常逻辑，而非故障。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - bms
@@ -14,8 +12,10 @@ related:
   - soc-soh
   - ctp-ctb
   - tech-battery
+type: concept
+domain: battery
+schema_type: TechArticle
 ---
-
 # 热管理
 
 ## 一句话定义

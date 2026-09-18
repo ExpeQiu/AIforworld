@@ -1,13 +1,25 @@
 import fs from "fs";
 import path from "path";
 import { spawn } from "child_process";
+import matter from "gray-matter";
 import { prisma } from "@/lib/prisma";
 import { log } from "@/lib/logger";
-import { writeMarkdownFile } from "@/lib/md-io";
 import { collectionFromType, exportRelPath } from "@/lib/content-path";
 import { missingRelated, parseFrontmatter } from "@/lib/schema/registry";
 import { getSiteDef, resolveSitePaths } from "@/lib/sites-config";
 import { asRecord } from "@/lib/utils";
+import {
+  acquireExportLock,
+  applyManifest,
+  buildManifest,
+  copyManaged,
+  previewContentRoot,
+  readManifest,
+  releasesDir,
+  restoreSnapshot,
+  stagingDir,
+  writeStaging,
+} from "@/lib/export-release";
 
 function dumpFrontmatter(siteId: string, raw: Record<string, unknown>) {
   if (siteId === "aiforworld") {
@@ -26,6 +38,10 @@ function dumpFrontmatter(siteId: string, raw: Record<string, unknown>) {
   return { ...rest, slug: raw.slug };
 }
 
+function serializeMarkdown(frontmatter: Record<string, unknown>, body: string) {
+  return matter.stringify(body.endsWith("\n") ? body : `${body}\n`, frontmatter);
+}
+
 export async function exportSiteDocuments(opts: {
   siteId: string;
   includeDraft: boolean;
@@ -36,6 +52,11 @@ export async function exportSiteDocuments(opts: {
   if (!def) throw new Error(`未知站点 ${opts.siteId}`);
   const { rootPath, contentRoot, verifyCommand } = resolveSitePaths(def);
   if (!contentRoot) throw new Error(`${def.envRoot} 未配置`);
+  if (!rootPath) throw new Error(`站点根目录未配置`);
+
+  const kind = opts.includeDraft ? "preview" : "publish";
+  const targetRoot = kind === "preview" ? previewContentRoot(rootPath) : contentRoot;
+  const unlock = acquireExportLock(rootPath);
 
   const job = await prisma.exportJob.create({
     data: {
@@ -43,6 +64,7 @@ export async function exportSiteDocuments(opts: {
       status: "RUNNING",
       includeDraft: opts.includeDraft,
       runVerify: opts.runVerify,
+      kind,
     },
   });
   const logPath = path.join(process.cwd(), "logs", `export-${job.id}.log`);
@@ -61,7 +83,7 @@ export async function exportSiteDocuments(opts: {
       },
     });
     const slugs = new Set(docs.map((d) => d.slug));
-    let exported = 0;
+    const prepared: Array<{ rel: string; body: string; slug: string }> = [];
 
     for (const doc of docs) {
       const fm = asRecord(doc.frontmatter);
@@ -83,20 +105,46 @@ export async function exportSiteDocuments(opts: {
           ? collectionFromType(String((parsed.data as { type?: string }).type ?? doc.collection))
           : doc.collection;
       const rel = exportRelPath(collection, doc.slug);
-      const full = path.join(contentRoot, rel);
-      writeMarkdownFile(full, dumpFrontmatter(opts.siteId, asRecord(parsed.data)), doc.body);
-      append(`wrote ${rel}`);
-      exported += 1;
+      if (rel.includes("..")) throw new Error(`${doc.slug}: 非法导出路径`);
+      const body = serializeMarkdown(dumpFrontmatter(opts.siteId, asRecord(parsed.data)), doc.body);
+      prepared.push({ rel, body, slug: doc.slug });
     }
 
+    const version = job.id;
+    const next = buildManifest({
+      siteId: opts.siteId,
+      kind,
+      files: prepared,
+      version,
+    });
+    const staging = stagingDir(rootPath, version);
+    writeStaging(staging, prepared);
+    append(`staged ${prepared.length} files version=${version} kind=${kind}`);
+
+    const previous = kind === "publish" ? readManifest(targetRoot) : null;
+    const snapshot = path.join(releasesDir(rootPath), previous?.version || `pre-${version}`);
+    if (kind === "publish") {
+      copyManaged(targetRoot, previous, snapshot);
+    }
+
+    const { pruned } = applyManifest({
+      contentRoot: targetRoot,
+      stagingRoot: staging,
+      previous,
+      next,
+    });
+    append(`applied pruned=${pruned.length}`);
+
     let verifyCode: number | null = null;
-    if (opts.runVerify) {
-      if (!rootPath || !fs.existsSync(rootPath)) {
+    if (opts.runVerify && kind === "publish") {
+      if (!fs.existsSync(rootPath)) {
         throw new Error(`站点根目录不存在: ${rootPath}`);
       }
       append(`verify: ${verifyCommand} cwd=${rootPath}`);
       verifyCode = await runVerify(rootPath, verifyCommand, append);
       if (verifyCode !== 0) {
+        restoreSnapshot(targetRoot, snapshot, previous);
+        append("verify failed, restored previous release");
         throw new Error(`verify 失败 exit=${verifyCode}`);
       }
     }
@@ -105,22 +153,40 @@ export async function exportSiteDocuments(opts: {
       where: { id: job.id },
       data: {
         status: "SUCCESS",
-        exported,
+        exported: prepared.length,
         verifyCode,
         logPath,
+        version,
+        manifestPath: path.join(targetRoot, ".cms-manifest.json"),
+        previousVersion: previous?.version ?? null,
+        kind,
         finishedAt: new Date(),
       },
     });
     await prisma.auditLog.create({
       data: {
         actor: opts.actor,
-        action: "export",
+        action: kind === "preview" ? "export-preview" : "export",
         siteId: opts.siteId,
-        detail: `exported=${exported} verify=${opts.runVerify} job=${job.id}`,
+        detail: `exported=${prepared.length} verify=${opts.runVerify} pruned=${pruned.length} job=${job.id}`,
       },
     });
-    log("info", "export_done", { siteId: opts.siteId, jobId: job.id, exported, verifyCode });
-    return { jobId: job.id, exported, verifyCode, logPath };
+    log("info", "export_done", {
+      siteId: opts.siteId,
+      jobId: job.id,
+      exported: prepared.length,
+      verifyCode,
+      kind,
+    });
+    return {
+      jobId: job.id,
+      exported: prepared.length,
+      verifyCode,
+      logPath,
+      version,
+      pruned,
+      kind,
+    };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     append(`ERROR ${message}`);
@@ -130,11 +196,50 @@ export async function exportSiteDocuments(opts: {
         status: "FAILED",
         error: message,
         logPath,
+        kind,
         finishedAt: new Date(),
       },
     });
     log("error", "export_failed", { siteId: opts.siteId, jobId: job.id, error: message });
     throw err;
+  } finally {
+    unlock();
+  }
+}
+
+export async function rollbackSiteExport(opts: { siteId: string; actor: string; version?: string }) {
+  const def = getSiteDef(opts.siteId);
+  if (!def) throw new Error(`未知站点 ${opts.siteId}`);
+  const { rootPath, contentRoot } = resolveSitePaths(def);
+  if (!rootPath || !contentRoot) throw new Error("站点路径未配置");
+  const unlock = acquireExportLock(rootPath);
+  try {
+    const current = readManifest(contentRoot);
+    const targetVersion =
+      opts.version ||
+      (
+        await prisma.exportJob.findFirst({
+          where: { siteId: opts.siteId, status: "SUCCESS", kind: "publish" },
+          orderBy: { finishedAt: "desc" },
+        })
+      )?.previousVersion;
+    if (!targetVersion) throw new Error("没有可回滚的成功版本");
+    const snapshot = path.join(releasesDir(rootPath), targetVersion);
+    if (!fs.existsSync(snapshot)) throw new Error(`找不到发布快照 ${targetVersion}`);
+    const previous = readManifest(snapshot) || current;
+    restoreSnapshot(contentRoot, snapshot, previous);
+    await prisma.auditLog.create({
+      data: {
+        actor: opts.actor,
+        action: "export-rollback",
+        siteId: opts.siteId,
+        detail: `to=${targetVersion}`,
+      },
+    });
+    log("info", "export_rollback", { siteId: opts.siteId, version: targetVersion });
+    return { siteId: opts.siteId, version: targetVersion };
+  } finally {
+    unlock();
   }
 }
 

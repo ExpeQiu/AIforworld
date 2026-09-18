@@ -4,6 +4,7 @@
 .idea/
 
 logs/
+backups/
 *.log
 
 node_modules/

@@ -1,15 +1,22 @@
 ---
-title: "商品超级周期"
-slug: "commodity-supercycle"
+title: 商品超级周期
+slug: commodity-supercycle
+core_takeaway: 商品超级周期是供给资本开支、需求结构与货币条件叠加的多轮浪潮，不是单品种行情。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - commodities
+  - cpi-ppi-deflator
+  - inflation-expectation
+  - gold
+  - brent
+  - usd
+  - macro-inflation
+  - gdp-and-growth-cycle
 type: thread
 domain: inflation
-geo_publish: true
 schema_type: Article
-core_takeaway: "商品超级周期是供给资本开支、需求结构与货币条件叠加的多轮浪潮，不是单品种行情。"
-last_updated: "2026-08-10"
-related: [commodities, cpi-ppi-deflator, inflation-expectation, gold, brent, usd, macro-inflation, gdp-and-growth-cycle]
 ---
-
 “超级周期”被滥用时，会变成任何涨价的事后叙事。本页把它当作一条跨增长与通胀的研究主线：何时成立、如何证伪、如何映射资产。
 
 ## 主线命题

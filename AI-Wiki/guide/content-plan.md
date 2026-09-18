@@ -1,7 +1,6 @@
 # 内容计划（AI For World Wiki）
 
-> 源真源：Obsidian Document wiki  
-> 路径：`Document/wiki/` → sync → `AI-Wiki/content/`
+> 编辑真源：CMSai。Vault 仅作本机素材，经 CMS 导入审核后导出到 `AI-Wiki/content/`。
 
 ## 信息架构
 
@@ -15,6 +14,8 @@
 | `/compare/` | `对比/` | `compare` | 选型对比（FAQ≥3 + 表格） |
 | `/guides/` | `指南/` | `guide` | HowTo 指南（FAQ≥3 + 表格） |
 
+机器可读映射：工作区 `architecture/vault-map.json`。`cmsai vault map --site ai-wiki`。
+
 **不同步**：`来源摘要/`、`人物/`、各目录 `index.md`。
 
 ## 三域（domain）
@@ -25,18 +26,20 @@
 | `products` | 这个工具值不值得用？ | `/topics/ai-products/` |
 | `enterprise` | 企业里 AI 怎么落地？ | `/topics/ai-enterprise/` |
 
-## 同步规则
+## 导入规则
 
-1. 仅 `geo_publish: true` 且 `confidence != low` 的页进入 `content/`
+1. 仅 `geo_publish: true` 且 `confidence != low` 的页可进入对照清单
 2. `slug` 优先 frontmatter，其次 `scripts/slug-map.json`，再次文件名派生
-3. Wikilink `[[名称]]` 经 `transform-markdown.mjs` 转为 `/{folder}/{slug}/`，folder 由页 type 决定（`TYPE_TO_FOLDER`）
-4. `主题/` 默认 type 为 `thread`；三域入口必须显式写 `type: topic`
-5. 公开页必填：`title, slug, type, domain, core_takeaway, last_updated`；`related` ≥3
+3. 同 slug：内容相同则跳过；已由 CMS 管理或非本 Vault 清单的文件视为冲突，需 `--overwrite`
+4. 删除：仅 `--prune` 且目标在上一份 `.vault-manifest.json` 中
+5. Wikilink `[[名称]]` 经 `transform-markdown.mjs` 转为 `/{folder}/{slug}/`
 
 ## 命令
 
 ```bash
-cd "/Volumes/Lexar/git/02 POC/AI-Wiki"
-npm run sync
+cmsai vault import --site ai-wiki              # dry-run
+cmsai vault import --site ai-wiki --apply      # 写 CMS 草稿
+cmsai export --site ai-wiki
 bash verify.sh
+npm run sync            # 遗留对照，不纳入构建
 ```

@@ -1,12 +1,9 @@
 ---
 title: 电池系统
 slug: battery-system
-type: concept
-domain: battery
 core_takeaway: 电池系统由电芯→模组→电池包→整车集成构成，化学体系决定能量密度与安全性，冷却系统影响寿命与快充能力
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - tech-battery
   - bms
@@ -17,8 +14,10 @@ related:
   - electric-drive
   - nev-tech-map
   - byd-blade-battery
+type: concept
+domain: battery
+schema_type: TechArticle
 ---
-
 # 电池系统
 
 ## 一句话定义

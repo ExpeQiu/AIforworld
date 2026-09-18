@@ -1,15 +1,21 @@
 ---
-title: "通胀预期"
-slug: "inflation-expectation"
+title: 通胀预期
+slug: inflation-expectation
+core_takeaway: 通胀预期比当期通胀更影响长期利率、黄金和政策预期。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - breakeven-inflation
+  - real-interest-rate
+  - gold
+  - commodity-supercycle
+  - rate-cut-vs-rate-hike
+  - yield-curve
+  - cpi-ppi-deflator
 type: concept
 domain: inflation
-geo_publish: true
 schema_type: Article
-core_takeaway: "通胀预期比当期通胀更影响长期利率、黄金和政策预期。"
-last_updated: "2026-08-10"
-related: [breakeven-inflation, real-interest-rate, gold, commodity-supercycle, rate-cut-vs-rate-hike, yield-curve, cpi-ppi-deflator]
 ---
-
 投资里常说“不要只看通胀数据，要看通胀预期”，因为资产价格交易的是未来路径，而不是已公布的历史读数。
 
 ## 一句话定义

@@ -1,15 +1,20 @@
 ---
-title: "泰勒规则"
-slug: "taylor-rule"
+title: 泰勒规则
+slug: taylor-rule
+core_takeaway: 泰勒规则用通胀缺口与产出缺口给出政策利率基准，是衡量央行偏鹰/偏鸽的参照尺，不是自动交易信号。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - central-bank-toolkit
+  - output-gap
+  - inflation-expectation
+  - rate-cut-vs-rate-hike
+  - balance-sheet-recession
+  - macro-policy
 type: glossary
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "泰勒规则用通胀缺口与产出缺口给出政策利率基准，是衡量央行偏鹰/偏鸽的参照尺，不是自动交易信号。"
-last_updated: "2026-08-10"
-related: [central-bank-toolkit, output-gap, inflation-expectation, rate-cut-vs-rate-hike, balance-sheet-recession, macro-policy]
 ---
-
 市场常问：按规则，利率“应该”在哪？泰勒规则提供一个可计算的基准，用来衡量政策立场偏离。
 
 ## 一句话定义

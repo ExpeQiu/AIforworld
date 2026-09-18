@@ -1,15 +1,21 @@
 ---
-title: "金融条件指数"
-slug: "financial-conditions-index"
+title: 金融条件指数
+slug: financial-conditions-index
+core_takeaway: 金融条件指数把利率、汇率、股价与利差等压缩成一条“松紧”综合指标，用于跟踪政策向市场的传导。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - liquidity-cycle
+  - credit-spread
+  - yield-curve
+  - dollar-liquidity
+  - rate-cut-vs-rate-hike
+  - risk-on-vs-risk-off
+  - macro-credit
 type: glossary
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "金融条件指数把利率、汇率、股价与利差等压缩成一条“松紧”综合指标，用于跟踪政策向市场的传导。"
-last_updated: "2026-08-10"
-related: [liquidity-cycle, credit-spread, yield-curve, dollar-liquidity, rate-cut-vs-rate-hike, risk-on-vs-risk-off, macro-credit]
 ---
-
 政策利率动了，不代表金融条件同步动。FCI 用来回答：股票、利差、汇率、长端利率合在一起，到底是松了还是紧了。
 
 ## 一句话定义

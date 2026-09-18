@@ -1,20 +1,29 @@
 ---
-title: "中证红利"
-slug: "csi-dividend"
+title: 中证红利
+slug: csi-dividend
+core_takeaway: 中证红利表达高股息因子：在增长不确定性上升、利率下行或价值回归阶段相对占优概率更高。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - csi-300
+  - equities
+  - china-10y-bond
+  - risk-premium
+  - valuation-framework
+  - rate-cut-vs-rate-hike
+sources:
+  - 'web:中证指数'
 type: asset
 domain: allocation
-asset_kind: index
-asset_tags: [equity, cn, dividend]
-region: cn
-benchmark: "CSI Dividend"
-geo_publish: true
 schema_type: Article
-core_takeaway: "中证红利表达高股息因子：在增长不确定性上升、利率下行或价值回归阶段相对占优概率更高。"
-last_updated: "2026-08-10"
-related: [csi-300, equities, china-10y-bond, risk-premium, valuation-framework, rate-cut-vs-rate-hike]
-sources: ["web:中证指数"]
+asset_kind: index
+asset_tags:
+  - equity
+  - cn
+  - dividend
+region: cn
+benchmark: CSI Dividend
 ---
-
 红利指数不是“低风险股票”，而是用分红率等规则筛选的价值/收息组合，仍有股权波动与行业集中。
 
 ## 一句话定位

@@ -1,7 +1,11 @@
 import Link from "next/link";
-import type { Board } from "@/lib/timeline";
 
-export function BoardChip({ board }: { board: Pick<Board, "title" | "slug"> }) {
+type BoardRef = {
+  title: string;
+  slug: string;
+};
+
+export function BoardChip({ board }: { board: BoardRef }) {
   return (
     <Link
       href={`/boards/${board.slug}`}
@@ -12,7 +16,7 @@ export function BoardChip({ board }: { board: Pick<Board, "title" | "slug"> }) {
   );
 }
 
-export function BoardChipList({ boards }: { boards: Pick<Board, "title" | "slug">[] }) {
+export function BoardChipList({ boards }: { boards: BoardRef[] }) {
   if (!boards.length) return null;
   return (
     <ul className="mt-3 flex flex-wrap gap-2">

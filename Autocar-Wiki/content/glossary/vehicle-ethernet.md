@@ -1,12 +1,9 @@
 ---
 title: 车载以太网
 slug: vehicle-ethernet
-type: glossary
-domain: safety
 core_takeaway: 车载以太网提供高带宽车内网络，支撑域控、摄像头与 OTA，与 CAN/LIN 等并存于分层 EEA。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - eea-electrical-architecture
   - distributed-vs-centralized-eea
@@ -14,8 +11,10 @@ related:
   - fota
   - perception-stack
   - tech-safety
+type: glossary
+domain: safety
+schema_type: TechArticle
 ---
-
 # 车载以太网
 
 ## 术语定义

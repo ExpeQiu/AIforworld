@@ -5,8 +5,11 @@ stage: agent-engineering
 period: 2025
 highlight: true
 boards: [ai-product]
+domain: skill-runtime
+skills: [orchestration, delivery]
+products: [skill-platform]
 summary: Router / Loader / Executor 技能平台，让组织能力以 Skill 形式复用。
-skills:
+wiki:
   - { label: Skill 中台, site: aiforworld, type: techIP, slug: skill-platform }
   - { label: Harness 运行时, site: aiforworld, type: techIP, slug: harness-runtime }
   - { label: Harness 工程, site: ai-wiki, type: concept, slug: harness-engineering }

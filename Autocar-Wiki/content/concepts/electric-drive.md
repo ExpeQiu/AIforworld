@@ -1,20 +1,19 @@
 ---
 title: 电驱系统
 slug: electric-drive
-type: concept
-domain: edrive
 core_takeaway: 电驱系统由电机、减速器、电机控制器三大核心组成，永磁同步与交流异步电机各有适用场景，多合一集成与800V高压化是当前技术演进的两条主线。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - 800v-architecture
   - sic-power-device
   - onboard-charger
   - tech-edrive
   - battery-system
+type: concept
+domain: edrive
+schema_type: TechArticle
 ---
-
 # 电驱系统
 
 ## 一句话定义

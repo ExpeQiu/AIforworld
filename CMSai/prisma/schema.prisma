@@ -169,6 +169,10 @@ model ExportJob {
   verifyCode   Int?
   error        String?
   exported     Int       @default(0)
+  version      String?
+  manifestPath String?
+  previousVersion String?
+  kind         String    @default("publish")
   createdAt    DateTime  @default(now())
   finishedAt   DateTime?
 

@@ -1,23 +1,22 @@
 ---
 title: 比亚迪 元 UP
 slug: byd-yuan-up
-type: product
-product_kind: model
-brand_slug: brand-byd
-sales_rank_snapshot: '2026-06'
-domain: battery
 core_takeaway: 比亚迪元 UP 是 e 平台 3.0 纯电 SUV，2026-06 Top20 第4名，CLTC续航 301-401km，主打10万级纯电市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-byd
   - byd-blade-battery
   - electric-drive
   - skateboard-platform
   - ctp-vs-ctb
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-byd
+sales_rank_snapshot: 2026-06
 ---
-
 # 比亚迪 元 UP
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **4** 名 · **官方定位**：10万级入门纯电SUV

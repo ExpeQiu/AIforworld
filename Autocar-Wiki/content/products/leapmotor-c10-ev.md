@@ -1,23 +1,22 @@
 ---
 title: 零跑 C10 EV
 slug: leapmotor-c10-ev
-type: product
-product_kind: model
-domain: battery
-brand_slug: brand-leapmotor
+core_takeaway: 零跑 C10 EV 是零跑中大型纯电 SUV，2026-06 Top20 第20名，主打15万级纯电大五座SUV市场，与 Stellantis 合作出口海外
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
-sales_rank_snapshot: '2026-06'
-core_takeaway: 零跑 C10 EV 是零跑中大型纯电 SUV，2026-06 Top20 第20名，主打15万级纯电大五座SUV市场，与 Stellantis 合作出口海外
 related:
   - brand-leapmotor
   - battery-system
   - electric-drive
   - adas-overview
   - range-extender
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-leapmotor
+sales_rank_snapshot: 2026-06
 ---
-
 # 零跑 C10 EV
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **20** 名

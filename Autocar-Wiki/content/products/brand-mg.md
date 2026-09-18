@@ -1,22 +1,26 @@
 ---
 title: MG 名爵
 slug: brand-mg
-type: product
-product_kind: brand
-domain: edrive
-tech_tags: [edrive, battery, safety, adas, cockpit]
 core_takeaway: MG 是上汽旗下的英国基因品牌，主打欧洲市场出口，MG4 EV 欧洲销量领先，以运动驾控和性价比为标签
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-mg
   - electric-drive
   - battery-system
   - adas-overview
   - skateboard-platform
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - edrive
+  - battery
+  - safety
+  - adas
+  - cockpit
 ---
-
 # MG 名爵（MG）
 
 ## 品牌历史与技术路线

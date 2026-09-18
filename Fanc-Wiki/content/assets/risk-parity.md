@@ -1,19 +1,29 @@
 ---
-title: "风险平价"
-slug: "risk-parity"
+title: 风险平价
+slug: risk-parity
+core_takeaway: 风险平价按风险贡献而非资金权重配置，使债券等低波动资产通过杠杆承担与股票相当的风险份额。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - all-weather-portfolio
+  - barbell-strategy
+  - asset-allocation-framework
+  - government-bonds
+  - equities
+  - commodities
+  - liquidity-cycle
+sources:
+  - 'web:公开风险平价文献综述'
 type: asset
 domain: allocation
-asset_kind: strategy
-asset_tags: [strategy, risk-parity, leverage]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "风险平价按风险贡献而非资金权重配置，使债券等低波动资产通过杠杆承担与股票相当的风险份额。"
-last_updated: "2026-08-10"
-related: [all-weather-portfolio, barbell-strategy, asset-allocation-framework, government-bonds, equities, commodities, liquidity-cycle]
-sources: ["web:公开风险平价文献综述"]
+asset_kind: strategy
+asset_tags:
+  - strategy
+  - risk-parity
+  - leverage
+region: global
 ---
-
 传统 60/40 的风险几乎全来自股票。风险平价试图让各类资产的风险贡献更均衡，因此常对债券使用杠杆。
 
 ## 一句话定位

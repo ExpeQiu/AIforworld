@@ -1,20 +1,20 @@
 ---
 title: 电控 / 逆变器
 slug: electric-control-inverter
-type: concept
-domain: edrive
-core_takeaway: 逆变器是电驱系统的"电流转换中枢"，负责将电池直流电转为三相交流驱动电机，同时把制动回收的交流电转回直流；功率器件（IGBT/SiC）决定效率上限，热管理与集成度影响整车续航与可靠性。
+core_takeaway: >-
+  逆变器是电驱系统的"电流转换中枢"，负责将电池直流电转为三相交流驱动电机，同时把制动回收的交流电转回直流；功率器件（IGBT/SiC）决定效率上限，热管理与集成度影响整车续航与可靠性。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - electric-drive
   - 800v-architecture
   - sic-power-device
   - 400v-vs-800v
   - bms
+type: concept
+domain: edrive
+schema_type: TechArticle
 ---
-
 # 电控 / 逆变器
 
 ## 一句话定义

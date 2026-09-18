@@ -1,23 +1,22 @@
 ---
 title: 银河星舰 7
 slug: galaxy-starship-7
-type: product
-product_kind: model
-brand_slug: brand-geely
-sales_rank_snapshot: '2026-06'
-domain: edrive
 core_takeaway: 银河星舰 7 是吉利银河中大型插混 SUV，2026-06 Top20 第 16 名，CLTC 纯电续航 120km，主打大空间绿牌 SUV 市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-geely
   - electric-drive
   - battery-system
   - phev-vs-bev-vs-erev
   - nev-safety-system-map
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-geely
+sales_rank_snapshot: 2026-06
 ---
-
 # 银河星舰 7
 
 **动力类型**：插混 PHEV · **级别**：中大型 SUV · **榜单**：2026-06 Top20 第 **16** 名

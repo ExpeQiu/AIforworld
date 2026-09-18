@@ -288,9 +288,11 @@ Frontmatter 要点见 [content-schema.md](content-schema.md)。
 
 ---
 
-## 9. TPD-RAG-wiki 挖掘（人工，非同步）
+## 9. 素材来源
 
-根目录：`/Volumes/Lexar/git/14 database/TPD-RAG-wiki/wiki`
+编译层 Vault：`Document/autocar-wiki/`（概念 / 产品 / 对比 / 指南 / 主题），经 `cmsai vault import --site autocar-wiki` 进入 CMS。映射见 `architecture/vault-map.json`。
+
+TPD-RAG-wiki 仅人工挖掘，禁止自动同步。根目录：`/Volumes/Lexar/git/14 database/TPD-RAG-wiki/wiki`
 
 | TPD 路径 | 供给 Autocar |
 |:---|:---|

@@ -73,6 +73,30 @@ export type CmsMapDomain = {
 
 const REVALIDATE = 60;
 
+export type CmsErrorKind = "not_found" | "auth" | "timeout" | "unavailable";
+
+export class CmsRequestError extends Error {
+  constructor(
+    public kind: CmsErrorKind,
+    public status: number,
+    message: string
+  ) {
+    super(message);
+    this.name = "CmsRequestError";
+  }
+}
+
+export function classifyCmsStatus(status: number): CmsErrorKind {
+  if (status === 404) return "not_found";
+  if (status === 401 || status === 403) return "auth";
+  if (status === 408 || status === 504) return "timeout";
+  return "unavailable";
+}
+
+export function isCmsRequestError(err: unknown): err is CmsRequestError {
+  return err instanceof CmsRequestError;
+}
+
 export function isCmsMockMode(): boolean {
   if (process.env.CMS_MOCK_MODE === "true") return true;
   if (process.env.CMS_MOCK_MODE === "false") return false;
@@ -97,13 +121,27 @@ async function cmsFetch<T>(path: string, init?: RequestInit): Promise<T> {
     ...(init?.headers as Record<string, string> | undefined),
   };
   if (token) headers.authorization = `Bearer ${token}`;
-  const res = await fetch(url, {
-    ...init,
-    headers,
-    next: { revalidate: REVALIDATE },
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      ...init,
+      headers,
+      next: { revalidate: REVALIDATE },
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    const kind: CmsErrorKind = /timeout|abort/i.test(message) ? "timeout" : "unavailable";
+    logPortal("error", "cms_fetch_network", { path, kind, err: message });
+    throw new CmsRequestError(kind, 0, `cms network ${path}`);
+  }
   if (!res.ok) {
-    throw new Error(`cms ${res.status} ${path}`);
+    const kind = classifyCmsStatus(res.status);
+    logPortal(kind === "not_found" ? "warn" : "error", "cms_fetch_status", {
+      path,
+      status: res.status,
+      kind,
+    });
+    throw new CmsRequestError(kind, res.status, `cms ${res.status} ${path}`);
   }
   return (await res.json()) as T;
 }
@@ -120,16 +158,11 @@ export async function fetchCmsDocs(collection?: string): Promise<CmsDoc[]> {
   return data.items.map((doc) => ({ ...doc, image: resolveCmsMediaUrl(doc.image) }));
 }
 
-export async function fetchCmsDoc(collection: string, slug: string): Promise<CmsDoc | null> {
-  try {
-    const data = await cmsFetch<{ doc: CmsDoc }>(
-      `/api/public/aiforworld/docs/${collection}/${slug}`
-    );
-    return { ...data.doc, image: resolveCmsMediaUrl(data.doc.image) };
-  } catch (err) {
-    logPortal("warn", "cms_doc_miss", { collection, slug, err: String(err) });
-    return null;
-  }
+export async function fetchCmsDoc(collection: string, slug: string): Promise<CmsDoc> {
+  const data = await cmsFetch<{ doc: CmsDoc }>(
+    `/api/public/aiforworld/docs/${collection}/${slug}`
+  );
+  return { ...data.doc, image: resolveCmsMediaUrl(data.doc.image) };
 }
 
 export async function fetchCmsSite(): Promise<CmsSite> {

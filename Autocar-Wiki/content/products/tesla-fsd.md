@@ -1,13 +1,9 @@
 ---
 title: 特斯拉 FSD
 slug: tesla-fsd
-type: product
-product_kind: tech
-domain: adas
 core_takeaway: 特斯拉 FSD（Full Self-Driving）以纯视觉 BEV 感知与端到端路线为主，在北美以 Beta/订阅形式迭代，强调数据闭环与 OTA。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - adas-overview
   - l2-vs-l3-boundary
@@ -15,8 +11,11 @@ related:
   - perception-stack
   - lidar-vs-pure-vision
   - tech-adas
+type: product
+domain: adas
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 特斯拉 FSD
 
 ## 一句话定位

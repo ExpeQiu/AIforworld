@@ -5,8 +5,11 @@ stage: physical-ai
 period: 2023
 highlight: true
 boards: [auto, foresight]
+domain: adas
+skills: [domain-auto, judgment]
+products: [cockpit-assistant]
 summary: 对照感知、规划与 ODD，把智驾能力边界写成可回看的笔记。
-skills:
+wiki:
   - { label: 智能驾驶概览, site: autocar-wiki, type: concept, slug: adas-overview }
   - { label: 感知栈, site: autocar-wiki, type: concept, slug: perception-stack }
   - { label: 智能驾驶专题, site: autocar-wiki, type: topic, slug: tech-adas }

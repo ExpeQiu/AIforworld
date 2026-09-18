@@ -1,19 +1,30 @@
 ---
-title: "人民币"
-slug: "cny"
+title: 人民币
+slug: cny
+core_takeaway: 人民币定价同时受国内政策、跨境资本与美元流动性约束，是理解中国资产与外溢的关键汇率锚。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - usd
+  - dollar-index
+  - central-bank-toolkit
+  - fiscal-expansion
+  - csi-300
+  - china-10y-bond
+  - liquidity-cycle
+sources:
+  - 'web:中国外汇交易中心'
+  - 'web:央行公开数据'
 type: asset
 domain: policy
-asset_kind: asset_class
-asset_tags: [cny, fx, cn]
-region: cn
-geo_publish: true
 schema_type: Article
-core_takeaway: "人民币定价同时受国内政策、跨境资本与美元流动性约束，是理解中国资产与外溢的关键汇率锚。"
-last_updated: "2026-08-10"
-related: [usd, dollar-index, central-bank-toolkit, fiscal-expansion, csi-300, china-10y-bond, liquidity-cycle]
-sources: ["web:中国外汇交易中心", "web:央行公开数据"]
+asset_kind: asset_class
+asset_tags:
+  - cny
+  - fx
+  - cn
+region: cn
 ---
-
 人民币不是自由浮动意义上的纯市场汇率资产，但中间价、即期与离岸价差仍传递政策意图与资本流动信息。
 
 ## 一句话定位

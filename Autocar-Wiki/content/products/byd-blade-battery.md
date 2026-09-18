@@ -1,13 +1,9 @@
 ---
 title: 比亚迪刀片电池
 slug: byd-blade-battery
-type: product
-product_kind: tech
-domain: battery
 core_takeaway: 比亚迪刀片电池采用长条形磷酸铁锂电芯 CTP 集成，强调针刺安全与 pack 体积利用率，广泛用于比亚迪系 BEV/PHEV。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - battery-system
   - ctp-ctb
@@ -15,8 +11,11 @@ related:
   - thermal-management
   - hv-safety
   - tech-battery
+type: product
+domain: battery
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 比亚迪刀片电池
 
 ## 一句话定位

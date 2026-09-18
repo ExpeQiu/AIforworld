@@ -1,15 +1,21 @@
 ---
-title: "央行工具箱"
-slug: "central-bank-toolkit"
+title: 央行工具箱
+slug: central-bank-toolkit
+core_takeaway: 政策利率、公开市场操作和资产负债表工具共同影响融资成本与流动性预期。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - quantitative-easing
+  - fiscal-expansion
+  - term-premium
+  - rate-cut-vs-rate-hike
+  - liquidity-cycle
+  - government-bonds
+  - real-interest-rate
 type: concept
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "政策利率、公开市场操作和资产负债表工具共同影响融资成本与流动性预期。"
-last_updated: "2026-08-10"
-related: [quantitative-easing, fiscal-expansion, term-premium, rate-cut-vs-rate-hike, liquidity-cycle, government-bonds, real-interest-rate]
 ---
-
 央行工具不仅改变短端利率，也会通过预期管理影响长期资产定价。把“降息”理解成唯一工具，会漏掉流动性与期限溢价这两条主线。
 
 ## 一句话定义

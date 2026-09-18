@@ -1,20 +1,31 @@
 ---
-title: "美元指数"
-slug: "dollar-index"
+title: 美元指数
+slug: dollar-index
+core_takeaway: 美元指数是美元对一篮子主要货币的汇率强度代理，常作为商品与全球风险偏好的同步变量。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - usd
+  - gold
+  - commodities
+  - brent
+  - liquidity-cycle
+  - real-interest-rate
+  - us-10y-treasury
+sources:
+  - 'web:ICE'
+  - 'web:FRED'
 type: asset
 domain: credit
-asset_kind: index
-asset_tags: [usd, fx, index]
-region: us
-benchmark: "DXY"
-geo_publish: true
 schema_type: Article
-core_takeaway: "美元指数是美元对一篮子主要货币的汇率强度代理，常作为商品与全球风险偏好的同步变量。"
-last_updated: "2026-08-10"
-related: [usd, gold, commodities, brent, liquidity-cycle, real-interest-rate, us-10y-treasury]
-sources: ["web:ICE", "web:FRED"]
+asset_kind: index
+asset_tags:
+  - usd
+  - fx
+  - index
+region: us
+benchmark: DXY
 ---
-
 DXY 权重偏欧元，不是完美的“全球美元”度量，但是市场最常用的强弱标签。
 
 ## 一句话定位

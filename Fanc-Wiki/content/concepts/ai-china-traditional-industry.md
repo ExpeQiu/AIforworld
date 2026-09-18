@@ -1,16 +1,24 @@
 ---
-title: "AI+中国传统产业转型"
-slug: "ai-china-traditional-industry"
+title: AI+中国传统产业转型
+slug: ai-china-traditional-industry
+core_takeaway: >-
+  AI对中国传统产业的改造处于早期阶段，制造业/医疗/教育/金融的渗透率差异巨大；出口管制倒逼自主替代提速，但劳动力市场摩擦（AI替代vs稳就业）将成政策核心矛盾。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - ai-value-chain
+  - ai-and-asset-pricing
+  - ai-regulation-policy
+  - equities
+  - csi-300
+  - cny
+  - real-interest-rate
+  - gdp-and-growth-cycle
+sources: []
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "AI对中国传统产业的改造处于早期阶段，制造业/医疗/教育/金融的渗透率差异巨大；出口管制倒逼自主替代提速，但劳动力市场摩擦（AI替代vs稳就业）将成政策核心矛盾。"
-last_updated: "2026-08-11"
-related: [ai-value-chain, ai-and-asset-pricing, ai-regulation-policy, equities, csi-300, cny, real-interest-rate, gdp-and-growth-cycle]
-sources: []
 ---
-
 AI+中国传统产业转型，是当前宏观框架中唯一同时牵动增长域（生产力）、政策域（监管与就业）、信用域（制造业投资）和配置域（A股/港股相关板块）四大域的主题。
 
 ## 宏观为什么关注这个

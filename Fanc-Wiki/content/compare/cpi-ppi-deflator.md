@@ -1,15 +1,19 @@
 ---
-title: "CPI、PPI 与 GDP 平减指数"
-slug: "cpi-ppi-deflator"
+title: CPI、PPI 与 GDP 平减指数
+slug: cpi-ppi-deflator
+core_takeaway: 三类价格指数测量对象不同：CPI 看生活成本，PPI 看生产端，平减指数看整体经济物价。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inflation-expectation
+  - macro-inflation
+  - real-interest-rate
+  - gold
+  - rate-cut-vs-rate-hike
 type: compare
 domain: inflation
-geo_publish: true
 schema_type: FAQPage
-core_takeaway: "三类价格指数测量对象不同：CPI 看生活成本，PPI 看生产端，平减指数看整体经济物价。"
-last_updated: "2026-08-10"
-related: [inflation-expectation, macro-inflation, real-interest-rate, gold, rate-cut-vs-rate-hike]
 ---
-
 通胀讨论常把不同价格指数混用。投资上要先分清：你在交易生活成本、企业成本，还是整个经济的名义价格水平。
 
 ## 快速结论

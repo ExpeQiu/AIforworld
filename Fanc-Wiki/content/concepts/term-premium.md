@@ -1,15 +1,21 @@
 ---
-title: "期限溢价"
-slug: "term-premium"
+title: 期限溢价
+slug: term-premium
+core_takeaway: 期限溢价是长端利率中超出预期短期利率路径的补偿，QE、供给与宏观不确定性会显著改变它。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - yield-curve
+  - quantitative-easing
+  - government-bonds
+  - us-10y-treasury
+  - fiscal-expansion
+  - real-interest-rate
+  - inflation-expectation
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "期限溢价是长端利率中超出预期短期利率路径的补偿，QE、供给与宏观不确定性会显著改变它。"
-last_updated: "2026-08-10"
-related: [yield-curve, quantitative-easing, government-bonds, us-10y-treasury, fiscal-expansion, real-interest-rate, inflation-expectation]
 ---
-
 长端上行不一定等于市场在交易加息。可能是预期路径上移，也可能只是期限溢价回升。
 
 ## 一句话定义

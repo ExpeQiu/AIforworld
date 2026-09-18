@@ -1,22 +1,26 @@
 ---
 title: 深蓝汽车
 slug: brand-deepal
-type: product
-product_kind: brand
-domain: battery
-tech_tags: [battery, edrive, adas, cockpit, safety]
 core_takeaway: 深蓝是长安旗下的纯电+增程双动力品牌，以年轻化设计和性价比为标签，S05/S07 等车型进入 2026-06 Top20
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - electric-drive
   - adas-overview
   - smart-cockpit
   - nev-safety-system-map
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - battery
+  - edrive
+  - adas
+  - cockpit
+  - safety
 ---
-
 # 深蓝汽车（Deepal）
 
 ## 品牌概述

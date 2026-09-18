@@ -22,11 +22,14 @@
 ## 数据流
 
 ```text
+CMS 导出 Markdown -> content/
 content/   -> Astro SSG                -> dist/
 content/   -> build-geo.mjs            -> dist/llms.txt, dist/api/*.json
 dist/      -> pagefind                 -> dist/pagefind/
 dist/      -> rsync / nginx / 静态托管 -> 线上站点
 ```
+
+Obsidian 编译层：`Document/fanc-wiki/`（概念 / 资产 / 对比 / 指南 / 主题）。`cmsai vault import --site fanc-wiki`。映射见工作区 `architecture/vault-map.json`。
 
 ## 推荐目录
 

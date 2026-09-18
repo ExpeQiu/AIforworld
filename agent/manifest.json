@@ -45,7 +45,7 @@
     },
     {
       "name": "verify",
-      "description": "校验登记表与 CLI 列站一致，并跑 CMS 单测",
+      "description": "校验登记表、CMS 单测、Wiki 门禁、跨站链接与 cmsai check",
       "cli_template": "bin/space verify --format json",
       "agent_safe": true,
       "interactive": false,

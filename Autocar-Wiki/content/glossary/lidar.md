@@ -1,12 +1,9 @@
 ---
 title: 激光雷达
 slug: lidar
-type: glossary
-domain: adas
 core_takeaway: 激光雷达通过主动测距生成 3D 点云，在弱光与几何测距上有优势，常与摄像头融合用于智驾感知。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - perception-stack
   - lidar-vs-pure-vision
@@ -14,8 +11,10 @@ related:
   - planning-control
   - camera-vision
   - tech-adas
+type: glossary
+domain: adas
+schema_type: FAQPage
 ---
-
 # 激光雷达（LiDAR）
 
 ## 术语定义

@@ -1,13 +1,9 @@
 ---
 title: 比亚迪八合一电驱
 slug: byd-eight-in-one-drive
-type: product
-product_kind: tech
-domain: edrive
 core_takeaway: 比亚迪八合一电驱将驱动电机、电控、OBC、DC-DC、PDU、BMS 等集成，降低体积重量与线束复杂度，用于 e 平台系列。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - electric-drive
   - electric-control-inverter
@@ -15,8 +11,11 @@ related:
   - 800v-architecture
   - battery-system
   - tech-edrive
+type: product
+domain: edrive
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 比亚迪八合一电驱
 
 ## 一句话定位

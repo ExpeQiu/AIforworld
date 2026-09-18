@@ -1,16 +1,22 @@
 ---
-title: "AI资本开支与利率"
-slug: "ai-capex-and-rates"
+title: AI资本开支与利率
+slug: ai-capex-and-rates
+core_takeaway: 科技巨头的AI CapEx潮是美国信用周期的新变量：既推高总需求与通胀（利空债券），又通过信贷市场向中小科技企业传导融资压力，还可能约束Fed的降息节奏。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - ai-value-chain
+  - compute-chip-cycle
+  - real-interest-rate
+  - credit-spread
+  - nasdaq-100
+  - dollar-liquidity
+  - government-bonds
+sources: []
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "科技巨头的AI CapEx潮是美国信用周期的新变量：既推高总需求与通胀（利空债券），又通过信贷市场向中小科技企业传导融资压力，还可能约束Fed的降息节奏。"
-last_updated: "2026-08-11"
-related: [ai-value-chain, compute-chip-cycle, real-interest-rate, credit-spread, nasdaq-100, dollar-liquidity, government-bonds]
-sources: []
 ---
-
 2023–2025年，全球科技巨头启动了人类历史上最大规模的AI资本开支潮。微软、谷歌、亚马逊、Meta四家年CapEx之和从2022年的约800亿美元飙升到2025年的超3000亿美元。这不只是科技行业的事，它正在重塑宏观信用与利率格局。
 
 ## 为什么重要

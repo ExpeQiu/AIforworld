@@ -1,20 +1,21 @@
 ---
 title: CTP 与 CTB
 slug: ctp-ctb
-type: concept
-domain: battery
-core_takeaway: CTP → CTC → CTB 是电池与整车集成度不断提升的三代技术路线，核心差异在于电芯被"消除"的层级越多，体积利用率越高，但维修韧性和碰撞安全设计挑战也越大。
+core_takeaway: >-
+  CTP → CTC → CTB
+  是电池与整车集成度不断提升的三代技术路线，核心差异在于电芯被"消除"的层级越多，体积利用率越高，但维修韧性和碰撞安全设计挑战也越大。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - thermal-management
   - byd-blade-battery
   - tech-battery
   - bms
+type: concept
+domain: battery
+schema_type: TechArticle
 ---
-
 # CTP 与 CTB：电池与整车集成技术演进
 
 ## 一句话定义

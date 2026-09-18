@@ -1,15 +1,20 @@
 ---
-title: "估值框架总览"
-slug: "valuation-framework"
+title: 估值框架总览
+slug: valuation-framework
+core_takeaway: 估值回答的是为未来现金流付了多贵；必须同时看分子（盈利）与分母（折现率/溢价）。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - risk-premium
+  - equities
+  - real-interest-rate
+  - asset-allocation-framework
+  - yield-curve
+  - gdp-and-growth-cycle
 type: guide
 domain: allocation
-geo_publish: true
 schema_type: HowTo
-core_takeaway: "估值回答的是为未来现金流付了多贵；必须同时看分子（盈利）与分母（折现率/溢价）。"
-last_updated: "2026-08-10"
-related: [risk-premium, equities, real-interest-rate, asset-allocation-framework, yield-curve, gdp-and-growth-cycle]
 ---
-
 估值不是找一个“正确 PE”，而是判断当前价格对增长、利率与不确定性做了何种假设。本页给出跨资产可用的总览框架。
 
 ## 快速结论

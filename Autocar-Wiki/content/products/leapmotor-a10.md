@@ -1,23 +1,22 @@
 ---
 title: 零跑 A10
 slug: leapmotor-a10
-type: product
-product_kind: model
-brand_slug: brand-leapmotor
-sales_rank_snapshot: '2026-06'
-domain: adas
 core_takeaway: 零跑 A10 是零跑与 Stellantis 合作开发的入门纯电轿车，2026-06 Top20 第7名，以性价比和增程+纯电双路线为卖点
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-leapmotor
   - battery-system
   - electric-drive
   - adas-overview
   - domain-controller
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-leapmotor
+sales_rank_snapshot: 2026-06
 ---
-
 # 零跑 A10
 
 **动力类型**：纯电 BEV（部分市场有增程版） · **榜单**：2026-06 Top20 第 **7** 名 · **合作背景**：零跑 × Stellantis

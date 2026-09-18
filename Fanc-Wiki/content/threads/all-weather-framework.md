@@ -1,15 +1,22 @@
 ---
-title: "全天候配置框架"
-slug: "all-weather-framework"
+title: 全天候配置框架
+slug: all-weather-framework
+core_takeaway: 全天候框架用增长×通胀四象限分配风险，承认预测常错，追求跨天气稳健而非单情景最优。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - all-weather-portfolio
+  - risk-parity
+  - asset-allocation-framework
+  - portfolio-rebalancing
+  - equity-bond-correlation
+  - macro-regime-playbook
+  - gold
+  - commodities
 type: thread
 domain: allocation
-geo_publish: true
 schema_type: Article
-core_takeaway: "全天候框架用增长×通胀四象限分配风险，承认预测常错，追求跨天气稳健而非单情景最优。"
-last_updated: "2026-08-10"
-related: [all-weather-portfolio, risk-parity, asset-allocation-framework, portfolio-rebalancing, equity-bond-correlation, macro-regime-playbook, gold, commodities]
 ---
-
 全天候不是一个基金简称，而是一条配置哲学主线：先假设自己会看错宏观，再问组合在四种天气里是否都有对应暴露。
 
 ## 主线命题

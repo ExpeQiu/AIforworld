@@ -1,15 +1,20 @@
 ---
-title: "风险溢价"
-slug: "risk-premium"
+title: 风险溢价
+slug: risk-premium
+core_takeaway: 风险溢价决定投资者为什么愿意持有波动更高、违约风险更高的资产。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - equities
+  - gold
+  - valuation-framework
+  - asset-allocation-framework
+  - gdp-and-growth-cycle
+  - government-bonds
 type: concept
 domain: allocation
-geo_publish: true
 schema_type: Article
-core_takeaway: "风险溢价决定投资者为什么愿意持有波动更高、违约风险更高的资产。"
-last_updated: "2026-08-10"
-related: [equities, gold, valuation-framework, asset-allocation-framework, gdp-and-growth-cycle, government-bonds]
 ---
-
 风险溢价既受基本面影响，也受流动性和情绪影响，因此会阶段性大幅波动。配置的本质，常常是在决定“此刻该要求多高的风险补偿”。
 
 ## 一句话定义

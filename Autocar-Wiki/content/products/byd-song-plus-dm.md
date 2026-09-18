@@ -1,23 +1,24 @@
 ---
 title: 比亚迪 宋 PLUS DM
 slug: byd-song-plus-dm
-type: product
-product_kind: model
-domain: battery
-brand_slug: brand-byd
+core_takeaway: >-
+  宋 PLUS DM-i 是比亚迪 DM-i 插混SUV的销量担当，2026-06 Top20 第6名，纯电续航
+  100-150km，主打15万级插混SUV市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
-sales_rank_snapshot: '2026-06'
-core_takeaway: "宋 PLUS DM-i 是比亚迪 DM-i 插混SUV的销量担当，2026-06 Top20 第6名，纯电续航 100-150km，主打15万级插混SUV市场"
 related:
   - brand-byd
   - byd-blade-battery
   - electric-drive
   - byd-song-pro-dm
   - phev-vs-bev-vs-erev
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-byd
+sales_rank_snapshot: 2026-06
 ---
-
 # 比亚迪 宋 PLUS DM
 
 **动力类型**：插混 PHEV（DM / DM-i 双系统并行） · **榜单**：2026-06 Top20 第 **6** 名 · **价格区间**：约 13.98 – 18.98 万元（综合补贴后）

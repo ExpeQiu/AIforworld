@@ -1,12 +1,11 @@
 ---
 title: 座舱 OS 路线
 slug: smart-cabin-os-choices
-type: compare
-domain: cockpit
-core_takeaway: 座舱 OS 在深度定制 Android、厂商自研与跨端 OS（手机生态延伸）之间权衡生态、迭代与硬件绑定。消费者应看稳定性、应用可用性与 OTA，而非内核品牌。
+core_takeaway: >-
+  座舱 OS 在深度定制 Android、厂商自研与跨端 OS（手机生态延伸）之间权衡生态、迭代与硬件绑定。消费者应看稳定性、应用可用性与
+  OTA，而非内核品牌。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - smart-cockpit
   - fota
@@ -15,8 +14,10 @@ related:
   - huawei-harmonyos-cockpit
   - xiaomi-hyperos-auto
   - tech-cockpit
+type: compare
+domain: cockpit
+schema_type: FAQPage
 ---
-
 # 座舱 OS 路线
 
 **快速结论**：三条路线没有冠军。有手机生态诉求选跨端协同；要广应用选成熟 Android 定制；要深度车控与差异化交互可看自研——但都以**车机稳定与安全合规**为底线。

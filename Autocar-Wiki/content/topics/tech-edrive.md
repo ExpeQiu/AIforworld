@@ -1,12 +1,9 @@
 ---
 title: 电驱系统
 slug: tech-edrive
-type: topic
-domain: edrive
 core_takeaway: 电机、电控与高压平台协同，决定动力响应、效率与充电体验；400V/800V 与 BEV/PHEV/EREV 是两条正交选型轴。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - electric-drive
   - electric-control-inverter
@@ -18,8 +15,10 @@ related:
   - range-extender
   - byd-eight-in-one-drive
   - huawei-driveone
+type: topic
+domain: edrive
+schema_type: TechArticle
 ---
-
 # 电驱系统
 
 **一句话**：电驱域管的是「怎么把电能变成车轮动力」，以及「高压平台与补能链路是否匹配目标体验」——不是单一电机功率标称。

@@ -73,6 +73,8 @@ flowchart TB
 | `thread` | 研究 | 跨主题主线 |
 | `asset` | 资产 | 大类资产、指数、策略 |
 
+Obsidian 编译层：`Document/fanc-wiki/`。`资产/` 对应 type `asset`，其余与 AI Wiki 相同（概念 / 对比 / 指南 / 主题）。映射见工作区 `architecture/vault-map.json`。
+
 ---
 
 ## 4. 互链规范

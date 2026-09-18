@@ -1,12 +1,9 @@
 ---
 title: 智能座舱
 slug: tech-cockpit
-type: topic
-domain: cockpit
 core_takeaway: 座舱 OS、人机交互与域控软件定义车内体验；与智驾形成软件双栈，消费者应看稳定性与 OTA，而非内核名称。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - smart-cockpit
   - smart-cabin-os-choices
@@ -16,8 +13,10 @@ related:
   - huawei-harmonyos-cockpit
   - xiaomi-hyperos-auto
   - tech-adas
+type: topic
+domain: cockpit
+schema_type: TechArticle
 ---
-
 # 智能座舱
 
 **一句话**：座舱域比的是**交互是否好用、系统是否稳、功能能否持续 OTA**，不是屏幕尺寸或 OS 品牌口号。

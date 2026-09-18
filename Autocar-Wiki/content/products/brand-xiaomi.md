@@ -1,22 +1,26 @@
 ---
 title: 小米汽车
 slug: brand-xiaomi
-type: product
-product_kind: brand
-domain: cockpit
-tech_tags: [cockpit, adas, battery, edrive, safety]
 core_takeaway: 小米汽车以澎湃OS生态和人车家互联为核心差异化，首款 SU7 定位中大型纯电轿跑，2026-06 Top20 第15名。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - xiaomi-hyperos-auto
   - smart-cockpit
   - adas-overview
   - electric-drive
   - battery-system
+type: product
+domain: cockpit
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - cockpit
+  - adas
+  - battery
+  - edrive
+  - safety
 ---
-
 # 小米汽车（Xiaomi EV）
 
 > 小米集团于 2021 年正式宣布进军智能电动汽车领域，2024 年推出首款产品 SU7。以「人车家全生态」为核心理念，将手机×AIoT 生态能力延伸至汽车端，首款车即进入 2026 年 6 月 Top20 销量榜第 15 名，成为新势力中增速最快的品牌之一。

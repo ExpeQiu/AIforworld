@@ -5,7 +5,7 @@
 | 入口 | 职责 |
 |---|---|
 | `bin/space` | 启停、健康、验收、日志、列站 |
-| `cmsai` | 读写库、schema、导入导出。见 [CMSai/guide/CLI.md](../CMSai/guide/CLI.md) |
+| `cmsai` | 读写库、schema、导入导出、Vault 导入、内容校验、库与媒体备份恢复。见 [CMSai/guide/CLI.md](../CMSai/guide/CLI.md) |
 
 ```bash
 bin/space start
@@ -16,7 +16,7 @@ bin/space verify
 bin/space stop
 ```
 
-根目录 `scripts/{start,stop,verify}.sh` 转发到 `bin/space`。旧参数 `--resume` / `--wikis` 仍可用。
+根目录 `scripts/{start,stop,verify}.sh` 转发到 `bin/space`。旧参数 `--resume` / `--wikis` 仍可用。备份：`cmsai backup`（或 `bash scripts/backup-space.sh`）；恢复到隔离目录：`cmsai restore --from <dir>`。
 
 ## space 命令
 
@@ -25,7 +25,7 @@ bin/space stop
 | `start [--site] [--layer] [--all] [--dry-run]` | 默认 ops+portal（:3020 + :3010） |
 | `stop [--site] [--layer] [--all] [--dry-run]` | 默认停全部已登记站 |
 | `status [--site]` | curl `local_url`，未健康则非 0 |
-| `verify [--site] [--full]` | 默认登记表 + CMS 单测；`--full` 跑各站 verify |
+| `verify [--site] [--full]` | 默认 isolated：登记表、Wiki 构建门禁、跨站链接、CMS 单测（不改业务库）、`cmsai check`。跳过项写入 `skipped`。`--full` 为发布验收，跳过视为失败，并跑各站 verify |
 | `logs --site [--tail N]` | 各站日志路径 |
 | `sites` / `show` | 列站 / 打印登记表 |
 

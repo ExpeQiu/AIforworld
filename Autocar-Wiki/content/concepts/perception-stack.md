@@ -1,20 +1,19 @@
 ---
 title: 感知栈
 slug: perception-stack
-type: concept
-domain: adas
 core_takeaway: 感知栈通过融合摄像头、毫米波雷达、激光雷达等多种传感器，构建车辆周围的环境模型，为下游预测、规划与控制模块提供可靠的世界表征。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - adas-overview
   - lidar-vs-pure-vision
   - odd-operational-design-domain
   - tech-adas
   - perception-stack
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 感知栈
 
 ## 一句话定义

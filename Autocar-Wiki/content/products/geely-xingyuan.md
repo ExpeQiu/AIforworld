@@ -1,23 +1,22 @@
 ---
 title: 吉利星愿
 slug: geely-xingyuan
-type: product
-product_kind: model
-brand_slug: brand-geely
-sales_rank_snapshot: '2026-06'
-domain: battery
 core_takeaway: 吉利星愿是吉利银河系列入门纯电轿车，2026-06 Top20 第2名，CLTC续航 310-410km，主打城市通勤代步市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-geely
   - battery-system
   - electric-drive
   - dc-fast-charging
   - body-structure-nev
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-geely
+sales_rank_snapshot: 2026-06
 ---
-
 # 吉利星愿
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **2** 名

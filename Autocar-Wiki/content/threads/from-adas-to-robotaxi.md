@@ -1,12 +1,9 @@
 ---
 title: 从 ADAS 到 Robotaxi
 slug: from-adas-to-robotaxi
-type: thread
-domain: adas
 core_takeaway: 乘用车 ADAS 与 Robotaxi 共享感知/规划技术栈，但 ODD、验证规模、责任与商业模式差异巨大，并非简单「级别升级」。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - adas-overview
   - l2-vs-l3-boundary
@@ -16,8 +13,10 @@ related:
   - adas-capability-map
   - lidar-vs-pure-vision
   - tech-adas
+type: thread
+domain: adas
+schema_type: TechArticle
 ---
-
 # 从 ADAS 到 Robotaxi
 
 ## 线索概览

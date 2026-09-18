@@ -1,23 +1,22 @@
 ---
 title: 特斯拉 Model 3
 slug: tesla-model-3
-type: product
-product_kind: model
-brand_slug: brand-tesla
-sales_rank_snapshot: '2026-06'
-domain: adas
 core_takeaway: Model 3 采用特斯拉纯视觉智驾方案，搭载自研 SiC 电驱，2026-06 Top20 第3名，焕新版在续航和座舱上有显著升级
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-tesla
   - tesla-fsd
   - electric-drive
   - adas-overview
   - camera-vision
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-tesla
+sales_rank_snapshot: 2026-06
 ---
-
 # 特斯拉 Model 3
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **3** 名

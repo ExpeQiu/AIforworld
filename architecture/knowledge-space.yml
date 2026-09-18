@@ -1,8 +1,8 @@
 id: aiforworldspace
 name: AIforworld 知识空间
 slogan: AI改变所有
-version: "1.3"
-updated: "2026-09-06"
+version: "1.4"
+updated: "2026-09-16"
 truth: cmsai-sqlite
 
 layers:
@@ -20,7 +20,7 @@ layers:
     site_ids: [ai-wiki, autocar-wiki, fanc-wiki]
   - id: person
     name: 履历层
-    role: 履历时间轴与主题板块，项目技能外链百科。
+    role: 履历时间轴与一人公司技能、产品与主题板块，项目挂接技能/产品并外链百科。
     site_ids: [resume]
 
 sites:
@@ -54,12 +54,12 @@ sites:
     name: AI Wiki
     kind: wiki
     dir: AI-Wiki
-    vault: /Users/qiubin/Library/Mobile Documents/iCloud~md~obsidian/Documents/expe/Document/wiki
     port: 4321
     public_url: https://aiwiki.aiforworld.cn
     local_url: http://127.0.0.1:4321
     role: 概念讲清 → 产品选型 → 企业落地
-    note: 信息优先从 Obsidian Vault 获取与更新
+    note: 编辑真源为 CMS；Vault 仅本机 VAULT_AI_WIKI_ROOT 显式导入
+    vault_rel: wiki
     domains:
       - { key: fundamentals, name: 基础范式, topic: ai-fundamentals }
       - { key: products, name: 产品选型, topic: ai-products }
@@ -72,12 +72,12 @@ sites:
     name: Autocar Wiki
     kind: wiki
     dir: Autocar-Wiki
-    vault: /Users/qiubin/Library/Mobile Documents/iCloud~md~obsidian/Documents/expe/openclaw/HermesCenter/技术推广
     port: 4322
     public_url: https://autocar.aiforworld.cn
     local_url: http://127.0.0.1:4322
     role: 看产品 × 懂技术
-    note: 信息优先从 Obsidian Vault 获取与更新
+    note: 编辑真源为 CMS；Vault 仅本机 VAULT_AUTOCAR_WIKI_ROOT 显式导入
+    vault_rel: autocar-wiki
     zones: [产品专区, 技术专区]
     domains:
       - { key: adas, name: 智能驾驶, topic: tech-adas }
@@ -93,12 +93,12 @@ sites:
     name: Fanc Wiki
     kind: wiki
     dir: Fanc-Wiki
-    vault: /Users/qiubin/Library/Mobile Documents/iCloud~md~obsidian/Documents/expe/openclaw/千岛湖团队/理财团队
     port: 4323
     public_url: https://fanc.aiforworld.cn
     local_url: http://127.0.0.1:4323
     role: 看宏观机制，懂资产定价
-    note: 信息优先从 Obsidian Vault 获取与更新
+    note: 编辑真源为 CMS；Vault 仅本机 VAULT_FANC_WIKI_ROOT 显式导入
+    vault_rel: fanc-wiki
     zones: [研究专区, 资产专区]
     domains:
       - { key: growth, name: 经济增长与周期, topic: macro-growth }
@@ -118,8 +118,8 @@ sites:
     port: 3011
     public_url: https://resume.aiforworld.cn
     local_url: http://127.0.0.1:3011
-    role: 个人时间轴串联职业履历，优势亮点聚合，技能外链 Wiki / 百科
-    collections: [profile, stages, projects, highlights, skills]
+    role: 个人时间轴串联职业履历；技能对齐一人公司六维；产品收 SAP / SCRM / 自研；项目分汽车 / 战略 / AI 产品并外链 Wiki
+    collections: [profile, stages, boards, projects, skills, products]
     start: bash scripts/start.sh
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh

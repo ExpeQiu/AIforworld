@@ -1,15 +1,22 @@
 ---
-title: "资产配置框架"
-slug: "asset-allocation-framework"
+title: 资产配置框架
+slug: asset-allocation-framework
+core_takeaway: 资产配置的核心是把宏观情景映射到资产胜率，而不是押注单一预测。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - macro-regime-playbook
+  - all-weather-framework
+  - portfolio-rebalancing
+  - equity-bond-correlation
+  - risk-premium
+  - equities
+  - government-bonds
+  - gold
 type: guide
 domain: allocation
-geo_publish: true
 schema_type: HowTo
-core_takeaway: "资产配置的核心是把宏观情景映射到资产胜率，而不是押注单一预测。"
-last_updated: "2026-08-10"
-related: [macro-regime-playbook, all-weather-framework, portfolio-rebalancing, equity-bond-correlation, risk-premium, equities, government-bonds, gold]
 ---
-
 先判断宏观情景，再决定组合暴露，是配置型投资者最稳定的工作流。本页给出可重复执行的三步法，并指向研究专区与资产专区的枢纽条目。
 
 ## 快速结论

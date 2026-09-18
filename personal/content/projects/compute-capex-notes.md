@@ -5,8 +5,11 @@ stage: macro-assets
 period: 2021
 highlight: false
 boards: [strategy, foresight]
+domain: capex
+skills: [domain-strategy, judgment]
+products: [knowledge-space]
 summary: 跟踪云与芯片资本开支如何进入利率与资产定价讨论。
-skills:
+wiki:
   - { label: 算力开支与利率, site: fanc-wiki, type: concept, slug: ai-capex-and-rates }
   - { label: 算力芯片周期, site: fanc-wiki, type: concept, slug: compute-chip-cycle }
 ---

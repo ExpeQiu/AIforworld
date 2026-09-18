@@ -1,15 +1,19 @@
 ---
-title: "就业与劳动力市场"
-slug: "labor-market-cycle"
+title: 就业与劳动力市场
+slug: labor-market-cycle
+core_takeaway: 劳动力市场决定收入、消费韧性与工资通胀粘性，是增长与政策反应函数的共同锚。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - gdp-and-growth-cycle
+  - inventory-cycle
+  - inflation-expectation
+  - rate-cut-vs-rate-hike
+  - macro-growth
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "劳动力市场决定收入、消费韧性与工资通胀粘性，是增长与政策反应函数的共同锚。"
-last_updated: "2026-08-10"
-related: [gdp-and-growth-cycle, inventory-cycle, inflation-expectation, rate-cut-vs-rate-hike, macro-growth]
 ---
-
 就业是增长的“慢变量”，也是央行判断过热/衰退的核心证据。工资与岗位缺口，同时连接消费能力和服务通胀粘性。
 
 ## 一句话定义

@@ -1,12 +1,11 @@
 ---
 title: 电子电气架构
 slug: eea-electrical-architecture
-type: concept
-domain: safety
-core_takeaway: EEA 是整车通信网络、控制器与软件架构的顶层设计，决定了 OTA 上限、智驾算力承载能力和线束复杂度；三代演进从分布式 ECU（>100个节点）到域集中（<20个节点）再到中央计算+区域控制器，是软件定义汽车的硬件基座。
+core_takeaway: >-
+  EEA 是整车通信网络、控制器与软件架构的顶层设计，决定了 OTA 上限、智驾算力承载能力和线束复杂度；三代演进从分布式
+  ECU（>100个节点）到域集中（<20个节点）再到中央计算+区域控制器，是软件定义汽车的硬件基座。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - domain-controller
   - vehicle-ethernet
@@ -16,8 +15,10 @@ related:
   - functional-safety-iso26262
   - distributed-vs-centralized-eea
   - nev-safety-system-map
+type: concept
+domain: safety
+schema_type: TechArticle
 ---
-
 # 电子电气架构（EEA）
 
 ## 一句话定义

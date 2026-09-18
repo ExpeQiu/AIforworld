@@ -1,20 +1,30 @@
 ---
-title: "纳斯达克 100"
-slug: "nasdaq-100"
+title: 纳斯达克 100
+slug: nasdaq-100
+core_takeaway: 纳斯达克 100 是长久期成长现金流的集中表达，对实际利率与风险偏好极为敏感。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - sp500
+  - equities
+  - real-interest-rate
+  - risk-premium
+  - valuation-framework
+  - rate-cut-vs-rate-hike
+sources:
+  - 'web:Nasdaq'
 type: asset
 domain: allocation
-asset_kind: index
-asset_tags: [equity, us, growth, tech]
-region: us
-benchmark: "Nasdaq-100"
-geo_publish: true
 schema_type: Article
-core_takeaway: "纳斯达克 100 是长久期成长现金流的集中表达，对实际利率与风险偏好极为敏感。"
-last_updated: "2026-08-10"
-related: [sp500, equities, real-interest-rate, risk-premium, valuation-framework, rate-cut-vs-rate-hike]
-sources: ["web:Nasdaq"]
+asset_kind: index
+asset_tags:
+  - equity
+  - us
+  - growth
+  - tech
+region: us
+benchmark: Nasdaq-100
 ---
-
 纳指 100 不是“科技全市场”，而是剔除金融后的百大非金融巨头集合，成长久期更长。
 
 ## 一句话定位

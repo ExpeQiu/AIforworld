@@ -26,12 +26,13 @@ export default async function TechIPDetailPage({ params }: Props) {
   if (!item) notFound();
 
   const doc = await readContent("techIP", slug);
+  if (!doc) notFound();
 
   return (
     <DetailView
-      title={doc?.title || item.title}
-      summary={doc?.summary || item.summary}
-      body={doc?.body || item.summary}
+      title={doc.title}
+      summary={doc.summary}
+      body={doc.body}
       listHref="/techIP"
       listLabel={GROUP_LABELS["tech-ip"]}
     />

@@ -1,18 +1,19 @@
 ---
 title: 滑板底盘 / 纯电平台
 slug: skateboard-platform
-type: concept
-domain: safety
-last_updated: '2026-07-16'
 core_takeaway: 滑板平台通过电池平铺+上下车体解耦实现平台模块化，是电动车降本提效的核心架构方向，代表方案有通用Ultium、华为CHN等
+last_updated: '2026-07-16'
+geo_publish: true
 related:
   - ctp-ctb
   - battery-system
   - 800v-architecture
   - tech-safety
   - skateboard-platform
+type: concept
+domain: safety
+schema_type: TechArticle
 ---
-
 # 滑板底盘 / 纯电平台
 
 ## 一、滑板平台是什么

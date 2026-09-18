@@ -1,0 +1,272 @@
+{
+  "version": "cmu6b8e9k0001z0txchatw12g",
+  "siteId": "fanc-wiki",
+  "kind": "publish",
+  "files": {
+    "assets/all-weather-portfolio.md": {
+      "rel": "assets/all-weather-portfolio.md",
+      "sha256": "6e5f342e36072ab43707b9cd813e5d00143e607bf3328e858aa47985e023f76e"
+    },
+    "assets/barbell-strategy.md": {
+      "rel": "assets/barbell-strategy.md",
+      "sha256": "a2dfc4cfc9b146274e78e4233a69b5955397a6c9d16cf2fa56f1ee8e6a84ec77"
+    },
+    "assets/brent.md": {
+      "rel": "assets/brent.md",
+      "sha256": "bbe265d5b683c737617a7479abad651eb4df203797ee5867c75c50d9050cd9a4"
+    },
+    "assets/china-10y-bond.md": {
+      "rel": "assets/china-10y-bond.md",
+      "sha256": "168faa0c533e1d4062a6efce571b7927831a5b201c51b8c41fd954152dbdebc0"
+    },
+    "assets/cny.md": {
+      "rel": "assets/cny.md",
+      "sha256": "a7315f0894aa4d93c181ca6e32bc32d6df07563ccb0aa25577733d7eb03f7ca2"
+    },
+    "assets/commodities.md": {
+      "rel": "assets/commodities.md",
+      "sha256": "7e1753927c55084c619069b228e42aa00aa026e6260d3a97bfce6bf7c6bae036"
+    },
+    "assets/csi-300.md": {
+      "rel": "assets/csi-300.md",
+      "sha256": "48da0c5eb08275700485f4d737040d1a26ace68600f48ad740dac186293c9995"
+    },
+    "assets/csi-dividend.md": {
+      "rel": "assets/csi-dividend.md",
+      "sha256": "b5cfee662ae57d7c09d7631acb39f78aa75748e2ee5a48b2ff48940f8874df5f"
+    },
+    "assets/dollar-index.md": {
+      "rel": "assets/dollar-index.md",
+      "sha256": "244dbafc91baa2fbd175a48233fac789e1cb0cc443d4c41594ba6b8209bdf17a"
+    },
+    "assets/equities.md": {
+      "rel": "assets/equities.md",
+      "sha256": "5793f927112b4a1aff6118976ea14968a93dead4fe4bf098d61753da4bd15bf2"
+    },
+    "assets/gold.md": {
+      "rel": "assets/gold.md",
+      "sha256": "f351fd053f5d426e1b80229bf5e4d3e843c24f7347cb932ec587457e48595fa7"
+    },
+    "assets/government-bonds.md": {
+      "rel": "assets/government-bonds.md",
+      "sha256": "3f97870e671bd181713ce0590dc4eb97664c392bca06ce153217337a6d95a04d"
+    },
+    "assets/nasdaq-100.md": {
+      "rel": "assets/nasdaq-100.md",
+      "sha256": "d13aa386f88b512c5bf326d1f4604c604c37806f501a70d759fdd48e38b80745"
+    },
+    "assets/reits.md": {
+      "rel": "assets/reits.md",
+      "sha256": "28955c52497fe5ddfaa906034135d2237790dcc53dd6ea3ae1cf882e6d28f49a"
+    },
+    "assets/risk-parity.md": {
+      "rel": "assets/risk-parity.md",
+      "sha256": "92772deb35fe5f49802cbbf1920eb8a6a42026599ba97134ad1a046b7fddbb6c"
+    },
+    "assets/sp500.md": {
+      "rel": "assets/sp500.md",
+      "sha256": "9c73952fd9c64b40368634ac924f217fa812b3af06a87a6121e4e5c56a35b03f"
+    },
+    "assets/us-10y-treasury.md": {
+      "rel": "assets/us-10y-treasury.md",
+      "sha256": "9bda86110732d28f176b80fb1aeb876b412c8067e2bf2c898f2c99449a92ceb9"
+    },
+    "assets/usd.md": {
+      "rel": "assets/usd.md",
+      "sha256": "d31bf00954fe379ebbbe54d6f85b070e91287d3b16cfb979380c0d40099eb13e"
+    },
+    "compare/cpi-ppi-deflator.md": {
+      "rel": "compare/cpi-ppi-deflator.md",
+      "sha256": "dd409685211d476299f3590c047a28498d10f992017e8bdb507d3ffd5229cafd"
+    },
+    "compare/equity-bond-correlation.md": {
+      "rel": "compare/equity-bond-correlation.md",
+      "sha256": "c3f65698e7e75e8fcc65680c91ee945090a3d4f515c57a676c9c7981a1ca3f11"
+    },
+    "compare/rate-cut-vs-rate-hike.md": {
+      "rel": "compare/rate-cut-vs-rate-hike.md",
+      "sha256": "66dd1dd66c92e663e2f00e86e75ae26ad53567f78523f5e57ee9b1d0dea75d63"
+    },
+    "compare/risk-on-vs-risk-off.md": {
+      "rel": "compare/risk-on-vs-risk-off.md",
+      "sha256": "1b2283692792cffbd7879eb0cce4fe863c3d40004591f3c6bd5d9bcdc5c44bad"
+    },
+    "compare/tech-stocks-risk-appetite.md": {
+      "rel": "compare/tech-stocks-risk-appetite.md",
+      "sha256": "0ea42dc63a3d6788185fee5e2b513bfcbd350c5d8512e9708786996072d3edb1"
+    },
+    "concepts/ai-and-asset-pricing.md": {
+      "rel": "concepts/ai-and-asset-pricing.md",
+      "sha256": "afc53bed1574ad0dd3a8a4583007c114cb8b0f5092fc1aa5c3c149295afb840c"
+    },
+    "concepts/ai-capex-and-rates.md": {
+      "rel": "concepts/ai-capex-and-rates.md",
+      "sha256": "74d44888cafc18e8e259d2b075b1af0de6327e32495f5f9d1c2f98fc43fb3dd0"
+    },
+    "concepts/ai-china-traditional-industry.md": {
+      "rel": "concepts/ai-china-traditional-industry.md",
+      "sha256": "0ff1ddd9f4dac2dd448c5a119c87cf5334ff68fd289b39e7850954c8d3682f89"
+    },
+    "concepts/ai-regulation-policy.md": {
+      "rel": "concepts/ai-regulation-policy.md",
+      "sha256": "ab654b98ddd0bb5d91a55d464effcbe67504304a99aa309fe2ea7323be5a9cbd"
+    },
+    "concepts/ai-value-chain.md": {
+      "rel": "concepts/ai-value-chain.md",
+      "sha256": "73ca58aa9c63c36978cdbd10e2512b248e5f48ad795a2446b00263f0fcbb44fc"
+    },
+    "concepts/balance-sheet-recession.md": {
+      "rel": "concepts/balance-sheet-recession.md",
+      "sha256": "d573a1000082b9ead33074f1ea02077deac4274a7f82c18b80bba5195c31fc35"
+    },
+    "concepts/central-bank-toolkit.md": {
+      "rel": "concepts/central-bank-toolkit.md",
+      "sha256": "c4f304f7690dcd71a9ff2bd9a14fe2c4b3fa5b096154f40336a56815461c57ca"
+    },
+    "concepts/compute-chip-cycle.md": {
+      "rel": "concepts/compute-chip-cycle.md",
+      "sha256": "c98a9360ed0f97405404299484e851720bd38e534b93df2cde39b3e6f4481a32"
+    },
+    "concepts/credit-spread.md": {
+      "rel": "concepts/credit-spread.md",
+      "sha256": "f9012b9984343f972754f4a257a35c7ec44e13fb9a8b70f41b1223d7d3840602"
+    },
+    "concepts/dollar-liquidity.md": {
+      "rel": "concepts/dollar-liquidity.md",
+      "sha256": "8fdbd6c7ae7ebd03d95def13f1886fac41b4da5848b23eb37cb93f14cd599d92"
+    },
+    "concepts/fiscal-expansion.md": {
+      "rel": "concepts/fiscal-expansion.md",
+      "sha256": "bdc9a240b9db19967cb4bbd19b2ddd2be1c14a24b2691eb23800a5588aeeb212"
+    },
+    "concepts/gdp-and-growth-cycle.md": {
+      "rel": "concepts/gdp-and-growth-cycle.md",
+      "sha256": "1c920e1475c116df45c86b562b19e5c10b08c9fcbb0429484ff95f182868c77d"
+    },
+    "concepts/inflation-expectation.md": {
+      "rel": "concepts/inflation-expectation.md",
+      "sha256": "4e5c724b3859219f9588305495365e9248104bdf1e2fa4d82d056d946f36db7f"
+    },
+    "concepts/inventory-cycle.md": {
+      "rel": "concepts/inventory-cycle.md",
+      "sha256": "7d893a45885f348cc6a3138f64d3f51f2b5d7da508bbf607c1a0ae90687a5cde"
+    },
+    "concepts/labor-market-cycle.md": {
+      "rel": "concepts/labor-market-cycle.md",
+      "sha256": "863380468eb340d715695a21e2d3204a169ef08def40104ef59560e1f8eabd03"
+    },
+    "concepts/liquidity-cycle.md": {
+      "rel": "concepts/liquidity-cycle.md",
+      "sha256": "80ce820d4c6fe9bf5d0ca9b0eae62200b8448476d748b513480bb3ea33af3003"
+    },
+    "concepts/output-gap.md": {
+      "rel": "concepts/output-gap.md",
+      "sha256": "13866bdff282995083f5cc2b43a0bc619f758e76c6ee9330b1752b9083f09687"
+    },
+    "concepts/quantitative-easing.md": {
+      "rel": "concepts/quantitative-easing.md",
+      "sha256": "49b5f874d14c629d2898f9ef61d504297354bb5093c87e700f7c3c08796a68ea"
+    },
+    "concepts/real-interest-rate.md": {
+      "rel": "concepts/real-interest-rate.md",
+      "sha256": "301603d58888cd52282c2ced151ca30e4c76831650f8c5d86d1733c2578f9c93"
+    },
+    "concepts/risk-premium.md": {
+      "rel": "concepts/risk-premium.md",
+      "sha256": "87d7d76d9a485bcb3c003aa4f2b944e7cb9658dabda8347d77d76fa6afc86075"
+    },
+    "concepts/stagflation.md": {
+      "rel": "concepts/stagflation.md",
+      "sha256": "935143ddc6870070dbc934e9e888bc979d2f15a8bc9d863995cbefae412261c4"
+    },
+    "concepts/term-premium.md": {
+      "rel": "concepts/term-premium.md",
+      "sha256": "b0a7fd9731cfcf1bea19bb3c570c6a7b7f4acd4eb40293ab2653b02086c8a564"
+    },
+    "concepts/wage-price-spiral.md": {
+      "rel": "concepts/wage-price-spiral.md",
+      "sha256": "8f3ed0749eb34fed347ca63e4b981667ae626d64a55b96887545d5ca510ed961"
+    },
+    "concepts/yield-curve.md": {
+      "rel": "concepts/yield-curve.md",
+      "sha256": "8fe4b5f490f060251d03342a75ca49b10ad1f429e541ee4366719197a6521a98"
+    },
+    "glossary/breakeven-inflation.md": {
+      "rel": "glossary/breakeven-inflation.md",
+      "sha256": "575c85351abe63d2f31f0dcf249a5cf5d878b905db31fd1bdff4be1b8a1cf194"
+    },
+    "glossary/duration.md": {
+      "rel": "glossary/duration.md",
+      "sha256": "312adbdd2a9523fa20d02339bfbf8ea288eb32a84824059ef21f067b10175f79"
+    },
+    "glossary/financial-conditions-index.md": {
+      "rel": "glossary/financial-conditions-index.md",
+      "sha256": "78a008bb20ffc8d20369480d7f3ef3dc24cb0dd2900da1a537e1c0b78ed7dd94"
+    },
+    "glossary/nowcasting.md": {
+      "rel": "glossary/nowcasting.md",
+      "sha256": "af33b489d99b135cc0c4122d8f14ee05f83fc74cbf272b801a34c5559ca16468"
+    },
+    "glossary/taylor-rule.md": {
+      "rel": "glossary/taylor-rule.md",
+      "sha256": "572d66d7956eda01dcd79f6c76147258758d753c0dca64db8b14c6acd5b5929a"
+    },
+    "glossary/yield-curve-control.md": {
+      "rel": "glossary/yield-curve-control.md",
+      "sha256": "2c41fa5604805c3ab90cfad931f5ca86414adb1a9cd5126b2c7b35a4dbe1f225"
+    },
+    "guides/asset-allocation-framework.md": {
+      "rel": "guides/asset-allocation-framework.md",
+      "sha256": "317ec251a8fe86f29227cee2664d9679f2f09fd4376a9c76698d300a75899b05"
+    },
+    "guides/portfolio-rebalancing.md": {
+      "rel": "guides/portfolio-rebalancing.md",
+      "sha256": "00c1d9da89997716194a073f7fef601236b1e8955c868d5e8d9767b44bc8bd9e"
+    },
+    "guides/recession-indicators.md": {
+      "rel": "guides/recession-indicators.md",
+      "sha256": "341cd8fe8508dddaf25404458c71261f417a038452b140b09b2d3762e1c78df9"
+    },
+    "guides/tech-sector-valuation.md": {
+      "rel": "guides/tech-sector-valuation.md",
+      "sha256": "d6e2cc6397f24f840bc9f3d79479f062aef8e55d27a77dcf72f8219155b29b1f"
+    },
+    "guides/valuation-framework.md": {
+      "rel": "guides/valuation-framework.md",
+      "sha256": "1af1b846844c42d78d08ecbf5185a6048db3a2a99bc0b268b0a3f35fa9e1a3cb"
+    },
+    "threads/all-weather-framework.md": {
+      "rel": "threads/all-weather-framework.md",
+      "sha256": "77cb0a01c4b75df15cbb5e1297442137234c9f40c91b1acf6c028b76f5951f08"
+    },
+    "threads/commodity-supercycle.md": {
+      "rel": "threads/commodity-supercycle.md",
+      "sha256": "94ff00d1ae21c47737c69abdaeb8cdd78ca12c079b7bd8a290d9d770f7fcfd10"
+    },
+    "threads/macro-regime-playbook.md": {
+      "rel": "threads/macro-regime-playbook.md",
+      "sha256": "e543f17b6c3445a9b871dbb403f779d80daf55c9c1b544f9aff833f220a8c0b1"
+    },
+    "topics/macro-allocation.md": {
+      "rel": "topics/macro-allocation.md",
+      "sha256": "fc36bed55cb26d9d79bad34e33142fad9ec9c302b3760ef61216ac26f07ba5d8"
+    },
+    "topics/macro-credit.md": {
+      "rel": "topics/macro-credit.md",
+      "sha256": "982c33365235f7eafe8c284514a1a64805028b03452906f8ff48c116521bcc6b"
+    },
+    "topics/macro-growth.md": {
+      "rel": "topics/macro-growth.md",
+      "sha256": "9f7c3a1d87aaa52be2b8d779c75a46a5701ee615b66a02f7e2534f44f2a018a1"
+    },
+    "topics/macro-inflation.md": {
+      "rel": "topics/macro-inflation.md",
+      "sha256": "18e142ef4c96911bdaf0d4b73a20dbd52d57a0f47234f933fd63875461abec45"
+    },
+    "topics/macro-policy.md": {
+      "rel": "topics/macro-policy.md",
+      "sha256": "ceed83d218fc4840a45937f8d81d427eb281a72a9669996c3c5a1dc3762eb7ab"
+    }
+  },
+  "createdAt": "2026-09-18T01:59:04.775Z"
+}

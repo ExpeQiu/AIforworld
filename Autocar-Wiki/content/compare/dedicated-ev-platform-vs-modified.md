@@ -1,12 +1,9 @@
 ---
 title: 原生纯电平台 vs 油改电
 slug: dedicated-ev-platform-vs-modified
-type: compare
-domain: safety
 core_takeaway: 原生纯电平台从架构上为电池与电驱优化布局；油改电复用燃油车白车身，开发快但 pack 与碰撞空间往往受限。标签不能替代具体结构与安全验证。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - skateboard-platform
   - body-structure-nev
@@ -15,8 +12,10 @@ related:
   - hv-safety
   - nev-safety-system-map
   - tech-safety
+type: compare
+domain: safety
+schema_type: FAQPage
 ---
-
 # 原生纯电平台 vs 油改电
 
 **快速结论**：原生平台通常在 **电池布置、碰撞传力、线束与热管理协同** 上更从容；油改电适合过渡与快速铺量。安全与否看设计与验证，不看口号。

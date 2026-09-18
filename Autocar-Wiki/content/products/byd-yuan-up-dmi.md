@@ -1,23 +1,22 @@
 ---
 title: 比亚迪 元 UP DM-i
 slug: byd-yuan-up-dmi
-type: product
-product_kind: model
-brand_slug: brand-byd
-sales_rank_snapshot: '2026-06'
-domain: edrive
 core_takeaway: 元 UP DM-i 是比亚迪 DM-i 插混版入门 SUV，2026-06 Top20 第12名，纯电续航 55-120km，主打10万级插混市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-byd
   - byd-blade-battery
   - electric-drive
   - byd-yuan-up
   - phev-vs-bev-vs-erev
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-byd
+sales_rank_snapshot: 2026-06
 ---
-
 # 比亚迪 元 UP DM-i
 
 **动力类型**：插混 PHEV（DM-i 超级混动） · **榜单**：2026-06 Top20 第 **12** 名

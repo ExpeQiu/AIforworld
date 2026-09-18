@@ -14,6 +14,7 @@ const wikiBase = {
   tags: stringList,
   confidence: z.string().optional(),
   sources: stringList,
+  vault_source: z.string().optional(),
 };
 
 export const aiWikiSchema = z.object({
@@ -114,6 +115,7 @@ export function describeSiteSchema(siteId: string) {
           "schema_type",
           "applicable_series",
           "geo_publish",
+          "vault_source",
           ...(siteId === "autocar-wiki"
             ? ["product_kind", "tech_tags", "brand_slug", "sales_rank_snapshot"]
             : []),

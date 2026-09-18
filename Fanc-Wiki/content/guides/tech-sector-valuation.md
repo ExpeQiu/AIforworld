@@ -1,16 +1,22 @@
 ---
-title: "科技板块估值框架"
-slug: "tech-sector-valuation"
+title: 科技板块估值框架
+slug: tech-sector-valuation
+core_takeaway: 科技股估值必须分清“现金牛”与“增长赌注”，用 NTM PE 锚定当期、合理 PEG 过滤增速预期、用 EV/FCF 捕捉硬资产约束。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - valuation-framework
+  - nasdaq-100
+  - equities
+  - real-interest-rate
+  - ai-value-chain
+  - risk-premium
+  - sp500
+sources: []
 type: guide
 domain: allocation
-geo_publish: true
 schema_type: HowTo
-core_takeaway: "科技股估值必须分清“现金牛”与“增长赌注”，用 NTM PE 锚定当期、合理 PEG 过滤增速预期、用 EV/FCF 捕捉硬资产约束。"
-last_updated: "2026-08-11"
-related: [valuation-framework, nasdaq-100, equities, real-interest-rate, ai-value-chain, risk-premium, sp500]
-sources: []
 ---
-
 科技股估值是宏观框架落地权益的最复杂场景：高增长、高波动、长周期，利率与风险溢价双因子叠加。本页给出系统性估值工具箱。
 
 ## 快速结论

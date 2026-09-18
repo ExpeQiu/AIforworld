@@ -5,8 +5,11 @@ stage: physical-ai
 period: 2025
 highlight: true
 boards: [foresight, auto]
+domain: physical
+skills: [judgment, domain-auto]
+products: [cockpit-assistant, knowledge-space]
 summary: 从数字智能到可感知、可行动的物理世界，用车端与机器人场景收束判断。
-skills:
+wiki:
   - { label: 物理与出行 AI, site: aiforworld, type: hub, slug: physical-ai }
   - { label: Physical AI, site: ai-wiki, type: concept, slug: physical-ai }
   - { label: 世界模型, site: ai-wiki, type: concept, slug: world-model }

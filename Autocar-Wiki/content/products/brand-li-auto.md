@@ -1,14 +1,9 @@
 ---
 title: 理想汽车
 slug: brand-li-auto
-type: product
-product_kind: brand
-domain: adas
-tech_tags: [adas, battery, edrive, cockpit, safety]
 core_takeaway: 理想汽车以增程+大空间+智能座舱为核心，冰箱沙发大彩电标签深入人心，2026-06三款车型进 Top20，15万以上SUV市场领先
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - range-extender
   - adas-overview
@@ -17,8 +12,17 @@ related:
   - smart-cockpit
   - phev-vs-bev-vs-erev
   - li-i6
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - adas
+  - battery
+  - edrive
+  - cockpit
+  - safety
 ---
-
 # 理想汽车（Li Auto）
 
 ## 品牌技术路线概览

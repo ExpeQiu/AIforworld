@@ -1,19 +1,29 @@
 ---
-title: "REITs"
-slug: "reits"
+title: REITs
+slug: reits
+core_takeaway: REITs 介于股权与债券之间：对利率敏感，又依赖租金与占用率等基本面。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - equities
+  - government-bonds
+  - real-interest-rate
+  - rate-cut-vs-rate-hike
+  - gdp-and-growth-cycle
+  - liquidity-cycle
+sources:
+  - 'web:Nareit'
+  - 'web:公开募集 REITs 披露'
 type: asset
 domain: growth
-asset_kind: asset_class
-asset_tags: [reit, real-estate, income]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "REITs 介于股权与债券之间：对利率敏感，又依赖租金与占用率等基本面。"
-last_updated: "2026-08-10"
-related: [equities, government-bonds, real-interest-rate, rate-cut-vs-rate-hike, gdp-and-growth-cycle, liquidity-cycle]
-sources: ["web:Nareit", "web:公开募集 REITs 披露"]
+asset_kind: asset_class
+asset_tags:
+  - reit
+  - real-estate
+  - income
+region: global
 ---
-
 REITs 把不动产现金流证券化。宏观上它常被当成“久期较长的权益型收息资产”，利率与增长会同时起作用。
 
 ## 一句话定位

@@ -1,23 +1,22 @@
 ---
 title: 小米 SU7
 slug: xiaomi-su7
-type: product
-product_kind: model
-brand_slug: brand-xiaomi
-sales_rank_snapshot: '2026-06'
-domain: cockpit
 core_takeaway: 小米 SU7 是小米汽车首款纯电轿车，2026-06 Top20 第15名，搭载骁龙8295座舱+澎湃OS生态，以驾驶质感和人车家互联为卖点
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-xiaomi
   - xiaomi-hyperos-auto
   - adas-overview
   - electric-drive
   - smart-cockpit
+type: product
+domain: cockpit
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-xiaomi
+sales_rank_snapshot: 2026-06
 ---
-
 # 小米 SU7
 
 小米 SU7 是小米汽车旗下首款量产纯电轿车，定位**中大型纯电豪华轿跑**，于 2024 年正式发布并交付。2026 年 6 月榜单排名 Top20 第 **15** 名，是新势力品牌中增速最快的选手之一。

@@ -5,8 +5,11 @@ stage: physical-ai
 period: 2022
 highlight: false
 boards: [auto]
+domain: safety
+skills: [domain-auto, judgment]
+products: []
 summary: 把功能安全、高压与电池安全串成量产导航，而不是单点清单。
-skills:
+wiki:
   - { label: 新能源安全地图, site: autocar-wiki, type: guide, slug: nev-safety-system-map }
   - { label: 功能安全, site: autocar-wiki, type: concept, slug: functional-safety-iso26262 }
   - { label: 高压安全, site: autocar-wiki, type: concept, slug: hv-safety }

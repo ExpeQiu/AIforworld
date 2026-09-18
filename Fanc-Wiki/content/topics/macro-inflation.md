@@ -1,15 +1,22 @@
 ---
-title: "通胀与商品"
-slug: "macro-inflation"
+title: 通胀与商品
+slug: macro-inflation
+core_takeaway: 通胀域决定名义增长含金量，也影响利率中枢、商品趋势与黄金表现。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inflation-expectation
+  - breakeven-inflation
+  - cpi-ppi-deflator
+  - stagflation
+  - wage-price-spiral
+  - commodity-supercycle
+  - gold
+  - commodities
 type: topic
 domain: inflation
-geo_publish: true
 schema_type: Article
-core_takeaway: "通胀域决定名义增长含金量，也影响利率中枢、商品趋势与黄金表现。"
-last_updated: "2026-08-10"
-related: [inflation-expectation, breakeven-inflation, cpi-ppi-deflator, stagflation, wage-price-spiral, commodity-supercycle, gold, commodities]
 ---
-
 通胀不仅是价格涨跌，更是市场理解增长、政策和贴现率的关键变量。通胀域的任务，是判断价格压力来自需求、供给还是预期脱锚。
 
 ## 这一域做什么

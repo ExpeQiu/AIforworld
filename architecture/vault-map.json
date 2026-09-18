@@ -1,0 +1,47 @@
+{
+  "version": "1.1",
+  "updated": "2026-09-11",
+  "note": "Obsidian 目录 ↔ CMS type ↔ Wiki content/。vault 为相对路径（相对于 vaultRoot）。本机绝对路径写 .env.local，不进本文件。",
+  "ignore_dirs": [".obsidian", "来源摘要", "人物", "_logs", "_templates", "scripts", "归档", "memory", "股票投资", "LCteam-workshop", "geoweb-feed", "sop-console", "kg_data"],
+  "ignore_files": ["index.md", "log.md", "变更日志.md", "README.md", "工作指南Readme.md", "投资rules.md"],
+  "sites": {
+    "ai-wiki": {
+      "vault_rel": "wiki",
+      "env_keys": ["VAULT_AI_WIKI_ROOT", "DOCUMENT_WIKI_ROOT"],
+      "folders": [
+        { "vault": "概念", "default_type": "concept", "types": ["concept", "glossary"] },
+        { "vault": "产品", "default_type": "product", "types": ["product"] },
+        { "vault": "对比", "default_type": "compare", "types": ["compare"] },
+        { "vault": "指南", "default_type": "guide", "types": ["guide"] },
+        { "vault": "主题", "default_type": "thread", "types": ["thread", "topic"] }
+      ]
+    },
+    "autocar-wiki": {
+      "vault_rel": "autocar-wiki",
+      "env_keys": ["VAULT_AUTOCAR_WIKI_ROOT"],
+      "folders": [
+        { "vault": "01-发布入口", "default_type": "topic", "types": ["topic"] },
+        { "vault": "02-技术演进", "default_type": "thread", "types": ["thread"] },
+        { "vault": "03-知识图谱", "default_type": "concept", "types": ["concept", "glossary"] },
+        { "vault": "05-行业洞察", "default_type": "thread", "types": ["thread", "topic"] },
+        { "vault": "07-竞品监测", "default_type": "guide", "types": ["guide", "compare"] },
+        { "vault": "09-情报中心", "default_type": "guide", "types": ["guide"] },
+        { "vault": "11-模板库", "default_type": "guide", "types": ["guide"] }
+      ]
+    },
+    "fanc-wiki": {
+      "vault_rel": "fanc-wiki",
+      "env_keys": ["VAULT_FANC_WIKI_ROOT"],
+      "folders": [
+        { "vault": "00_框架", "default_type": "guide", "types": ["guide"] },
+        { "vault": "01_经济社会周期", "default_type": "thread", "types": ["thread", "topic"] },
+        { "vault": "02_全球宏观", "default_type": "thread", "types": ["thread", "topic"] },
+        { "vault": "03_产业链", "default_type": "concept", "types": ["concept", "topic"] },
+        { "vault": "04_行业", "default_type": "thread", "types": ["thread", "topic"] },
+        { "vault": "05_企业", "default_type": "concept", "types": ["concept"] },
+        { "vault": "06_机会洞察", "default_type": "thread", "types": ["thread"] },
+        { "vault": "07_个股档案", "default_type": "asset", "types": ["asset"] }
+      ]
+    }
+  }
+}

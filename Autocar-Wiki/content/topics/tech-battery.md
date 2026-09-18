@@ -1,12 +1,9 @@
 ---
 title: 电池系统
 slug: tech-battery
-type: topic
-domain: battery
 core_takeaway: 电芯化学、结构集成、热管理与 BMS 共同决定续航、快充与安全上限；集成度越高，维修与平台绑定往往越强。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - bms
@@ -17,8 +14,10 @@ related:
   - battery-safety-basics
   - byd-blade-battery
   - catl-qilin-battery
+type: topic
+domain: battery
+schema_type: TechArticle
 ---
-
 # 电池系统
 
 **一句话**：电池域不是「容量越大越好」，而是**电芯—结构—热—BMS**四层是否匹配目标工况（快充、寿命、安全、成本）。

@@ -1,13 +1,9 @@
 ---
 title: 小米澎湃座舱
 slug: xiaomi-hyperos-auto
-type: product
-product_kind: tech
-domain: cockpit
 core_takeaway: 小米澎湃座舱基于 HyperOS，强调人车家全生态、五屏联动与高通骁龙座舱芯片，首发于小米 SU7 等车型。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - smart-cockpit
   - smart-cabin-os-choices
@@ -15,8 +11,11 @@ related:
   - fota
   - eea-electrical-architecture
   - tech-cockpit
+type: product
+domain: cockpit
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 小米澎湃座舱
 
 ## 一句话定位

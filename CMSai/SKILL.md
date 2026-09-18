@@ -13,8 +13,12 @@ metadata:
     - docs-get
     - docs-validate
     - versions-list
+    - check
+    - space-show
+    - vault-map
   human_required_commands:
     - docs-delete
+    - restore
 ---
 
 # cmsai
@@ -80,6 +84,39 @@ npx tsx src/cli/index.ts docs validate --site ai-wiki --file /tmp/draft.md --for
 
 - 退出码：0 成功 / 2 schema 或 related 失败
 
+内容检查（agent_safe: true）：校验已发布 related 与导出清单过期文件，不写库。
+
+```bash
+npx tsx src/cli/index.ts check --format json
+npx tsx src/cli/index.ts check --site ai-wiki --format json
+```
+
+- 退出码：0 通过 / 2 有错误（过期导出或 related 断裂）
+
+查看 Vault 目录对应（agent_safe: true）：
+
+```bash
+npx tsx src/cli/index.ts vault map --format json
+npx tsx src/cli/index.ts vault map --site ai-wiki --format json
+```
+
+- 输出字段：`data.sites[]` 或单站 `data.folders[]`（`vault` / `default_type` / `content` / `urls`）、`data.vault_rel`、`data.env_keys`
+- 映射真源：`architecture/vault-map.json`
+
+Vault 导入草稿（write_with_confirm）：默认 dry-run；`--apply` 才写库。
+
+```bash
+npx tsx src/cli/index.ts vault import --site ai-wiki --format json
+npx tsx src/cli/index.ts vault import --site ai-wiki --apply --format json
+```
+
+备份（write_with_confirm）：不复制含密钥的 `.env`。
+
+```bash
+npx tsx src/cli/index.ts backup --format json
+npx tsx src/cli/index.ts backup --out /tmp/cmsai-backup --format json
+```
+
 写入草稿（write_with_confirm）：先把 Markdown（含 frontmatter）落到文件，再 upsert。
 
 ```bash
@@ -111,7 +148,8 @@ npx tsx src/cli/index.ts export --site ai-wiki --format json
 | 命令 | 原因 |
 |------|------|
 | `docs delete --force` | 破坏性删除（只删库，不删仓内 MD） |
-| 未带 `--dry-run` 的写入 | 除非任务单明确授权 |
+| `restore --from` | 写文件系统；仅隔离目录，禁止覆盖业务根 |
+| 未带 `--dry-run` / 未确认的 `--apply` | 除非任务单明确授权 |
 | git commit / deploy | CLI 不提供；见 ADR-002 |
 
 ## 输出解析

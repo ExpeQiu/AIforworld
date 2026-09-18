@@ -165,9 +165,13 @@ EOF
 EOF
 
     launchctl bootout "gui/${UID_NUM}/${LABEL}" 2>/dev/null || true
-    launchctl bootstrap "gui/${UID_NUM}" "$PLIST_DST"
-    echo "[start] launchd bootstrap ${LABEL}"
-    health_wait
+    if launchctl bootstrap "gui/${UID_NUM}" "$PLIST_DST"; then
+      echo "[start] launchd bootstrap ${LABEL}"
+      health_wait
+      return
+    fi
+    echo "[start] launchd bootstrap failed, fallback to current shell"
+    start_from_shell
     return
   fi
 

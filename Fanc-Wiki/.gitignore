@@ -1,0 +1,5 @@
+# CMS 导出快照与锁
+.cms-staging/
+.cms-releases/
+.cms-preview/
+.cms-export.lock

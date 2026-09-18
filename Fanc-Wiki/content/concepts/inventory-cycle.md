@@ -1,15 +1,19 @@
 ---
-title: "库存周期"
-slug: "inventory-cycle"
+title: 库存周期
+slug: inventory-cycle
+core_takeaway: 库存周期决定短期生产弹性与盈利波动，是增长加速/放缓最灵敏的微观桥梁之一。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - gdp-and-growth-cycle
+  - labor-market-cycle
+  - equities
+  - macro-growth
+  - risk-premium
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "库存周期决定短期生产弹性与盈利波动，是增长加速/放缓最灵敏的微观桥梁之一。"
-last_updated: "2026-08-10"
-related: [gdp-and-growth-cycle, labor-market-cycle, equities, macro-growth, risk-premium]
 ---
-
 库存不是仓库里的静态数字，而是企业在“需求预期 vs 实际销售”之间反复校准的结果。库存周期常比 GDP 更早暴露增长拐点。
 
 ## 一句话定义

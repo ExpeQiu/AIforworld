@@ -1,20 +1,21 @@
 ---
 title: FOTA 整车固件升级
 slug: fota
-type: concept
-domain: cockpit
-core_takeaway: FOTA 是软件定义汽车的迭代基座——它打通了云端到整车核心 ECU 的升级通道，使车企能在交付后持续优化安全、性能与功能；但硬件天花板是 OTA 无法突破的边界。
+core_takeaway: >-
+  FOTA 是软件定义汽车的迭代基座——它打通了云端到整车核心 ECU 的升级通道，使车企能在交付后持续优化安全、性能与功能；但硬件天花板是 OTA
+  无法突破的边界。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - software-defined-vehicle-arc
   - adas-overview
   - eea-electrical-architecture
   - smart-cockpit
   - domain-controller
+type: concept
+domain: cockpit
+schema_type: TechArticle
 ---
-
 # FOTA 整车固件升级
 
 ## 一句话定义

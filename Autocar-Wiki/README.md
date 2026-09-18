@@ -32,7 +32,7 @@ bash verify.sh          # lint + build + GEO
 bash start.sh           # http://localhost:4321
 ```
 
-内容以仓库 `content/` 为准；`npm run sync` 可选，不纳入默认构建。
+内容以仓库 `content/` 为准（CMS 导出）。正式导入：`cmsai vault import --site autocar-wiki`。Obsidian 对应 `Document/autocar-wiki/`。`npm run sync` 仅为遗留对照，不纳入默认构建。
 
 ## 脚本
 

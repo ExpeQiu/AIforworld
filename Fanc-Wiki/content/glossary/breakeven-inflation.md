@@ -1,15 +1,20 @@
 ---
-title: "盈亏平衡通胀率"
-slug: "breakeven-inflation"
+title: 盈亏平衡通胀率
+slug: breakeven-inflation
+core_takeaway: 盈亏平衡通胀率是名义国债与通胀挂钩债收益率之差，是市场隐含通胀预期的常用代理（含风险溢价）。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inflation-expectation
+  - real-interest-rate
+  - us-10y-treasury
+  - gold
+  - rate-cut-vs-rate-hike
+  - cpi-ppi-deflator
 type: glossary
 domain: inflation
-geo_publish: true
 schema_type: Article
-core_takeaway: "盈亏平衡通胀率是名义国债与通胀挂钩债收益率之差，是市场隐含通胀预期的常用代理（含风险溢价）。"
-last_updated: "2026-08-10"
-related: [inflation-expectation, real-interest-rate, us-10y-treasury, gold, rate-cut-vs-rate-hike, cpi-ppi-deflator]
 ---
-
 读“市场在交易多高通胀”时，BEI 比调查更高频，但不要把它当成纯净预期。
 
 ## 一句话定义

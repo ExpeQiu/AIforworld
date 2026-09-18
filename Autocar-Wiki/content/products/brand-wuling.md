@@ -1,22 +1,26 @@
 ---
 title: 五菱
 slug: brand-wuling
-type: product
-product_kind: brand
-domain: battery
-tech_tags: [battery, edrive, safety, cockpit, adas]
 core_takeaway: 五菱以"人民需要什么就造什么"为理念，微型纯电先驱者，宏光 MINIEV 开创 A00 级纯电市场，缤果 Pro 进入 2026-06 Top20
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - electric-drive
   - onboard-charger
   - body-structure-nev
   - dc-fast-charging
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - battery
+  - edrive
+  - safety
+  - cockpit
+  - adas
 ---
-
 # 五菱（Wuling）
 
 ## 品牌定位与技术路线

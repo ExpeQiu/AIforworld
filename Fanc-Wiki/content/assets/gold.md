@@ -1,19 +1,31 @@
 ---
-title: "黄金"
-slug: "gold"
+title: 黄金
+slug: gold
+core_takeaway: 黄金更接近对实际利率、美元方向与风险偏好的综合定价。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - real-interest-rate
+  - inflation-expectation
+  - rate-cut-vs-rate-hike
+  - risk-premium
+  - government-bonds
+  - usd
+  - dollar-index
+sources:
+  - 'web:World Gold Council'
+  - 'web:FRED'
 type: asset
 domain: allocation
-asset_kind: asset_class
-asset_tags: [gold, inflation, usd, real-rate]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "黄金更接近对实际利率、美元方向与风险偏好的综合定价。"
-last_updated: "2026-08-10"
-related: [real-interest-rate, inflation-expectation, rate-cut-vs-rate-hike, risk-premium, government-bonds, usd, dollar-index]
-sources: ["web:World Gold Council", "web:FRED"]
+asset_kind: asset_class
+asset_tags:
+  - gold
+  - inflation
+  - usd
+  - real-rate
+region: global
 ---
-
 黄金既可以交易避险，也可以交易实际利率下行和货币信用扩张。把它只理解成“通胀保值”，会漏掉最重要的定价锚。
 
 ## 一句话定位

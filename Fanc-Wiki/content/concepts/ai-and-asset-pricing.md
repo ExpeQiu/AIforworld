@@ -1,16 +1,23 @@
 ---
-title: "AI与资产定价"
-slug: "ai-and-asset-pricing"
+title: AI与资产定价
+slug: ai-and-asset-pricing
+core_takeaway: AI通过三条路径影响资产定价：抬升潜在增长预期（分子）、改变折现率风险结构（分母）、重塑行业竞争格局与盈利分配。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - nasdaq-100
+  - real-interest-rate
+  - risk-premium
+  - tech-sector-valuation
+  - ai-capex-and-rates
+  - equities
+  - valuation-framework
+  - compute-chip-cycle
+sources: []
 type: concept
 domain: allocation
-geo_publish: true
 schema_type: Article
-core_takeaway: "AI通过三条路径影响资产定价：抬升潜在增长预期（分子）、改变折现率风险结构（分母）、重塑行业竞争格局与盈利分配。"
-last_updated: "2026-08-11"
-related: [nasdaq-100, real-interest-rate, risk-premium, tech-sector-valuation, ai-capex-and-rates, equities, valuation-framework, compute-chip-cycle]
-sources: []
 ---
-
 AI 不是一种资产类别，而是改变盈利预期、利率路径与风险结构的生产力变量。对宏观投资者而言，关键是拆解 AI 如何进入定价公式的分子与分母。
 
 ## 为什么重要

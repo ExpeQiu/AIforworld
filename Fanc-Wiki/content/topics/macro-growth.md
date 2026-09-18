@@ -1,15 +1,21 @@
 ---
-title: "经济增长与周期"
-slug: "macro-growth"
+title: 经济增长与周期
+slug: macro-growth
+core_takeaway: 增长域关注需求、库存、就业与盈利如何共同推动风险资产与利率方向。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - gdp-and-growth-cycle
+  - inventory-cycle
+  - labor-market-cycle
+  - output-gap
+  - recession-indicators
+  - nowcasting
+  - equities
 type: topic
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "增长域关注需求、库存、就业与盈利如何共同推动风险资产与利率方向。"
-last_updated: "2026-08-10"
-related: [gdp-and-growth-cycle, inventory-cycle, labor-market-cycle, output-gap, recession-indicators, nowcasting, equities]
 ---
-
 增长域回答三个核心问题：经济是在加速还是放缓、企业盈利是否改善、市场是否已经提前定价。
 
 ## 这一域做什么

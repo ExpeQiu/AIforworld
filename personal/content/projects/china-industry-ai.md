@@ -5,8 +5,11 @@ stage: macro-assets
 period: 2024
 highlight: false
 boards: [strategy, foresight]
+domain: industry
+skills: [domain-strategy, domain-auto, judgment]
+products: [knowledge-space]
 summary: 对照制造与出行场景，把「AI + 传统产业」写成可检验的转型条目。
-skills:
+wiki:
   - { label: AI 与传统产业, site: fanc-wiki, type: concept, slug: ai-china-traditional-industry }
   - { label: 经济增长与周期, site: fanc-wiki, type: topic, slug: macro-growth }
   - { label: 汽车行业 AI, site: ai-wiki, type: guide, slug: automotive-ai-landscape }

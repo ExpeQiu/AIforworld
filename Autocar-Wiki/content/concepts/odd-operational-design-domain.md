@@ -1,12 +1,12 @@
 ---
 title: ODD
 slug: odd-operational-design-domain
-type: concept
-domain: adas
-core_takeaway: ODD 是自动驾驶系统的「能力边界地图」——它用六个维度（道路类型、交通状态、环境条件、速度范围、时间条件、特殊场景）精确划定了系统可安全运行的工况范围。超出 ODD 时，L2 系统要求驾驶员立即接管，L3 系统执行 MRM 降至最小风险状态。不谈 ODD 的自动驾驶宣传都是不完整的承诺。
+core_takeaway: >-
+  ODD
+  是自动驾驶系统的「能力边界地图」——它用六个维度（道路类型、交通状态、环境条件、速度范围、时间条件、特殊场景）精确划定了系统可安全运行的工况范围。超出
+  ODD 时，L2 系统要求驾驶员立即接管，L3 系统执行 MRM 降至最小风险状态。不谈 ODD 的自动驾驶宣传都是不完整的承诺。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - adas-overview
   - l2-vs-l3-boundary
@@ -14,8 +14,10 @@ related:
   - planning-control
   - lidar
   - tech-adas
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # ODD（运营设计域）
 
 ## 一句话定义

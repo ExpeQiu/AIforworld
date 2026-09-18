@@ -1,12 +1,9 @@
 ---
 title: 电池安全基础
 slug: battery-safety-basics
-type: guide
-domain: battery
 core_takeaway: 电池安全 = 电芯选型 + 结构防护 + 热管理 + BMS + 碰撞/高压隔离，量产需全链路验证。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: HowTo
 related:
   - battery-system
   - bms
@@ -17,8 +14,10 @@ related:
   - soc-soh
   - nev-safety-system-map
   - body-structure-nev
+type: guide
+domain: battery
+schema_type: HowTo
 ---
-
 # 电池安全基础
 
 ## 这份指南做什么

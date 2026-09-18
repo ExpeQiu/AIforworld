@@ -1,15 +1,21 @@
 ---
-title: "衰退指标框架"
-slug: "recession-indicators"
+title: 衰退指标框架
+slug: recession-indicators
+core_takeaway: 衰退研判应组合领先、同步与金融条件指标，避免单点神器（如只看曲线倒挂）。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - output-gap
+  - gdp-and-growth-cycle
+  - labor-market-cycle
+  - yield-curve
+  - credit-spread
+  - rate-cut-vs-rate-hike
+  - government-bonds
 type: guide
 domain: growth
-geo_publish: true
 schema_type: HowTo
-core_takeaway: "衰退研判应组合领先、同步与金融条件指标，避免单点神器（如只看曲线倒挂）。"
-last_updated: "2026-08-10"
-related: [output-gap, gdp-and-growth-cycle, labor-market-cycle, yield-curve, credit-spread, rate-cut-vs-rate-hike, government-bonds]
 ---
-
 衰退不是一个数据开关。本页给出可重复的指标分层，帮助区分“放缓”“衰退交易”与“衰退确认”。
 
 ## 快速结论

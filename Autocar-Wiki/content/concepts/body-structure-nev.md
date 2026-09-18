@@ -1,20 +1,19 @@
 ---
 title: 新能源车身结构
 slug: body-structure-nev
-type: concept
-domain: safety
 core_takeaway: 电动车车身以电池包为结构核心，CTB 一体化设计可令扭转刚度翻倍，但碰撞传力路径需重新设计，轻量化与安全同等重要，并非材料越厚越安全。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - skateboard-platform
   - ctp-vs-ctb
   - hv-safety
   - battery-safety-basics
   - nev-safety-system-map
+type: concept
+domain: safety
+schema_type: TechArticle
 ---
-
 # 新能源车身结构
 
 ## 一句话定义

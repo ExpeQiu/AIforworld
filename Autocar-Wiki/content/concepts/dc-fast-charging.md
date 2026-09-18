@@ -1,19 +1,18 @@
 ---
 title: 直流快充
 slug: dc-fast-charging
-type: concept
-domain: battery
 core_takeaway: 直流快充通过桩端整流绕过车载 OBC，以大功率直流直接充入电池pack，充电速度取决于电芯倍率、热管理与充电策略的协同设计。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - 800v-architecture
   - charging-tech-map
   - thermal-management
+type: concept
+domain: battery
+schema_type: TechArticle
 ---
-
 # 直流快充
 
 ## 一句话定义

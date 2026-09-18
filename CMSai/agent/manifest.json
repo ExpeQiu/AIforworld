@@ -224,6 +224,81 @@
         "overwrite": { "type": "boolean", "default": false }
       },
       "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "check",
+      "description": "校验 related 与导出清单过期文件",
+      "cli_template": "cmsai check --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": {
+          "type": "string",
+          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"],
+          "description": "可选，缺省四站全检"
+        }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "vault-map",
+      "description": "打印 Obsidian 中文目录与 CMS type / Wiki content 的对应",
+      "cli_template": "cmsai vault map --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {
+        "site": { "type": "string", "enum": ["ai-wiki", "autocar-wiki", "fanc-wiki"] }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "vault-import",
+      "description": "从本机 Vault 导入 Wiki 草稿，默认 dry-run",
+      "cli_template": "cmsai vault import --site {site} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 180,
+      "params": {
+        "site": { "type": "string", "enum": ["ai-wiki", "autocar-wiki", "fanc-wiki"] },
+        "root": { "type": "string" },
+        "apply": { "type": "boolean", "default": false },
+        "overwrite": { "type": "boolean", "default": false }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "backup",
+      "description": "备份 SQLite、媒体与登记表",
+      "cli_template": "cmsai backup --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 120,
+      "params": {
+        "out": { "type": "string" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success" }
+    },
+    {
+      "name": "restore",
+      "description": "恢复到隔离目录，拒绝覆盖业务根",
+      "cli_template": "cmsai restore --from {from} --target {target} --format json",
+      "agent_safe": false,
+      "interactive": false,
+      "human_required": true,
+      "reason": "写文件系统，仅允许隔离目录",
+      "timeout_sec": 120,
+      "params": {
+        "from": { "type": "string" },
+        "target": { "type": "string" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
     }
   ]
 }

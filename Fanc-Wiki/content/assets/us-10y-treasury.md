@@ -1,20 +1,31 @@
 ---
-title: "美国 10 年期国债"
-slug: "us-10y-treasury"
+title: 美国 10 年期国债
+slug: us-10y-treasury
+core_takeaway: 美债 10Y 是全球折现率锚之一，拆成实际利率、通胀预期与期限溢价后才能解释资产联动。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - government-bonds
+  - yield-curve
+  - real-interest-rate
+  - inflation-expectation
+  - dollar-index
+  - sp500
+  - rate-cut-vs-rate-hike
+sources:
+  - 'web:FRED'
+  - 'web:美国财政部'
 type: asset
 domain: credit
-asset_kind: index
-asset_tags: [bond, us, duration]
-region: us
-benchmark: "US 10Y Treasury Yield"
-geo_publish: true
 schema_type: Article
-core_takeaway: "美债 10Y 是全球折现率锚之一，拆成实际利率、通胀预期与期限溢价后才能解释资产联动。"
-last_updated: "2026-08-10"
-related: [government-bonds, yield-curve, real-interest-rate, inflation-expectation, dollar-index, sp500, rate-cut-vs-rate-hike]
-sources: ["web:FRED", "web:美国财政部"]
+asset_kind: index
+asset_tags:
+  - bond
+  - us
+  - duration
+region: us
+benchmark: US 10Y Treasury Yield
 ---
-
 10Y 不是“政策利率”，而是长端共识：增长、通胀、政策路径与期限溢价的混合物。
 
 ## 一句话定位

@@ -76,6 +76,40 @@ export function SpaceView({ space }: { space: KnowledgeSpace }) {
       </section>
 
       <section className="mt-16">
+        <h2 className="text-sm font-normal uppercase tracking-wider text-slate-400">试点阅读路径</h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">
+          Agent 工程：先看门户里的系统形态，再读 Wiki 概念，最后对照履历项目证据。
+        </p>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-3">
+          {[
+            { site: "aiforworld", label: "1. Agent 系统", hrefPath: "/hub/agent-systems" },
+            { site: "ai-wiki", label: "2. Agent Loop", hrefPath: "/concepts/agent-loop/" },
+            { site: "resume", label: "3. 写作 Agent", hrefPath: "/projects/writing-agent" },
+          ].map((step) => {
+            const site = siteById(space, step.site);
+            const base = (site?.public_url || site?.local_url || "").replace(/\/$/, "");
+            return (
+              <li key={step.label} className="border-t border-slate-200 pt-4">
+                {base ? (
+                  <a
+                    href={`${base}${step.hrefPath}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-base font-semibold text-sky-800 hover:underline"
+                  >
+                    {step.label}
+                  </a>
+                ) : (
+                  <span className="text-base font-semibold text-slate-900">{step.label}</span>
+                )}
+                <p className="mt-2 font-mono text-xs text-slate-500">{site?.name}</p>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      <section className="mt-16">
         <h2 className="text-sm font-normal uppercase tracking-wider text-slate-400">跨站桥</h2>
         <p className="mt-2 max-w-2xl text-sm text-slate-600">
           门户讲系统形态，Wiki 讲概念如何成立。桥是阅读路径，不是复制正文。

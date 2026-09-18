@@ -21,7 +21,7 @@ dist/      →  pagefind                →  dist/pagefind/
 dist/      →  deploy.sh rsync         →  /opt/autocar-wiki/dist
 ```
 
-不以 Document / TPD 自动 sync 为构建前置；素材可人工自 TPD-RAG-wiki 挖掘改写。
+正式导入：`cmsai vault import --site autocar-wiki`。编译层 Vault 为 `Document/autocar-wiki/`（中文目录与 AI Wiki 相同：概念 / 产品 / 对比 / 指南 / 主题）。`npm run sync` 仅为遗留对照，默认 dry-run。TPD-RAG-wiki 只作人工挖掘，禁止自动 sync。映射见工作区 `architecture/vault-map.json`。
 
 ## 技术栈
 

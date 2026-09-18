@@ -1,11 +1,23 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { formatPeriod, getTimeline } from "@/lib/timeline";
+import { formatPeriod, getStage, getTimeline } from "@/lib/timeline";
 import { renderMarkdown } from "@/lib/markdown";
 import { ProjectCard } from "@/components/ProjectCard";
 
 export function generateStaticParams() {
   return getTimeline().map((s) => ({ slug: s.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const stage = getStage(slug);
+  if (!stage) return { title: "阶段" };
+  return {
+    title: stage.title,
+    description: `${stage.org} · ${stage.role}`,
+    alternates: { canonical: `/stages/${stage.slug}` },
+  };
 }
 
 export default async function StagePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -17,7 +29,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
       <nav className="mb-4 text-sm text-slate-500">
         <Link href="/" className="hover:underline">
-          时间轴
+          首页
         </Link>
         {" / "}
         <span>{stage.title}</span>

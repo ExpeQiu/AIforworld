@@ -1,20 +1,19 @@
 ---
 title: 高压安全
 slug: hv-safety
-type: concept
-domain: safety
 core_takeaway: 高压安全通过绝缘监测、碰撞断电、维修隔离与橙色标识四道防线，确保人员免受电击危害，是新能源汽车的必备安全体系。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - functional-safety-iso26262
   - ctp-ctb
   - tech-safety
   - hv-safety
+type: concept
+domain: safety
+schema_type: TechArticle
 ---
-
 # 高压安全
 
 ## 一句话定义

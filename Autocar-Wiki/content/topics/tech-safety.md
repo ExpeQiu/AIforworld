@@ -1,12 +1,9 @@
 ---
 title: 安全设计
 slug: tech-safety
-type: topic
-domain: safety
 core_takeaway: EEA、功能安全、高压安全与车身结构共同构成新能源量产安全体系；「通过某碰撞测试」不等于全栈安全。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - eea-electrical-architecture
   - functional-safety-iso26262
@@ -17,8 +14,10 @@ related:
   - body-structure-nev
   - unece-r155
   - software-defined-vehicle-arc
+type: topic
+domain: safety
+schema_type: TechArticle
 ---
-
 # 安全设计
 
 **一句话**：新能源安全是**多层共治**——碰撞结构、高压电气、功能安全（ISO 26262）、预期功能安全思维与网络安全（如 UNECE R155）缺一不可。

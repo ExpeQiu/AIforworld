@@ -1,15 +1,19 @@
 ---
-title: "实际利率"
-slug: "real-interest-rate"
+title: 实际利率
+slug: real-interest-rate
+core_takeaway: 实际利率是黄金、成长资产和估值扩张的重要定价锚。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inflation-expectation
+  - gold
+  - government-bonds
+  - yield-curve
+  - rate-cut-vs-rate-hike
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "实际利率是黄金、成长资产和估值扩张的重要定价锚。"
-last_updated: "2026-08-10"
-related: [inflation-expectation, gold, government-bonds, yield-curve, rate-cut-vs-rate-hike]
 ---
-
 名义利率减去通胀预期，大致构成实际利率。它衡量的是“扣除物价后，持有现金/债券的真实回报”，也是无息资产的机会成本。
 
 ## 一句话定义

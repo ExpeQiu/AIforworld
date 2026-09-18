@@ -1,15 +1,23 @@
 ---
-title: "宏观情景到资产映射"
-slug: "macro-regime-playbook"
+title: 宏观情景到资产映射
+slug: macro-regime-playbook
+core_takeaway: 把增长、通胀、政策与流动性合成可执行情景，再映射到股、债、金、商品与现金的相对胜率。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - asset-allocation-framework
+  - all-weather-framework
+  - rate-cut-vs-rate-hike
+  - stagflation
+  - risk-on-vs-risk-off
+  - recession-indicators
+  - equities
+  - government-bonds
+  - gold
 type: thread
 domain: allocation
-geo_publish: true
 schema_type: Article
-core_takeaway: "把增长、通胀、政策与流动性合成可执行情景，再映射到股、债、金、商品与现金的相对胜率。"
-last_updated: "2026-08-10"
-related: [asset-allocation-framework, all-weather-framework, rate-cut-vs-rate-hike, stagflation, risk-on-vs-risk-off, recession-indicators, equities, government-bonds, gold]
 ---
-
 本页是配置域的操作剧本：不预测唯一路径，而是维护一张“若处于某情景，则提高/降低某暴露”的对照表，并指向机制页。
 
 ## 主线命题

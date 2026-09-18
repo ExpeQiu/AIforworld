@@ -1,22 +1,26 @@
 ---
 title: 长安汽车
 slug: brand-changan
-type: product
-product_kind: brand
-domain: edrive
-tech_tags: [edrive, battery, adas, cockpit, safety]
-core_takeaway: "长安汽车以蓝鲸动力和自主研发为核心，多品牌战略（启源/深蓝/阿维塔），2026年插混+纯电双线布局，启源进入 Top20"
+core_takeaway: 长安汽车以蓝鲸动力和自主研发为核心，多品牌战略（启源/深蓝/阿维塔），2026年插混+纯电双线布局，启源进入 Top20
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - electric-drive
   - battery-system
   - adas-overview
   - range-extender
   - phev-vs-bev-vs-erev
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - edrive
+  - battery
+  - adas
+  - cockpit
+  - safety
 ---
-
 # 长安汽车（Changan）
 
 > **一句话读懂：** 长安汽车以蓝鲸动力和自主研发为核心，多品牌战略（启源/深蓝/阿维塔）覆盖入门到高端，2026年插混+纯电双线布局，启源进入销量 Top20。

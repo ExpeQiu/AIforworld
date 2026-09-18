@@ -1,20 +1,21 @@
 ---
 title: 域控制器
 slug: domain-controller
-type: concept
-domain: adas
-core_takeaway: 域控制器是集中式电子电气架构的核心载体，将特定功能域的感知、规划、控制软件集成到高性能 SoC 上运行，是从分布式 ECU 向软件定义汽车演进的关键硬件节点。
+core_takeaway: >-
+  域控制器是集中式电子电气架构的核心载体，将特定功能域的感知、规划、控制软件集成到高性能 SoC 上运行，是从分布式 ECU
+  向软件定义汽车演进的关键硬件节点。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - eea-electrical-architecture
   - distributed-vs-centralized-eea
   - perception-stack
   - planning-control
   - domain-controller
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 域控制器
 
 ## 一句话定义

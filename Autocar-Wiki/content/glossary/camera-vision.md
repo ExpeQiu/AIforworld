@@ -1,12 +1,9 @@
 ---
 title: 视觉感知
 slug: camera-vision
-type: glossary
-domain: adas
 core_takeaway: 视觉感知以摄像头为主获取车道线、目标物与语义信息，成本低、信息丰富，但对光照与遮挡敏感，常与雷达/激光融合。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - perception-stack
   - lidar-vs-pure-vision
@@ -14,8 +11,10 @@ related:
   - lidar
   - planning-control
   - tech-adas
+type: glossary
+domain: adas
+schema_type: FAQPage
 ---
-
 # 视觉感知（Camera Vision）
 
 ## 术语定义

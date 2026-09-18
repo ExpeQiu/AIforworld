@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import { isCmsMockMode, isCmsRequestError } from "@/lib/cms-client";
+import { logPortal } from "@/lib/portal-log";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -49,30 +51,53 @@ function listLocalContent(collection: ContentCollection): ContentDoc[] {
   }
 }
 
+export function allowLocalContentFallback(): boolean {
+  if (isCmsMockMode()) return true;
+  if ((process.env.NODE_ENV || "").toLowerCase() === "production") return false;
+  return process.env.CMS_CONTENT_FALLBACK === "local";
+}
+
 export async function readContent(
   collection: ContentCollection,
   slug: string
 ): Promise<ContentDoc | null> {
-  const { fetchCmsDoc, isCmsMockMode } = await import("@/lib/cms-client");
+  const { fetchCmsDoc } = await import("@/lib/cms-client");
   if (isCmsMockMode()) return readLocalContent(collection, slug);
   try {
     const doc = await fetchCmsDoc(collection, slug);
-    if (!doc) return readLocalContent(collection, slug);
     return { slug: doc.slug, title: doc.title, summary: doc.summary, body: doc.body };
   } catch (err) {
-    console.warn("[content] cms fallback", err);
-    return readLocalContent(collection, slug);
+    if (isCmsRequestError(err) && err.kind === "not_found") {
+      logPortal("info", "content_not_found", { collection, slug, fallback: false });
+      return null;
+    }
+    logPortal("error", "content_cms_failed", {
+      collection,
+      slug,
+      err: String(err),
+      kind: isCmsRequestError(err) ? err.kind : "unknown",
+    });
+    if (allowLocalContentFallback()) {
+      logPortal("warn", "content_dev_fallback", { collection, slug });
+      return readLocalContent(collection, slug);
+    }
+    throw err;
   }
 }
 
 export async function listContent(collection: ContentCollection): Promise<ContentDoc[]> {
-  const { fetchCmsDocs, isCmsMockMode } = await import("@/lib/cms-client");
+  const { fetchCmsDocs } = await import("@/lib/cms-client");
   if (isCmsMockMode()) return listLocalContent(collection);
   try {
     const docs = await fetchCmsDocs(collection);
     return docs.map((d) => ({ slug: d.slug, title: d.title, summary: d.summary, body: d.body }));
   } catch (err) {
-    console.warn("[content] cms list fallback", err);
-    return listLocalContent(collection);
+    logPortal("error", "content_list_cms_failed", {
+      collection,
+      err: String(err),
+      kind: isCmsRequestError(err) ? err.kind : "unknown",
+    });
+    if (allowLocalContentFallback()) return listLocalContent(collection);
+    throw err;
   }
 }

@@ -1,15 +1,20 @@
 ---
-title: "组合再平衡"
-slug: "portfolio-rebalancing"
+title: 组合再平衡
+slug: portfolio-rebalancing
+core_takeaway: 再平衡把配置从观点拉回风险预算：用规则卖出相对强势、买入相对弱势，管理漂移与相关性变化。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - asset-allocation-framework
+  - equity-bond-correlation
+  - risk-parity
+  - all-weather-portfolio
+  - risk-premium
+  - valuation-framework
 type: guide
 domain: allocation
-geo_publish: true
 schema_type: HowTo
-core_takeaway: "再平衡把配置从观点拉回风险预算：用规则卖出相对强势、买入相对弱势，管理漂移与相关性变化。"
-last_updated: "2026-08-10"
-related: [asset-allocation-framework, equity-bond-correlation, risk-parity, all-weather-portfolio, risk-premium, valuation-framework]
 ---
-
 没有再平衡，战略配置会慢慢变成“让赢家决定仓位”。再平衡是配置框架的执行层。
 
 ## 快速结论

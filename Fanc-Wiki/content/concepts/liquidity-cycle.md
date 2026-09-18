@@ -1,15 +1,22 @@
 ---
-title: "流动性周期"
-slug: "liquidity-cycle"
+title: 流动性周期
+slug: liquidity-cycle
+core_takeaway: 流动性周期描述金融体系可交易资金的松紧，它常领先风险资产，且不等于政策利率方向。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - usd
+  - dollar-index
+  - dollar-liquidity
+  - central-bank-toolkit
+  - yield-curve
+  - real-interest-rate
+  - equities
+  - government-bonds
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "流动性周期描述金融体系可交易资金的松紧，它常领先风险资产，且不等于政策利率方向。"
-last_updated: "2026-08-10"
-related: [usd, dollar-index, dollar-liquidity, central-bank-toolkit, yield-curve, real-interest-rate, equities, government-bonds]
 ---
-
 利率告诉你资金的“价格”，流动性告诉你资金的“有无与分层”。牛市可以发生在利率不低但流动性充裕时；熊市也可以发生在降息但流动性枯竭时。
 
 ## 一句话定义

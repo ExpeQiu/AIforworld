@@ -1,5 +1,6 @@
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { authorizeAdmin } from "@/lib/authorize-admin";
 import { findAdminUserByIdentifier, verifyPassword } from "@/lib/auth-utils";
 import { log } from "@/lib/logger";
 
@@ -15,29 +16,15 @@ export const authOptions: NextAuthOptions = {
         const identifier = credentials?.identifier?.trim();
         const password = credentials?.password;
         if (!identifier || !password) return null;
-
-        const adminUser = await findAdminUserByIdentifier(identifier).catch((err) => {
-          log("error", "auth_db_failed", { err: String(err) });
-          return null;
-        });
-        if (adminUser) {
-          const ok = await verifyPassword(password, adminUser.passwordHash);
-          if (ok) {
-            return {
-              id: adminUser.id,
-              name: adminUser.name,
-              role: adminUser.role,
-            };
-          }
+        try {
+          return await authorizeAdmin(identifier, password, {
+            findUser: findAdminUserByIdentifier,
+            verifyPassword,
+          });
+        } catch (err) {
+          log("error", "auth_db_failed", { identifier, err: String(err) });
           return null;
         }
-
-        const envUser = process.env.ADMIN_USER || "admin";
-        const envPass = process.env.ADMIN_PASSWORD || "admin";
-        if (identifier === envUser && password === envPass) {
-          return { id: "env-admin", name: identifier, role: "admin" };
-        }
-        return null;
       },
     }),
   ],

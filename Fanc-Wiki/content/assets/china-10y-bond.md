@@ -1,20 +1,31 @@
 ---
-title: "中国 10 年期国债"
-slug: "china-10y-bond"
+title: 中国 10 年期国债
+slug: china-10y-bond
+core_takeaway: 中国 10Y 国债映射国内增长、通胀、货币政策与债券供给，是 A 股估值与人民币定价的重要参照。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - government-bonds
+  - csi-300
+  - cny
+  - yield-curve
+  - fiscal-expansion
+  - central-bank-toolkit
+  - csi-dividend
+sources:
+  - 'web:中国债券信息网'
+  - 'web:央行公开数据'
 type: asset
 domain: credit
-asset_kind: index
-asset_tags: [bond, cn, duration]
-region: cn
-benchmark: "China 10Y Government Bond Yield"
-geo_publish: true
 schema_type: Article
-core_takeaway: "中国 10Y 国债映射国内增长、通胀、货币政策与债券供给，是 A 股估值与人民币定价的重要参照。"
-last_updated: "2026-08-10"
-related: [government-bonds, csi-300, cny, yield-curve, fiscal-expansion, central-bank-toolkit, csi-dividend]
-sources: ["web:中国债券信息网", "web:央行公开数据"]
+asset_kind: index
+asset_tags:
+  - bond
+  - cn
+  - duration
+region: cn
+benchmark: China 10Y Government Bond Yield
 ---
-
 中国长端利率既交易基本面，也交易政策宽松的可信度与债市供给。
 
 ## 一句话定位

@@ -1,15 +1,21 @@
 ---
-title: "资产负债表衰退"
-slug: "balance-sheet-recession"
+title: 资产负债表衰退
+slug: balance-sheet-recession
+core_takeaway: 资产负债表衰退中，私人部门优先偿债修复净值，导致降息与流动性难以转化成信贷与需求。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - fiscal-expansion
+  - quantitative-easing
+  - liquidity-cycle
+  - gdp-and-growth-cycle
+  - central-bank-toolkit
+  - recession-indicators
+  - government-bonds
 type: concept
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "资产负债表衰退中，私人部门优先偿债修复净值，导致降息与流动性难以转化成信贷与需求。"
-last_updated: "2026-08-10"
-related: [fiscal-expansion, quantitative-easing, liquidity-cycle, gdp-and-growth-cycle, central-bank-toolkit, recession-indicators, government-bonds]
 ---
-
 常规衰退靠降息刺激借贷；资产负债表衰退的核心摩擦是：即使利率很低，主体仍选择去杠杆。
 
 ## 一句话定义

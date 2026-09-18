@@ -1,15 +1,11 @@
 ---
 title: 小米 YU7
 slug: xiaomi-yu7
-type: product
-product_kind: model
-brand_slug: brand-xiaomi
-sales_rank_snapshot: '2026-06'
-domain: cockpit
-core_takeaway: 小米 YU7 是小米汽车第二款量产纯电中大型 SUV，定位豪华高性能，对标特斯拉 Model Y，全系 800V 碳化硅平台 + Xiaomi HAD 端到端智驾
+core_takeaway: >-
+  小米 YU7 是小米汽车第二款量产纯电中大型 SUV，定位豪华高性能，对标特斯拉 Model Y，全系 800V 碳化硅平台 + Xiaomi HAD
+  端到端智驾
 last_updated: '2026-07-28'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-xiaomi
   - xiaomi-hyperos-auto
@@ -17,10 +13,15 @@ related:
   - adas-overview
   - 800v-architecture
 sources:
-  - "tpd:竞品观察·小米 YU7"
-  - "web:小米汽车官网"
+  - 'tpd:竞品观察·小米 YU7'
+  - 'web:小米汽车官网'
+type: product
+domain: cockpit
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-xiaomi
+sales_rank_snapshot: 2026-06
 ---
-
 # 小米 YU7
 
 小米 YU7 是小米汽车旗下第二款量产车型，定位**中大型纯电豪华 SUV**，于 2025 年中正式发布并开启交付。对标特斯拉 Model Y，以全系 800V 高压平台、超长续航835 km（CLTC）及 Xiaomi HAD 端到端智驾为核心卖点，填补了 SU7 之后的 SUV 产品线空白。

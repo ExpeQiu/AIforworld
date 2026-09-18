@@ -1,0 +1,384 @@
+{
+  "version": "cmu6b8dxf000120ejm2n2tfr7",
+  "siteId": "autocar-wiki",
+  "kind": "publish",
+  "files": {
+    "compare/400v-vs-800v.md": {
+      "rel": "compare/400v-vs-800v.md",
+      "sha256": "9aebaa964db017752f6ae6e0b1728431c691f94bfd13a7ead14d2e1883ddf102"
+    },
+    "compare/ctp-vs-ctb.md": {
+      "rel": "compare/ctp-vs-ctb.md",
+      "sha256": "d075e63e51d8e713de5f2cbeb8335d7f5f82d64135cba200011e58b8eaf50489"
+    },
+    "compare/dedicated-ev-platform-vs-modified.md": {
+      "rel": "compare/dedicated-ev-platform-vs-modified.md",
+      "sha256": "15d0047ca7498aac0aa3c3d794825ebbf6e1c0cebf6e6ad0d292c2ab985aaf1d"
+    },
+    "compare/distributed-vs-centralized-eea.md": {
+      "rel": "compare/distributed-vs-centralized-eea.md",
+      "sha256": "a6cebf2f36cc826862885e90985b417dd8dde9486615dd24e03d1ee10f2be9c0"
+    },
+    "compare/l2-vs-l3-boundary.md": {
+      "rel": "compare/l2-vs-l3-boundary.md",
+      "sha256": "cca2880e5183f2b78f670b0891a4d3703bd3fa1827bd961dec10d3c5e1c20fc1"
+    },
+    "compare/lidar-vs-pure-vision.md": {
+      "rel": "compare/lidar-vs-pure-vision.md",
+      "sha256": "f4ddf463f9766bca22e93cdf89d91703abaa52baf22020e1144c2c0b1eb3375c"
+    },
+    "compare/phev-vs-bev-vs-erev.md": {
+      "rel": "compare/phev-vs-bev-vs-erev.md",
+      "sha256": "9a1e2a9fc2ca5b3b499111ed07f7898007ce18c63e16bf899cf6618700ea4023"
+    },
+    "compare/smart-cabin-os-choices.md": {
+      "rel": "compare/smart-cabin-os-choices.md",
+      "sha256": "741912714d1c91011454e3933505195d9a0eab613d4b6dc1d9a207b2347b68e0"
+    },
+    "concepts/adas-overview.md": {
+      "rel": "concepts/adas-overview.md",
+      "sha256": "6844a9da4b812f9262f96706ef0ed9b188bea71dccf54b2a2976b5ab38176f0b"
+    },
+    "concepts/battery-system.md": {
+      "rel": "concepts/battery-system.md",
+      "sha256": "3782c639821a258762d2cebd3e27eec17572f48d7bdf231f345b2488219be5d4"
+    },
+    "concepts/bms.md": {
+      "rel": "concepts/bms.md",
+      "sha256": "f9208fc10d9d09918a791c88dbde83dab2b17c4551b8ea5af1670774f8a861a0"
+    },
+    "concepts/body-structure-nev.md": {
+      "rel": "concepts/body-structure-nev.md",
+      "sha256": "cd8cdff4ba50dc0d07c9aa94f3aad0a238366e80e43e1d508ce0a5adb675982a"
+    },
+    "concepts/ctp-ctb.md": {
+      "rel": "concepts/ctp-ctb.md",
+      "sha256": "e322e44faf0785bb7f1736a3712dd8f5a48f2b65247fc2322a9948661efeabb5"
+    },
+    "concepts/dc-fast-charging.md": {
+      "rel": "concepts/dc-fast-charging.md",
+      "sha256": "8364723b73d2ec3784529c7bc4b11e23f7778c8a95d3b351004ac1bc8d623f7f"
+    },
+    "concepts/domain-controller.md": {
+      "rel": "concepts/domain-controller.md",
+      "sha256": "17c224facc19b8d9c331318ee6f960fcc1c6633c5f0b0314401551def7d5ab1f"
+    },
+    "concepts/eea-electrical-architecture.md": {
+      "rel": "concepts/eea-electrical-architecture.md",
+      "sha256": "90565b08dfc3cc59d81f466102ed6a976a0284014a2132b28ac4ac94eead183c"
+    },
+    "concepts/electric-control-inverter.md": {
+      "rel": "concepts/electric-control-inverter.md",
+      "sha256": "ced7eab6ece1ab994d1f1422bae9dae4083618d7afc9f6c53e8bd76d31004141"
+    },
+    "concepts/electric-drive.md": {
+      "rel": "concepts/electric-drive.md",
+      "sha256": "37132f059448163fbf23427fd0e4a7e19e739e521baaf8f43e70fe406975511d"
+    },
+    "concepts/fota.md": {
+      "rel": "concepts/fota.md",
+      "sha256": "02d37b81bff420719edfeac5746aaeac1aef653d356a9b847b32589fa0b4ffca"
+    },
+    "concepts/functional-safety-iso26262.md": {
+      "rel": "concepts/functional-safety-iso26262.md",
+      "sha256": "2b9c57b66f1f37ae452fa4af15d6e796a79d1b5062dccbfa17198314d7d10ea5"
+    },
+    "concepts/hv-safety.md": {
+      "rel": "concepts/hv-safety.md",
+      "sha256": "a6c763fd2e75c92423d0b259afebe2741e470aa8c0ed5742a033154c2e310713"
+    },
+    "concepts/odd-operational-design-domain.md": {
+      "rel": "concepts/odd-operational-design-domain.md",
+      "sha256": "0a1a37e2d4b0fed0cc26ea94aa163f76b6690409ee6432ba0d971504f5ff329c"
+    },
+    "concepts/onboard-charger.md": {
+      "rel": "concepts/onboard-charger.md",
+      "sha256": "454656661cff3b36890479ee2418383f12a8d3c162151698425779a0c1705c70"
+    },
+    "concepts/perception-stack.md": {
+      "rel": "concepts/perception-stack.md",
+      "sha256": "d72049e9f94d4cd56ce3b755b689bae74d6987366194bb89cee1b8b0d30a3bc1"
+    },
+    "concepts/planning-control.md": {
+      "rel": "concepts/planning-control.md",
+      "sha256": "fc7578a1ba91784330f19182615206d77b2fa2cdaf955b002bb66d11b5e3a899"
+    },
+    "concepts/range-extender.md": {
+      "rel": "concepts/range-extender.md",
+      "sha256": "b4a7867114a3fb751dd9b79284ddb098db807af605fa001cb1586a64ca62b6d0"
+    },
+    "concepts/skateboard-platform.md": {
+      "rel": "concepts/skateboard-platform.md",
+      "sha256": "4500d1e507181953a900bdf925dfe1a167014ed7ec54d1d2c4883d58810154d0"
+    },
+    "concepts/smart-cockpit.md": {
+      "rel": "concepts/smart-cockpit.md",
+      "sha256": "627897073578de509bb3c516f5ae2e0be1738c6e3ec001e533c9890908bd8ac3"
+    },
+    "concepts/thermal-management.md": {
+      "rel": "concepts/thermal-management.md",
+      "sha256": "bd7bc457ac4d0b1e1bc92f888d8465902c9d832a4c2306baf05806360d9a0b9e"
+    },
+    "glossary/800v-architecture.md": {
+      "rel": "glossary/800v-architecture.md",
+      "sha256": "dabf10e1f869c4cd55d596960450d9d733488aca22a06c00736922445bd76231"
+    },
+    "glossary/camera-vision.md": {
+      "rel": "glossary/camera-vision.md",
+      "sha256": "f8693e605775b05381770b65552edab7250a05af86615b4d98422ca44453fcc4"
+    },
+    "glossary/lidar.md": {
+      "rel": "glossary/lidar.md",
+      "sha256": "9523aec0d3d748f5dbdc73e846952c17d8c31b9e66c23a368ff809ee5365ce1f"
+    },
+    "glossary/sic-power-device.md": {
+      "rel": "glossary/sic-power-device.md",
+      "sha256": "024268726c1c203427bca64ebd5673eb8f293aea91781ff737a1faed19b21d71"
+    },
+    "glossary/soc-soh.md": {
+      "rel": "glossary/soc-soh.md",
+      "sha256": "b5bbb846ce567f87ec0669f3e9cfdf552f1939d584892593bfaa5573cdd2b7a7"
+    },
+    "glossary/unece-r155.md": {
+      "rel": "glossary/unece-r155.md",
+      "sha256": "c24f4436f93ed59a7e1a2d2de4e59144ad0fc8b98096a5b75b320ce1d97b7a69"
+    },
+    "glossary/v2g.md": {
+      "rel": "glossary/v2g.md",
+      "sha256": "cc6d2ad3f753336571744a0ac61001a8179d252e10f08e19e6629999b338a609"
+    },
+    "glossary/vehicle-ethernet.md": {
+      "rel": "glossary/vehicle-ethernet.md",
+      "sha256": "5936028ef6281c30084312e61af1e5a0b3cf56a8f1af1104f86fbc7a90ee3000"
+    },
+    "guides/adas-capability-map.md": {
+      "rel": "guides/adas-capability-map.md",
+      "sha256": "065a41b053c3b2341e45ee512f50796b77e0ab9fad36590702e56a3fe3c0bf0a"
+    },
+    "guides/battery-safety-basics.md": {
+      "rel": "guides/battery-safety-basics.md",
+      "sha256": "5521facd5e758998aa55414ee97014c1d66f9d52cc2ac0f2b8fa1d55bea19a60"
+    },
+    "guides/charging-tech-map.md": {
+      "rel": "guides/charging-tech-map.md",
+      "sha256": "3cf4775fb50678a821e0fd290650c116d139a102bc76e32f9b4038c61025c39c"
+    },
+    "guides/cockpit-ux-checklist.md": {
+      "rel": "guides/cockpit-ux-checklist.md",
+      "sha256": "035d54110d454cb65177dac9237db053a4829af5afb32fc9b15d0987d3c0b265"
+    },
+    "guides/nev-safety-system-map.md": {
+      "rel": "guides/nev-safety-system-map.md",
+      "sha256": "74f9d10e16916920d0acca248ea929a6c4967a41e66ae2050cb377eb0a28ce0f"
+    },
+    "guides/nev-tech-map.md": {
+      "rel": "guides/nev-tech-map.md",
+      "sha256": "17ea2f7949b1199b0cf68854cc76f6fc3e93b98b3ce692b9569622f764ed4804"
+    },
+    "products/battery-safety-system.md": {
+      "rel": "products/battery-safety-system.md",
+      "sha256": "8102ce482e4c6c8abbcf8c3c86b34bc397dddac4c1ca1491ab2ee86668bef4c4"
+    },
+    "products/brand-byd.md": {
+      "rel": "products/brand-byd.md",
+      "sha256": "013fb0b81e6340bbc44f992a48b6a59a0d0d2edfa126093f4e40b59e44e7f0c7"
+    },
+    "products/brand-changan.md": {
+      "rel": "products/brand-changan.md",
+      "sha256": "1d01a07223bd6016754441c311d064f6f80fea9b877fef89dbe26b9fd823b972"
+    },
+    "products/brand-deepal.md": {
+      "rel": "products/brand-deepal.md",
+      "sha256": "ad2df1c8f2d8e6bdd94db3859d974cf656c0e2cef0367dd6519a3559ec71c53c"
+    },
+    "products/brand-geely.md": {
+      "rel": "products/brand-geely.md",
+      "sha256": "6490ac2ccaf2f2ea8dccbd3d01da1597c1045b1a27714a60038af5d93ff4cc61"
+    },
+    "products/brand-huawei.md": {
+      "rel": "products/brand-huawei.md",
+      "sha256": "26e380fc2a641706aff5102d76c446826c2f3c2d5891cf672acda5e7d68d988d"
+    },
+    "products/brand-leapmotor.md": {
+      "rel": "products/brand-leapmotor.md",
+      "sha256": "efa686d57580ac1761e6ca448079cea553ad091c5d36a4023b40f8b46f623f5c"
+    },
+    "products/brand-li-auto.md": {
+      "rel": "products/brand-li-auto.md",
+      "sha256": "d69b667699b4a8775e53f54807ad59d0fa9157b3161b285aba111830b4569a5c"
+    },
+    "products/brand-mg.md": {
+      "rel": "products/brand-mg.md",
+      "sha256": "9cbe270f7f45f92096ae7afa1002247effc5425880447bd9ed20bdeeca47c45c"
+    },
+    "products/brand-tesla.md": {
+      "rel": "products/brand-tesla.md",
+      "sha256": "3f7733aef6928745a071f4bc6165f490e9102f8a40151178ee452c2b819423a2"
+    },
+    "products/brand-wuling.md": {
+      "rel": "products/brand-wuling.md",
+      "sha256": "ab2cc61471ce9d0785642bfa3cfa00d8ee3deb83d7c2fb520f3df10df060fab5"
+    },
+    "products/brand-xiaomi.md": {
+      "rel": "products/brand-xiaomi.md",
+      "sha256": "d8e089ca5ecdbe8ba10b55e74a015501833d18a4c3b8dec952108cd812e3a66f"
+    },
+    "products/byd-blade-battery.md": {
+      "rel": "products/byd-blade-battery.md",
+      "sha256": "ad8d8ecfbdab04cc7c7c925c6a117f42213fa43be456e756f455586df26e016b"
+    },
+    "products/byd-dolphin.md": {
+      "rel": "products/byd-dolphin.md",
+      "sha256": "4772543b519f1d754db9a77c362d04adb10c02cad6aa915c41f111653e7df7d2"
+    },
+    "products/byd-eight-in-one-drive.md": {
+      "rel": "products/byd-eight-in-one-drive.md",
+      "sha256": "24e5f8ebfa890183a9b0737a438fe3b75c2c776c78fb3bc6a4c7c16c8b6e57ab"
+    },
+    "products/byd-seagull.md": {
+      "rel": "products/byd-seagull.md",
+      "sha256": "a9745e26924d2d7693a440ce3324ceb06f9d6c5195e724ece2695f445012f2cd"
+    },
+    "products/byd-song-plus-dm.md": {
+      "rel": "products/byd-song-plus-dm.md",
+      "sha256": "81360ef807848b1ded25723d0fb7da8269758d08257443d32ef7462715e48290"
+    },
+    "products/byd-song-pro-dm.md": {
+      "rel": "products/byd-song-pro-dm.md",
+      "sha256": "eb0062051907938b130d2573aaf9b8b8ec39cf0a9be2bf04a88d24e6bf8cf4b5"
+    },
+    "products/byd-yuan-plus.md": {
+      "rel": "products/byd-yuan-plus.md",
+      "sha256": "a655e37567b653f885af8fdb03e3ecc5f9b00b44f5c6b08c9af6114fccf05ccc"
+    },
+    "products/byd-yuan-up-dmi.md": {
+      "rel": "products/byd-yuan-up-dmi.md",
+      "sha256": "4eb72bd26916e185c6ac399eb59d7de175208701ebc14108510c8b5a632afed8"
+    },
+    "products/byd-yuan-up.md": {
+      "rel": "products/byd-yuan-up.md",
+      "sha256": "5435554e45fc8c8b37324994b1240ec9e45aaa0138c326a55a0f88bf46b805dc"
+    },
+    "products/catl-qilin-battery.md": {
+      "rel": "products/catl-qilin-battery.md",
+      "sha256": "8f2a8d01e620dd45c0b53b8d29668808d9d2e6e54c3fb09c109479180f304f12"
+    },
+    "products/changan-qiyuan-q05.md": {
+      "rel": "products/changan-qiyuan-q05.md",
+      "sha256": "3975b631366085b4377f603f6be66861644cb84502f8ab05bb6d121fced7480a"
+    },
+    "products/ctb-cell-to-body.md": {
+      "rel": "products/ctb-cell-to-body.md",
+      "sha256": "c106cfbd6af5f8ee6207406ef3c57061a08731450a7a8d55874b1556e41f360f"
+    },
+    "products/deepal-s05-ev.md": {
+      "rel": "products/deepal-s05-ev.md",
+      "sha256": "a875fab0590f71b2403d32b895026215a308b8d346356ae9565995acaa4aaa1e"
+    },
+    "products/galaxy-e5.md": {
+      "rel": "products/galaxy-e5.md",
+      "sha256": "c33876d0fd43beeb1e53f407c3b1bc5fc91c1fdc6a28d6944cf9b20b4c76242e"
+    },
+    "products/galaxy-starship-7.md": {
+      "rel": "products/galaxy-starship-7.md",
+      "sha256": "c543c4b3b09122c051119b6d08a527bc48be7a491b76905a381f6f05ee1d6939"
+    },
+    "products/geely-tai-7.md": {
+      "rel": "products/geely-tai-7.md",
+      "sha256": "a648bf1bccd1c4ccad4df51a7ecdc1e3be52ebc2267b8afa99611183745d5b65"
+    },
+    "products/geely-xingyuan.md": {
+      "rel": "products/geely-xingyuan.md",
+      "sha256": "31750f4c030c14dd936aed9cc5b0338b5809cfff8d09bf6fc51af7f211521d59"
+    },
+    "products/huawei-ads.md": {
+      "rel": "products/huawei-ads.md",
+      "sha256": "2624f6b8f82ff7a9376b4bdd8256002aac75f696bf5e3e5e12633c5260b4ff25"
+    },
+    "products/huawei-driveone.md": {
+      "rel": "products/huawei-driveone.md",
+      "sha256": "7e195e532a70f9eaa4bf78fd5e16bb76c2752a40aa7fd94fb058bcf9f5cedc5d"
+    },
+    "products/huawei-harmonyos-cockpit.md": {
+      "rel": "products/huawei-harmonyos-cockpit.md",
+      "sha256": "8cba6e2b2355b4973d103ac7461c80af0f5ea89c59373c98dbf7f048b4f53592"
+    },
+    "products/leapmotor-a10.md": {
+      "rel": "products/leapmotor-a10.md",
+      "sha256": "d0b4fdbd65ffc5f1bace8751b63e0c2d65ed57bb06c9ab940d2e45c3f08a9344"
+    },
+    "products/leapmotor-c10-ev.md": {
+      "rel": "products/leapmotor-c10-ev.md",
+      "sha256": "4d7e428f7226c860c957bc0f2308216a0d3b23bda417c8cad6607b375ea3b2c9"
+    },
+    "products/li-i6.md": {
+      "rel": "products/li-i6.md",
+      "sha256": "b54560ae5ea0457a09e16fa4c26261b8b25ad89aba959881e230998c669f62f3"
+    },
+    "products/mg4-ev.md": {
+      "rel": "products/mg4-ev.md",
+      "sha256": "4694768e13f67b139d39fa3f206ed54a0ef4b1d554e139c7007243fd43d01304"
+    },
+    "products/tesla-fsd.md": {
+      "rel": "products/tesla-fsd.md",
+      "sha256": "a06f79c58b211c9e1b3d805ee4d8735551d2ab38ed9dd994cb2d046542e3317d"
+    },
+    "products/tesla-model-3.md": {
+      "rel": "products/tesla-model-3.md",
+      "sha256": "255c64e641986f103f82721dbe17d59159b2a56e465ba6f1e3dda459569560f5"
+    },
+    "products/tesla-model-y.md": {
+      "rel": "products/tesla-model-y.md",
+      "sha256": "6911e8ab32ef9a0ea3eb5780cbd94b41d710a33de3923b43a71da4f675da6337"
+    },
+    "products/wuling-bingo-pro.md": {
+      "rel": "products/wuling-bingo-pro.md",
+      "sha256": "e115fd47b6b3200c5c9cee4ca1154daff90a9ffa905ba90d272781ea4a173ca6"
+    },
+    "products/xiaomi-hyperos-auto.md": {
+      "rel": "products/xiaomi-hyperos-auto.md",
+      "sha256": "d6e606798756bf4d59be244660c1d6bf175cfd71bc044aa10656b0f07a5b990a"
+    },
+    "products/xiaomi-su7.md": {
+      "rel": "products/xiaomi-su7.md",
+      "sha256": "6f190e09d4bdfc0492f7036fe4004406ae5b071cbb8c178cf854ac2ebf50e7e3"
+    },
+    "products/xiaomi-yu7.md": {
+      "rel": "products/xiaomi-yu7.md",
+      "sha256": "2fe353f3015cd453c830329443ce4895c45490fc0fa0b07b6a813bd3aea13fa5"
+    },
+    "products/xpeng-mona-m03.md": {
+      "rel": "products/xpeng-mona-m03.md",
+      "sha256": "0da66e40fbf1e7e422adb599b89df837fab1f126f2cdbc63f558196f702919a2"
+    },
+    "threads/from-adas-to-robotaxi.md": {
+      "rel": "threads/from-adas-to-robotaxi.md",
+      "sha256": "1e4a4ef19e6ed514eded5d97b7203ec1fd7a36527ba7ecef9a62b75d70860368"
+    },
+    "threads/software-defined-vehicle-arc.md": {
+      "rel": "threads/software-defined-vehicle-arc.md",
+      "sha256": "350e51adf8f74f0adf474071f63411b5fc88ca556396b57863b1f7ffb4256e02"
+    },
+    "topics/tech-adas.md": {
+      "rel": "topics/tech-adas.md",
+      "sha256": "6925b0274544ed9e6d24fea31e02567fbe871b47b3eb49892fc7d3ebeb634909"
+    },
+    "topics/tech-battery.md": {
+      "rel": "topics/tech-battery.md",
+      "sha256": "eb685ac74cca829b66d6f4714a0a711e567beca902f8e2909c5e33c11524764d"
+    },
+    "topics/tech-cockpit.md": {
+      "rel": "topics/tech-cockpit.md",
+      "sha256": "2a33be7b0da77415736c9cb39b64ce8c46800051ea2208c497ed2b96ff4a193c"
+    },
+    "topics/tech-edrive.md": {
+      "rel": "topics/tech-edrive.md",
+      "sha256": "2f6803fc36e60ba2103bc341f6748d83c753611ddc0f9ef9073ab690919304b4"
+    },
+    "topics/tech-safety.md": {
+      "rel": "topics/tech-safety.md",
+      "sha256": "74610aaecebb241a4ee6724e91543a5c3da84bf79d095d89bdcdff664c9c693a"
+    }
+  },
+  "createdAt": "2026-09-18T01:59:04.337Z"
+}

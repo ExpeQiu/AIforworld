@@ -1,15 +1,21 @@
 ---
-title: "量化宽松"
-slug: "quantitative-easing"
+title: 量化宽松
+slug: quantitative-easing
+core_takeaway: QE 通过买债改变准备金与期限溢价，主要作用于长端利率与风险资产的流动性溢价，而非直接“发钱消费”。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - central-bank-toolkit
+  - term-premium
+  - yield-curve
+  - government-bonds
+  - liquidity-cycle
+  - rate-cut-vs-rate-hike
+  - fiscal-expansion
 type: concept
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "QE 通过买债改变准备金与期限溢价，主要作用于长端利率与风险资产的流动性溢价，而非直接“发钱消费”。"
-last_updated: "2026-08-10"
-related: [central-bank-toolkit, term-premium, yield-curve, government-bonds, liquidity-cycle, rate-cut-vs-rate-hike, fiscal-expansion]
 ---
-
 把 QE 理解成“印钞买股票”会误导。它首先是资产负债表政策：抽出长久期安全资产、注入准备金，压低期限溢价并改善金融条件。
 
 ## 一句话定义

@@ -1,12 +1,9 @@
 ---
 title: SOC / SOH
 slug: soc-soh
-type: glossary
-domain: battery
 core_takeaway: SOC 表示当前可用电量比例，SOH 表示健康度/容量衰减，均由 BMS 估计并影响续航与质保。
 last_updated: '2026-07-28'
 geo_publish: true
-schema_type: FAQPage
 related:
   - bms
   - battery-system
@@ -14,8 +11,10 @@ related:
   - thermal-management
   - tech-battery
   - battery-safety-basics
+type: glossary
+domain: battery
+schema_type: FAQPage
 ---
-
 # SOC / SOH
 
 ## 术语定义

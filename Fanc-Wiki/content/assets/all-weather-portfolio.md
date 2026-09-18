@@ -1,19 +1,30 @@
 ---
-title: "全天候组合"
-slug: "all-weather-portfolio"
+title: 全天候组合
+slug: all-weather-portfolio
+core_takeaway: 全天候组合按增长与通胀四象限配置风险，目标是在不确定宏观路径下更稳健，而非单情景最优。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - all-weather-framework
+  - macro-regime-playbook
+  - risk-parity
+  - barbell-strategy
+  - asset-allocation-framework
+  - equities
+  - government-bonds
+  - commodities
+sources:
+  - 'web:公开全天候配置方法论综述'
 type: asset
 domain: allocation
-asset_kind: strategy
-asset_tags: [strategy, all-weather, allocation]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "全天候组合按增长与通胀四象限配置风险，目标是在不确定宏观路径下更稳健，而非单情景最优。"
-last_updated: "2026-08-10"
-related: [all-weather-framework, macro-regime-playbook, risk-parity, barbell-strategy, asset-allocation-framework, equities, government-bonds, commodities]
-sources: ["web:公开全天候配置方法论综述"]
+asset_kind: strategy
+asset_tags:
+  - strategy
+  - all-weather
+  - allocation
+region: global
 ---
-
 全天候的核心不是预测明天的宏观，而是承认自己经常预测错，因此让组合在四种宏观天气里都有相应暴露。
 
 ## 一句话定位

@@ -1,23 +1,22 @@
 ---
 title: MG4 EV
 slug: mg4-ev
-type: product
-product_kind: model
-brand_slug: brand-mg
-sales_rank_snapshot: '2026-06'
-domain: edrive
 core_takeaway: MG4 EV 是上汽 MG 出口欧洲的主力纯电车型，2026-06 Top20 第10名，CLTC续航 415-520km，主打运动驾控和欧洲安全标准。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-mg
   - electric-drive
   - battery-system
   - adas-overview
   - skateboard-platform
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-mg
+sales_rank_snapshot: 2026-06
 ---
-
 # MG4 EV
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **10** 名

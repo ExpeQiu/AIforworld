@@ -1,16 +1,23 @@
 ---
-title: "算力/芯片周期"
-slug: "compute-chip-cycle"
+title: 算力/芯片周期
+slug: compute-chip-cycle
+core_takeaway: >-
+  算力芯片周期是AI经济的先行指标：GPU交付周期缩短→产能建设加速→供给过剩预警→景气见顶回落；当前（2024–2026）处于CapEx扩张中段，需关注2026年下半年可能的产能拐点。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - ai-value-chain
+  - ai-capex-and-rates
+  - tech-sector-valuation
+  - nasdaq-100
+  - equities
+  - real-interest-rate
+  - compute-chip-cycle
+sources: []
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "算力芯片周期是AI经济的先行指标：GPU交付周期缩短→产能建设加速→供给过剩预警→景气见顶回落；当前（2024–2026）处于CapEx扩张中段，需关注2026年下半年可能的产能拐点。"
-last_updated: "2026-08-11"
-related: [ai-value-chain, ai-capex-and-rates, tech-sector-valuation, nasdaq-100, equities, real-interest-rate, compute-chip-cycle]
-sources: []
 ---
-
 芯片周期是宏观投资者理解AI经济冷热的最直接窗口。算力芯片（GPU/CPU/HBM）与传统半导体周期既有共性（供需错配、产能建设、库存周期），也有特殊性（AI需求爆发的高集中度与高波动性）。
 
 ## 一句话定义

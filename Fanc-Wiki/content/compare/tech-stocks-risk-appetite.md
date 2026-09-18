@@ -1,16 +1,23 @@
 ---
-title: "科技股与避险/风险偏好"
-slug: "tech-stocks-risk-appetite"
+title: 科技股与避险/风险偏好
+slug: tech-stocks-risk-appetite
+core_takeaway: 科技股在Risk-on中常领涨，但AI时代科技股的避险属性正在重构：基础设施类偏防御，应用/成长类偏进攻，需分清层次。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - risk-on-vs-risk-off
+  - nasdaq-100
+  - equities
+  - risk-premium
+  - ai-and-asset-pricing
+  - real-interest-rate
+  - credit-spread
+  - dollar-liquidity
+sources: []
 type: compare
 domain: allocation
-geo_publish: true
 schema_type: FAQPage
-core_takeaway: "科技股在Risk-on中常领涨，但AI时代科技股的避险属性正在重构：基础设施类偏防御，应用/成长类偏进攻，需分清层次。"
-last_updated: "2026-08-11"
-related: [risk-on-vs-risk-off, nasdaq-100, equities, risk-premium, ai-and-asset-pricing, real-interest-rate, credit-spread, dollar-liquidity]
-sources: []
 ---
-
 科技股与风险偏好的关系比传统"成长股=风险资产"的标签更复杂。AI时代，科技板块内部出现明显分化：部分资产更像硬资产（算力基础设施），部分保持高弹性（AI应用），部分呈现类债券特征（稳定现金流的软件）。
 
 ## 快速结论

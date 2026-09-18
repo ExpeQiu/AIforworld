@@ -24,6 +24,7 @@ export const defaultIo: CliIo = {
 export function exitForCode(code?: string): ExitCode {
   switch (code) {
     case "validation":
+    case "conflict":
       return EXIT.VALIDATION;
     case "not_found":
       return EXIT.NOT_FOUND;
@@ -54,9 +55,12 @@ export function emitFail(
   io: CliIo,
   command: string,
   error: string,
-  code: ServiceCode | "token" | "export" | "unknown" = "unknown"
+  code: ServiceCode | "token" | "export" | "unknown" = "unknown",
+  data?: unknown
 ) {
-  io.stdout(JSON.stringify({ ok: false, command, error, code }));
+  const payload: Record<string, unknown> = { ok: false, command, error, code };
+  if (data !== undefined) payload.data = data;
+  io.stdout(JSON.stringify(payload));
   return exitForCode(code);
 }
 

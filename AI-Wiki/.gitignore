@@ -10,8 +10,12 @@ dist/
 .astro/
 .npm-cache/
 
-# synced content (regenerate via npm run sync)
+# 运行时内容由 CMS 导出填充；构建不从 Vault 生成
 content/
+.cms-staging/
+.cms-releases/
+.cms-preview/
+.cms-export.lock
 
 # logs
 scripts/logs/

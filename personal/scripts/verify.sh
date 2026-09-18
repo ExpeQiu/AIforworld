@@ -46,11 +46,17 @@ check() {
 check "/"
 check "/projects/writing-agent"
 check "/projects/skill-platform"
+check "/projects/dealer-crm"
 check "/skills"
+check "/skills/judgment"
+check "/products"
+check "/products/sap-crm"
+check "/products/auto-scrm"
 check "/boards/auto"
 check "/boards/strategy"
 check "/boards/ai-product"
-check "/boards/foresight"
+check "/sitemap.xml"
+check "/robots.txt"
 
 HOME_HTML="$(curl -sf "$BASE_URL/")"
 if ! grep -q "Agent 工程实践" <<<"$HOME_HTML"; then
@@ -67,11 +73,18 @@ else
   log "ok board title"
 fi
 
-if ! grep -q "agent-loop" <<<"$HOME_HTML"; then
-  log "FAIL homepage missing wiki link agent-loop"
+if ! grep -q "代表案例" <<<"$HOME_HTML"; then
+  log "FAIL homepage missing featured cases"
   fail=1
 else
-  log "ok wiki link agent-loop"
+  log "ok featured cases"
+fi
+
+if ! grep -q "SAP CRM" <<<"$HOME_HTML"; then
+  log "FAIL homepage missing SAP CRM"
+  fail=1
+else
+  log "ok SAP CRM"
 fi
 
 SKILL_REDIRECT="$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE_URL/skill" || true)"
@@ -89,14 +102,44 @@ if ! grep -q "技能图谱" <<<"$SKILLS_HTML"; then
 else
   log "ok skills atlas title"
 fi
-if ! grep -q "能力矩阵" <<<"$SKILLS_HTML"; then
-  log "FAIL skills missing capability matrix"
+if ! grep -q "跨板块" <<<"$SKILLS_HTML"; then
+  log "FAIL skills missing cross-board copy"
   fail=1
 else
-  log "ok skills matrix"
+  log "ok skills cross-board copy"
+fi
+if ! grep -q "该技能关联产品" <<<"$SKILLS_HTML"; then
+  log "FAIL skills missing product label"
+  fail=1
+else
+  log "ok skills product label"
 fi
 
-log "check skill urls"
+PRODUCT_HTML="$(curl -sf "$BASE_URL/products/sap-crm")"
+if ! grep -q "产品边界" <<<"$PRODUCT_HTML"; then
+  log "FAIL product template missing boundary"
+  fail=1
+else
+  log "ok product boundary"
+fi
+if ! grep -q "我的一段" <<<"$PRODUCT_HTML"; then
+  log "FAIL product template missing contribution"
+  fail=1
+else
+  log "ok product contribution"
+fi
+if ! grep -q "过往参与" <<<"$PRODUCT_HTML"; then
+  log "FAIL product template missing stance"
+  fail=1
+else
+  log "ok product stance"
+fi
+if ! grep -q "客户主数据" <<<"$PRODUCT_HTML"; then
+  log "FAIL product template missing module"
+  fail=1
+else
+  log "ok product module"
+fi
 if ! node "$ROOT/scripts/check-skills.mjs" >>"$LOG" 2>&1; then
   log "FAIL skill url resolve"
   fail=1

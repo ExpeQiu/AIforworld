@@ -1,6 +1,12 @@
 #!/usr/bin/env node
+/**
+ * Vault 资料对照导入（显式操作，不参与 build）。
+ * 推荐路径：Vault → CMS 导入审核 → cmsai export → Wiki 构建。
+ * 本命令默认 --dry-run，写出变更摘要；--apply 才写入 content/。
+ */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import {
@@ -13,6 +19,7 @@ import {
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const MANIFEST_NAME = '.vault-manifest.json';
 
 function loadEnv() {
   const envPath = path.join(ROOT, '.env');
@@ -31,16 +38,47 @@ function loadEnv() {
   return env;
 }
 
+function parseArgs(argv) {
+  const out = { apply: false, prune: false, overwrite: false, dryRun: true };
+  for (const a of argv) {
+    if (a === '--apply') {
+      out.apply = true;
+      out.dryRun = false;
+    } else if (a === '--dry-run') {
+      out.dryRun = true;
+      out.apply = false;
+    } else if (a === '--prune') {
+      out.prune = true;
+    } else if (a === '--overwrite') {
+      out.overwrite = true;
+    } else if (a === '--help' || a === '-h') {
+      console.log(`用法: node scripts/sync-from-document.mjs [--dry-run|--apply] [--prune] [--overwrite]
+  --dry-run    只打印变更摘要（默认）
+  --apply      写入 content/
+  --prune      删除上一份 vault manifest 中且本次不再出现的文件
+  --overwrite  覆盖 CMS 已管理或来源冲突的同 slug 文件
+环境变量 DOCUMENT_WIKI_ROOT 指向本机 Vault，普通构建不需要。`);
+      process.exit(0);
+    } else {
+      console.error(`[sync] 未知参数 ${a}`);
+      process.exit(2);
+    }
+  }
+  return out;
+}
+
+const args = parseArgs(process.argv.slice(2));
 const env = { ...loadEnv(), ...process.env };
 const DOCUMENT_WIKI_ROOT = env.DOCUMENT_WIKI_ROOT;
 const CONTENT_DIR = path.join(ROOT, 'content');
 const LOG_DIR = path.join(__dirname, 'logs');
+const MANIFEST_PATH = path.join(CONTENT_DIR, MANIFEST_NAME);
 
 const SCAN_DIRS = ['概念', '产品', '对比', '指南', '主题'];
-const SKIP_DIRS = new Set(['来源摘要', '人物', '.obsidian']);
 
 if (!DOCUMENT_WIKI_ROOT || !fs.existsSync(DOCUMENT_WIKI_ROOT)) {
-  console.error(`[sync] DOCUMENT_WIKI_ROOT 无效: ${DOCUMENT_WIKI_ROOT}`);
+  console.error(`[sync] DOCUMENT_WIKI_ROOT 无效: ${DOCUMENT_WIKI_ROOT || '(未设置)'}
+请在本机 .env 配置 Vault 路径。Wiki 构建不依赖 Vault；正式内容请走 CMS 导出。`);
   process.exit(1);
 }
 
@@ -53,19 +91,40 @@ function log(msg) {
   fs.appendFileSync(logFile, `${line}\n`);
 }
 
+function sha256(text) {
+  return crypto.createHash('sha256').update(text).digest('hex');
+}
+
 function safeMatter(raw) {
   try {
     return matter(raw);
-  } catch (e) {
+  } catch {
     return null;
   }
 }
 
-/** 第一遍：收集 slug 索引（含 type，供 wikilink 生成正确路径） */
-function buildSlugIndex() {
-  /** @type {Record<string, { slug: string, type: string } | string>} */
-  const index = { ...slugMap };
+function readManifest() {
+  if (!fs.existsSync(MANIFEST_PATH)) return { files: {} };
+  try {
+    return JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'));
+  } catch {
+    return { files: {} };
+  }
+}
 
+function walkExistingMarkdown(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') || entry.name.startsWith('._')) continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkExistingMarkdown(full, acc);
+    else if (entry.name.endsWith('.md')) acc.push(full);
+  }
+  return acc;
+}
+
+function buildSlugIndex() {
+  const index = { ...slugMap };
   for (const dir of SCAN_DIRS) {
     const dirPath = path.join(DOCUMENT_WIKI_ROOT, dir);
     if (!fs.existsSync(dirPath)) continue;
@@ -87,18 +146,7 @@ function buildSlugIndex() {
   return index;
 }
 
-function clearContentDir() {
-  if (fs.existsSync(CONTENT_DIR)) {
-    fs.rmSync(CONTENT_DIR, { recursive: true });
-  }
-  for (const folder of ['concepts', 'products', 'compare', 'guides', 'threads', 'topics', 'glossary']) {
-    fs.mkdirSync(path.join(CONTENT_DIR, folder), { recursive: true });
-  }
-}
-
-/** 先收集待写入页，避免 geo_publish 全空时先清空 content/ */
 function collectPages(slugIndex) {
-  /** @type {Array<{ dir: string, file: string, frontmatter: Record<string, unknown>, body: string, folder: string, slug: string }>} */
   const pages = [];
   let skipped = 0;
   let warnings = 0;
@@ -112,8 +160,7 @@ function collectPages(slugIndex) {
 
     for (const file of fs.readdirSync(dirPath)) {
       if (!file.endsWith('.md') || file === 'index.md') continue;
-      const srcPath = path.join(dirPath, file);
-      const raw = fs.readFileSync(srcPath, 'utf8');
+      const raw = fs.readFileSync(path.join(dirPath, file), 'utf8');
       const parsed = safeMatter(raw);
       if (!parsed) {
         warnings++;
@@ -125,7 +172,6 @@ function collectPages(slugIndex) {
 
       if (data.geo_publish !== true) {
         skipped++;
-        log(`[skip] ${dir}/${file} geo_publish!=true`);
         continue;
       }
       if (data.confidence === 'low') {
@@ -138,7 +184,6 @@ function collectPages(slugIndex) {
       const slug = resolveSlug(data, base);
       const folder = folderForType(type);
       const body = transformWikilinks(content, slugIndex);
-
       const frontmatter = {
         title: data.title || base,
         slug,
@@ -160,43 +205,118 @@ function collectPages(slugIndex) {
         log(`[warn] ${dir}/${file} 缺少 core_takeaway`);
       }
 
-      pages.push({ dir, file, frontmatter, body, folder, slug });
+      const serialized = matter.stringify(body, frontmatter);
+      pages.push({
+        dir,
+        file,
+        folder,
+        slug,
+        rel: `${folder}/${slug}.md`,
+        serialized,
+        hash: sha256(serialized),
+        sourcePath: `${dir}/${file}`,
+      });
     }
   }
 
   return { pages, skipped, warnings };
 }
 
-function sync() {
-  const slugIndex = buildSlugIndex();
-  const { pages, skipped, warnings } = collectPages(slugIndex);
-
-  if (pages.length === 0) {
-    log(`[abort] 可同步页为 0（跳过 ${skipped}），保留现有 content/，未执行清空`);
-    process.exitCode = 1;
-    return { synced: 0, skipped, warnings };
+function cmsManaged(rel, contentRoot) {
+  const cmsManifestPath = path.join(contentRoot, '.cms-manifest.json');
+  if (!fs.existsSync(cmsManifestPath)) return false;
+  try {
+    const man = JSON.parse(fs.readFileSync(cmsManifestPath, 'utf8'));
+    return Boolean(man.files?.[rel] || (Array.isArray(man.files) && man.files.some((f) => f.rel === rel)));
+  } catch {
+    return false;
   }
-
-  clearContentDir();
-  for (const page of pages) {
-    const out = matter.stringify(page.body, page.frontmatter);
-    const outPath = path.join(CONTENT_DIR, page.folder, `${page.slug}.md`);
-    fs.writeFileSync(outPath, out, 'utf8');
-    log(`[sync] ${page.dir}/${page.file} -> content/${page.folder}/${page.slug}.md`);
-  }
-
-  log(`完成: 同步 ${pages.length} 页, 跳过 ${skipped} 页, 警告 ${warnings} 条`);
-  cleanupAppleDoubleFiles(CONTENT_DIR);
-  return { synced: pages.length, skipped, warnings };
 }
 
-function cleanupAppleDoubleFiles(dir) {
-  if (!fs.existsSync(dir)) return;
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    const full = path.join(dir, entry.name);
-    if (entry.isDirectory()) cleanupAppleDoubleFiles(full);
-    else if (entry.name.startsWith('._')) fs.unlinkSync(full);
+function sync() {
+  log('推荐路径: Vault → CMS 导入审核 → export → Wiki 构建。本命令直接对照写入 content/，须显式 --apply。');
+  const slugIndex = buildSlugIndex();
+  const { pages, skipped, warnings } = collectPages(slugIndex);
+  const incoming = new Map(pages.map((p) => [p.rel, p]));
+  const vaultManifest = readManifest();
+  const existingFiles = walkExistingMarkdown(CONTENT_DIR).map((full) => path.relative(CONTENT_DIR, full).replace(/\\/g, '/'));
+
+  const added = [];
+  const updated = [];
+  const unchanged = [];
+  const conflicts = [];
+  const extraVault = [];
+
+  for (const page of pages) {
+    const full = path.join(CONTENT_DIR, page.rel);
+    if (!fs.existsSync(full)) {
+      added.push(page);
+      continue;
+    }
+    const current = fs.readFileSync(full, 'utf8');
+    if (sha256(current) === page.hash) {
+      unchanged.push(page);
+      continue;
+    }
+    const fromVault = Boolean(vaultManifest.files?.[page.rel]);
+    const fromCms = cmsManaged(page.rel, CONTENT_DIR);
+    if ((fromCms || !fromVault) && !args.overwrite) {
+      conflicts.push(page);
+      log(`[conflict] ${page.rel} 已存在且非本 Vault 清单文件（CMS/手工）。加 --overwrite 才覆盖。`);
+      continue;
+    }
+    updated.push(page);
   }
+
+  for (const rel of Object.keys(vaultManifest.files || {})) {
+    if (!incoming.has(rel) && existingFiles.includes(rel)) extraVault.push(rel);
+  }
+
+  log(`摘要: 新增 ${added.length} 更新 ${updated.length} 不变 ${unchanged.length} 冲突 ${conflicts.length} 可清理 ${extraVault.length} 跳过 ${skipped} 警告 ${warnings}`);
+  for (const p of added) log(`[add] ${p.sourcePath} -> ${p.rel}`);
+  for (const p of updated) log(`[update] ${p.sourcePath} -> ${p.rel}`);
+  for (const rel of extraVault) log(`[stale] ${rel}`);
+
+  if (conflicts.length && args.apply) {
+    log(`[abort] 存在 ${conflicts.length} 处冲突，未写入。查看摘要或加 --overwrite。`);
+    process.exitCode = 2;
+    return;
+  }
+
+  if (!args.apply) {
+    log('[dry-run] 未写入。确认后执行 npm run sync:apply');
+    return;
+  }
+
+  for (const page of [...added, ...updated]) {
+    const outPath = path.join(CONTENT_DIR, page.rel);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, page.serialized, 'utf8');
+    log(`[write] ${page.rel}`);
+  }
+
+  const nextFiles = {};
+  for (const page of pages) {
+    if (conflicts.some((c) => c.rel === page.rel)) continue;
+    nextFiles[page.rel] = { source: 'vault', source_path: page.sourcePath, sha256: page.hash };
+  }
+
+  if (args.prune) {
+    for (const rel of extraVault) {
+      fs.unlinkSync(path.join(CONTENT_DIR, rel));
+      log(`[prune] ${rel}`);
+    }
+  } else if (extraVault.length) {
+    log(`[skip-prune] ${extraVault.length} 个旧 Vault 文件仍在，使用 --prune 删除`);
+  }
+
+  fs.mkdirSync(CONTENT_DIR, { recursive: true });
+  fs.writeFileSync(
+    MANIFEST_PATH,
+    JSON.stringify({ source: 'vault', updatedAt: new Date().toISOString(), files: nextFiles }, null, 2),
+    'utf8'
+  );
+  log(`完成: 写入 ${added.length + updated.length} 页, 跳过 ${skipped} 页, 警告 ${warnings} 条`);
 }
 
 sync();

@@ -29,6 +29,6 @@ bin/space verify --format json
 - `status` 未健康：`ok=false` 且非 0
 - `start` / `stop` 为 write_with_confirm；先 `--dry-run`
 - `verify --full` 为 background_only，禁止前台死等
-- 内容命令走 `cmsai`，不要在 `space` 里透传
+- 内容命令走 `cmsai`（含 `check` / `vault import` / `backup`），不要在 `space` 里透传
 
 兼容：`bash scripts/start.sh` 等于 `bin/space start`。

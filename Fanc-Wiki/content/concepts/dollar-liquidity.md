@@ -1,15 +1,22 @@
 ---
-title: "美元流动性"
-slug: "dollar-liquidity"
+title: 美元流动性
+slug: dollar-liquidity
+core_takeaway: 美元流动性描述全球获取美元融资的难易，危机中常比政策利率更能解释资产共振。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - usd
+  - dollar-index
+  - liquidity-cycle
+  - gold
+  - commodities
+  - sp500
+  - central-bank-toolkit
+  - quantitative-easing
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "美元流动性描述全球获取美元融资的难易，危机中常比政策利率更能解释资产共振。"
-last_updated: "2026-08-10"
-related: [usd, dollar-index, liquidity-cycle, gold, commodities, sp500, central-bank-toolkit, quantitative-easing]
 ---
-
 全球大量债务、贸易与金融中介以美元计价。美元流动性一紧，新兴市场、商品与风险资产往往同步承压。
 
 ## 一句话定义

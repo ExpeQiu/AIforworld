@@ -1,0 +1,14 @@
+{
+  "hub": "/hub/{slug}",
+  "techIP": "/techIP/{slug}",
+  "media": "/media/{slug}",
+  "docs": "/docs/{slug}",
+  "concept": "/concepts/{slug}/",
+  "guide": "/guides/{slug}/",
+  "product": "/products/{slug}/",
+  "topic": "/topics/{slug}/",
+  "asset": "/assets/{slug}/",
+  "compare": "/compare/{slug}/",
+  "glossary": "/glossary/{slug}/",
+  "thread": "/threads/{slug}/"
+}

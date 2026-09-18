@@ -1,13 +1,9 @@
 ---
 title: CTB 电池车身一体化
 slug: ctb-cell-to-body
-type: product
-product_kind: tech
-domain: safety
 core_takeaway: CTB（Cell to Body）将电池包上盖与车身地板集成，提高结构刚度与空间利用率，代表原生 BEV 车身-电池协同设计方向。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - ctp-ctb
   - ctp-vs-ctb
@@ -15,8 +11,11 @@ related:
   - hv-safety
   - skateboard-platform
   - tech-safety
+type: product
+domain: safety
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # CTB 电池车身一体化
 
 ## 一句话定位

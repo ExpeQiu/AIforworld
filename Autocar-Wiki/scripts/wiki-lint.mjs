@@ -6,7 +6,7 @@ import matter from 'gray-matter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
+const CONTENT_DIR = process.env.CONTENT_DIR || path.join(ROOT, 'content');
 
 const TYPE_TO_PATH = {
   concept: 'concepts',

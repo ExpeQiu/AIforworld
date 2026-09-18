@@ -1,12 +1,9 @@
 ---
 title: 充电技术地图
 slug: charging-tech-map
-type: guide
-domain: edrive
 core_takeaway: 从家用慢充、交流桩到直流快充与换电，按场景选补能路径，并理解车端 BMS 与平台电压约束。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: HowTo
 related:
   - dc-fast-charging
   - 800v-architecture
@@ -18,8 +15,10 @@ related:
   - v2g
   - tech-edrive
   - bms
+type: guide
+domain: edrive
+schema_type: HowTo
 ---
-
 # 充电技术地图
 
 ## 这份指南做什么

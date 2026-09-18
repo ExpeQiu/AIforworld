@@ -1,13 +1,9 @@
 ---
 title: 华为 ADS
 slug: huawei-ads
-type: product
-product_kind: tech
-domain: adas
 core_takeaway: 华为 ADS（Advanced Driving System）采用多传感器融合与 GOD 网络等方案，在鸿蒙智行等车型上提供城市 NOA 与高阶辅助驾驶。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - adas-overview
   - perception-stack
@@ -15,8 +11,11 @@ related:
   - odd-operational-design-domain
   - domain-controller
   - tech-adas
+type: product
+domain: adas
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 华为 ADS
 
 ## 一句话定位

@@ -2,7 +2,14 @@
 title: 汽车行业经验
 slug: auto
 order: 1
-summary: 座舱、电子电气、智驾与新能源安全。用项目把车端知识做成可检索交付，不写行业综述。
+short: 汽车
+summary: 经销商运营、座舱、电子电气、智驾与新能源安全。用项目把车端知识做成可检索交付。
+domains:
+  - { key: dealer, name: 经销商与客户 }
+  - { key: cockpit, name: 智能座舱 }
+  - { key: eea, name: 电子电气 }
+  - { key: adas, name: 智能驾驶 }
+  - { key: safety, name: 安全设计 }
 ---
 
-每条都是做过的对照、地图或助手。概念细节外链 Autocar Wiki，本站只记做成了什么。
+领域按五条展开。企业系统阶段对接 SAP / SCRM，出行阶段对接座舱与车端技术。概念细节外链 Autocar Wiki。

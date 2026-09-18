@@ -1,13 +1,9 @@
 ---
 title: 宁德时代麒麟电池
 slug: catl-qilin-battery
-type: product
-product_kind: tech
-domain: battery
 core_takeaway: 宁德时代麒麟电池采用第三代 CTP 与大面积水冷，强调体积利用率与快充能力，供多家 OEM 旗舰纯电车型选用。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - battery-system
   - thermal-management
@@ -15,8 +11,11 @@ related:
   - bms
   - dc-fast-charging
   - tech-battery
+type: product
+domain: battery
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 宁德时代麒麟电池
 
 ## 一句话定位

@@ -1,15 +1,22 @@
 ---
-title: "收益率曲线"
-slug: "yield-curve"
+title: 收益率曲线
+slug: yield-curve
+core_takeaway: 收益率曲线反映增长、通胀和政策预期的综合结果，是理解债券和周期的核心框架。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - duration
+  - term-premium
+  - real-interest-rate
+  - government-bonds
+  - rate-cut-vs-rate-hike
+  - quantitative-easing
+  - yield-curve-control
+  - us-10y-treasury
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "收益率曲线反映增长、通胀和政策预期的综合结果，是理解债券和周期的核心框架。"
-last_updated: "2026-08-10"
-related: [duration, term-premium, real-interest-rate, government-bonds, rate-cut-vs-rate-hike, quantitative-easing, yield-curve-control, us-10y-treasury]
 ---
-
 收益率曲线把不同期限的国债收益率连成一条线。斜率、位置和变动方向，往往比单个期限利率更有信息量。
 
 ## 一句话定义

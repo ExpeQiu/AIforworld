@@ -1,23 +1,22 @@
 ---
 title: 比亚迪 元 PLUS
 slug: byd-yuan-plus
-type: product
-product_kind: model
-brand_slug: brand-byd
-sales_rank_snapshot: '2026-06'
-domain: battery
 core_takeaway: 比亚迪元 PLUS 是比亚迪元家族中的紧凑型纯电 SUV，2026-06 Top20 第18名，CLTC续航 430-510km
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-byd
   - byd-blade-battery
   - electric-drive
   - byd-yuan-up
   - battery-system
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-byd
+sales_rank_snapshot: 2026-06
 ---
-
 # 比亚迪 元 PLUS
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **18** 名

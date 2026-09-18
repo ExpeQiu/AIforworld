@@ -1,12 +1,9 @@
 ---
 title: L2 与 L3 边界
 slug: l2-vs-l3-boundary
-type: compare
-domain: adas
 core_takeaway: L2 要求驾驶员持续监控并随时接管；L3 在限定 ODD 内可允许不持续监控，责任与法规更复杂。国内大量「L2+」仍是 L2 能力增强，不等于 L3。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - adas-overview
   - odd-operational-design-domain
@@ -15,8 +12,10 @@ related:
   - tech-adas
   - tesla-fsd
   - huawei-ads
+type: compare
+domain: adas
+schema_type: FAQPage
 ---
-
 # L2 与 L3 边界
 
 **快速结论**：级别差的是**责任与监控义务**，不是「功能清单长短」。买车时把营销「L2+ / 高阶智驾」默认当成 **L2**，直到官方明确给出法规认可的 L3 与 ODD。

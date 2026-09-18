@@ -1,19 +1,30 @@
 ---
-title: "商品"
-slug: "commodities"
+title: 商品
+slug: commodities
+core_takeaway: 商品交易的是供需缺口、库存与美元流动性，常作为通胀与周期的先锋价格信号。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - commodity-supercycle
+  - cpi-ppi-deflator
+  - inflation-expectation
+  - usd
+  - brent
+  - gold
+  - gdp-and-growth-cycle
+sources:
+  - 'web:World Bank Pink Sheet'
+  - 'web:FRED'
 type: asset
 domain: inflation
-asset_kind: asset_class
-asset_tags: [commodity, inflation, cycle]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "商品交易的是供需缺口、库存与美元流动性，常作为通胀与周期的先锋价格信号。"
-last_updated: "2026-08-10"
-related: [commodity-supercycle, cpi-ppi-deflator, inflation-expectation, usd, brent, gold, gdp-and-growth-cycle]
-sources: ["web:World Bank Pink Sheet", "web:FRED"]
+asset_kind: asset_class
+asset_tags:
+  - commodity
+  - inflation
+  - cycle
+region: global
 ---
-
 商品不是单一资产，而是能源、工业金属、农产品等篮子。配置里常把它当作通胀与增长弹性的表达，而不是“永远抗通胀”的标签。
 
 ## 一句话定位

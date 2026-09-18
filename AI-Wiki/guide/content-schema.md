@@ -24,7 +24,7 @@ related: [slug-a, slug-b, slug-c]
 | compare | 对比/ | compare/ |
 | guide | 指南/ | guides/ |
 
-详见 [content-plan.md](./content-plan.md)。
+详见 [content-plan.md](./content-plan.md)。机器可读：工作区 `architecture/vault-map.json`。
 
 ## GEO 发布检查
 

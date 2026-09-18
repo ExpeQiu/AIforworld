@@ -26,12 +26,13 @@ export default async function HubDetailPage({ params }: Props) {
   if (!item) notFound();
 
   const doc = await readContent("hub", slug);
+  if (!doc) notFound();
 
   return (
     <DetailView
-      title={doc?.title || item.title}
-      summary={doc?.summary || item.summary}
-      body={doc?.body || item.summary}
+      title={doc.title}
+      summary={doc.summary}
+      body={doc.body}
       listHref="/hub"
       listLabel="知识枢纽"
     />

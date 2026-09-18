@@ -1,15 +1,20 @@
 ---
-title: "GDP 与增长周期"
-slug: "gdp-and-growth-cycle"
+title: GDP 与增长周期
+slug: gdp-and-growth-cycle
+core_takeaway: 增长周期的关键不是 GDP 单点数值，而是增长动能与方向是否被市场低估或高估。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inventory-cycle
+  - labor-market-cycle
+  - equities
+  - asset-allocation-framework
+  - risk-premium
+  - macro-growth
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "增长周期的关键不是 GDP 单点数值，而是增长动能与方向是否被市场低估或高估。"
-last_updated: "2026-08-10"
-related: [inventory-cycle, labor-market-cycle, equities, asset-allocation-framework, risk-premium, macro-growth]
 ---
-
 GDP 是宏观观察的总量指标，但投资更关心边际变化：增速在加速还是放缓，以及这一点是否已被估值和盈利预期吸收。
 
 ## 一句话定义

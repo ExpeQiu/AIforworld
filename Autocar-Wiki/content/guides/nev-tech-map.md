@@ -1,12 +1,9 @@
 ---
 title: 新能源汽车技术地图
 slug: nev-tech-map
-type: guide
-domain: safety
 core_takeaway: 用五域地图（智驾 / 电池 / 电驱 / 座舱 / 安全）建立新能源汽车技术导航，先定位再深入。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: HowTo
 related:
   - tech-battery
   - tech-edrive
@@ -19,8 +16,10 @@ related:
   - cockpit-ux-checklist
   - nev-safety-system-map
   - smart-cockpit
+type: guide
+domain: safety
+schema_type: HowTo
 ---
-
 # 新能源汽车技术地图
 
 ## 这份指南做什么

@@ -1,19 +1,30 @@
 ---
-title: "美元"
-slug: "usd"
+title: 美元
+slug: usd
+core_takeaway: 美元既是汇率资产，也是全球流动性的计价与融资货币，方向常改写商品、新兴市场与风险偏好。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - dollar-index
+  - liquidity-cycle
+  - real-interest-rate
+  - gold
+  - commodities
+  - rate-cut-vs-rate-hike
+  - central-bank-toolkit
+sources:
+  - 'web:FRED'
+  - 'web:BIS'
 type: asset
 domain: credit
-asset_kind: asset_class
-asset_tags: [usd, fx, liquidity]
-region: us
-geo_publish: true
 schema_type: Article
-core_takeaway: "美元既是汇率资产，也是全球流动性的计价与融资货币，方向常改写商品、新兴市场与风险偏好。"
-last_updated: "2026-08-10"
-related: [dollar-index, liquidity-cycle, real-interest-rate, gold, commodities, rate-cut-vs-rate-hike, central-bank-toolkit]
-sources: ["web:FRED", "web:BIS"]
+asset_kind: asset_class
+asset_tags:
+  - usd
+  - fx
+  - liquidity
+region: us
 ---
-
 讨论美元时要分清：对一篮子货币的汇率强弱，以及对全球美元融资条件的松紧。两者相关，但危机时“美元涨 + 流动性枯竭”可以同时出现。
 
 ## 一句话定位

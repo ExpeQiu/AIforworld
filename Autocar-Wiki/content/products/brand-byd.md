@@ -1,22 +1,26 @@
 ---
 title: 比亚迪
 slug: brand-byd
-type: product
-product_kind: brand
-domain: battery
-tech_tags: [battery, edrive, safety, adas, cockpit]
 core_takeaway: 比亚迪以刀片电池、DM/DM-i 混动与 e 平台 3.0 CTB 形成垂直整合，多款车型同时进入 2026-06 销量 Top20。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - byd-blade-battery
   - byd-eight-in-one-drive
   - battery-system
   - ctp-vs-ctb
   - phev-vs-bev-vs-erev
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - battery
+  - edrive
+  - safety
+  - adas
+  - cockpit
 ---
-
 # 比亚迪（BYD）
 
 ## 品牌技术路线概览

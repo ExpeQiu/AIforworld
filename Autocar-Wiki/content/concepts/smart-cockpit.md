@@ -1,12 +1,9 @@
 ---
 title: 智能座舱
 slug: smart-cockpit
-type: concept
-domain: cockpit
+core_takeaway: 智能座舱以高性能座舱SoC为核心，集成多屏交互、语音、手势、舱内感知等能力，8155/8295等芯片决定系统流畅度上限
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: 智能座舱以高性能座舱SoC为核心，集成多屏交互、语音、手势、舱内感知等能力，8155/8295等芯片决定系统流畅度上限
 related:
   - domain-controller
   - fota
@@ -14,8 +11,10 @@ related:
   - smart-cockpit
   - tech-cockpit
   - smart-cabin-os-choices
+type: concept
+domain: cockpit
+schema_type: TechArticle
 ---
-
 # 智能座舱
 
 ## 一句话定义

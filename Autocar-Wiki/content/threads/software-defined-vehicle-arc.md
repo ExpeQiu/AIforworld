@@ -1,12 +1,9 @@
 ---
 title: 软件定义汽车演进
 slug: software-defined-vehicle-arc
-type: thread
-domain: safety
 core_takeaway: 软件定义汽车（SDV）演进路径为：分布式 ECU → 域控集中 → 中央计算 + 以太网骨干 + OTA 持续交付，安全与合规贯穿全生命周期。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - eea-electrical-architecture
   - domain-controller
@@ -18,8 +15,10 @@ related:
   - tech-safety
   - tech-cockpit
   - functional-safety-iso26262
+type: thread
+domain: safety
+schema_type: TechArticle
 ---
-
 # 软件定义汽车演进
 
 ## 线索概览

@@ -1,12 +1,9 @@
 ---
 title: UNECE R155
 slug: unece-r155
-type: glossary
-domain: safety
 core_takeaway: UNECE R155 规定车辆网络安全管理体系（CSMS）与型式认证要求，是智能网联汽车出口与合规的重要法规框架之一。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - fota
   - eea-electrical-architecture
@@ -14,8 +11,10 @@ related:
   - tech-safety
   - software-defined-vehicle-arc
   - vehicle-ethernet
+type: glossary
+domain: safety
+schema_type: FAQPage
 ---
-
 # UNECE R155
 
 ## 术语定义

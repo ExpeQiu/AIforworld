@@ -1,13 +1,9 @@
 ---
 title: 华为 DriveONE
 slug: huawei-driveone
-type: product
-product_kind: tech
-domain: edrive
 core_takeaway: 华为 DriveONE 是电驱系统解决方案，涵盖 MCU、电机与多合一集成，常与 800V 平台配合，供合作车企平台化选用。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - electric-drive
   - electric-control-inverter
@@ -15,8 +11,11 @@ related:
   - sic-power-device
   - huawei-ads
   - tech-edrive
+type: product
+domain: edrive
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 华为 DriveONE
 
 ## 一句话定位

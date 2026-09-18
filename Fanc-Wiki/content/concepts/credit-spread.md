@@ -1,15 +1,21 @@
 ---
-title: "信用利差"
-slug: "credit-spread"
+title: 信用利差
+slug: credit-spread
+core_takeaway: 信用利差补偿违约、回收与流动性风险，是风险偏好与金融条件最直接的市场温度计之一。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - risk-premium
+  - risk-on-vs-risk-off
+  - liquidity-cycle
+  - recession-indicators
+  - government-bonds
+  - equities
+  - yield-curve
 type: concept
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "信用利差补偿违约、回收与流动性风险，是风险偏好与金融条件最直接的市场温度计之一。"
-last_updated: "2026-08-10"
-related: [risk-premium, risk-on-vs-risk-off, liquidity-cycle, recession-indicators, government-bonds, equities, yield-curve]
 ---
-
 国债收益率是基准，信用利差是“在基准之上还要多少”。利差收缩常伴随风险偏好，走阔常伴随避险与衰退交易。
 
 ## 一句话定义

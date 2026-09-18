@@ -1,15 +1,20 @@
 ---
-title: "工资-价格螺旋"
-slug: "wage-price-spiral"
+title: 工资-价格螺旋
+slug: wage-price-spiral
+core_takeaway: 工资-价格螺旋描述物价与工资互相强化的正反馈，是通胀预期脱锚最危险的微观机制之一。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inflation-expectation
+  - labor-market-cycle
+  - stagflation
+  - central-bank-toolkit
+  - rate-cut-vs-rate-hike
+  - cpi-ppi-deflator
 type: concept
 domain: inflation
-geo_publish: true
 schema_type: Article
-core_takeaway: "工资-价格螺旋描述物价与工资互相强化的正反馈，是通胀预期脱锚最危险的微观机制之一。"
-last_updated: "2026-08-10"
-related: [inflation-expectation, labor-market-cycle, stagflation, central-bank-toolkit, rate-cut-vs-rate-hike, cpi-ppi-deflator]
 ---
-
 一次性物价上涨不等于螺旋。螺旋成立需要：劳动市场紧、预期上移、指数化/谈判机制把物价写入工资。
 
 ## 一句话定义

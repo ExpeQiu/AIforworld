@@ -1,15 +1,21 @@
 ---
-title: "Risk-on 与 Risk-off"
-slug: "risk-on-vs-risk-off"
+title: Risk-on 与 Risk-off
+slug: risk-on-vs-risk-off
+core_takeaway: Risk-on/off 是风险偏好状态的简化标签：on 时追逐贝塔与利差，off 时涌向美元、国债与现金。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - credit-spread
+  - risk-premium
+  - dollar-liquidity
+  - gold
+  - equities
+  - government-bonds
+  - sp500
 type: compare
 domain: allocation
-geo_publish: true
 schema_type: FAQPage
-core_takeaway: "Risk-on/off 是风险偏好状态的简化标签：on 时追逐贝塔与利差，off 时涌向美元、国债与现金。"
-last_updated: "2026-08-10"
-related: [credit-spread, risk-premium, dollar-liquidity, gold, equities, government-bonds, sp500]
 ---
-
 这对标签有用，但也粗糙。真正决策要看：是增长驱动的 on，还是流动性驱动的 on；off 是避险还是被迫去杠杆。
 
 ## 快速结论

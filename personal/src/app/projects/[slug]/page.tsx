@@ -1,24 +1,44 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { boardsForProject, getProject, listProjects } from "@/lib/timeline";
+import { boardsForProject, domainForProject, getProject, listProjects } from "@/lib/timeline";
 import { renderMarkdown } from "@/lib/markdown";
 import { SkillChipList } from "@/components/SkillChip";
 import { BoardChipList } from "@/components/BoardChip";
+import { DimChipList } from "@/components/DimChip";
+import { ProductChipList } from "@/components/ProductChip";
+import { EvidenceList } from "@/components/EvidenceList";
 
 export function generateStaticParams() {
   return listProjects().map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return { title: "项目" };
+  return {
+    title: project.title,
+    description: project.summary || project.outcome,
+    alternates: { canonical: `/projects/${project.slug}` },
+  };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const project = getProject(slug);
   if (!project) notFound();
+  const domain = domainForProject(project);
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-12 sm:px-8">
       <nav className="mb-4 text-sm text-slate-500">
         <Link href="/" className="hover:underline">
-          时间轴
+          首页
+        </Link>
+        {" / "}
+        <Link href={`/#timeline`} className="hover:underline">
+          经历
         </Link>
         {" / "}
         <Link href={`/stages/${project.stage}`} className="hover:underline">
@@ -29,10 +49,36 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </nav>
       <p className="font-mono text-xs text-slate-400">{project.period}</p>
       <h1 className="mt-2 text-3xl font-semibold text-slate-900">{project.title}</h1>
+      {domain ? <p className="mt-2 font-mono text-xs uppercase tracking-wider text-slate-400">{domain.name}</p> : null}
+      {project.contributionRole ? (
+        <p className="mt-2 text-sm text-slate-500">本人职责：{project.contributionRole}</p>
+      ) : null}
       {project.summary ? <p className="mt-3 text-lg text-slate-600">{project.summary}</p> : null}
       <BoardChipList boards={boardsForProject(project)} />
-      <SkillChipList skills={project.resolvedSkills} />
+      <DimChipList skills={project.resolvedSkills} />
+      <ProductChipList products={project.resolvedProducts} />
+      <SkillChipList skills={project.resolvedWiki} />
+      {project.deliverables.length ? (
+        <section className="mt-8">
+          <h2 className="text-sm uppercase tracking-wider text-slate-400">交付物</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-slate-700">
+            {project.deliverables.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {project.outcome ? (
+        <section className="mt-8">
+          <h2 className="text-sm uppercase tracking-wider text-slate-400">结果</h2>
+          <p className="mt-3 leading-relaxed text-slate-700">{project.outcome}</p>
+        </section>
+      ) : null}
+      <EvidenceList items={project.evidence} />
       <div className="mt-8">{renderMarkdown(project.body)}</div>
+      {project.updatedAt ? (
+        <p className="mt-10 font-mono text-[10px] uppercase tracking-wider text-slate-400">更新 {project.updatedAt}</p>
+      ) : null}
     </article>
   );
 }

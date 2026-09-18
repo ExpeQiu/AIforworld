@@ -1,20 +1,19 @@
 ---
 title: 增程式技术
 slug: range-extender
-type: concept
-domain: edrive
+core_takeaway: 增程式通过燃油增程器或燃料电池为电池充电、不直接驱动车轮，解决里程焦虑；城市通勤体验接近纯电，高速效率低于插混直驱
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: 增程式通过燃油增程器或燃料电池为电池充电、不直接驱动车轮，解决里程焦虑；城市通勤体验接近纯电，高速效率低于插混直驱
 related:
   - battery-system
   - electric-drive
   - bms
   - dc-fast-charging
   - tech-edrive
+type: concept
+domain: edrive
+schema_type: TechArticle
 ---
-
 # 增程式技术
 
 ## 一、增程器是什么

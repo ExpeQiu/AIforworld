@@ -60,4 +60,56 @@ describe("cmsai demo", () => {
     expect(parsed.ok).toBe(false);
     expect(parsed.code).toBe("validation");
   });
+
+  it("check --demo 通过", async () => {
+    const cap = capture();
+    const code = await runCli(["check", "--site", "ai-wiki", "--demo", "--format", "json"], cap.io);
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.command).toBe("check");
+    expect(parsed.data.errorCount).toBe(0);
+  });
+
+  it("vault map --demo 输出三站目录对应", async () => {
+    const cap = capture();
+    const code = await runCli(["vault", "map", "--demo", "--format", "json"], cap.io);
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.command).toBe("vault-map");
+    expect(parsed.data.sites.map((s: { siteId: string }) => s.siteId)).toEqual([
+      "ai-wiki",
+      "autocar-wiki",
+      "fanc-wiki",
+    ]);
+    expect(parsed.data.sites[0].folders.some((f: { vault: string }) => f.vault === "概念")).toBe(true);
+  });
+
+  it("vault import --demo 默认 dry-run", async () => {
+    const cap = capture();
+    const code = await runCli(["vault", "import", "--site", "ai-wiki", "--demo", "--format", "json"], cap.io);
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.command).toBe("vault-import");
+    expect(parsed.data.dryRun).toBe(true);
+    expect(parsed.data.added).toBe(1);
+  });
+
+  it("backup --demo 不写盘", async () => {
+    const cap = capture();
+    const code = await runCli(["backup", "--demo", "--format", "json"], cap.io);
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.data.dryRun).toBe(true);
+  });
+
+  it("restore --demo 不写盘", async () => {
+    const cap = capture();
+    const code = await runCli(
+      ["restore", "--from", "/tmp/demo-backup", "--target", "/tmp/demo-restore", "--demo", "--format", "json"],
+      cap.io
+    );
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.data.dryRun).toBe(true);
+  });
 });

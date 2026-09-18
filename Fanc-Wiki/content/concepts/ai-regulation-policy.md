@@ -1,16 +1,22 @@
 ---
-title: "AI监管与政策"
-slug: "ai-regulation-policy"
+title: AI监管与政策
+slug: ai-regulation-policy
+core_takeaway: AI监管从"宽松放任"走向"主动干预"是确定性趋势；政策套利空间收窄，监管成本将进入科技公司的定价模型，AI投资逻辑从"先做再说"转向"合规先行"。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - ai-value-chain
+  - ai-capex-and-rates
+  - tech-sector-valuation
+  - real-interest-rate
+  - equities
+  - dollar-liquidity
+  - government-bonds
+sources: []
 type: concept
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "AI监管从\"宽松放任\"走向\"主动干预\"是确定性趋势；政策套利空间收窄，监管成本将进入科技公司的定价模型，AI投资逻辑从\"先做再说\"转向\"合规先行\"。"
-last_updated: "2026-08-11"
-related: [ai-value-chain, ai-capex-and-rates, tech-sector-valuation, real-interest-rate, equities, dollar-liquidity, government-bonds]
-sources: []
 ---
-
 AI监管已从学术讨论变成各国政府的核心政策议题。欧盟《AI法案》、美国行政令、中国生成式AI管理办法，正在共同塑造一个"AI监管时代"的投资框架。
 
 ## 政策域做什么

@@ -1,15 +1,20 @@
 ---
-title: "产出缺口"
-slug: "output-gap"
+title: 产出缺口
+slug: output-gap
+core_takeaway: 产出缺口衡量实际产出相对潜在产出的偏离，是判断过热、通缩压力与政策松紧的核心概念。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - gdp-and-growth-cycle
+  - labor-market-cycle
+  - inflation-expectation
+  - central-bank-toolkit
+  - recession-indicators
+  - macro-growth
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "产出缺口衡量实际产出相对潜在产出的偏离，是判断过热、通缩压力与政策松紧的核心概念。"
-last_updated: "2026-08-10"
-related: [gdp-and-growth-cycle, labor-market-cycle, inflation-expectation, central-bank-toolkit, recession-indicators, macro-growth]
 ---
-
 GDP 增速告诉你“走多快”，产出缺口试图回答“相对产能是过热还是过冷”。政策与通胀讨论经常隐性依赖这一概念。
 
 ## 一句话定义

@@ -1,14 +1,9 @@
 ---
 title: 吉利 / 银河
 slug: brand-geely
-type: product
-product_kind: brand
-domain: edrive
-tech_tags: [battery, edrive, adas, cockpit, safety]
 core_takeaway: 吉利以 CMA/SEA 架构为核心，旗下有银河、极氪、领克等多个品牌，2026年多款车型进入 Top20，形成从入门到高端的完整产品矩阵
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-geely
   - skateboard-platform
@@ -17,8 +12,17 @@ related:
   - electric-drive
   - battery-system
   - smart-cockpit
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - battery
+  - edrive
+  - adas
+  - cockpit
+  - safety
 ---
-
 # 吉利 / 银河（Geely / Galaxy）
 
 ## 品牌技术路线概览

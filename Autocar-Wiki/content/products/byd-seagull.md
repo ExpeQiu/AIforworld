@@ -1,23 +1,22 @@
 ---
 title: 比亚迪 海鸥
 slug: byd-seagull
-type: product
-product_kind: model
-brand_slug: brand-byd
-sales_rank_snapshot: '2026-06'
-domain: battery
 core_takeaway: 海鸥是比亚迪最便宜的入门纯电车型，2026-06 Top20 第9名，主打城市通勤代步市场，CLTC 续航 305-405km
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-byd
   - byd-blade-battery
   - battery-system
   - electric-drive
   - geely-xingyuan
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-byd
+sales_rank_snapshot: 2026-06
 ---
-
 # 比亚迪 海鸥
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 Top20 第 **9** 名

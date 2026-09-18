@@ -1,23 +1,22 @@
 ---
 title: 特斯拉 Model Y
 slug: tesla-model-y
-type: product
-product_kind: model
-brand_slug: brand-tesla
-sales_rank_snapshot: '2026-06'
-domain: adas
 core_takeaway: Model Y 是特斯拉最畅销车型，纯电 SUV 定位，与 Model 3 同技术平台，2026-06 Top20 第1名。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-tesla
   - tesla-fsd
   - electric-drive
   - adas-overview
   - battery-system
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-tesla
+sales_rank_snapshot: 2026-06
 ---
-
 # 特斯拉 Model Y
 
 **动力类型**：纯电 BEV · **榜单**：2026-06 狭义乘用车批发 Top20 第 **1** 名

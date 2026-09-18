@@ -1,15 +1,21 @@
 ---
-title: "货币与财政政策"
-slug: "macro-policy"
+title: 货币与财政政策
+slug: macro-policy
+core_takeaway: 政策域决定流动性供给、融资成本和风险偏好，是宏观到资产的关键转换器。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - central-bank-toolkit
+  - taylor-rule
+  - yield-curve-control
+  - fiscal-expansion
+  - quantitative-easing
+  - balance-sheet-recession
+  - rate-cut-vs-rate-hike
 type: topic
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "政策域决定流动性供给、融资成本和风险偏好，是宏观到资产的关键转换器。"
-last_updated: "2026-08-10"
-related: [central-bank-toolkit, taylor-rule, yield-curve-control, fiscal-expansion, quantitative-easing, balance-sheet-recession, rate-cut-vs-rate-hike]
 ---
-
 研究政策时，重点不是动作本身，而是政策反应函数和市场预期差。政策域负责回答：当局会怎么做、市场已经定价多少、还有多少意外空间。
 
 ## 这一域做什么

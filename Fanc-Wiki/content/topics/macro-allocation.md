@@ -1,15 +1,21 @@
 ---
-title: "估值与资产配置"
-slug: "macro-allocation"
+title: 估值与资产配置
+slug: macro-allocation
+core_takeaway: 配置域关心不同宏观情景下，哪些资产更占优，以及组合如何控制回撤。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - risk-premium
+  - macro-regime-playbook
+  - all-weather-framework
+  - asset-allocation-framework
+  - equity-bond-correlation
+  - portfolio-rebalancing
+  - all-weather-portfolio
 type: topic
 domain: allocation
-geo_publish: true
 schema_type: Article
-core_takeaway: "配置域关心不同宏观情景下，哪些资产更占优，以及组合如何控制回撤。"
-last_updated: "2026-08-10"
-related: [risk-premium, macro-regime-playbook, all-weather-framework, asset-allocation-framework, equity-bond-correlation, portfolio-rebalancing, all-weather-portfolio]
 ---
-
 配置域的核心不是预测单一资产，而是在不确定性中构造更稳健的组合。前四个域产出“情景判断”，本域负责变成**风险预算与权重**。
 
 ## 这一域做什么

@@ -11,7 +11,7 @@
     "build:astro": "astro build",
     "build:geo": "node scripts/build-geo.mjs",
     "build:search": "pagefind --site dist --output-path dist/pagefind",
-    "build": "npm run lint:wiki && astro build && npm run build:geo && npm run build:search",
+    "build": "bash ../scripts/wiki-site-build.sh",
     "preview": "astro preview",
     "verify": "bash verify.sh",
     "astro": "astro"

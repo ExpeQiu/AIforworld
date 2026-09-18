@@ -1,15 +1,20 @@
 ---
-title: "Nowcasting"
-slug: "nowcasting"
+title: Nowcasting
+slug: nowcasting
+core_takeaway: Nowcasting 用高频碎片数据实时估计当前季度经济活动，弥补季频 GDP 的滞后。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - gdp-and-growth-cycle
+  - recession-indicators
+  - inventory-cycle
+  - labor-market-cycle
+  - output-gap
+  - macro-growth
 type: glossary
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "Nowcasting 用高频碎片数据实时估计当前季度经济活动，弥补季频 GDP 的滞后。"
-last_updated: "2026-08-10"
-related: [gdp-and-growth-cycle, recession-indicators, inventory-cycle, labor-market-cycle, output-gap, macro-growth]
 ---
-
 官方 GDP 往往滞后且会修订。Nowcasting 把 PMI、用电、支付、就业周频等拼成“现在大概怎样”的估计。
 
 ## 一句话定义

@@ -1,15 +1,20 @@
 ---
-title: "收益率曲线控制"
-slug: "yield-curve-control"
+title: 收益率曲线控制
+slug: yield-curve-control
+core_takeaway: YCC 是央行承诺把特定期限收益率钉在目标区间，强力扭曲曲线信息，也会绑定资产负债表。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - yield-curve
+  - quantitative-easing
+  - term-premium
+  - central-bank-toolkit
+  - government-bonds
+  - macro-policy
 type: glossary
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "YCC 是央行承诺把特定期限收益率钉在目标区间，强力扭曲曲线信息，也会绑定资产负债表。"
-last_updated: "2026-08-10"
-related: [yield-curve, quantitative-easing, term-premium, central-bank-toolkit, government-bonds, macro-policy]
 ---
-
 当央行不只“买多少”，而是“收益率不得超过某水平”时，曲线的宏观信号会被政策目标改写。
 
 ## 一句话定义

@@ -1,12 +1,9 @@
 ---
 title: 新能源安全体系地图
 slug: nev-safety-system-map
-type: guide
-domain: safety
 core_takeaway: 将 EEA、功能安全、高压安全、电池安全与车身结构串联为新能源量产安全导航。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: HowTo
 related:
   - eea-electrical-architecture
   - functional-safety-iso26262
@@ -17,8 +14,10 @@ related:
   - unece-r155
   - body-structure-nev
   - tech-safety
+type: guide
+domain: safety
+schema_type: HowTo
 ---
-
 # 新能源安全体系地图
 
 ## 这份指南做什么

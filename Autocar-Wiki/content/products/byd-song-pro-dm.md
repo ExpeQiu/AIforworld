@@ -1,22 +1,21 @@
 ---
 title: 比亚迪 宋 Pro DM-i
 slug: byd-song-pro-dm
-type: product
-product_kind: model
-brand_slug: brand-byd
-sales_rank_snapshot: '2026-06'
-domain: edrive
 core_takeaway: 宋 Pro DM-i 是比亚迪 DM-i 插混 SUV，2026-06 Top20 第5名，纯电续航 71-110km，主打12-15万插混SUV市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-byd
   - byd-blade-battery
   - electric-drive
   - phev-vs-bev-vs-erev
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-byd
+sales_rank_snapshot: 2026-06
 ---
-
 # 比亚迪 宋 Pro DM-i
 
 **动力类型**：插混 PHEV（DM-i） · **榜单**：2026-06 Top20 第 **5** 名

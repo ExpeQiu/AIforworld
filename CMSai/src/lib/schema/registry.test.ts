@@ -12,8 +12,10 @@ describe("parseFrontmatter", () => {
       last_updated: "2026-08-16",
       geo_publish: true,
       schema_type: "TechArticle",
+      vault_source: "概念/Agent-Loop.md",
     });
     expect(result.success).toBe(true);
+    if (result.success) expect(result.data.vault_source).toBe("概念/Agent-Loop.md");
   });
 
   it("拒绝 Autocar 非法 domain", () => {

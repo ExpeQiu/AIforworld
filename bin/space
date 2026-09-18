@@ -282,17 +282,56 @@ if cli != need:
     raise SystemExit("CLI 列站与登记表顺序不一致: "+json.dumps(cli,ensure_ascii=False))
 ' "$cli_ids" || fail verify verify "yml 与 CLI 列站不一致"
 
+  local skipped="[]"
+  local cms_ran=0
   if [[ -d "${SPACE_ROOT}/CMSai/node_modules" ]]; then
-    space_log "cmsai knowledge-space test"
+    space_log "cmsai unit tests (no business db)"
     if ! (
       cd "${SPACE_ROOT}/CMSai"
-      npx vitest run src/lib/knowledge-space.test.ts
+      npx vitest run src/lib/knowledge-space.test.ts src/lib/authorize-admin.test.ts src/lib/export-release.test.ts src/lib/services/content-check.test.ts src/lib/services/backup.test.ts src/lib/services/vault-import.test.ts src/cli/program.test.ts
     ) >>"${SPACE_LOG_FILE}" 2>&1; then
-      fail verify verify "CMSai knowledge-space 单测失败，见 ${SPACE_LOG_FILE}"
+      fail verify verify "CMSai 单测失败，见 ${SPACE_LOG_FILE}"
     fi
+    cms_ran=1
     space_log "cmsai test ok"
+
+    local cms_db="${SPACE_ROOT}/CMSai/storage/cmsai.db"
+    if [[ -f "$cms_db" ]]; then
+      space_log "cmsai check"
+      if ! (
+        cd "${SPACE_ROOT}/CMSai"
+        ./bin/cmsai check --format json
+      ) >>"${SPACE_LOG_FILE}" 2>&1; then
+        fail verify verify "cmsai check 失败，见 ${SPACE_LOG_FILE}"
+      fi
+      space_log "cmsai check ok"
+    else
+      space_log "skip cmsai check（无业务库）"
+      skipped="$(python3 -c 'import json,sys; a=json.loads(sys.argv[1]); a.append("cmsai-check"); print(json.dumps(a))' "$skipped")"
+      if [[ "$FULL" == "1" ]]; then
+        fail verify verify "发布验收不能跳过 cmsai check（无业务库）"
+      fi
+    fi
   else
     space_log "skip cmsai test（无 node_modules）"
+    skipped='["cmsai-tests","cmsai-check"]'
+    if [[ "$FULL" == "1" ]]; then
+      fail verify verify "发布验收不能跳过 CMSai 测试（无 node_modules）"
+    fi
+  fi
+
+  if [[ -f "${SPACE_ROOT}/scripts/test-wiki-build-guard.sh" ]]; then
+    space_log "wiki build guard"
+    if ! bash "${SPACE_ROOT}/scripts/test-wiki-build-guard.sh" >>"${SPACE_LOG_FILE}" 2>&1; then
+      fail verify verify "Wiki 构建门禁失败，见 ${SPACE_LOG_FILE}"
+    fi
+  fi
+
+  if [[ -f "${SPACE_ROOT}/scripts/check-cross-links.mjs" ]]; then
+    space_log "cross links"
+    if ! node "${SPACE_ROOT}/scripts/check-cross-links.mjs" >>"${SPACE_LOG_FILE}" 2>&1; then
+      fail verify verify "跨站链接检查失败，见 ${SPACE_LOG_FILE}"
+    fi
   fi
 
   local run_sites=0
@@ -323,7 +362,7 @@ for s in json.loads(sys.argv[1]):
 
   local payload
   payload="$(python3 -c 'import json,sys
-print(json.dumps({"ids":json.loads(sys.argv[1]),"sites":json.loads(sys.argv[2]),"full":sys.argv[3]=="1","log":sys.argv[4]},ensure_ascii=False))' "$cli_ids" "$site_rows" "$FULL" "$SPACE_LOG_FILE")"
+print(json.dumps({"ids":json.loads(sys.argv[1]),"sites":json.loads(sys.argv[2]),"full":sys.argv[3]=="1","log":sys.argv[4],"skipped":json.loads(sys.argv[5]),"scope":sys.argv[6]},ensure_ascii=False))' "$cli_ids" "$site_rows" "$FULL" "$SPACE_LOG_FILE" "$skipped" "$([[ "$FULL" == "1" ]] && echo release || echo isolated)")"
   space_log "done log=${SPACE_LOG_FILE}"
   ok verify "$payload"
 }

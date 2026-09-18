@@ -6,8 +6,11 @@ import { importAllSites } from "../src/lib/import-content";
 import { ensurePortalMap, ensurePortalSettings } from "../src/lib/ensure-portal";
 
 async function main() {
-  const password = process.env.SEED_ADMIN_PASSWORD || process.env.ADMIN_PASSWORD || "admin123";
+  const password = process.env.SEED_ADMIN_PASSWORD;
   const identifier = process.env.ADMIN_USER || "admin";
+  if (!password) {
+    throw new Error("首次创建管理员请设置 SEED_ADMIN_PASSWORD，不要依赖缺省口令");
+  }
   const passwordHash = await bcrypt.hash(password, 10);
 
   await prisma.adminUser.upsert({

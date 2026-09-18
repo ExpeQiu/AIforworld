@@ -1,20 +1,19 @@
 ---
 title: 车载充电机
 slug: onboard-charger
-type: concept
-domain: edrive
 core_takeaway: OBC 将交流电网转为直流给电池充电，功率等级与效率直接决定 AC 慢充体验；双向 OBC 更可支持外放电与 V2G，是电动车能量管理的关键枢纽。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - electric-drive
   - dc-fast-charging
   - charging-tech-map
   - battery-system
   - v2g
+type: concept
+domain: edrive
+schema_type: TechArticle
 ---
-
 # 车载充电机（OBC）
 
 ## 一句话定义

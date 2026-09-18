@@ -1,19 +1,18 @@
 ---
 title: BMS
 slug: bms
-type: concept
-domain: battery
 core_takeaway: BMS 是电池安全的软件防线，通过实时监测、均衡管理、故障保护与状态估计，确保电池在最佳窗口内运行，直接决定续航显示准确性和电池使用寿命。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - battery-system
   - soc-soh
   - thermal-management
   - charging-tech-map
+type: concept
+domain: battery
+schema_type: TechArticle
 ---
-
 # BMS（电池管理系统）
 
 ## 一句话定义

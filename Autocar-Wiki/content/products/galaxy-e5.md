@@ -1,15 +1,11 @@
 ---
 title: 吉利银河 E5
 slug: galaxy-e5
-type: product
-product_kind: model
-brand_slug: brand-geely
-sales_rank_snapshot: '2026-06'
-domain: battery
-core_takeaway: 银河 E5 是吉利银河纯电紧凑型 SUV，2024 年 8 月上市，基于 GEA 架构，2026 款 CLTC 续航最高 610km，首搭神盾短刀电池与 Flyme Auto 座舱
+core_takeaway: >-
+  银河 E5 是吉利银河纯电紧凑型 SUV，2024 年 8 月上市，基于 GEA 架构，2026 款 CLTC 续航最高 610km，首搭神盾短刀电池与
+  Flyme Auto 座舱
 last_updated: '2026-07-28'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-geely
   - battery-system
@@ -18,11 +14,16 @@ related:
   - ctp-ctb
   - adas-overview
 sources:
-  - "web:58汽车参数配置"
-  - "web:IT之家银河E5报道"
-  - "web:吉利官方发布"
+  - 'web:58汽车参数配置'
+  - 'web:IT之家银河E5报道'
+  - 'web:吉利官方发布'
+type: product
+domain: battery
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-geely
+sales_rank_snapshot: 2026-06
 ---
-
 # 吉利银河 E5
 
 **动力类型**：纯电 BEV · **级别**：紧凑型 SUV · **2026 款上市时间**：2025 年 7 月

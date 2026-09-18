@@ -5,8 +5,11 @@ stage: agent-engineering
 period: 2025
 highlight: false
 boards: [ai-product, foresight]
+domain: geo
+skills: [distribution, delivery]
+products: [knowledge-space]
 summary: 用语义结构与 Schema 做权威发布，让品牌事实能被生成式引擎稳定引用。
-skills:
+wiki:
   - { label: GEO 发布, site: aiforworld, type: hub, slug: geo-publishing }
   - { label: GEO 战略, site: ai-wiki, type: concept, slug: geo-strategy }
 ---

@@ -1,12 +1,9 @@
 ---
 title: 座舱体验检查清单
 slug: cockpit-ux-checklist
-type: guide
-domain: cockpit
 core_takeaway: 评价座舱可从启动速度、导航/语音、多屏协同、手机互联与 OTA 五类场景做结构化体验检查。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: HowTo
 related:
   - smart-cockpit
   - smart-cabin-os-choices
@@ -16,8 +13,10 @@ related:
   - software-defined-vehicle-arc
   - huawei-harmonyos-cockpit
   - xiaomi-hyperos-auto
+type: guide
+domain: cockpit
+schema_type: HowTo
 ---
-
 # 座舱体验检查清单
 
 ## 这份指南做什么

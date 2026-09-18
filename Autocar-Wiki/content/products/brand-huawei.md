@@ -1,14 +1,11 @@
 ---
 title: 华为鸿蒙智行
 slug: brand-huawei
-type: product
-product_kind: brand
-domain: adas
-tech_tags: [adas, battery, edrive, cockpit, safety]
-core_takeaway: 华为鸿蒙智行以"华系技术全家桶"（ADS 智驾 + 鸿蒙座舱 + DriveONE 电驱）赋能合作车企，不造车但提供从芯片到系统全栈自研的智能汽车解决方案，是国内最具垂直整合深度的 Tier 0.5 供应商。
+core_takeaway: >-
+  华为鸿蒙智行以"华系技术全家桶"（ADS 智驾 + 鸿蒙座舱 + DriveONE
+  电驱）赋能合作车企，不造车但提供从芯片到系统全栈自研的智能汽车解决方案，是国内最具垂直整合深度的 Tier 0.5 供应商。
 last_updated: '2026-07-28'
 geo_publish: true
-schema_type: TechArticle
 related:
   - huawei-ads
   - huawei-harmonyos-cockpit
@@ -16,8 +13,17 @@ related:
   - adas-overview
   - smart-cockpit
   - electric-drive
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - adas
+  - battery
+  - edrive
+  - cockpit
+  - safety
 ---
-
 # 华为鸿蒙智行
 
 ## 品牌技术路线概览

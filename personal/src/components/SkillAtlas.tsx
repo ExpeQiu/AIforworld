@@ -2,91 +2,66 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { SkillChip } from "@/components/SkillChip";
+import { DimChip } from "@/components/DimChip";
 import { BoardChip } from "@/components/BoardChip";
+import { ProductChip } from "@/components/ProductChip";
 import { cn } from "@/lib/utils";
-import type { Board, SkillNode } from "@/lib/timeline";
+import type { ProductLine } from "@/lib/labels";
+import {
+  cellCount,
+  filterSkillRows,
+  isCrossBoard,
+  matrixMaxCell,
+  type MatrixFilter,
+  type MatrixSkill,
+} from "@/lib/skill-matrix";
 
-const SITE_ORDER = ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"] as const;
+type Board = { title: string; slug: string; short?: string };
+type Product = { title: string; slug: string; line: ProductLine };
 
-const SITE_SHORT: Record<string, string> = {
-  aiforworld: "门户",
-  "ai-wiki": "AI",
-  "autocar-wiki": "汽车百科",
-  "fanc-wiki": "宏观",
-};
+type Filter = MatrixFilter;
 
-const TYPE_ORDER = ["hub", "techIP", "concept", "guide", "topic", "compare"] as const;
+const EMPTY: Filter = { board: null, skill: null, crossOnly: false };
 
-const TYPE_LABEL: Record<string, string> = {
-  hub: "枢纽",
-  techIP: "技术 IP",
-  concept: "概念",
-  guide: "指南",
-  topic: "专题",
-  compare: "对照",
-};
-
-const BOARD_SHORT: Record<string, string> = {
-  auto: "汽车",
-  strategy: "战略",
-  "ai-product": "AI产品",
-  foresight: "趋势",
-};
-
-type Filter = {
-  board: string | null;
-  site: string | null;
-  type: string | null;
-  crossOnly: boolean;
-};
-
-const EMPTY: Filter = { board: null, site: null, type: null, crossOnly: false };
-
-function cellCount(nodes: SkillNode[], board: string, site: string) {
-  return nodes.filter((n) => n.skill.site === site && n.boards.some((b) => b.slug === board)).length;
-}
-
-function CapabilityRadar({
-  boards,
-  counts,
+function CoverageChart({
+  skills,
   active,
   onPick,
 }: {
-  boards: Board[];
-  counts: Record<string, number>;
+  skills: MatrixSkill[];
   active: string | null;
   onPick: (slug: string) => void;
 }) {
-  const max = Math.max(...boards.map((b) => counts[b.slug] ?? 0), 1);
-  const cx = 110;
-  const cy = 110;
-  const r = 78;
-  const points = boards.map((board, i) => {
-    const angle = -Math.PI / 2 + (i * Math.PI) / 2;
-    const rr = ((counts[board.slug] ?? 0) / max) * r;
-    return { x: cx + rr * Math.cos(angle), y: cy + rr * Math.sin(angle), angle, board };
+  const n = Math.max(skills.length, 3);
+  const cx = 130;
+  const cy = 130;
+  const r = 86;
+  const max = Math.max(...skills.map((skill) => skill.projects.length), 1);
+  const points = skills.map((skill, i) => {
+    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+    const rr = (skill.projects.length / max) * r;
+    return { x: cx + rr * Math.cos(angle), y: cy + rr * Math.sin(angle), skill };
   });
   const polygon = points.map((p) => `${p.x},${p.y}`).join(" ");
-  const axes = boards.map((board, i) => {
-    const angle = -Math.PI / 2 + (i * Math.PI) / 2;
+  const axes = skills.map((skill, i) => {
+    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
     return {
       x: cx + r * Math.cos(angle),
       y: cy + r * Math.sin(angle),
-      lx: cx + (r + 22) * Math.cos(angle),
-      ly: cy + (r + 22) * Math.sin(angle),
-      board,
+      lx: cx + (r + 28) * Math.cos(angle),
+      ly: cy + (r + 28) * Math.sin(angle),
+      skill,
     };
   });
 
   return (
-    <svg viewBox="-8 -8 236 236" className="mx-auto h-56 w-56" role="img" aria-label="四板块能力雷达">
+    <svg viewBox="0 0 260 260" className="mx-auto h-64 w-64" role="img" aria-label="技能项目覆盖，按关联项目数归一化">
       {[0.35, 0.7, 1].map((scale) => (
         <polygon
           key={scale}
-          points={boards
+          points={skills
             .map((_, i) => {
-              const angle = -Math.PI / 2 + (i * Math.PI) / 2;
+              const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
               return `${cx + r * scale * Math.cos(angle)},${cy + r * scale * Math.sin(angle)}`;
             })
             .join(" ")}
@@ -95,183 +70,168 @@ function CapabilityRadar({
         />
       ))}
       {axes.map((axis) => (
-        <line key={axis.board.slug} x1={cx} y1={cy} x2={axis.x} y2={axis.y} stroke="#e2e8f0" />
+        <line key={axis.skill.slug} x1={cx} y1={cy} x2={axis.x} y2={axis.y} stroke="#e2e8f0" />
       ))}
-      <polygon points={polygon} fill="rgba(14, 165, 233, 0.18)" stroke="#0369a1" strokeWidth="1.5" />
+      <polygon points={polygon} fill="rgba(79, 70, 229, 0.16)" stroke="#4338ca" strokeWidth="1.5" />
       {points.map((p) => (
-        <circle key={p.board.slug} cx={p.x} cy={p.y} r="3.5" fill="#0369a1" />
+        <circle key={p.skill.slug} cx={p.x} cy={p.y} r="3.5" fill="#4338ca" />
       ))}
       {axes.map((axis) => (
         <text
-          key={axis.board.slug}
+          key={axis.skill.slug}
           x={axis.lx}
           y={axis.ly}
           textAnchor="middle"
           dominantBaseline="middle"
           className="cursor-pointer"
-          fill={active === axis.board.slug ? "#0c4a6e" : "#64748b"}
+          fill={active === axis.skill.slug ? "#312e81" : "#64748b"}
           fontSize="11"
-          onClick={() => onPick(axis.board.slug)}
+          onClick={() => onPick(axis.skill.slug)}
         >
-          {BOARD_SHORT[axis.board.slug] || axis.board.title}
+          {axis.skill.title}
         </text>
       ))}
     </svg>
   );
 }
 
-export function SkillAtlas({ nodes, boards }: { nodes: SkillNode[]; boards: Board[] }) {
+export function SkillAtlas({
+  skills,
+  boards,
+  products,
+}: {
+  skills: MatrixSkill[];
+  boards: Board[];
+  products: Product[];
+}) {
   const [filter, setFilter] = useState<Filter>(EMPTY);
+  const productMap = useMemo(() => new Map(products.map((p) => [p.slug, p])), [products]);
+  const maxCell = useMemo(() => matrixMaxCell(skills, boards), [boards, skills]);
+  const rows = useMemo(() => filterSkillRows(skills, filter), [skills, filter]);
+  const crossCount = skills.filter((skill) => isCrossBoard(skill)).length;
+  const active = Boolean(filter.board || filter.skill || filter.crossOnly);
 
-  const sites = useMemo(() => {
-    const present = new Set(nodes.map((n) => n.skill.site));
-    return SITE_ORDER.filter((id) => present.has(id)).map((id) => ({
-      id,
-      name: nodes.find((n) => n.skill.site === id)?.skill.siteName || SITE_SHORT[id],
-      short: SITE_SHORT[id] || id,
-    }));
-  }, [nodes]);
-
-  const types = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const node of nodes) {
-      counts.set(node.skill.type, (counts.get(node.skill.type) ?? 0) + 1);
-    }
-    const known = TYPE_ORDER.filter((t) => counts.has(t));
-    const extra = [...counts.keys()].filter((t) => !TYPE_ORDER.includes(t as (typeof TYPE_ORDER)[number]));
-    return [...known, ...extra].map((type) => ({
-      type,
-      label: TYPE_LABEL[type] || type,
-      count: counts.get(type) ?? 0,
-    }));
-  }, [nodes]);
-
-  const boardCounts = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const board of boards) {
-      counts[board.slug] = nodes.filter((n) => n.boards.some((b) => b.slug === board.slug)).length;
-    }
-    return counts;
-  }, [boards, nodes]);
-
-  const maxCell = useMemo(() => {
-    let max = 1;
-    for (const board of boards) {
-      for (const site of sites) {
-        max = Math.max(max, cellCount(nodes, board.slug, site.id));
-      }
-    }
-    return max;
-  }, [boards, nodes, sites]);
-
-  const filtered = useMemo(() => {
-    return nodes.filter((node) => {
-      if (filter.crossOnly && node.boards.length < 2) return false;
-      if (filter.board && !node.boards.some((b) => b.slug === filter.board)) return false;
-      if (filter.site && node.skill.site !== filter.site) return false;
-      if (filter.type && node.skill.type !== filter.type) return false;
-      return true;
-    });
-  }, [nodes, filter]);
-
-  const crossCount = nodes.filter((n) => n.boards.length > 1).length;
-  const active = Boolean(filter.board || filter.site || filter.type || filter.crossOnly);
-
-  function toggleBoard(slug: string) {
-    setFilter((f) => ({ ...f, board: f.board === slug && !f.site ? null : slug }));
+  function toggleSkill(slug: string) {
+    setFilter((f) => ({ ...f, skill: f.skill === slug && !f.board ? null : slug }));
   }
 
-  function toggleCell(board: string, site: string) {
+  function toggleBoard(slug: string) {
+    setFilter((f) => ({ ...f, board: f.board === slug && !f.skill ? null : slug }));
+  }
+
+  function toggleCell(skill: string, board: string) {
     setFilter((f) =>
-      f.board === board && f.site === site ? { ...f, board: null, site: null } : { ...f, board, site },
+      f.skill === skill && f.board === board ? { ...f, skill: null, board: null } : { ...f, skill, board },
     );
   }
 
   return (
     <div>
-      <section className="grid items-center gap-8 border-t border-slate-200 pt-8 lg:grid-cols-[220px_1fr]">
-        <CapabilityRadar boards={boards} counts={boardCounts} active={filter.board} onPick={toggleBoard} />
-        <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">知识点</dt>
-            <dd className="mt-1 text-3xl font-semibold text-slate-900">{nodes.length}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">板块</dt>
-            <dd className="mt-1 text-3xl font-semibold text-slate-900">{boards.length}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">知识层</dt>
-            <dd className="mt-1 text-3xl font-semibold text-slate-900">{sites.length}</dd>
-          </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">跨维</dt>
-            <dd className="mt-1 text-3xl font-semibold text-slate-900">{crossCount}</dd>
-          </div>
-        </dl>
+      <section className="grid items-center gap-8 border-t border-slate-200 pt-8 lg:grid-cols-[260px_1fr]">
+        <CoverageChart skills={skills} active={filter.skill} onPick={toggleSkill} />
+        <div>
+          <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">技能维</dt>
+              <dd className="mt-1 text-3xl font-semibold text-slate-900">{skills.length}</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">板块</dt>
+              <dd className="mt-1 text-3xl font-semibold text-slate-900">{boards.length}</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">产品</dt>
+              <dd className="mt-1 text-3xl font-semibold text-slate-900">{products.length}</dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">跨板块</dt>
+              <dd className="mt-1 text-3xl font-semibold text-slate-900">{crossCount}</dd>
+            </div>
+          </dl>
+          <p className="mt-4 max-w-xl text-sm text-slate-600">
+            图形按各技能关联项目数相对最大值归一化，不是能力评分。实际数量见右侧数字与矩阵格子。
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-slate-500">
+            {skills.map((skill) => (
+              <li key={skill.slug}>
+                <button
+                  type="button"
+                  onClick={() => toggleSkill(skill.slug)}
+                  aria-pressed={filter.skill === skill.slug}
+                  className={filter.skill === skill.slug ? "text-indigo-800" : "hover:text-slate-700"}
+                >
+                  {skill.title} {skill.projects.length}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="mt-12">
-        <h2 className="text-sm uppercase tracking-wider text-slate-400">能力矩阵</h2>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">行是履历板块，列是知识层。格子是交叉证据，点选可筛选下方清单。</p>
+        <h2 className="text-sm uppercase tracking-wider text-slate-400">技能项目覆盖</h2>
+        <p className="mt-2 max-w-2xl text-sm text-slate-600">
+          格子是该技能与该板块的项目交集（同一项目只计一次）。点选后下方清单只展示交集；跨板块表示该技能在全部内容里覆盖至少两个板块。
+        </p>
         <div className="mt-5 overflow-x-auto">
-          <table className="w-full min-w-[520px] border-collapse text-sm">
+          <table className="w-full min-w-[560px] border-collapse text-sm">
             <thead>
               <tr>
-                <th className="w-28 py-2 text-left font-mono text-[10px] uppercase tracking-wider text-slate-400">板块</th>
-                {sites.map((site) => (
-                  <th key={site.id} className="px-1 py-2 text-center">
+                <th className="w-28 py-2 text-left font-mono text-[10px] uppercase tracking-wider text-slate-400">技能</th>
+                {boards.map((board) => (
+                  <th key={board.slug} className="px-1 py-2 text-center">
                     <button
                       type="button"
-                      onClick={() => setFilter((f) => ({ ...f, site: f.site === site.id && !f.board ? null : site.id }))}
+                      onClick={() => toggleBoard(board.slug)}
+                      aria-pressed={filter.board === board.slug && !filter.skill}
                       className={cn(
                         "font-mono text-[10px] uppercase tracking-wider",
-                        filter.site === site.id ? "text-sky-800" : "text-slate-400 hover:text-slate-600",
+                        filter.board === board.slug ? "text-indigo-800" : "text-slate-400 hover:text-slate-600",
                       )}
                     >
-                      {site.short}
+                      {board.short || board.title}
                     </button>
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {boards.map((board) => (
-                <tr key={board.slug} className="border-t border-slate-100">
+              {skills.map((skill) => (
+                <tr key={skill.slug} className="border-t border-slate-100">
                   <th className="py-2 text-left font-normal">
                     <button
                       type="button"
-                      onClick={() => toggleBoard(board.slug)}
+                      onClick={() => toggleSkill(skill.slug)}
+                      aria-pressed={filter.skill === skill.slug && !filter.board}
                       className={cn(
                         "text-left text-sm",
-                        filter.board === board.slug ? "font-medium text-sky-800" : "text-slate-700 hover:text-sky-800",
+                        filter.skill === skill.slug ? "font-medium text-indigo-800" : "text-slate-700 hover:text-indigo-800",
                       )}
                     >
-                      {board.title}
+                      {skill.title}
                     </button>
-                    <p className="font-mono text-[10px] text-slate-400">{boardCounts[board.slug] ?? 0} 项</p>
+                    <p className="font-mono text-[10px] text-slate-400">{skill.projects.length} 项</p>
                   </th>
-                  {sites.map((site) => {
-                    const count = cellCount(nodes, board.slug, site.id);
-                    const selected = filter.board === board.slug && filter.site === site.id;
+                  {boards.map((board) => {
+                    const count = cellCount(skill, board.slug);
+                    const selected = filter.skill === skill.slug && filter.board === board.slug;
                     const heat = count / maxCell;
                     return (
-                      <td key={site.id} className="px-1 py-2 text-center">
+                      <td key={board.slug} className="px-1 py-2 text-center">
                         <button
                           type="button"
                           disabled={count === 0}
-                          onClick={() => toggleCell(board.slug, site.id)}
-                          aria-label={`${board.title} × ${site.name}，${count} 项`}
+                          onClick={() => toggleCell(skill.slug, board.slug)}
+                          aria-label={`${skill.title} × ${board.title}，交集 ${count} 个项目`}
+                          aria-pressed={selected}
                           className={cn(
                             "mx-auto flex h-10 w-full max-w-[72px] items-center justify-center rounded font-mono text-sm",
                             count === 0 && "cursor-default text-slate-300",
-                            count > 0 && !selected && "text-sky-900 hover:ring-1 hover:ring-sky-300",
-                            selected && "ring-2 ring-sky-700 text-sky-950",
+                            count > 0 && !selected && "text-indigo-900 hover:ring-1 hover:ring-indigo-300",
+                            selected && "ring-2 ring-indigo-700 text-indigo-950",
                           )}
                           style={
-                            count > 0
-                              ? { backgroundColor: `rgba(14, 165, 233, ${0.08 + heat * 0.28})` }
-                              : undefined
+                            count > 0 ? { backgroundColor: `rgba(79, 70, 229, ${0.08 + heat * 0.28})` } : undefined
                           }
                         >
                           {count || "·"}
@@ -287,35 +247,18 @@ export function SkillAtlas({ nodes, boards }: { nodes: SkillNode[]; boards: Boar
       </section>
 
       <section className="mt-10">
-        <h2 className="text-sm uppercase tracking-wider text-slate-400">知识形态</h2>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {types.map((item) => {
-            const on = filter.type === item.type;
-            return (
-              <li key={item.type}>
-                <button
-                  type="button"
-                  onClick={() => setFilter((f) => ({ ...f, type: on ? null : item.type }))}
-                  className={cn(
-                    "rounded-full px-3 py-1 font-mono text-xs",
-                    on ? "bg-sky-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-900",
-                  )}
-                >
-                  {item.label} {item.count}
-                </button>
-              </li>
-            );
-          })}
+        <ul className="flex flex-wrap gap-2">
           <li>
             <button
               type="button"
               onClick={() => setFilter((f) => ({ ...f, crossOnly: !f.crossOnly }))}
+              aria-pressed={filter.crossOnly}
               className={cn(
                 "rounded-full px-3 py-1 font-mono text-xs",
-                filter.crossOnly ? "bg-sky-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-sky-50",
+                filter.crossOnly ? "bg-indigo-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-indigo-50",
               )}
             >
-              仅跨维 {crossCount}
+              仅跨板块 {crossCount}
             </button>
           </li>
           {active ? (
@@ -334,36 +277,51 @@ export function SkillAtlas({ nodes, boards }: { nodes: SkillNode[]; boards: Boar
 
       <section className="mt-12">
         <h2 className="text-sm uppercase tracking-wider text-slate-400">
-          技能清单 {filtered.length}
-          {active ? ` / ${nodes.length}` : ""}
+          技能清单 {rows.length}
+          {active ? ` / ${skills.length}` : ""}
         </h2>
         <ul className="mt-4 space-y-5">
-          {filtered.map((node) => (
-            <li key={node.key} className="border-t border-slate-200 pt-4">
+          {rows.map((row) => (
+            <li key={row.skill.slug} className="border-t border-slate-200 pt-4">
               <div className="flex flex-wrap items-center gap-2">
-                <SkillChip skill={node.skill} />
-                <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                  {TYPE_LABEL[node.skill.type] || node.skill.type}
-                </span>
-                {node.boards.length > 1 ? (
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-sky-700">跨维</span>
+                <DimChip skill={row.skill} />
+                {row.crossBoard ? (
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-indigo-700">跨板块</span>
                 ) : null}
               </div>
+              {row.skill.summary ? <p className="mt-2 text-sm text-slate-600">{row.skill.summary}</p> : null}
               <div className="mt-2 flex flex-wrap gap-2">
-                {node.boards.map((board) => (
-                  <BoardChip key={board.slug} board={board} />
-                ))}
+                {row.skill.projects
+                  .flatMap((project) => project.boards)
+                  .filter((slug, i, all) => all.indexOf(slug) === i)
+                  .map((slug) => {
+                    const board = boards.find((item) => item.slug === slug);
+                    return board ? <BoardChip key={slug} board={board} /> : null;
+                  })}
               </div>
+              {row.products.length ? (
+                <div className="mt-2">
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-slate-400">该技能关联产品</p>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    {row.products.map((item) => {
+                      const product = productMap.get(item.slug);
+                      return product ? <ProductChip key={item.slug} product={product} /> : null;
+                    })}
+                  </div>
+                </div>
+              ) : null}
               <p className="mt-2 text-sm text-slate-600">
-                出现于{" "}
-                {node.projects.map((project, i) => (
-                  <span key={project.slug}>
-                    {i > 0 ? "、" : null}
-                    <Link href={`/projects/${project.slug}`} className="text-sky-800 hover:underline">
-                      {project.title}
-                    </Link>
-                  </span>
-                ))}
+                {filter.board ? "该板块交集 " : "出现于 "}
+                {row.projects.length
+                  ? row.projects.map((project, i) => (
+                      <span key={project.slug}>
+                        {i > 0 ? "、" : null}
+                        <Link href={`/projects/${project.slug}`} className="text-sky-800 hover:underline">
+                          {project.title}
+                        </Link>
+                      </span>
+                    ))
+                  : "无项目"}
               </p>
             </li>
           ))}

@@ -22,7 +22,12 @@ npm run cmsai -- health --format json --demo
 | `docs publish/unpublish` | 改状态 |
 | `docs delete --force` | 只删库 |
 | `versions list/restore` | 版本 |
-| `export` / `import` | 导出到仓 / 从仓导入 |
+| `export` / `import` | 导出到仓 / 从仓导入。`export --include-draft` 为预览；`export --rollback` 回滚上一成功版本 |
+| `check [--site]` | related 与 `.cms-manifest.json` 过期文件；有错误退出 2 |
+| `vault map [--site]` | Obsidian 中文目录 ↔ CMS type ↔ Wiki `content/` |
+| `vault import --site` | 从本机 Vault 导入 Wiki，默认 dry-run，`--apply` 写草稿，冲突需 `--overwrite` |
+| `backup [--out]` | SQLite `.backup`、媒体与登记表 |
+| `restore --from --target` | 恢复到隔离目录，拒绝覆盖业务根 |
 
 全局：`--format json|table`（默认 json）、`--demo`、`--dry-run`（写入）、`-v/-q`、`--token`。
 

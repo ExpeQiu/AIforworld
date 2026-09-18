@@ -31,10 +31,17 @@ npm run geo:check
 
 每篇新文 frontmatter 记录 `knowledge_activation: [slug-list]`。
 
-## 同步触发
+## 内容发布
 
-Document/wiki 更新后：
+CMS 导出后：
 
 ```bash
-npm run sync && bash verify.sh && bash deploy.sh
+bash verify.sh && bash deploy.sh
+```
+
+Vault 对照（遗留，不纳入构建；正式导入走 cmsai）：
+
+```bash
+cmsai vault import --site ai-wiki
+npm run sync            # 仅预览仓内 content 与 Vault 差异
 ```

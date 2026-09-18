@@ -1,12 +1,9 @@
 ---
 title: 800V 架构
 slug: 800v-architecture
-type: glossary
-domain: edrive
 core_takeaway: 800V 高压平台通过提高电压降低电流，改善快充、线束与效率，但要求器件与安全体系升级。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - tech-edrive
   - battery-system
@@ -16,8 +13,10 @@ related:
   - sic-power-device
   - charging-tech-map
   - hv-safety
+type: glossary
+domain: edrive
+schema_type: FAQPage
 ---
-
 # 800V 架构
 
 ## 术语定义

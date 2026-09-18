@@ -1,12 +1,11 @@
 ---
 title: 功能安全 ISO 26262
 slug: functional-safety-iso26262
-type: concept
-domain: safety
-core_takeaway: ISO 26262 是道路车辆功能安全核心标准，通过 ASIL 等级量化风险，指导 E/E 系统从概念到量产的全程安全开发，但仅覆盖硬件/软件故障，不等于绝对零事故。
+core_takeaway: >-
+  ISO 26262 是道路车辆功能安全核心标准，通过 ASIL 等级量化风险，指导 E/E
+  系统从概念到量产的全程安全开发，但仅覆盖硬件/软件故障，不等于绝对零事故。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - eea-electrical-architecture
   - hv-safety
@@ -14,8 +13,10 @@ related:
   - tech-safety
   - bms
   - odd-operational-design-domain
+type: concept
+domain: safety
+schema_type: TechArticle
 ---
-
 # 功能安全 ISO 26262
 
 ## 一句话定义

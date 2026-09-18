@@ -1,6 +1,6 @@
 import fs from "fs";
 import { prisma } from "@/lib/prisma";
-import { exportSiteDocuments } from "@/lib/export-content";
+import { exportSiteDocuments, rollbackSiteExport } from "@/lib/export-content";
 import { importSiteContent } from "@/lib/import-content";
 import { getSiteDef, resolveSitePaths } from "@/lib/sites-config";
 import { walkMarkdown } from "@/lib/md-io";
@@ -12,11 +12,30 @@ export async function exportSite(opts: {
   runVerify: boolean;
   actor: string;
   dryRun?: boolean;
+  rollback?: boolean;
+  version?: string;
 }) {
   const def = getSiteDef(opts.siteId);
   if (!def) return { ok: false as const, error: "未知站点", code: "validation" as const };
   const { contentRoot } = resolveSitePaths(def);
   if (!contentRoot) return { ok: false as const, error: `${def.envRoot} 未配置`, code: "export" as const };
+
+  if (opts.rollback) {
+    if (opts.dryRun) {
+      return { ok: true as const, dryRun: true, rollback: true, version: opts.version || "previous" };
+    }
+    try {
+      const result = await rollbackSiteExport({
+        siteId: opts.siteId,
+        actor: opts.actor,
+        version: opts.version,
+      });
+      return { ok: true as const, ...result };
+    } catch (err) {
+      const message = err instanceof Error ? err.message : String(err);
+      return { ok: false as const, error: message, code: "export" as const };
+    }
+  }
 
   if (opts.dryRun) {
     const docs = await prisma.document.findMany({

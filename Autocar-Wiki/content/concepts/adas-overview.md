@@ -1,20 +1,19 @@
 ---
 title: 智能驾驶辅助概览
 slug: adas-overview
-type: concept
-domain: adas
 core_takeaway: ADAS 是分层能力体系，从预警（L0）到组合辅助（L2），感知—决策—执行缺一不可，任何功能均有明确 ODD 边界，绝非"无人驾驶"。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - tech-adas
   - perception-stack
   - odd-operational-design-domain
   - nev-tech-map
   - adas-capability-map
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 智能驾驶辅助概览
 
 ## 一句话定义

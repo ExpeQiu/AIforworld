@@ -21,8 +21,16 @@ export const metadata: Metadata = {
     default: "个人履历",
     template: "%s | 个人履历",
   },
-  description: "以阶段时间轴与主题板块串联重点项目，技能外链知识空间 Wiki。",
+  description: "一人公司六维技能，汽车 / 战略 / AI 产品项目，以及 SAP、SCRM 与自研产品。",
   metadataBase: new URL(getSiteUrl()),
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "个人履历",
+    description: "一人公司六维技能，汽车 / 战略 / AI 产品项目，以及 SAP、SCRM 与自研产品。",
+    locale: "zh_CN",
+    type: "website",
+    url: "/",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

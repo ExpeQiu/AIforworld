@@ -1,12 +1,9 @@
 ---
 title: SiC 功率器件
 slug: sic-power-device
-type: glossary
-domain: edrive
 core_takeaway: 碳化硅（SiC）MOSFET 在高频高效场景优于传统 Si IGBT，是 800V 与高性能电驱的重要器件方向。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - 800v-architecture
   - electric-control-inverter
@@ -14,8 +11,10 @@ related:
   - electric-drive
   - tech-edrive
   - dc-fast-charging
+type: glossary
+domain: edrive
+schema_type: FAQPage
 ---
-
 # SiC 功率器件
 
 ## 术语定义

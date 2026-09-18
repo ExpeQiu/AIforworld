@@ -14,7 +14,7 @@ export function ExportPanel() {
     <div className="space-y-4">
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={includeDraft} onChange={(e) => setIncludeDraft(e.target.checked)} />
-        包含草稿
+        草稿预览（写入 .cms-preview，不改正式站点）
       </label>
       <label className="flex items-center gap-2 text-sm">
         <input type="checkbox" checked={runVerify} onChange={(e) => setRunVerify(e.target.checked)} />

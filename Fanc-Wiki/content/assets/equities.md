@@ -1,19 +1,30 @@
 ---
-title: "股票"
-slug: "equities"
+title: 股票
+slug: equities
+core_takeaway: 股票更像对增长、盈利和估值折现率的联合定价。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - gdp-and-growth-cycle
+  - inventory-cycle
+  - risk-premium
+  - valuation-framework
+  - sp500
+  - csi-300
+  - asset-allocation-framework
+sources:
+  - 'web:FRED'
+  - 'web:交易所/指数公司公开数据'
 type: asset
 domain: allocation
-asset_kind: asset_class
-asset_tags: [equity, earnings, valuation]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "股票更像对增长、盈利和估值折现率的联合定价。"
-last_updated: "2026-08-10"
-related: [gdp-and-growth-cycle, inventory-cycle, risk-premium, valuation-framework, sp500, csi-300, asset-allocation-framework]
-sources: ["web:FRED", "web:交易所/指数公司公开数据"]
+asset_kind: asset_class
+asset_tags:
+  - equity
+  - earnings
+  - valuation
+region: global
 ---
-
 股票资产通常在增长改善、盈利上修和流动性宽松时受益更大。但它不是“增长的线性杠杆”：折现率与风险溢价可以压过盈利改善。
 
 ## 一句话定位

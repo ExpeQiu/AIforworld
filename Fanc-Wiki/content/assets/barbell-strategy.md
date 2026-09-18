@@ -1,19 +1,29 @@
 ---
-title: "杠铃策略"
-slug: "barbell-strategy"
+title: 杠铃策略
+slug: barbell-strategy
+core_takeaway: 杠铃策略同时持有高安全资产与高凸性风险资产，主动避开“中间不贵也不够安全”的敞口。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - risk-parity
+  - all-weather-portfolio
+  - asset-allocation-framework
+  - government-bonds
+  - equities
+  - gold
+  - risk-premium
+sources:
+  - 'web:公开投资方法论综述'
 type: asset
 domain: allocation
-asset_kind: strategy
-asset_tags: [strategy, barbell, allocation]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "杠铃策略同时持有高安全资产与高凸性风险资产，主动避开“中间不贵也不够安全”的敞口。"
-last_updated: "2026-08-10"
-related: [risk-parity, all-weather-portfolio, asset-allocation-framework, government-bonds, equities, gold, risk-premium]
-sources: ["web:公开投资方法论综述"]
+asset_kind: strategy
+asset_tags:
+  - strategy
+  - barbell
+  - allocation
+region: global
 ---
-
 杠铃不是简单的“一半股票一半债券”，而是在不确定性高时，显式选择两端：极度安全 + 极度不对称收益。
 
 ## 一句话定位

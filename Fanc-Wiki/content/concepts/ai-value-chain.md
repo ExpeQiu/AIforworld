@@ -1,16 +1,22 @@
 ---
-title: "AI产业链：盈利模式与宏观含义"
-slug: "ai-value-chain"
+title: AI产业链：盈利模式与宏观含义
+slug: ai-value-chain
+core_takeaway: AI产业链利润分布极度不均：上游芯片享暴利、中游模型仍烧钱、下游应用最分散。宏观投资者应分环节跟踪收入增速与利润率拐点，而非笼统看 AI 主题。
+last_updated: '2026-08-11'
+geo_publish: true
+related:
+  - ai-and-asset-pricing
+  - tech-sector-valuation
+  - compute-chip-cycle
+  - ai-capex-and-rates
+  - nasdaq-100
+  - real-interest-rate
+  - equities
+sources: []
 type: concept
 domain: growth
-geo_publish: true
 schema_type: Article
-core_takeaway: "AI产业链利润分布极度不均：上游芯片享暴利、中游模型仍烧钱、下游应用最分散。宏观投资者应分环节跟踪收入增速与利润率拐点，而非笼统看 AI 主题。"
-last_updated: "2026-08-11"
-related: [ai-and-asset-pricing, tech-sector-valuation, compute-chip-cycle, ai-capex-and-rates, nasdaq-100, real-interest-rate, equities]
-sources: []
 ---
-
 AI 产业不是一个均质的整体。上游算力、中游模型、下游应用的盈利模式、竞争格局与宏观敏感性截然不同。把这三条链混在一起看，是 AI 投资最常见的错误。
 
 ## 一句话定义

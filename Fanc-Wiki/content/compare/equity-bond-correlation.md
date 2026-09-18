@@ -1,15 +1,21 @@
 ---
-title: "股债相关性"
-slug: "equity-bond-correlation"
+title: 股债相关性
+slug: equity-bond-correlation
+core_takeaway: 股债负相关不是定律；通胀与流动性冲击下相关性可转正，60/40 的分散化会阶段性失效。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - stagflation
+  - risk-premium
+  - government-bonds
+  - equities
+  - all-weather-portfolio
+  - risk-parity
+  - inflation-expectation
 type: compare
 domain: allocation
-geo_publish: true
 schema_type: FAQPage
-core_takeaway: "股债负相关不是定律；通胀与流动性冲击下相关性可转正，60/40 的分散化会阶段性失效。"
-last_updated: "2026-08-10"
-related: [stagflation, risk-premium, government-bonds, equities, all-weather-portfolio, risk-parity, inflation-expectation]
 ---
-
 很多配置默认“股票跌、债券涨”。这一关系在低通胀区制较稳定，在滞胀或紧缩流动性冲击中会破裂。
 
 ## 快速结论

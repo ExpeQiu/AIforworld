@@ -6,7 +6,7 @@ import matter from 'gray-matter';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const CONTENT_DIR = path.join(ROOT, 'content');
+const CONTENT_DIR = process.env.CONTENT_DIR || path.join(ROOT, 'content');
 
 const TYPE_TO_PATH = {
   concept: 'concepts',
@@ -51,7 +51,7 @@ function countLinks(body) {
 }
 
 if (!fs.existsSync(CONTENT_DIR)) {
-  console.error('[lint] content/ 不存在，请先运行 npm run sync');
+  console.error('[lint] content/ 不存在，请先由 CMS 导出 Markdown，或准备仓库内容。构建不会从 Vault 同步。');
   process.exit(1);
 }
 

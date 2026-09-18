@@ -1,14 +1,9 @@
 ---
 title: 零跑
 slug: brand-leapmotor
-type: product
-product_kind: brand
-domain: adas
-tech_tags: [adas, battery, edrive, cockpit, safety]
 core_takeaway: 零跑以全域自研为核心竞争力，八合一电驱+CTC电池一体化，2026-06两款车进Top20，与Stellantis合作出海
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-leapmotor
   - electric-drive
@@ -16,8 +11,17 @@ related:
   - adas-overview
   - ctp-ctb
   - domain-controller
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - adas
+  - battery
+  - edrive
+  - cockpit
+  - safety
 ---
-
 # 零跑（Leapmotor）
 
 ## 品牌概述

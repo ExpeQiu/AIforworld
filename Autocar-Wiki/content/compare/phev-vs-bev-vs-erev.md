@@ -1,12 +1,9 @@
 ---
 title: 插混 / 纯电 / 增程
 slug: phev-vs-bev-vs-erev
-type: compare
-domain: edrive
 core_takeaway: BEV 结构简单、使用成本低；PHEV 可油可电；EREV 以电驱为主、增程器发电，体验接近纯电但多一套发电系统。按充电条件与长途比例选，不按口号选。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - electric-drive
   - range-extender
@@ -14,8 +11,10 @@ related:
   - dc-fast-charging
   - charging-tech-map
   - tech-edrive
+type: compare
+domain: edrive
+schema_type: FAQPage
 ---
-
 # 插混 / 纯电 / 增程
 
 **快速结论**：先问两件事——**有没有稳定家充**、**每月长途占比**。有家充且短途为主 → BEV；无桩且常跑长途 → PHEV/EREV；想要「电驱体感 + 加油兜底」→ 重点看 EREV 与大电池 PHEV。

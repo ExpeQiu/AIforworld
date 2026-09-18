@@ -1,19 +1,31 @@
 ---
-title: "国债"
-slug: "government-bonds"
+title: 国债
+slug: government-bonds
+core_takeaway: 国债更接近对增长放缓、通胀回落和政策宽松预期的定价。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - yield-curve
+  - real-interest-rate
+  - rate-cut-vs-rate-hike
+  - central-bank-toolkit
+  - gold
+  - equities
+  - us-10y-treasury
+  - china-10y-bond
+sources:
+  - 'web:FRED'
+  - 'web:财政部/央行公开数据'
 type: asset
 domain: credit
-asset_kind: asset_class
-asset_tags: [bond, duration, rate]
-region: global
-geo_publish: true
 schema_type: Article
-core_takeaway: "国债更接近对增长放缓、通胀回落和政策宽松预期的定价。"
-last_updated: "2026-08-10"
-related: [yield-curve, real-interest-rate, rate-cut-vs-rate-hike, central-bank-toolkit, gold, equities, us-10y-treasury, china-10y-bond]
-sources: ["web:FRED", "web:财政部/央行公开数据"]
+asset_kind: asset_class
+asset_tags:
+  - bond
+  - duration
+  - rate
+region: global
 ---
-
 国债的回报既来自票息，也来自收益率下行带来的资本利得。宏观投资者把它当作增长与政策路径的温度计，也当作组合里的久期与避险组件。
 
 ## 一句话定位

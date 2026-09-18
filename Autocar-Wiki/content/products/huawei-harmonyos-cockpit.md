@@ -1,13 +1,9 @@
 ---
 title: 华为鸿蒙座舱
 slug: huawei-harmonyos-cockpit
-type: product
-product_kind: tech
-domain: cockpit
 core_takeaway: 鸿蒙座舱基于 HarmonyOS 与分布式软总线，强调多屏流转、应用生态与车机手机互联，搭载于鸿蒙智行等合作车型。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - smart-cockpit
   - smart-cabin-os-choices
@@ -15,8 +11,11 @@ related:
   - domain-controller
   - cockpit-ux-checklist
   - tech-cockpit
+type: product
+domain: cockpit
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 华为鸿蒙座舱
 
 ## 一句话定位

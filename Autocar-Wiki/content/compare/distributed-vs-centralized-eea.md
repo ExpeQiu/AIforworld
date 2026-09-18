@@ -1,12 +1,9 @@
 ---
 title: 分布式 vs 集中式 EEA
 slug: distributed-vs-centralized-eea
-type: compare
-domain: safety
 core_takeaway: 分布式 ECU 成熟但线束重、软件耦合供应商；域控/中央集中利于 SDV 与 OTA，但对算力、车载网络、功能安全与网安要求更高。演进是光谱，不是开关。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - eea-electrical-architecture
   - functional-safety-iso26262
@@ -16,8 +13,10 @@ related:
   - nev-safety-system-map
   - tech-safety
   - fota
+type: compare
+domain: safety
+schema_type: FAQPage
 ---
-
 # 分布式 vs 集中式 EEA
 
 **快速结论**：从「很多小 ECU」到「域控制器 / 中央计算 + 区域控制」是为了**软件定义与线束治理**；集中不等于一个芯片包打天下，安全与冗余必须重做。

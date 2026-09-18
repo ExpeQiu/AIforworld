@@ -1,22 +1,26 @@
 ---
 title: 特斯拉
 slug: brand-tesla
-type: product
-product_kind: brand
-domain: adas
-tech_tags: [adas, battery, edrive, cockpit, safety]
+core_takeaway: 特斯拉坚持纯视觉智驾路线，凭借垂直整合制造、OTA 迭代能力和超充网络，形成独特的竞争壁垒。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: 特斯拉坚持纯视觉智驾路线，凭借垂直整合制造、OTA 迭代能力和超充网络，形成独特的竞争壁垒。
 related:
   - tesla-fsd
   - adas-overview
   - electric-drive
   - battery-system
   - camera-vision
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: brand
+tech_tags:
+  - adas
+  - battery
+  - edrive
+  - cockpit
+  - safety
 ---
-
 # 特斯拉（Tesla）
 
 ## 品牌技术路线概览

@@ -1,12 +1,9 @@
 ---
 title: V2G
 slug: v2g
-type: glossary
-domain: edrive
 core_takeaway: V2G 让车辆电池向电网反向送电，需车端、桩端与电网协议协同，目前多处于试点与特定场景。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - battery-system
   - bms
@@ -14,8 +11,10 @@ related:
   - onboard-charger
   - dc-fast-charging
   - tech-edrive
+type: glossary
+domain: edrive
+schema_type: FAQPage
 ---
-
 # V2G（Vehicle-to-Grid）
 
 ## 术语定义

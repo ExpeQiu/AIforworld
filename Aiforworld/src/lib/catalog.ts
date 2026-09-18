@@ -124,8 +124,12 @@ export async function getCatalogByGroup(group: CatalogGroup): Promise<CatalogIte
       group: item.group,
     }));
   } catch (err) {
-    console.warn("[catalog] cms fallback", err);
-    return CATALOG.filter((item) => item.group === group);
+    console.warn("[catalog] cms failed", err);
+    if ((process.env.NODE_ENV || "").toLowerCase() === "production") throw err;
+    if (process.env.CMS_CONTENT_FALLBACK === "local") {
+      return CATALOG.filter((item) => item.group === group);
+    }
+    throw err;
   }
 }
 

@@ -1,20 +1,31 @@
 ---
-title: "布伦特原油"
-slug: "brent"
+title: 布伦特原油
+slug: brent
+core_takeaway: 布伦特是全球油价的关键基准，既影响通胀与政策空间，也直接交易供需与地缘溢价。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - commodities
+  - cpi-ppi-deflator
+  - inflation-expectation
+  - dollar-index
+  - commodity-supercycle
+  - rate-cut-vs-rate-hike
+  - gdp-and-growth-cycle
+sources:
+  - 'web:EIA'
+  - 'web:IEA'
 type: asset
 domain: inflation
-asset_kind: index
-asset_tags: [oil, energy, commodity]
-region: global
-benchmark: "Brent Crude"
-geo_publish: true
 schema_type: Article
-core_takeaway: "布伦特是全球油价的关键基准，既影响通胀与政策空间，也直接交易供需与地缘溢价。"
-last_updated: "2026-08-10"
-related: [commodities, cpi-ppi-deflator, inflation-expectation, dollar-index, commodity-supercycle, rate-cut-vs-rate-hike, gdp-and-growth-cycle]
-sources: ["web:EIA", "web:IEA"]
+asset_kind: index
+asset_tags:
+  - oil
+  - energy
+  - commodity
+region: global
+benchmark: Brent Crude
 ---
-
 油价是商品篮子里政策敏感度最高的品种之一：它改变 CPI 观感，也改变贸易条件与风险溢价。
 
 ## 一句话定位

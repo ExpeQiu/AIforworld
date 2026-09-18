@@ -5,8 +5,11 @@ stage: physical-ai
 period: 2023
 highlight: true
 boards: [auto, ai-product]
+domain: cockpit
+skills: [domain-auto, orchestration, delivery]
+products: [cockpit-assistant]
 summary: 面向智能座舱的领域问答助手，把车端概念接到可检索的知识层。
-skills:
+wiki:
   - { label: 物理与出行 AI, site: aiforworld, type: hub, slug: physical-ai }
   - { label: 智能座舱, site: autocar-wiki, type: concept, slug: smart-cockpit }
 ---

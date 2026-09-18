@@ -1,12 +1,9 @@
 ---
 title: 智能驾驶
 slug: tech-adas
-type: topic
-domain: adas
 core_takeaway: 感知—规划—控制链路与 ODD 定义，构成可验证的辅助驾驶能力体系；级别数字不如能力边界与接管责任清晰。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: TechArticle
 related:
   - adas-overview
   - perception-stack
@@ -16,8 +13,10 @@ related:
   - lidar-vs-pure-vision
   - tesla-fsd
   - huawei-ads
+type: topic
+domain: adas
+schema_type: TechArticle
 ---
-
 # 智能驾驶
 
 **一句话**：智驾不是「级别越高越好」，而是**在声明的 ODD 内**，感知、规划、控制与人机接管是否可验证、可退出。

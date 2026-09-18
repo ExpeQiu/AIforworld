@@ -1,15 +1,21 @@
 ---
-title: "滞胀"
-slug: "stagflation"
+title: 滞胀
+slug: stagflation
+core_takeaway: 滞胀是增长疲弱与通胀黏性并存的区制，常使股债经典对冲失效，商品与黄金相对价值上升。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - inflation-expectation
+  - wage-price-spiral
+  - commodities
+  - gold
+  - equity-bond-correlation
+  - rate-cut-vs-rate-hike
+  - output-gap
 type: concept
 domain: inflation
-geo_publish: true
 schema_type: Article
-core_takeaway: "滞胀是增长疲弱与通胀黏性并存的区制，常使股债经典对冲失效，商品与黄金相对价值上升。"
-last_updated: "2026-08-10"
-related: [inflation-expectation, wage-price-spiral, commodities, gold, equity-bond-correlation, rate-cut-vs-rate-hike, output-gap]
 ---
-
 滞胀是配置最难的天气之一：债券难靠降息叙事独活，股票难靠盈利扩张独活。
 
 ## 一句话定义

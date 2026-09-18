@@ -1,13 +1,9 @@
 ---
 title: 动力电池安全系统（方案族）
 slug: battery-safety-system
-type: product
-product_kind: tech
-domain: safety
 core_takeaway: 动力电池安全系统涵盖结构防护、电气隔离、热失控抑制与 BMS 策略，各 OEM 在 CTP/CTB、气凝胶、定向排热等方案上形成公开技术路线对照。
 last_updated: '2026-07-20'
 geo_publish: true
-schema_type: FAQPage
 related:
   - battery-safety-basics
   - hv-safety
@@ -15,8 +11,11 @@ related:
   - thermal-management
   - battery-system
   - tech-safety
+type: product
+domain: safety
+schema_type: FAQPage
+product_kind: tech
 ---
-
 # 动力电池安全系统（方案族）
 
 ## 一句话定位

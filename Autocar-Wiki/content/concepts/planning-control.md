@@ -1,19 +1,19 @@
 ---
 title: 规划与控制
 slug: planning-control
-type: concept
-domain: adas
-core_takeaway: 规划控制系统是智驾的"大脑"与"神经末梢"——规划模块根据感知信息生成安全舒适的最优轨迹，控制模块将该轨迹转化为转向/加速/制动指令，驱动车辆实时执行，构成感知→规划→控制的完整闭环。
+core_takeaway: >-
+  规划控制系统是智驾的"大脑"与"神经末梢"——规划模块根据感知信息生成安全舒适的最优轨迹，控制模块将该轨迹转化为转向/加速/制动指令，驱动车辆实时执行，构成感知→规划→控制的完整闭环。
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - perception-stack
   - adas-overview
   - domain-controller
   - odd-operational-design-domain
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 规划与控制
 
 ## 一句话定义

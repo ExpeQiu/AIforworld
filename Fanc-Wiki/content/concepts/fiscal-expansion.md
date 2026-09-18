@@ -1,15 +1,20 @@
 ---
-title: "财政扩张"
-slug: "fiscal-expansion"
+title: 财政扩张
+slug: fiscal-expansion
+core_takeaway: 财政扩张通过需求脉冲与债券供给两条通道同时影响增长、通胀和长端利率。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - central-bank-toolkit
+  - rate-cut-vs-rate-hike
+  - government-bonds
+  - gdp-and-growth-cycle
+  - yield-curve
+  - macro-policy
 type: concept
 domain: policy
-geo_publish: true
 schema_type: Article
-core_takeaway: "财政扩张通过需求脉冲与债券供给两条通道同时影响增长、通胀和长端利率。"
-last_updated: "2026-08-10"
-related: [central-bank-toolkit, rate-cut-vs-rate-hike, government-bonds, gdp-and-growth-cycle, yield-curve, macro-policy]
 ---
-
 谈宽松时若只盯央行，会漏掉财政。财政扩张既能抬升增长与通胀预期，也能通过发债供给抬升期限溢价，使“宽货币”与“长端下行”脱钩。
 
 ## 一句话定义

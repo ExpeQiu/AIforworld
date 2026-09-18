@@ -1,4 +1,5 @@
 import "../../prisma/load-env";
+import path from "path";
 import { Command } from "commander";
 import { setLogLevel } from "@/lib/logger";
 import { describeSiteSchema } from "@/lib/schema/registry";
@@ -14,6 +15,10 @@ import {
   validateDocument,
 } from "@/lib/services/documents";
 import { exportSite, importSite } from "@/lib/services/io";
+import { backupCms, restoreCms } from "@/lib/services/backup";
+import { checkAllSites } from "@/lib/services/content-check-run";
+import { importVault, resolveVaultRoot } from "@/lib/services/vault-import";
+import { describeAllVaultBindings, describeVaultBinding } from "@/lib/vault-map";
 import { describeKnowledgeSpace } from "@/lib/knowledge-space";
 import { healthCheck, listSites, requireSite } from "@/lib/services/sites";
 import { appendCliAudit } from "./audit-file";
@@ -389,12 +394,24 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
   program
     .command("export")
     .requiredOption("--site <siteId>", "站点 id")
-    .option("--include-draft", "含草稿")
+    .option("--include-draft", "草稿预览导出，不写入正式 content/")
     .option("--verify", "导出后跑该站 verify.sh")
     .option("--dry-run", "只列出将导出的 slug")
-    .action(async (opts: { site: string; includeDraft?: boolean; verify?: boolean; dryRun?: boolean }) => {
+    .option("--rollback", "恢复上一成功发布版本")
+    .option("--version <id>", "回滚到指定发布版本")
+    .action(async (opts: {
+      site: string;
+      includeDraft?: boolean;
+      verify?: boolean;
+      dryRun?: boolean;
+      rollback?: boolean;
+      version?: string;
+    }) => {
       const blocked = guardSite(opts.site, "export", io);
       if (blocked != null) return done(blocked);
+      if (demoOf(program) && opts.rollback) {
+        return done(emitOk(io, "export", { dryRun: true, rollback: true, version: opts.version || "previous" }, formatOf(program)));
+      }
       if (demoOf(program)) {
         return done(
           emitOk(
@@ -411,6 +428,8 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
         runVerify: Boolean(opts.verify),
         actor: cliActor(),
         dryRun: opts.dryRun,
+        rollback: Boolean(opts.rollback),
+        version: opts.version,
       });
       if (!result.ok) return done(emitFail(io, "export", result.error, result.code));
       appendCliAudit({
@@ -449,6 +468,167 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
         dryRun: Boolean(opts.dryRun),
       });
       done(emitOk(io, "import", result, formatOf(program)));
+    });
+
+  program
+    .command("check")
+    .description("校验 related 与导出清单过期文件")
+    .option("--site <siteId>", "站点 id，缺省则四站全检")
+    .action(async (opts: { site?: string }) => {
+      if (opts.site) {
+        const blocked = guardSite(opts.site, "check", io);
+        if (blocked != null) return done(blocked);
+      }
+      if (demoOf(program)) {
+        return done(
+          emitOk(
+            io,
+            "check",
+            {
+              sites: [{ siteId: opts.site || "ai-wiki", issueCount: 0, skipped: ["demo"] }],
+              issues: [],
+              skipped: ["demo"],
+              errorCount: 0,
+            },
+            formatOf(program)
+          )
+        );
+      }
+      try {
+        const result = await checkAllSites(opts.site);
+        if (result.errorCount > 0) {
+          return done(
+            emitFail(
+              io,
+              "check",
+              `内容检查失败：${result.errorCount} 个错误`,
+              "validation",
+              result
+            )
+          );
+        }
+        done(emitOk(io, "check", result, formatOf(program)));
+      } catch (err) {
+        done(emitFail(io, "check", err instanceof Error ? err.message : String(err), "unknown"));
+      }
+    });
+
+  const vault = program.command("vault").description("本机 Vault 素材导入 CMS");
+  vault
+    .command("map")
+    .description("打印 Obsidian 目录与 CMS type / Wiki content 的对应")
+    .option("--site <siteId>", "Wiki 站点 id；缺省三座 Wiki")
+    .action(async (opts: { site?: string }) => {
+      try {
+        if (opts.site) {
+          const blocked = guardSite(opts.site, "vault-map", io);
+          if (blocked != null) return done(blocked);
+          const binding = describeVaultBinding(opts.site);
+          if (!binding) {
+            return done(emitFail(io, "vault-map", `未登记 Vault 映射: ${opts.site}`, "validation"));
+          }
+          return done(emitOk(io, "vault-map", binding, formatOf(program)));
+        }
+        done(emitOk(io, "vault-map", { sites: describeAllVaultBindings() }, formatOf(program)));
+      } catch (err) {
+        done(emitFail(io, "vault-map", err instanceof Error ? err.message : String(err), "validation"));
+      }
+    });
+  vault
+    .command("import")
+    .requiredOption("--site <siteId>", "Wiki 站点 id")
+    .option("--root <path>", "Vault 根目录，缺省读 VAULT_*_ROOT / DOCUMENT_WIKI_ROOT")
+    .option("--apply", "写入草稿；默认只预览")
+    .option("--overwrite", "覆盖 CMS 已有同 slug")
+    .action(async (opts: { site: string; root?: string; apply?: boolean; overwrite?: boolean }) => {
+      const blocked = guardSite(opts.site, "vault-import", io);
+      if (blocked != null) return done(blocked);
+      if (demoOf(program)) {
+        return done(
+          emitOk(
+            io,
+            "vault-import",
+            {
+              siteId: opts.site,
+              skipped: 0,
+              added: 1,
+              updated: 0,
+              unchanged: 0,
+              conflicts: 0,
+              invalid: 0,
+              slugs: { added: [DEMO_WIKI_DOC.slug], updated: [], unchanged: [], conflicts: [], invalid: [] },
+              dryRun: !opts.apply,
+            },
+            formatOf(program)
+          )
+        );
+      }
+      const result = await importVault({
+        siteId: opts.site,
+        vaultRoot: resolveVaultRoot(opts.site, opts.root),
+        actor: cliActor(),
+        apply: Boolean(opts.apply),
+        overwrite: Boolean(opts.overwrite),
+      });
+      if (!result.ok) return done(emitFail(io, "vault-import", result.error, result.code, result));
+      appendCliAudit({
+        command: "vault-import",
+        actor: cliActor(),
+        siteId: opts.site,
+        apply: Boolean(opts.apply),
+        overwrite: Boolean(opts.overwrite),
+        added: result.added,
+        updated: result.updated,
+      });
+      done(emitOk(io, "vault-import", result, formatOf(program)));
+    });
+
+  program
+    .command("backup")
+    .description("备份 SQLite、媒体与登记表")
+    .option("--out <dir>", "备份目录")
+    .action(async (opts: { out?: string }) => {
+      if (demoOf(program)) {
+        return done(
+          emitOk(
+            io,
+            "backup",
+            { dest: opts.out || "/tmp/cmsai-demo-backup", db: false, storage: false, files: 0, dryRun: true },
+            formatOf(program)
+          )
+        );
+      }
+      try {
+        const result = backupCms({ dest: opts.out, spaceRoot: path.resolve(process.cwd(), "..") });
+        appendCliAudit({ command: "backup", actor: cliActor(), dest: result.dest });
+        done(emitOk(io, "backup", result, formatOf(program)));
+      } catch (err) {
+        done(emitFail(io, "backup", err instanceof Error ? err.message : String(err), "unknown"));
+      }
+    });
+
+  program
+    .command("restore")
+    .description("恢复到隔离目录，拒绝覆盖业务目录")
+    .requiredOption("--from <dir>", "备份目录")
+    .option("--target <dir>", "隔离目标目录")
+    .action(async (opts: { from: string; target?: string }) => {
+      const cmsRoot = process.cwd();
+      const spaceRoot = path.resolve(cmsRoot, "..");
+      const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+      const target = opts.target || path.join(spaceRoot, "logs", `restore-${stamp}`);
+      if (demoOf(program)) {
+        return done(
+          emitOk(io, "restore", { target, db: false, storage: false, dryRun: true }, formatOf(program))
+        );
+      }
+      try {
+        const result = restoreCms({ src: opts.from, target, cmsRoot, spaceRoot });
+        appendCliAudit({ command: "restore", actor: cliActor(), from: opts.from, target: result.target });
+        done(emitOk(io, "restore", result, formatOf(program)));
+      } catch (err) {
+        done(emitFail(io, "restore", err instanceof Error ? err.message : String(err), "validation"));
+      }
     });
 
   try {

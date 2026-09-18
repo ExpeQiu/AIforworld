@@ -1,23 +1,22 @@
 ---
 title: 长安启源 Q05
 slug: changan-qiyuan-q05
-type: product
-product_kind: model
-brand_slug: brand-changan
-sales_rank_snapshot: '2026-06'
-domain: edrive
 core_takeaway: 长安启源 Q05 是长安启源品牌的入门插混 SUV，2026-06 Top20 第11名，CLTC纯电续航 60-125km，主打10万级插混市场
 last_updated: '2026-07-16'
 geo_publish: true
-schema_type: TechArticle
 related:
   - brand-changan
   - electric-drive
   - battery-system
   - phev-vs-bev-vs-erev
   - range-extender
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-changan
+sales_rank_snapshot: 2026-06
 ---
-
 # 长安启源 Q05
 
 **动力类型**：插混 PHEV · **品牌**：长安启源 · **定位**：入门插混 SUV · **榜单**：2026-06 Top20 第 **11** 名

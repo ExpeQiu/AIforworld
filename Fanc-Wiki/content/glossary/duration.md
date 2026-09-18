@@ -1,15 +1,21 @@
 ---
-title: "久期"
-slug: "duration"
+title: 久期
+slug: duration
+core_takeaway: 久期衡量债券价格对收益率变化的敏感度，是利率交易与股债配置里最基本的风险单位之一。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - government-bonds
+  - yield-curve
+  - term-premium
+  - us-10y-treasury
+  - rate-cut-vs-rate-hike
+  - real-interest-rate
+  - equities
 type: glossary
 domain: credit
-geo_publish: true
 schema_type: Article
-core_takeaway: "久期衡量债券价格对收益率变化的敏感度，是利率交易与股债配置里最基本的风险单位之一。"
-last_updated: "2026-08-10"
-related: [government-bonds, yield-curve, term-premium, us-10y-treasury, rate-cut-vs-rate-hike, real-interest-rate, equities]
 ---
-
 说“做多债券”不够精确；真正管理的是久期暴露：收益率变动 1bp，组合净值大致变动多少。
 
 ## 一句话定义

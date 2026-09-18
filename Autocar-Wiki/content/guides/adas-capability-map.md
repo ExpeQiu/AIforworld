@@ -1,12 +1,9 @@
 ---
 title: 智驾能力地图
 slug: adas-capability-map
-type: guide
-domain: adas
 core_takeaway: 从预警、ACC/LKA 到高速领航，按能力层级与 ODD 建立智驾功能导航，避免越级理解。
 last_updated: '2026-07-28'
 geo_publish: true
-schema_type: HowTo
 related:
   - adas-overview
   - perception-stack
@@ -16,8 +13,10 @@ related:
   - planning-control
   - tech-adas
   - from-adas-to-robotaxi
+type: guide
+domain: adas
+schema_type: HowTo
 ---
-
 # 智驾能力地图
 
 ## 这份指南做什么

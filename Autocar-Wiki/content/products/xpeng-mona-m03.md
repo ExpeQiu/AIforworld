@@ -1,15 +1,11 @@
 ---
 title: 小鹏MONA M03
 slug: xpeng-mona-m03
-type: product
-product_kind: model
-domain: adas
-tech_tags: [adas, battery, edrive, cockpit]
-sales_rank_snapshot: '2026-06'
-core_takeaway: 小鹏MONA M03是2026款紧凑型纯电轿车，售价11.98-15.18万元，CLTC续航485-640km，标配图灵AI芯片（1500TOPS）+第二代VLA高阶智驾，以10万级价格提供越级智能化配置
+core_takeaway: >-
+  小鹏MONA
+  M03是2026款紧凑型纯电轿车，售价11.98-15.18万元，CLTC续航485-640km，标配图灵AI芯片（1500TOPS）+第二代VLA高阶智驾，以10万级价格提供越级智能化配置
 last_updated: '2026-07-28'
 geo_publish: true
-schema_type: TechArticle
 related:
   - adas-overview
   - smart-cockpit
@@ -17,10 +13,19 @@ related:
   - battery-system
   - 400v-vs-800v
 sources:
-  - "web:汽车之家-小鹏MONA M03参数配置"
-  - "web:小鹏MONA M03上市报道"
+  - 'web:汽车之家-小鹏MONA M03参数配置'
+  - 'web:小鹏MONA M03上市报道'
+type: product
+domain: adas
+schema_type: TechArticle
+product_kind: model
+tech_tags:
+  - adas
+  - battery
+  - edrive
+  - cockpit
+sales_rank_snapshot: 2026-06
 ---
-
 # 小鹏MONA M03
 
 小鹏MONA M03是小鹏汽车面向年轻用户打造的**紧凑型纯电轿车**，2026年4月2日推出年度改款车型，官方指导价 **11.98–15.18 万元**，共 6 款配置。车型以"**全方位对标 20 万级车型**"为开发标准，在设计、智能、续航、安全等维度全面进化，全系标配图灵 AI 芯片（1500TOPS 算力）+ 第二代 VLA 智能驾驶，是 10–15 万级纯电轿车市场智能化配置最高的产品之一。

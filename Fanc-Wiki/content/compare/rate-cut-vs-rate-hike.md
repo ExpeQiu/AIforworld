@@ -1,15 +1,20 @@
 ---
-title: "降息与加息的资产影响"
-slug: "rate-cut-vs-rate-hike"
+title: 降息与加息的资产影响
+slug: rate-cut-vs-rate-hike
+core_takeaway: 同样是利率变化，资产反应取决于发生在什么增长和通胀背景下。
+last_updated: '2026-08-10'
+geo_publish: true
+related:
+  - central-bank-toolkit
+  - government-bonds
+  - gold
+  - real-interest-rate
+  - yield-curve
+  - equities
 type: compare
 domain: policy
-geo_publish: true
 schema_type: FAQPage
-core_takeaway: "同样是利率变化，资产反应取决于发生在什么增长和通胀背景下。"
-last_updated: "2026-08-10"
-related: [central-bank-toolkit, government-bonds, gold, real-interest-rate, yield-curve, equities]
 ---
-
 降息未必总是利好风险资产，加息也未必总是利空。关键是政策动作背后的宏观背景，以及名义利率变动如何拆成实际利率与通胀预期。
 
 ## 快速结论

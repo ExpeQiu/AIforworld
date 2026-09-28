@@ -12,6 +12,9 @@ node_modules/
 # Logs & runtime
 logs/
 *.log
+.release/
+.pid
+.*.pid
 .pid
 .*.pid
 

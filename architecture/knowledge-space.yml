@@ -1,8 +1,8 @@
 id: aiforworldspace
 name: AIforworld 知识空间
 slogan: AI改变所有
-version: "1.4"
-updated: "2026-09-16"
+version: "1.5"
+updated: "2026-09-21"
 truth: cmsai-sqlite
 
 layers:
@@ -39,7 +39,7 @@ sites:
     kind: portal
     dir: Aiforworld
     port: 3010
-    public_url: https://aiforworld.cn
+    public_url: https://www.aiforworld.cn
     local_url: http://127.0.0.1:3010
     role: 品牌门户与知识体系入口
     collections: [hub, techIP, media, docs]
@@ -116,7 +116,7 @@ sites:
     kind: resume
     dir: personal
     port: 3011
-    public_url: https://resume.aiforworld.cn
+    public_url: https://qiubin.aiforworld.cn
     local_url: http://127.0.0.1:3011
     role: 个人时间轴串联职业履历；技能对齐一人公司六维；产品收 SAP / SCRM / 自研；项目分汽车 / 战略 / AI 产品并外链 Wiki
     collections: [profile, stages, boards, projects, skills, products]

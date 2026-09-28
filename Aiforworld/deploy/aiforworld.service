@@ -1,0 +1,24 @@
+[Unit]
+Description=Aiforworld portal (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/aiforworld
+EnvironmentFile=-/opt/aiforworld/.env
+Environment=NODE_ENV=production
+Environment=PORT=3010
+Environment=HOSTNAME=127.0.0.1
+Environment=CMS_MOCK_MODE=true
+ExecStart=/usr/local/bin/node server.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+LimitNOFILE=65536
+StandardOutput=append:/var/log/aiforworld/app.log
+StandardError=append:/var/log/aiforworld/app-error.log
+
+[Install]
+WantedBy=multi-user.target

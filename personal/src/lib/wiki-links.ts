@@ -39,7 +39,7 @@ const PATH_BY_TYPE: Record<string, (slug: string) => string> = {
 };
 
 const FALLBACK_SITES: Record<WikiSiteId, { local_url: string; public_url: string }> = {
-  aiforworld: { local_url: "http://127.0.0.1:3010", public_url: "https://aiforworld.cn" },
+  aiforworld: { local_url: "http://127.0.0.1:3010", public_url: "https://www.aiforworld.cn" },
   "ai-wiki": { local_url: "http://127.0.0.1:4321", public_url: "https://aiwiki.aiforworld.cn" },
   "autocar-wiki": { local_url: "http://127.0.0.1:4322", public_url: "https://autocar.aiforworld.cn" },
   "fanc-wiki": { local_url: "http://127.0.0.1:4323", public_url: "https://fanc.aiforworld.cn" },

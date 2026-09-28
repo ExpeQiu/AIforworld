@@ -42,7 +42,7 @@ function loadBoardDomains() {
 }
 
 const FALLBACK = {
-  aiforworld: { local_url: "http://127.0.0.1:3010", public_url: "https://aiforworld.cn" },
+  aiforworld: { local_url: "http://127.0.0.1:3010", public_url: "https://www.aiforworld.cn" },
   "ai-wiki": { local_url: "http://127.0.0.1:4321", public_url: "https://aiwiki.aiforworld.cn" },
   "autocar-wiki": { local_url: "http://127.0.0.1:4322", public_url: "https://autocar.aiforworld.cn" },
   "fanc-wiki": { local_url: "http://127.0.0.1:4323", public_url: "https://fanc.aiforworld.cn" },

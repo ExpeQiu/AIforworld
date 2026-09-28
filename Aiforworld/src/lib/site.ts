@@ -45,7 +45,7 @@ const ENV_HREF: Record<string, string | undefined> = {
 };
 
 export function getSiteUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || "https://aiforworld.cn";
+  return process.env.NEXT_PUBLIC_SITE_URL || "https://www.aiforworld.cn";
 }
 
 /** 顶栏 about me：指向 personal 履历首页 */
@@ -55,7 +55,7 @@ export function getAboutMeHref(): string {
   }
   return process.env.NODE_ENV === "development"
     ? "http://127.0.0.1:3011"
-    : "https://resume.aiforworld.cn";
+    : "https://qiubin.aiforworld.cn";
 }
 
 function applyWikiEnv(links: CmsWikiLink[]): CmsWikiLink[] {

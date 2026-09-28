@@ -1,7 +1,7 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
-const PUBLIC_SITE = "https://resume.aiforworld.cn";
+const PUBLIC_SITE = "https://qiubin.aiforworld.cn";
 const LOCAL_SITE = "http://127.0.0.1:3011";
 
 export function cn(...inputs: ClassValue[]) {

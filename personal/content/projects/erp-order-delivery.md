@@ -4,6 +4,13 @@ slug: erp-order-delivery
 stage: enterprise-systems
 period: 2018
 highlight: false
+role: 订单到交货主路径的对照与验收范围
+deliverables:
+  - 订单、交货与物料必须一致的字段范围
+  - 卡点落在物料还是交货的验收记录
+outcome: 留下可回看的验收范围。没有公开的交付周期数据，不以业务收益表述。
+evidence:
+  - { title: "产品页 · SAP ERP 边界", href: "/products/sap-erp" }
 boards: [auto]
 domain: dealer
 skills: [domain-auto, delivery]

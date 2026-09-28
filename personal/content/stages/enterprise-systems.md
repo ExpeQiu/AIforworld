@@ -1,11 +1,11 @@
 ---
 title: 企业系统实践
 slug: enterprise-systems
-period_start: 2017-03
-period_end: 2020-05
-org: 示例车企信息化
-role: 业务分析 / 落地
-order: 0
+period_start: 方法笔记
+period_end: 非任职
+org: 方法笔记
+role: 系统边界整理
+order: 1
 ---
 
-在经销商与主机厂场景里把 SAP CRM、ERP 与汽车 SCRM 跑通。本阶段项目对准客户主数据、线索和订单，不写厂商模块百科。
+这里收的是客户主数据、线索和订单的方法摘要，不代表某一家雇主的完整项目。具体任职见一汽大众奥迪、广汽埃安、Runwise 与超境。不写厂商模块百科。

@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "check:content": "node scripts/check-skills.mjs",
-    "test": "node --experimental-strip-types --test src/lib/*.test.ts",
+    "test": "node --experimental-strip-types --test src/lib/*.test.ts scripts/*.test.mjs ../scripts/check-cross-links.test.mjs",
     "lifecycle:start": "bash scripts/start.sh",
     "lifecycle:stop": "bash scripts/stop.sh",
     "lifecycle:verify": "bash scripts/verify.sh"

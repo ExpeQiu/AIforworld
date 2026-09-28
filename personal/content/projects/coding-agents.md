@@ -12,7 +12,7 @@ summary: 对照 Cursor / Claude Code 等工作流，把上下文工程做成可�
 wiki:
   - { label: 编码 Agent, site: aiforworld, type: techIP, slug: coding-agents }
   - { label: 编码 Agent 选型, site: ai-wiki, type: compare, slug: coding-agents-trio }
-  - { label: 上下文工程, site: ai-wiki, type: concept, slug: context-engineering }
+  - { label: 上下文工程, site: ai-wiki, type: glossary, slug: context-engineering }
 ---
 
 ## 问题

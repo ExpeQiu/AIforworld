@@ -15,15 +15,25 @@ export function isSafeHref(href: string): boolean {
   }
 }
 
-export function parseEvidence(raw: unknown): EvidenceItem[] {
-  if (!Array.isArray(raw)) return [];
+export function parseEvidence(raw: unknown, onInvalid?: (detail: string) => void): EvidenceItem[] {
+  if (raw == null) return [];
+  if (!Array.isArray(raw)) {
+    onInvalid?.("evidence 不是数组");
+    return [];
+  }
   const items: EvidenceItem[] = [];
-  for (const item of raw) {
-    if (!item || typeof item !== "object") continue;
+  raw.forEach((item, index) => {
+    if (!item || typeof item !== "object") {
+      onInvalid?.(`evidence[${index}] 不是对象`);
+      return;
+    }
     const title = String((item as { title?: unknown }).title ?? "").trim();
     const href = String((item as { href?: unknown }).href ?? "").trim();
-    if (!title || !isSafeHref(href)) continue;
+    if (!title || !isSafeHref(href)) {
+      onInvalid?.(`evidence[${index}] 标题或地址无效`);
+      return;
+    }
     items.push({ title, href });
-  }
+  });
   return items;
 }

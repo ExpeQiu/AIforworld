@@ -12,6 +12,7 @@ summary: 面向智能座舱的领域问答助手，把车端概念接到可检�
 wiki:
   - { label: 物理与出行 AI, site: aiforworld, type: hub, slug: physical-ai }
   - { label: 智能座舱, site: autocar-wiki, type: concept, slug: smart-cockpit }
+  - { label: 座舱体验检查清单, site: autocar-wiki, type: guide, slug: cockpit-ux-checklist }
 ---
 
 ## 问题
@@ -20,7 +21,7 @@ wiki:
 
 ## 做法
 
-以物理 AI 枢纽为入口，把座舱场景接到 Autocar Wiki 的概念页，助手只做检索与转述，不另写百科。
+以物理 AI 枢纽为入口，把座舱场景接到概念页，并用启动、导航语音、多屏、手机互联和 OTA 做可复现的体验检查。助手只做检索与转述，不另写百科。
 
 ## 结果
 

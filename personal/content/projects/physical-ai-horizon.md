@@ -12,7 +12,7 @@ summary: 从数字智能到可感知、可行动的物理世界，用车端与�
 wiki:
   - { label: 物理与出行 AI, site: aiforworld, type: hub, slug: physical-ai }
   - { label: Physical AI, site: ai-wiki, type: concept, slug: physical-ai }
-  - { label: 世界模型, site: ai-wiki, type: concept, slug: world-model }
+  - { label: 世界模型, site: ai-wiki, type: glossary, slug: world-model }
 ---
 
 ## 问题

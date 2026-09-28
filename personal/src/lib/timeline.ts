@@ -137,31 +137,70 @@ function listMd(dir: string) {
   return fs.readdirSync(dir).filter((f) => f.endsWith(".md"));
 }
 
-function parseStringList(raw: unknown): string[] {
-  if (!Array.isArray(raw)) return [];
-  return raw.map((item) => String(item).trim()).filter(Boolean);
+function parseStringList(raw: unknown, where: string): string[] {
+  if (raw == null) return [];
+  if (!Array.isArray(raw)) {
+    logResume("warn", "field_not_array", { where, got: typeof raw });
+    return [];
+  }
+  const out: string[] = [];
+  raw.forEach((item, index) => {
+    if (typeof item !== "string" || !item.trim()) {
+      logResume("warn", "field_item_invalid", { where, index });
+      return;
+    }
+    out.push(item.trim());
+  });
+  return out;
 }
 
-function parseDomains(raw: unknown): BoardDomain[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .map((item) => ({
-      key: String(item?.key ?? "").trim(),
-      name: String(item?.name ?? "").trim(),
-    }))
-    .filter((d) => d.key && d.name);
+function parseDomains(raw: unknown, where: string): BoardDomain[] {
+  if (raw == null) return [];
+  if (!Array.isArray(raw)) {
+    logResume("warn", "field_not_array", { where, got: typeof raw });
+    return [];
+  }
+  const out: BoardDomain[] = [];
+  raw.forEach((item, index) => {
+    if (!item || typeof item !== "object") {
+      logResume("warn", "domain_item_invalid", { where, index });
+      return;
+    }
+    const key = String((item as { key?: unknown }).key ?? "").trim();
+    const name = String((item as { name?: unknown }).name ?? "").trim();
+    if (!key || !name) {
+      logResume("warn", "domain_item_invalid", { where, index });
+      return;
+    }
+    out.push({ key, name });
+  });
+  return out;
 }
 
-function parseWiki(raw: unknown): WikiSkill[] {
-  if (!Array.isArray(raw)) return [];
-  return raw
-    .map((item) => ({
-      label: String(item.label ?? ""),
-      site: item.site as WikiSkill["site"],
-      type: String(item.type ?? ""),
-      slug: String(item.slug ?? ""),
-    }))
-    .filter((s) => s.label && s.site && s.type && s.slug);
+function parseWiki(raw: unknown, where: string): WikiSkill[] {
+  if (raw == null) return [];
+  if (!Array.isArray(raw)) {
+    logResume("warn", "wiki_not_array", { where, got: typeof raw });
+    return [];
+  }
+  const out: WikiSkill[] = [];
+  raw.forEach((item, index) => {
+    if (!item || typeof item !== "object") {
+      logResume("warn", "wiki_item_invalid", { where, index });
+      return;
+    }
+    const row = item as { label?: unknown; site?: unknown; type?: unknown; slug?: unknown };
+    const label = String(row.label ?? "").trim();
+    const site = String(row.site ?? "").trim() as WikiSkill["site"];
+    const type = String(row.type ?? "").trim();
+    const slug = String(row.slug ?? "").trim();
+    if (!label || !site || !type || !slug) {
+      logResume("warn", "wiki_item_incomplete", { where, index });
+      return;
+    }
+    out.push({ label, site, type, slug });
+  });
+  return out;
 }
 
 function isWikiList(raw: unknown): boolean {
@@ -169,22 +208,31 @@ function isWikiList(raw: unknown): boolean {
 }
 
 function splitSkillFields(data: Record<string, unknown>): { skillSlugs: string[]; wiki: WikiSkill[] } {
-  const wiki = parseWiki(data.wiki);
+  const slug = String(data.slug ?? "");
+  const wiki = parseWiki(data.wiki, `${slug}.wiki`);
   if (isWikiList(data.skills) && wiki.length === 0) {
-    logResume("warn", "legacy_skills_as_wiki", { slug: String(data.slug ?? "") });
-    return { skillSlugs: [], wiki: parseWiki(data.skills) };
+    logResume("warn", "legacy_skills_as_wiki", { slug });
+    return { skillSlugs: [], wiki: parseWiki(data.skills, `${slug}.skills`) };
   }
-  return { skillSlugs: parseStringList(data.skills), wiki };
+  return { skillSlugs: parseStringList(data.skills, `${slug}.skills`), wiki };
 }
 
-function parseLine(raw: unknown): ProductLine {
-  const value = String(raw ?? "self");
+function parseLine(raw: unknown, slug: string): ProductLine {
+  if (raw == null || raw === "") {
+    logResume("warn", "product_line_missing", { slug });
+    return "self";
+  }
+  const value = String(raw);
   if (value === "sap" || value === "scrm" || value === "self") return value;
+  logResume("warn", "product_line_invalid", { slug, line: value });
   return "self";
 }
 
-function parseStance(raw: unknown): ProductStance {
-  return String(raw ?? "") === "owned" ? "owned" : "contributed";
+function parseStance(raw: unknown, slug: string): ProductStance {
+  const value = String(raw ?? "");
+  if (value === "owned" || value === "contributed") return value;
+  logResume("warn", "product_stance_invalid", { slug, stance: value });
+  return "contributed";
 }
 
 export function getProfile(): Profile {
@@ -237,7 +285,7 @@ export function listBoards(): Board[] {
         slug: String(data.slug ?? f.replace(/\.md$/, "")),
         order: Number(data.order ?? 0),
         summary: String(data.summary ?? ""),
-        domains: parseDomains(data.domains),
+        domains: parseDomains(data.domains, `${String(data.slug ?? f)}.domains`),
         short: String(data.short ?? data.title ?? ""),
         body: content.trim(),
       };
@@ -289,16 +337,16 @@ function listProductsRaw(): Product[] {
     return {
       title: String(data.title ?? ""),
       slug: String(data.slug ?? f.replace(/\.md$/, "")),
-      line: parseLine(data.line),
+      line: parseLine(data.line, String(data.slug ?? f)),
       vendor: String(data.vendor ?? ""),
       period: String(data.period ?? ""),
       role: String(data.role ?? ""),
-      stance: parseStance(data.stance),
+      stance: parseStance(data.stance, String(data.slug ?? f)),
       audience: String(data.audience ?? ""),
-      modules: parseStringList(data.modules),
+      modules: parseStringList(data.modules, `${String(data.slug ?? f)}.modules`),
       boundary: String(data.boundary ?? "").trim(),
       contribution: String(data.contribution ?? "").trim(),
-      relatedSlugs: parseStringList(data.related),
+      relatedSlugs: parseStringList(data.related, `${String(data.slug ?? f)}.related`),
       order: Number(data.order ?? 0),
       summary: String(data.summary ?? ""),
       skillSlugs,
@@ -355,15 +403,17 @@ function listProjectsRaw(): Omit<Project, "resolvedSkills" | "resolvedProducts">
       highlight: Boolean(data.highlight),
       featuredOrder: Number.isFinite(Number(data.featured_order)) ? Number(data.featured_order) : null,
       contributionRole: String(data.role ?? "").trim(),
-      deliverables: parseStringList(data.deliverables),
+      deliverables: parseStringList(data.deliverables, `${String(data.slug ?? f)}.deliverables`),
       outcome: String(data.outcome ?? "").trim(),
-      evidence: parseEvidence(data.evidence),
+      evidence: parseEvidence(data.evidence, (detail) => {
+        logResume("warn", "evidence_invalid", { slug: String(data.slug ?? f), detail });
+      }),
       updatedAt: String(data.updated_at ?? "").trim(),
       summary: String(data.summary ?? ""),
-      boards: parseStringList(data.boards),
+      boards: parseStringList(data.boards, `${String(data.slug ?? f)}.boards`),
       domain: String(data.domain ?? "").trim(),
       skillSlugs,
-      productSlugs: parseStringList(data.products),
+      productSlugs: parseStringList(data.products, `${String(data.slug ?? f)}.products`),
       wiki,
       resolvedWiki: resolveSkills(wiki),
       body: content.trim(),

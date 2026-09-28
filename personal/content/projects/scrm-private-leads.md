@@ -4,6 +4,14 @@ slug: scrm-private-leads
 stage: enterprise-systems
 period: 2020
 highlight: true
+role: 约定触达、培育与主数据的回写规则
+deliverables:
+  - SCRM 与 CRM 的职责切分
+  - 可验收的线索回写字段
+outcome: 留下可回看的打通记录：私域负责触达，CRM 负责主数据和商机。没有公开的转化数据，不以线索规模表述。
+evidence:
+  - { title: "产品页 · 汽车 SCRM 边界", href: "/products/auto-scrm" }
+  - { title: "产品页 · SAP CRM 边界", href: "/products/sap-crm" }
 boards: [auto, strategy]
 domain: dealer
 skills: [domain-auto, domain-strategy, delivery]

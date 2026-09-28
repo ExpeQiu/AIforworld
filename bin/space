@@ -329,7 +329,12 @@ if cli != need:
 
   if [[ -f "${SPACE_ROOT}/scripts/check-cross-links.mjs" ]]; then
     space_log "cross links"
-    if ! node "${SPACE_ROOT}/scripts/check-cross-links.mjs" >>"${SPACE_LOG_FILE}" 2>&1; then
+    if [[ "$FULL" == "1" ]]; then
+      space_log "cross links publish acceptance: unverified is fail"
+      if ! env CROSS_LINK_REQUIRE_TARGETS=true CROSS_LINK_PUBLIC=true node "${SPACE_ROOT}/scripts/check-cross-links.mjs" >>"${SPACE_LOG_FILE}" 2>&1; then
+        fail verify verify "跨站链接检查失败，见 ${SPACE_LOG_FILE}"
+      fi
+    elif ! node "${SPACE_ROOT}/scripts/check-cross-links.mjs" >>"${SPACE_LOG_FILE}" 2>&1; then
       fail verify verify "跨站链接检查失败，见 ${SPACE_LOG_FILE}"
     fi
   fi

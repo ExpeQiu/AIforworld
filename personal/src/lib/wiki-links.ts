@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import yaml from "js-yaml";
+import { joinWikiHref, loadContentPathTemplates, resolveContentPathsFile } from "@/lib/content-paths";
 import { logResume } from "@/lib/log";
 import { shouldUseLocalWiki } from "@/lib/wiki-mode";
 
@@ -23,19 +24,6 @@ const SITE_NAMES: Record<WikiSiteId, string> = {
   "ai-wiki": "AI Wiki",
   "autocar-wiki": "Autocar Wiki",
   "fanc-wiki": "Fanc Wiki",
-};
-
-const PATH_BY_TYPE: Record<string, (slug: string) => string> = {
-  hub: (slug) => `/hub/${slug}`,
-  techIP: (slug) => `/techIP/${slug}`,
-  concept: (slug) => `/concepts/${slug}/`,
-  guide: (slug) => `/guides/${slug}/`,
-  product: (slug) => `/products/${slug}/`,
-  topic: (slug) => `/topics/${slug}/`,
-  asset: (slug) => `/assets/${slug}/`,
-  compare: (slug) => `/compare/${slug}/`,
-  glossary: (slug) => `/glossary/${slug}/`,
-  thread: (slug) => `/threads/${slug}/`,
 };
 
 const FALLBACK_SITES: Record<WikiSiteId, { local_url: string; public_url: string }> = {
@@ -65,6 +53,15 @@ let cachedBases: Record<string, { local_url?: string; public_url?: string; name?
 
 function loadSiteBases(): Record<string, { local_url?: string; public_url?: string; name?: string }> {
   if (cachedBases) return cachedBases;
+  const pathsFile = resolveContentPathsFile();
+  if (!pathsFile) {
+    logResume("error", "content_paths_missing", {
+      hint: "设置 CONTENT_PATHS_FILE，或在工作目录提供 architecture/content-paths.json",
+    });
+  } else {
+    const templates = loadContentPathTemplates();
+    logResume("info", "content_paths_loaded", { path: pathsFile, types: Object.keys(templates).length });
+  }
   const filePath = resolveSpacePath();
   try {
     if (!fs.existsSync(filePath)) {
@@ -93,23 +90,23 @@ function loadSiteBases(): Record<string, { local_url?: string; public_url?: stri
   }
 }
 
-function siteBase(siteId: WikiSiteId, bases: ReturnType<typeof loadSiteBases>) {
-  const row = bases[siteId] || FALLBACK_SITES[siteId];
-  const useLocal = shouldUseLocalWiki();
-  const url = useLocal ? row.local_url || row.public_url : row.public_url || row.local_url;
-  return (url || "").replace(/\/$/, "");
-}
-
 export function resolveSkill(skill: WikiSkill, bases = loadSiteBases()): ResolvedSkill | null {
-  const pathFn = PATH_BY_TYPE[skill.type];
-  const base = siteBase(skill.site, bases);
-  if (!pathFn || !base || !skill.slug) {
+  const row = bases[skill.site] || FALLBACK_SITES[skill.site];
+  const href = joinWikiHref({
+    useLocal: shouldUseLocalWiki(),
+    localUrl: row?.local_url,
+    publicUrl: row?.public_url,
+    type: skill.type,
+    slug: skill.slug,
+    templates: loadContentPathTemplates(),
+  });
+  if (!href) {
     logResume("warn", "skill_unresolved", { skill });
     return null;
   }
   return {
     ...skill,
-    href: `${base}${pathFn(skill.slug)}`,
+    href,
     siteName: bases[skill.site]?.name || SITE_NAMES[skill.site],
   };
 }

@@ -11,8 +11,7 @@ export function SkillCard({
 }) {
   return (
     <article className="rounded-lg border border-slate-200 bg-white p-5">
-      <p className="font-mono text-[10px] uppercase tracking-wider text-indigo-500">一人公司</p>
-      <h2 className="mt-2 text-xl font-semibold text-slate-900">
+      <h2 className="text-xl font-semibold text-slate-900">
         <Link href={`/skills/${skill.slug}`} className="hover:text-indigo-800">
           {skill.title}
         </Link>

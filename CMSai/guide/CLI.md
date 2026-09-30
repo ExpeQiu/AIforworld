@@ -14,11 +14,11 @@ npm run cmsai -- health --format json --demo
 | 命令 | 说明 |
 |------|------|
 | `health` | 库与登记表站点路径 |
-| `sites list` | 内容站点（门户与三 Wiki） |
+| `sites list` | 内容站点（门户、三 Wiki、个人履历 `resume`） |
 | `space show` | 知识空间分层、六站与跨站桥 |
 | `schema show --site` | 该站 frontmatter 字段 |
 | `docs list/get/validate` | 只读 |
-| `docs upsert --file` | 按 slug 创建或更新 |
+| `docs upsert --file` | 按集合 + slug 创建或更新。履历文件可从目录推断集合 |
 | `docs publish/unpublish` | 改状态 |
 | `docs delete --force` | 只删库 |
 | `versions list/restore` | 版本 |

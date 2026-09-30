@@ -51,7 +51,7 @@
       "params": {
         "site": {
           "type": "string",
-          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"],
+          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"],
           "description": "站点 id"
         }
       },
@@ -83,7 +83,8 @@
       "timeout_sec": 30,
       "params": {
         "site": { "type": "string" },
-        "slug": { "type": "string" }
+        "slug": { "type": "string" },
+        "collection": { "type": "string", "description": "履历站 slug 跨集合重复时必填" }
       },
       "output": { "format": "json" },
       "exit_codes": { "0": "success", "3": "not_found" }
@@ -235,8 +236,8 @@
       "params": {
         "site": {
           "type": "string",
-          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"],
-          "description": "可选，缺省四站全检"
+          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"],
+          "description": "可选，缺省各内容站全检"
         }
       },
       "output": { "format": "json" },

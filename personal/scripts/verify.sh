@@ -44,6 +44,7 @@ check() {
 }
 
 check "/"
+check "/timeline"
 check "/projects/writing-agent"
 check "/projects/skill-platform"
 check "/projects/dealer-crm"
@@ -59,11 +60,11 @@ check "/sitemap.xml"
 check "/robots.txt"
 
 HOME_HTML="$(curl -sf "$BASE_URL/")"
-if ! grep -q "Agent 工程实践" <<<"$HOME_HTML"; then
-  log "FAIL homepage missing stage title"
+if ! grep -q "领域经验" <<<"$HOME_HTML"; then
+  log "FAIL homepage missing domain experience"
   fail=1
 else
-  log "ok stage title"
+  log "ok domain experience"
 fi
 
 if ! grep -q "汽车行业经验" <<<"$HOME_HTML"; then
@@ -85,6 +86,14 @@ if ! grep -q "SAP CRM" <<<"$HOME_HTML"; then
   fail=1
 else
   log "ok SAP CRM"
+fi
+
+TIMELINE_HTML="$(curl -sf "$BASE_URL/timeline")"
+if ! grep -q "阶段时间轴" <<<"$TIMELINE_HTML"; then
+  log "FAIL timeline missing title"
+  fail=1
+else
+  log "ok timeline title"
 fi
 
 SKILL_REDIRECT="$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE_URL/skill" || true)"

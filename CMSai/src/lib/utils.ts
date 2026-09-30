@@ -22,7 +22,25 @@ export function asRecord(value: unknown): Record<string, unknown> {
 }
 
 export function toFrontmatterText(value: unknown): string {
-  return JSON.stringify(asRecord(value));
+  return JSON.stringify(asRecord(normalizeFrontmatter(value)));
+}
+
+export function normalizeFrontmatter(value: unknown): unknown {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) {
+    const year = value.getUTCFullYear();
+    const month = String(value.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(value.getUTCDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  }
+  if (Array.isArray(value)) return value.map((item) => normalizeFrontmatter(item));
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [key, item] of Object.entries(value as Record<string, unknown>)) {
+      out[key] = normalizeFrontmatter(item);
+    }
+    return out;
+  }
+  return value;
 }
 
 export function csvToList(raw: string): string[] {

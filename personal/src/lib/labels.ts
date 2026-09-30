@@ -6,8 +6,18 @@ export const PRODUCT_LINES = [
 
 export type ProductLine = (typeof PRODUCT_LINES)[number]["key"];
 
+/** 产品页分组：自研，以及三方产品与解决方案。 */
+export const PRODUCT_GROUPS = [
+  { key: "self", label: "自研产品", lines: ["self"] },
+  { key: "partner", label: "三方+解决方案", lines: ["sap", "scrm"] },
+] as const satisfies readonly { key: string; label: string; lines: readonly ProductLine[] }[];
+
 export function lineLabel(line: ProductLine) {
   return PRODUCT_LINES.find((item) => item.key === line)?.label ?? line;
+}
+
+export function groupLabel(line: ProductLine) {
+  return PRODUCT_GROUPS.find((group) => (group.lines as readonly ProductLine[]).includes(line))?.label ?? line;
 }
 
 export type ProductStance = "contributed" | "owned";

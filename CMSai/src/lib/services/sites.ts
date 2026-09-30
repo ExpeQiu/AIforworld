@@ -1,6 +1,43 @@
 import fs from "fs";
 import { prisma } from "@/lib/prisma";
-import { SITE_DEFS, getSiteDef, resolveSitePaths } from "@/lib/sites-config";
+import { log } from "@/lib/logger";
+import { SITE_DEFS, getSiteDef, resolveSitePaths, type SiteDef } from "@/lib/sites-config";
+
+export async function ensureSite(def: SiteDef) {
+  const paths = resolveSitePaths(def);
+  await prisma.site.upsert({
+    where: { id: def.id },
+    update: {
+      name: def.name,
+      kind: def.kind,
+      rootPath: paths.rootPath,
+      contentRoot: paths.contentRoot,
+      verifyCommand: paths.verifyCommand,
+    },
+    create: {
+      id: def.id,
+      name: def.name,
+      kind: def.kind,
+      rootPath: paths.rootPath,
+      contentRoot: paths.contentRoot,
+      verifyCommand: paths.verifyCommand,
+    },
+  });
+}
+
+export async function ensureSites() {
+  const ids = SITE_DEFS.map((def) => def.id);
+  const count = await prisma.site.count({ where: { id: { in: ids } } });
+  if (count >= ids.length) {
+    const resume = await prisma.site.findUnique({ where: { id: "resume" }, select: { rootPath: true } });
+    const expected = resolveSitePaths(SITE_DEFS.find((def) => def.id === "resume")!).rootPath;
+    if (resume && resume.rootPath === expected) return;
+  }
+  for (const def of SITE_DEFS) {
+    await ensureSite(def);
+  }
+  log("info", "sites_ensured", { sites: ids.join(",") });
+}
 
 export function listSites() {
   return SITE_DEFS.map((def) => {

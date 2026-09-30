@@ -37,6 +37,14 @@ export function prepareDocumentPayload(siteId: string, input: DocumentInput): Pr
   if (def.kind === "portal") {
     fm.collection = String(fm.collection || "hub");
   }
+  if (def.kind === "resume") {
+    fm.collection = String(fm.collection || "projects");
+    if (fm.collection === "profile") {
+      fm.slug = "profile";
+      fm.name = String(fm.name || input.title);
+      fm.title = String(fm.title || fm.name);
+    }
+  }
   const parsed = parseFrontmatter(siteId, fm);
   if (!parsed.success) return { ok: false, error: parsed.error, code: "validation" };
 
@@ -48,9 +56,13 @@ export function prepareDocumentPayload(siteId: string, input: DocumentInput): Pr
   return { ok: true, collection, parsed: asRecord(parsed.data) };
 }
 
-async function siblingSlugs(siteId: string, excludeId?: string, extraSlug?: string) {
+async function siblingSlugs(siteId: string, excludeId?: string, extraSlug?: string, collection?: string) {
   const siblings = await prisma.document.findMany({
-    where: { siteId, ...(excludeId ? { NOT: { id: excludeId } } : {}) },
+    where: {
+      siteId,
+      ...(siteId === "resume" && collection ? { collection } : {}),
+      ...(excludeId ? { NOT: { id: excludeId } } : {}),
+    },
     select: { slug: true },
   });
   const slugs = new Set(siblings.map((d) => d.slug));
@@ -67,7 +79,7 @@ export async function validateDocument(opts: {
   if (!prepared.ok) return prepared;
   if (opts.skipRelated) return prepared;
 
-  const slugs = await siblingSlugs(opts.siteId, opts.input.id, opts.input.slug);
+  const slugs = await siblingSlugs(opts.siteId, opts.input.id, opts.input.slug, prepared.collection);
   const related = (prepared.parsed as { related?: string[] }).related;
   const missing = missingRelated(related, slugs);
   if (missing.length) {
@@ -107,16 +119,39 @@ export async function listDocuments(opts: {
   });
 }
 
-export async function getDocumentBySlug(siteId: string, slug: string) {
-  return prisma.document.findUnique({
-    where: { siteId_slug: { siteId, slug } },
-    include: {
-      versions: {
-        orderBy: { version: "desc" },
-        select: { id: true, version: true, title: true, status: true, createdAt: true },
-      },
-    },
-  });
+const versionInclude = {
+  versions: {
+    orderBy: { version: "desc" as const },
+    select: { id: true, version: true, title: true, status: true, createdAt: true },
+  },
+};
+
+export async function resolveDocument(siteId: string, slug: string, collection?: string) {
+  const docs = collection
+    ? [
+        await prisma.document.findUnique({
+          where: { siteId_collection_slug: { siteId, collection, slug } },
+          include: versionInclude,
+        }),
+      ].filter((doc): doc is NonNullable<typeof doc> => Boolean(doc))
+    : await prisma.document.findMany({
+        where: { siteId, slug },
+        include: versionInclude,
+      });
+  if (docs.length > 1) {
+    return {
+      ok: false as const,
+      error: `slug 跨集合重复，请指定集合：${docs.map((doc) => doc.collection).join(", ")}`,
+      code: "conflict" as const,
+    };
+  }
+  if (!docs.length) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
+  return { ok: true as const, doc: docs[0] };
+}
+
+export async function getDocumentBySlug(siteId: string, slug: string, collection?: string) {
+  const found = await resolveDocument(siteId, slug, collection);
+  return found.ok ? found.doc : null;
 }
 
 export async function saveDocument(opts: {
@@ -128,9 +163,10 @@ export async function saveDocument(opts: {
   const prepared = await validateDocument({ siteId: opts.siteId, input: opts.input });
   if (!prepared.ok) return prepared;
 
+  const slug = String((prepared.parsed as { slug?: string }).slug || opts.input.slug);
   const data = {
     siteId: opts.siteId,
-    slug: opts.input.slug,
+    slug,
     collection: prepared.collection,
     title: opts.input.title,
     body: opts.input.body,
@@ -209,7 +245,7 @@ export async function saveDocument(opts: {
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     if (message.includes("Unique constraint")) {
-      return { ok: false, error: "同站 slug 已存在", code: "conflict" };
+      return { ok: false, error: "同集合 slug 已存在", code: "conflict" };
     }
     return { ok: false, error: message, code: "unknown" };
   }
@@ -221,13 +257,22 @@ export async function upsertDocumentBySlug(opts: {
   input: DocumentInput;
   dryRun?: boolean;
 }) {
+  const prepared = prepareDocumentPayload(opts.siteId, opts.input);
+  if (!prepared.ok) return prepared;
+  const slug = String((prepared.parsed as { slug?: string }).slug || opts.input.slug);
   const existing = await prisma.document.findUnique({
-    where: { siteId_slug: { siteId: opts.siteId, slug: opts.input.slug } },
+    where: {
+      siteId_collection_slug: {
+        siteId: opts.siteId,
+        collection: prepared.collection,
+        slug,
+      },
+    },
     select: { id: true },
   });
   return saveDocument({
     ...opts,
-    input: { ...opts.input, id: existing?.id },
+    input: { ...opts.input, id: existing?.id, slug },
   });
 }
 
@@ -265,15 +310,13 @@ export async function setDocumentStatusBySlug(opts: {
   siteId: string;
   actor: string;
   slug: string;
+  collection?: string;
   status: DocumentStatus;
   dryRun?: boolean;
 }) {
-  const doc = await prisma.document.findUnique({
-    where: { siteId_slug: { siteId: opts.siteId, slug: opts.slug } },
-    select: { id: true },
-  });
-  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
-  return setDocumentsStatus({ ...opts, ids: [doc.id] });
+  const found = await resolveDocument(opts.siteId, opts.slug, opts.collection);
+  if (!found.ok) return found;
+  return setDocumentsStatus({ ...opts, ids: [found.doc.id] });
 }
 
 export async function deleteDocuments(opts: {
@@ -306,20 +349,24 @@ export async function deleteDocumentBySlug(opts: {
   siteId: string;
   actor: string;
   slug: string;
+  collection?: string;
   dryRun?: boolean;
 }) {
-  const doc = await prisma.document.findUnique({
-    where: { siteId_slug: { siteId: opts.siteId, slug: opts.slug } },
-    select: { id: true },
-  });
-  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
-  return deleteDocuments({ ...opts, ids: [doc.id] });
+  const found = await resolveDocument(opts.siteId, opts.slug, opts.collection);
+  if (!found.ok) return found;
+  return deleteDocuments({ ...opts, ids: [found.doc.id] });
 }
 
-export async function listVersions(siteId: string, slug: string) {
-  const doc = await getDocumentBySlug(siteId, slug);
-  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
-  return { ok: true as const, documentId: doc.id, slug: doc.slug, versions: doc.versions };
+export async function listVersions(siteId: string, slug: string, collection?: string) {
+  const found = await resolveDocument(siteId, slug, collection);
+  if (!found.ok) return found;
+  return {
+    ok: true as const,
+    documentId: found.doc.id,
+    slug: found.doc.slug,
+    collection: found.doc.collection,
+    versions: found.doc.versions,
+  };
 }
 
 export async function restoreVersion(opts: {
@@ -386,11 +433,13 @@ export async function restoreVersionBySlug(opts: {
   siteId: string;
   actor: string;
   slug: string;
+  collection?: string;
   version: number;
   dryRun?: boolean;
 }) {
-  const doc = await getDocumentBySlug(opts.siteId, opts.slug);
-  if (!doc) return { ok: false as const, error: "文档不存在", code: "not_found" as const };
+  const found = await resolveDocument(opts.siteId, opts.slug, opts.collection);
+  if (!found.ok) return found;
+  const doc = found.doc;
   const target = doc.versions.find((v) => v.version === opts.version);
   if (!target) return { ok: false as const, error: "版本不存在", code: "not_found" as const };
   return restoreVersion({

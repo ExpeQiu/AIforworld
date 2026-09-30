@@ -6,7 +6,7 @@ period: 2023
 highlight: true
 boards: [auto]
 domain: eea
-skills: [domain-auto, judgment]
+skills: [judgment]
 products: [cockpit-assistant]
 summary: 把分布式到域集中的 EEA 演进做成可对照地图，域控只作为落地节点。
 wiki:

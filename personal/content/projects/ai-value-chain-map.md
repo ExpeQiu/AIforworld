@@ -4,7 +4,6 @@ slug: ai-value-chain-map
 stage: macro-assets
 period: 2024
 highlight: true
-featured_order: 3
 role: 对照框架与条目整理
 deliverables:
   - 算力 / 模型 / 应用三层对照备忘
@@ -16,7 +15,7 @@ evidence:
   - { title: "Fanc Wiki · 科技板块估值", href: "https://fanc.aiforworld.cn/guides/tech-sector-valuation/" }
 boards: [strategy]
 domain: value-chain
-skills: [domain-strategy, judgment]
+skills: [judgment]
 products: [knowledge-space]
 summary: 把算力、模型与应用三层拆开，避免把 AI 主题当成均质增长故事。
 wiki:

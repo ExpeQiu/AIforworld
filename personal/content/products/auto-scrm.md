@@ -17,7 +17,7 @@ modules:
 boundary: 负责触达与培育。主数据和商机仍归 CRM，避免两本账。
 contribution: 约定线索规则、标签口径，验收私域线索回写 CRM。
 related: [sap-crm]
-skills: [domain-auto, domain-strategy, delivery]
+skills: [product, delivery, distribution]
 ---
 
 私域运营如果只活在企微里，销售在 CRM 里跟商机，两边状态会分叉。打通规则只保留可验收字段。

@@ -13,9 +13,9 @@ updated_at: "2026-09-29"
 evidence:
   - { title: "Autocar Wiki · 从 ADAS 到 Robotaxi", href: "https://autocar.aiforworld.cn/threads/from-adas-to-robotaxi/" }
   - { title: "Autocar Wiki · 智驾能力地图", href: "https://autocar.aiforworld.cn/guides/adas-capability-map/" }
-boards: [auto, foresight]
+boards: [auto]
 domain: adas
-skills: [domain-auto, judgment]
+skills: [judgment]
 products: []
 summary: 把乘用车辅助驾驶和无人车队分开，避免把城市领航写成已经无人化。
 wiki:

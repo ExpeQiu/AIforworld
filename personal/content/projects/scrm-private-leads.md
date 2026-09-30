@@ -12,9 +12,10 @@ outcome: 留下可回看的打通记录：私域负责触达，CRM 负责主数�
 evidence:
   - { title: "产品页 · 汽车 SCRM 边界", href: "/products/auto-scrm" }
   - { title: "产品页 · SAP CRM 边界", href: "/products/sap-crm" }
-boards: [auto, strategy]
+boards: [strategy]
+listed: false
 domain: dealer
-skills: [domain-auto, domain-strategy, delivery]
+skills: [product, delivery, distribution]
 products: [auto-scrm, sap-crm]
 summary: 用汽车 SCRM 做企微与公众号培育，线索回写 CRM，避免两本账。
 ---

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ProductNode } from "@/lib/timeline";
-import { lineLabel, stanceLabel, LINE_TONE } from "@/lib/labels";
+import { groupLabel, lineLabel, LINE_TONE } from "@/lib/labels";
 import { renderMarkdown } from "@/lib/markdown";
 import { DimChipList } from "@/components/DimChip";
 import { SkillChipList } from "@/components/SkillChip";
@@ -16,10 +16,10 @@ export function ProductTemplate({ node }: { node: ProductNode }) {
     <article className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
       <nav className="mb-6 text-sm text-slate-500">
         <Link href="/products" className="hover:underline">
-          产品
+          数字化产品
         </Link>
         {" / "}
-        <span>{lineLabel(product.line)}</span>
+        <span>{groupLabel(product.line)}</span>
         {" / "}
         <span>{product.title}</span>
       </nav>
@@ -32,7 +32,7 @@ export function ProductTemplate({ node }: { node: ProductNode }) {
               {lineLabel(product.line)}
             </span>
             <span className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-600">
-              {stanceLabel(product.stance)}
+              {groupLabel(product.line)}
             </span>
             <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{product.vendor}</span>
           </div>

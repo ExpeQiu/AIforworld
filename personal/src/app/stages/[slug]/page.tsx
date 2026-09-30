@@ -32,6 +32,10 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
           首页
         </Link>
         {" / "}
+        <Link href="/timeline" className="hover:underline">
+          经历
+        </Link>
+        {" / "}
         <span>{stage.title}</span>
       </nav>
       <p className="font-mono text-xs text-slate-400">

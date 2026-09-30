@@ -4,7 +4,6 @@ slug: dealer-crm
 stage: enterprise-systems
 period: 2019
 highlight: true
-featured_order: 1
 role: 业务对照、主数据规则与上线验收
 deliverables:
   - 客户主数据与线索/商机阶段规则
@@ -14,9 +13,9 @@ updated_at: 2026-09-16
 evidence:
   - { title: "产品页 · SAP CRM 边界", href: "/products/sap-crm" }
   - { title: "关联产品 · 汽车 SCRM", href: "/products/auto-scrm" }
-boards: [auto, strategy]
+boards: [auto]
 domain: dealer
-skills: [domain-auto, domain-strategy, delivery]
+skills: [product, delivery]
 products: [sap-crm]
 summary: 把经销商线索、商机与客户主数据收进 SAP CRM，并对齐 DCC 口径。
 ---

@@ -8,9 +8,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import yaml from "js-yaml";
 import { csvToList, listToCsv } from "@/lib/utils";
 import type { DocumentStatus } from "@/lib/utils";
-import type { SiteId } from "@/lib/sites-config";
+import type { SiteId, SiteKind } from "@/lib/sites-config";
 import { MarkdownPreview } from "@/components/admin/MarkdownPreview";
 import { RelatedPicker, type SlugOption } from "@/components/admin/RelatedPicker";
 import { MediaPicker } from "@/components/admin/MediaPicker";
@@ -24,9 +25,28 @@ type Options = {
   schemaTypes: string[];
 };
 
+const RESUME_HINT: Record<string, string> = {
+  profile: "headline、focus。姓名写在标题。",
+  stages: "period_start、period_end、org、role、order",
+  boards: "summary、short、order、domains",
+  skills: "summary、order",
+  products: "line、vendor、order、stance、period、role、audience、summary、modules、boundary、contribution、related、skills",
+  projects: "stage、period、highlight、summary、domain、boards、skills、products",
+};
+
+function resumeExtraYaml(fm: Record<string, unknown>) {
+  const rest = { ...fm };
+  delete rest.title;
+  delete rest.slug;
+  delete rest.collection;
+  delete rest.name;
+  if (Object.keys(rest).length === 0) return "";
+  return yaml.dump(rest, { lineWidth: 100, noRefs: true }).trimEnd();
+}
+
 type Props = {
   siteId: SiteId;
-  kind: "portal" | "wiki";
+  kind: SiteKind;
   options: Options;
   slugOptions?: SlugOption[];
   mediaItems?: MediaItem[];
@@ -59,7 +79,10 @@ export function DocumentForm({
   const [slug, setSlug] = useState(initial?.slug ?? "");
   const [body, setBody] = useState(initial?.body ?? "");
   const [status, setStatus] = useState<DocumentStatus>(initial?.status ?? "DRAFT");
-  const [collection, setCollection] = useState(String(fm.collection ?? options.collections[0] ?? "hub"));
+  const [collection, setCollection] = useState(
+    String(fm.collection ?? (kind === "resume" ? "projects" : options.collections[0] ?? "hub"))
+  );
+  const [frontmatterYaml, setFrontmatterYaml] = useState(kind === "resume" ? resumeExtraYaml(fm) : "");
   const [summary, setSummary] = useState(String(fm.summary ?? ""));
   const [subtitle, setSubtitle] = useState(String(fm.subtitle ?? ""));
   const [image, setImage] = useState(String(fm.image ?? ""));
@@ -85,7 +108,30 @@ export function DocumentForm({
   const [region, setRegion] = useState(String(fm.region ?? ""));
   const [benchmark, setBenchmark] = useState(String(fm.benchmark ?? ""));
 
-  function buildFrontmatter(): Record<string, unknown> {
+  function buildFrontmatter(): Record<string, unknown> | null {
+    if (kind === "resume") {
+      let extra: unknown = {};
+      if (frontmatterYaml.trim()) {
+        try {
+          extra = yaml.load(frontmatterYaml);
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "frontmatter YAML 无法解析");
+          return null;
+        }
+      }
+      if (!extra || typeof extra !== "object" || Array.isArray(extra)) {
+        setError("frontmatter 应为对象");
+        return null;
+      }
+      const data: Record<string, unknown> = {
+        ...(extra as Record<string, unknown>),
+        title,
+        slug: collection === "profile" ? "profile" : slug,
+        collection,
+      };
+      if (collection === "profile") data.name = title;
+      return data;
+    }
     if (kind === "portal") {
       return {
         title,
@@ -138,13 +184,15 @@ export function DocumentForm({
         setError("");
         setOkMsg("");
         start(async () => {
+          const frontmatter = buildFrontmatter();
+          if (!frontmatter) return;
           const result = await saveDocumentAction({
             id: initial?.id,
-            slug,
+            slug: collection === "profile" ? "profile" : slug,
             title,
             body,
             status,
-            frontmatter: buildFrontmatter(),
+            frontmatter,
           });
           if (!result.ok) {
             setError(result.error);
@@ -159,11 +207,16 @@ export function DocumentForm({
       }}
     >
       <div className="grid gap-4 md:grid-cols-2">
-        <Field label="标题">
+        <Field label={kind === "resume" && collection === "profile" ? "姓名" : "标题"}>
           <Input value={title} onChange={(e) => setTitle(e.target.value)} required />
         </Field>
         <Field label="Slug">
-          <Input value={slug} onChange={(e) => setSlug(e.target.value)} required disabled={Boolean(initial)} />
+          <Input
+            value={collection === "profile" ? "profile" : slug}
+            onChange={(e) => setSlug(e.target.value)}
+            required
+            disabled={Boolean(initial) || collection === "profile"}
+          />
         </Field>
         <Field label="状态">
           <Select value={status} onChange={(e) => setStatus(e.target.value as DocumentStatus)}>
@@ -171,17 +224,7 @@ export function DocumentForm({
             <option value="PUBLISHED">已发布</option>
           </Select>
         </Field>
-        {kind === "portal" ? (
-          <Field label="集合">
-            <Select value={collection} onChange={(e) => setCollection(e.target.value)}>
-              {options.collections.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </Select>
-          </Field>
-        ) : (
+        {kind === "wiki" ? (
           <>
             <Field label="类型">
               <Select value={type} onChange={(e) => setType(e.target.value)}>
@@ -211,10 +254,37 @@ export function DocumentForm({
               </Select>
             </Field>
           </>
+        ) : (
+          <Field label="集合">
+            <Select
+              value={collection}
+              disabled={Boolean(initial)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setCollection(next);
+                if (next === "profile") setSlug("profile");
+              }}
+            >
+              {options.collections.map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </Select>
+          </Field>
         )}
       </div>
 
-      {kind === "portal" ? (
+      {kind === "resume" ? (
+        <Field label="Frontmatter YAML">
+          <p className="mb-2 text-xs text-zinc-500">{RESUME_HINT[collection] || "按集合填写字段"}</p>
+          <Textarea
+            className="min-h-[220px] font-mono"
+            value={frontmatterYaml}
+            onChange={(e) => setFrontmatterYaml(e.target.value)}
+          />
+        </Field>
+      ) : kind === "portal" ? (
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="摘要">
             <Input value={summary} onChange={(e) => setSummary(e.target.value)} />

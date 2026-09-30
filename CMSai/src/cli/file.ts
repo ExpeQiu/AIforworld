@@ -1,8 +1,8 @@
 import fs from "fs";
 import matter from "gray-matter";
+import { inferResumeCollection } from "@/lib/content-path";
 import type { DocumentInput } from "@/lib/services/documents";
-import type { DocumentStatus } from "@/lib/utils";
-import { asRecord } from "@/lib/utils";
+import { asRecord, normalizeFrontmatter, type DocumentStatus } from "@/lib/utils";
 
 export function readDocFile(filePath: string, status: DocumentStatus = "DRAFT"): DocumentInput {
   if (!fs.existsSync(filePath)) {
@@ -10,7 +10,15 @@ export function readDocFile(filePath: string, status: DocumentStatus = "DRAFT"):
   }
   const raw = fs.readFileSync(filePath, "utf8");
   const { data, content } = matter(raw);
-  const fm = normalizeFrontmatter(asRecord(data));
+  const fm = normalizeFrontmatter(asRecord(data)) as Record<string, unknown>;
+  if (!fm.collection) {
+    const inferred = inferResumeCollection(filePath);
+    if (inferred) fm.collection = inferred;
+  }
+  if (fm.collection === "profile") {
+    if (!fm.slug) fm.slug = "profile";
+    if (!fm.title && typeof fm.name === "string") fm.title = fm.name;
+  }
   const slug = String(fm.slug || "").trim();
   const title = String(fm.title || "").trim();
   if (!slug) throw new Error("frontmatter 缺少 slug");
@@ -22,16 +30,4 @@ export function readDocFile(filePath: string, status: DocumentStatus = "DRAFT"):
     status,
     frontmatter: fm,
   };
-}
-
-function normalizeFrontmatter(data: Record<string, unknown>): Record<string, unknown> {
-  const out: Record<string, unknown> = {};
-  for (const [key, value] of Object.entries(data)) {
-    if (value instanceof Date && !Number.isNaN(value.getTime())) {
-      out[key] = value.toISOString().slice(0, 10);
-    } else {
-      out[key] = value;
-    }
-  }
-  return out;
 }

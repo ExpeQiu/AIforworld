@@ -1,19 +1,23 @@
 ---
-title: 埃安一键尊享与服务数字化
+title: 广汽一键服务生态
 slug: aion-one-click-service
 stage: gac-aion
 period: 2017-2021
-highlight: false
+highlight: true
+featured_order: 2
 role: 服务数字化从 0 到 1，以及 App 一键服务的项目管理
 deliverables:
   - DMS、CRM、车联大数据平台、智能客服中心和远程服务体系
   - 用户 App 的服务板块、车联网功能、一键服务和会员俱乐部
   - 参与 ERP、大客户出行 SaaS、移动 DMS、智慧门店、管理驾驶舱 BI、智慧服务大屏
   - 导图中的 2019 年 11 月服务中心、俱乐部、服务包和车主商城场景
-outcome: 简历写「主导 10 多项服务产品和数字化项目，实现全面应用」。没有写下载量、进店量或满意度，页面不把「10 多项」拆成清单。
+outcome: 把 DMS、CRM、客服、车联和 App 一键服务收成一套服务生态。没有公开下载量、进店量或满意度，不以业务收益表述。
+updated_at: "2026-09-29"
+evidence:
+  - { title: "任职阶段 · 广汽新能源", href: "/stages/gac-aion" }
 boards: [auto, strategy]
 domain: dealer
-skills: [domain-auto, domain-strategy, delivery]
+skills: [product, delivery, venture]
 products: []
 summary: 2017 年 7 月至 2021 年 5 月在广汽新能源汽车做营销服务平台，把 DMS、CRM、客服、车联和 App 一键服务做成一套服务生态。
 ---

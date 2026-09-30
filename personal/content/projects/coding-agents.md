@@ -3,7 +3,8 @@ title: 编码 Agent 工作流
 slug: coding-agents
 stage: agent-engineering
 period: 2025
-highlight: true
+highlight: false
+home: false
 boards: [ai-product]
 domain: agent
 skills: [orchestration, delivery]

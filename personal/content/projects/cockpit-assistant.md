@@ -4,9 +4,9 @@ slug: cockpit-assistant
 stage: physical-ai
 period: 2023
 highlight: true
-boards: [auto, ai-product]
+boards: [auto]
 domain: cockpit
-skills: [domain-auto, orchestration, delivery]
+skills: [product, delivery, orchestration]
 products: [cockpit-assistant]
 summary: 面向智能座舱的领域问答助手，把车端概念接到可检索的知识层。
 wiki:

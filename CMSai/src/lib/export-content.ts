@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { log } from "@/lib/logger";
 import { collectionFromType, exportRelPath } from "@/lib/content-path";
 import { missingRelated, parseFrontmatter } from "@/lib/schema/registry";
+import { relatedSlugSet } from "@/lib/services/content-check";
 import { getSiteDef, resolveSitePaths } from "@/lib/sites-config";
 import { asRecord } from "@/lib/utils";
 import {
@@ -33,9 +34,16 @@ function dumpFrontmatter(siteId: string, raw: Record<string, unknown>) {
     if (raw.order != null) out.order = raw.order;
     return out;
   }
+  if (siteId === "resume" && raw.collection === "profile") {
+    const out: Record<string, unknown> = { ...raw, name: raw.name ?? raw.title ?? "" };
+    delete out.collection;
+    delete out.title;
+    delete out.slug;
+    return out;
+  }
   const rest = { ...raw };
   delete rest.collection;
-  return { ...rest, slug: raw.slug };
+  return { ...rest, slug: raw.slug, title: raw.title };
 }
 
 function serializeMarkdown(frontmatter: Record<string, unknown>, body: string) {
@@ -82,23 +90,22 @@ export async function exportSiteDocuments(opts: {
         ...(opts.includeDraft ? {} : { status: "PUBLISHED" }),
       },
     });
-    const slugs = new Set(docs.map((d) => d.slug));
     const prepared: Array<{ rel: string; body: string; slug: string }> = [];
 
     for (const doc of docs) {
       const fm = asRecord(doc.frontmatter);
       const payload =
-        def.kind === "portal"
-          ? { ...fm, title: doc.title, slug: doc.slug, collection: doc.collection }
-          : { ...fm, title: doc.title, slug: doc.slug };
+        def.kind === "wiki"
+          ? { ...fm, title: doc.title, slug: doc.slug }
+          : { ...fm, title: doc.title, slug: doc.slug, collection: doc.collection };
       const parsed = parseFrontmatter(opts.siteId, payload);
       if (!parsed.success) {
-        throw new Error(`${doc.slug}: ${parsed.error}`);
+        throw new Error(`${doc.collection}/${doc.slug}: ${parsed.error}`);
       }
       const related = (parsed.data as { related?: string[] }).related;
-      const missing = missingRelated(related, slugs);
+      const missing = missingRelated(related, relatedSlugSet(opts.siteId, docs, doc.collection));
       if (missing.length) {
-        throw new Error(`${doc.slug}: related 不存在 ${missing.join(", ")}`);
+        throw new Error(`${doc.collection}/${doc.slug}: related 不存在 ${missing.join(", ")}`);
       }
       const collection =
         def.kind === "wiki"

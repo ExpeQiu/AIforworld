@@ -37,7 +37,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           首页
         </Link>
         {" / "}
-        <Link href={`/#timeline`} className="hover:underline">
+        <Link href="/timeline" className="hover:underline">
           经历
         </Link>
         {" / "}

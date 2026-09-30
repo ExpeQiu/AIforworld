@@ -1,14 +1,17 @@
 ---
-title: AI&Agent
+title: AI全链路
 slug: ai-product
 order: 3
-short: AI&Agent
-summary: Agent、技能中台、知识检索与发布管线。用可运行项目证明产品判断，并挂到自研产品。
+short: AI全链路
+summary: 大模型本地化部署可再拆。企业侧做 FDE，交付落到 AI 全栈开发。
 domains:
-  - { key: agent, name: Agent }
-  - { key: skill-runtime, name: 技能中台 }
-  - { key: knowledge, name: 知识检索 }
-  - { key: geo, name: GEO 发布 }
+  - { key: llm-local, name: 大模型本地化部署 }
+  - { key: enterprise-fde, name: 企业 AI FDE }
+  - { key: ai-fullstack, name: AI 全栈开发 }
+  - { key: agent, name: Agent, card: false, show: false }
+  - { key: skill-runtime, name: 技能中台, card: false, show: false }
+  - { key: knowledge, name: 知识检索, card: false }
+  - { key: geo, name: GEO 发布, card: false }
 ---
 
-产品页讲能力边界，项目页讲 Loop 与验收。自研产品在「产品」栏，本板块只收做成了哪一段。
+两条主线。大模型本地化部署先收成一条，后面可以按推理服务、微调适配和私有化上线再拆。企业 AI 以 FDE 进场，把需求做到全栈开发。已落地的 Agent、技能中台、知识检索和发布管线仍挂在对应项目上。

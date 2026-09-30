@@ -17,7 +17,7 @@ modules:
 boundary: 技能可发现、可审核、可编排。不替代具体业务 Agent，只提供运行时与目录。
 contribution: 定平台边界，把散落提示词收成可替换 Skill，项目页记录落地。
 related: [writing-agent, knowledge-space]
-skills: [orchestration, delivery]
+skills: [product, orchestration, delivery]
 wiki:
   - { label: Skill 中台, site: aiforworld, type: techIP, slug: skill-platform }
 ---

@@ -4,9 +4,9 @@ slug: physical-ai-horizon
 stage: physical-ai
 period: 2025
 highlight: true
-boards: [foresight, auto]
+boards: [foresight]
 domain: physical
-skills: [judgment, domain-auto]
+skills: [judgment]
 products: [cockpit-assistant, knowledge-space]
 summary: 从数字智能到可感知、可行动的物理世界，用车端与机器人场景收束判断。
 wiki:

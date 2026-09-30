@@ -64,7 +64,7 @@ export const knowledgeSpaceSchema = z.object({
 
 export type KnowledgeSpace = z.infer<typeof knowledgeSpaceSchema>;
 
-const REQUIRED_SITE_IDS = ["cmsai", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"] as const;
+const REQUIRED_SITE_IDS = ["cmsai", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"] as const;
 
 export function resolveKnowledgeSpacePath(): string {
   if (process.env.KNOWLEDGE_SPACE_PATH) {

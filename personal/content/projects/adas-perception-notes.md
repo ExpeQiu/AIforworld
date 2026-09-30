@@ -4,9 +4,9 @@ slug: adas-perception-notes
 stage: physical-ai
 period: 2023
 highlight: true
-boards: [auto, foresight]
+boards: [auto]
 domain: adas
-skills: [domain-auto, judgment]
+skills: [judgment]
 products: [cockpit-assistant]
 summary: 对照感知、规划与 ODD，把智驾能力边界写成可回看的笔记。
 wiki:

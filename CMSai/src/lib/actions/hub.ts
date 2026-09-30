@@ -129,7 +129,7 @@ export async function createHubCardAction(input: {
   const title = input.title.trim();
   if (!title) return { ok: false as const, error: "请填写标题" };
   let slug = slugify(title);
-  const exists = await prisma.document.findUnique({ where: { siteId_slug: { siteId, slug } } });
+  const exists = await prisma.document.findFirst({ where: { siteId, slug } });
   if (exists) slug = `${slug}-${Date.now().toString(36).slice(-4)}`;
   const siblings = await prisma.document.count({ where: { siteId, collection: input.collection } });
   const group = input.collection === "techIP" ? "tech-ip" : "hub";

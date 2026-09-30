@@ -63,7 +63,7 @@ npx tsx src/cli/index.ts space show --format json
 npx tsx src/cli/index.ts schema show --site ai-wiki --format json
 ```
 
-- 参数：`--site` = `aiforworld` | `ai-wiki` | `autocar-wiki` | `fanc-wiki`
+- 参数：`--site` = `aiforworld` | `ai-wiki` | `autocar-wiki` | `fanc-wiki` | `resume`
 - 输出字段：`data.required`, `data.optional`, `data.types`, `data.domains`
 
 列出 / 读取文档（agent_safe: true）：

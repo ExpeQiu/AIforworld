@@ -22,10 +22,16 @@ describe("content-path", () => {
       collection: "products",
       slug: "brand-byd",
     });
+    expect(parseContentRelPath("profile.md")).toEqual({
+      collection: "profile",
+      slug: "profile",
+    });
+    expect(exportRelPath("profile", "profile")).toBe("profile.md");
   });
 
   it("按站列出集合", () => {
     expect(listCollections("aiforworld")).toContain("hub");
+    expect(listCollections("resume")).toEqual(["profile", "stages", "boards", "skills", "products", "projects"]);
     expect(listCollections("fanc-wiki")).toContain("assets");
     expect(listCollections("fanc-wiki")).not.toContain("products");
   });

@@ -86,15 +86,27 @@ start_from_shell() {
     echo "[start] already healthy ${BASE_URL}"
     return 0
   fi
-  echo "[start] launching next from current shell (iCloud/外置盘路径下 launchd 无文件权限)"
+  echo "[start] launching next in a new session (launchd 读不了该路径)"
   : >"$log_file"
-  (
-    cd "$ROOT"
-    export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-    export NEXT_DIST_DIR=".next-dev"
-    exec npx next dev -H 127.0.0.1 -p "$PORT"
-  ) >>"$log_file" 2>&1 &
-  echo $! >"$pid_file"
+  python3 - "$ROOT" "$PORT" "$pid_file" "$log_file" <<'PY'
+import os, sys
+root, port, pid_file, log_file = sys.argv[1:5]
+if os.fork() > 0:
+    raise SystemExit(0)
+os.setsid()
+os.chdir(root)
+os.environ["NEXT_DIST_DIR"] = ".next-dev"
+os.environ["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + os.environ.get("PATH", "")
+log = os.open(log_file, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o644)
+os.dup2(log, 1)
+os.dup2(log, 2)
+pid = os.fork()
+if pid > 0:
+    with open(pid_file, "w", encoding="utf-8") as fh:
+        fh.write(str(pid))
+    raise SystemExit(0)
+os.execvp("npx", ["npx", "next", "dev", "-H", "127.0.0.1", "-p", port])
+PY
   health_wait
 }
 
@@ -107,8 +119,8 @@ start_local() {
     launchctl bootout "gui/${UID_NUM}/${LABEL}" 2>/dev/null || true
   fi
 
-  # iCloud / 外置盘：launchd TCC 读不了源码，改由当前 shell 拉起
-  if [[ "$ROOT" == *"Mobile Documents"* || "$ROOT" == /Volumes/* ]]; then
+  # iCloud、外置盘、文稿：launchd TCC 读不了源码，改由当前 shell 拉起
+  if [[ "$ROOT" == *"Mobile Documents"* || "$ROOT" == /Volumes/* || "$ROOT" == "$HOME/Documents"* ]]; then
     start_from_shell
     return
   fi

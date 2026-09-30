@@ -13,7 +13,7 @@ deliverables:
 outcome: 留下可回看的模式、报表口径和试点设计。导图写了要看的频次、客单价、复购和 GMV，没有填测试结果，页面不把指标当成成绩。
 boards: [strategy]
 domain: industry
-skills: [domain-strategy, delivery]
+skills: [product, delivery, venture, distribution]
 products: []
 summary: 为蒙牛社区店整理营养生活家模型和仪征 MVP，覆盖拉新、会员、云店和团长。
 ---

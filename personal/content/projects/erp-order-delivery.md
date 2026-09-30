@@ -12,8 +12,9 @@ outcome: 留下可回看的验收范围。没有公开的交付周期数据，�
 evidence:
   - { title: "产品页 · SAP ERP 边界", href: "/products/sap-erp" }
 boards: [auto]
+listed: false
 domain: dealer
-skills: [domain-auto, delivery]
+skills: [product, delivery]
 products: [sap-erp]
 summary: 在整车销售或售后场景对齐订单、交货与物料，避免 CRM 成交后交不出去。
 ---

@@ -34,13 +34,20 @@ export function publishedExportRels(docs: CheckDoc[]): Set<string> {
   return rels;
 }
 
+export function relatedSlugSet(siteId: string, docs: Array<{ slug: string; collection: string }>, collection?: string) {
+  const pool = siteId === "resume" && collection ? docs.filter((doc) => doc.collection === collection) : docs;
+  return new Set(pool.map((doc) => doc.slug));
+}
+
 export function relatedIssues(siteId: string, docs: CheckDoc[]): CheckIssue[] {
   const published = docs.filter((d) => d.status === "PUBLISHED");
-  const slugs = new Set(published.map((d) => d.slug));
   const issues: CheckIssue[] = [];
   for (const doc of published) {
     const related = asRecord(doc.frontmatter).related;
-    const missing = missingRelated(Array.isArray(related) ? related.map(String) : undefined, slugs);
+    const missing = missingRelated(
+      Array.isArray(related) ? related.map(String) : undefined,
+      relatedSlugSet(siteId, published, doc.collection)
+    );
     if (missing.length) {
       issues.push({
         level: "error",

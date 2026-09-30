@@ -7,12 +7,12 @@ import { Menu, X } from "lucide-react";
 
 const nav = [
   { href: "/", label: "首页" },
-  { href: "/#timeline", label: "经历" },
+  { href: "/timeline", label: "经历" },
   { href: "/skills", label: "技能" },
   { href: "/products", label: "产品" },
   { href: "/boards/auto", label: "汽车" },
   { href: "/boards/strategy", label: "战略" },
-  { href: "/boards/ai-product", label: "AI&Agent" },
+  { href: "/boards/ai-product", label: "AI全链路" },
 ];
 
 export function Header() {
@@ -41,12 +41,7 @@ export function Header() {
         </Link>
         <nav className="hidden items-center gap-5 md:flex" aria-label="主导航">
           {nav.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : item.href.startsWith("/#")
-                  ? false
-                  : pathname.startsWith(item.href);
+            const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
             return (
               <Link
                 key={item.href}

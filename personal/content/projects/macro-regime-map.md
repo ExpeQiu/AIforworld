@@ -12,9 +12,10 @@ outcome: 形成可回看的情景剧本。它维护「若处于某情景则调�
 updated_at: "2026-09-29"
 evidence:
   - { title: "Fanc Wiki · 宏观情景到资产映射", href: "https://fanc.aiforworld.cn/threads/macro-regime-playbook/" }
-boards: [strategy, foresight]
+boards: [foresight]
+listed: false
 domain: cycle
-skills: [domain-strategy, judgment]
+skills: [judgment]
 products: [knowledge-space]
 summary: 把增长、通胀与流动性收成情景，再映射到股、债、商品与现金的相对暴露。
 wiki:

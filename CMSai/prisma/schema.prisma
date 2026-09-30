@@ -121,7 +121,8 @@ model Document {
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
 
-  @@unique([siteId, slug])
+  @@unique([siteId, collection, slug])
+  @@index([siteId, slug])
   @@index([siteId, status])
   @@index([siteId, collection])
   @@index([updatedAt])

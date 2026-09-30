@@ -212,11 +212,11 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
       note: "算力周期进入宏观与配置",
     },
     {
-      id: "resume-agent",
-      title: "写作 Agent",
-      from: { site: "resume", ref: "projects/writing-agent" },
-      to: { site: "ai-wiki", ref: "agent-loop" },
-      note: "履历项目外链 Agent Loop 概念",
+      id: "resume-knowledge",
+      title: "企业知识库与问答助手",
+      from: { site: "resume", ref: "projects/enterprise-knowledge-qa" },
+      to: { site: "aiforworld", ref: "hub/rag-knowledge" },
+      note: "履历项目外链 RAG 与知识资产",
     },
     {
       id: "resume-cockpit",

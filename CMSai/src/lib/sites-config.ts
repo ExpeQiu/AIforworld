@@ -1,6 +1,6 @@
-export type SiteKind = "portal" | "wiki";
+export type SiteKind = "portal" | "wiki" | "resume";
 
-export type SiteId = "aiforworld" | "ai-wiki" | "autocar-wiki" | "fanc-wiki";
+export type SiteId = "aiforworld" | "ai-wiki" | "autocar-wiki" | "fanc-wiki" | "resume";
 
 export type SiteDef = {
   id: SiteId;
@@ -43,6 +43,14 @@ export const SITE_DEFS: SiteDef[] = [
     envRoot: "SITE_FANC_WIKI_ROOT",
     contentRel: "content",
     verifyCommand: "bash verify.sh",
+  },
+  {
+    id: "resume",
+    name: "个人履历",
+    kind: "resume",
+    envRoot: "SITE_RESUME_ROOT",
+    contentRel: "content",
+    verifyCommand: "bash scripts/verify.sh",
   },
 ];
 

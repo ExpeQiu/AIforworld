@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { SiteId } from "@/lib/sites-config";
-import { PORTAL_COLLECTIONS } from "@/lib/content-path";
+import { PORTAL_COLLECTIONS, RESUME_COLLECTIONS } from "@/lib/content-path";
+import { normalizeFrontmatter } from "@/lib/utils";
 
 const stringList = z.array(z.string()).optional();
 
@@ -48,6 +49,167 @@ export const fancWikiSchema = z.object({
   benchmark: z.string().optional(),
 });
 
+const slugField = z.string().min(1).regex(/^[a-z0-9-]+$/);
+const textField = z.string().min(1);
+const requiredStrings = z.array(z.string().min(1));
+const safeHref = z.string().min(1).refine((value) => {
+  const href = value.trim();
+  if (href.startsWith("/") && !href.startsWith("//")) return true;
+  try {
+    const url = new URL(href);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}, "仅允许 http、https 或站内路径");
+
+const resumeWikiLink = z
+  .object({
+    label: textField,
+    site: textField,
+    type: textField,
+    slug: textField,
+  })
+  .passthrough();
+
+const resumeEvidence = z
+  .object({
+    title: textField,
+    href: safeHref,
+  })
+  .passthrough();
+
+const resumeDomain = z
+  .object({
+    key: textField,
+    name: textField,
+    tags: z.array(z.string()).optional(),
+  })
+  .passthrough();
+
+const periodField = z.union([textField, z.number().finite()]);
+
+const resumeProfileSchema = z
+  .object({
+    collection: z.literal("profile"),
+    slug: slugField,
+    title: textField,
+    name: textField,
+    headline: textField,
+    focus: textField,
+  })
+  .passthrough();
+
+const resumeStageSchema = z
+  .object({
+    collection: z.literal("stages"),
+    slug: slugField,
+    title: textField,
+    period_start: textField,
+    period_end: z.string(),
+    org: textField,
+    role: textField,
+    order: z.number().finite(),
+  })
+  .passthrough();
+
+const resumeBoardSchema = z
+  .object({
+    collection: z.literal("boards"),
+    slug: slugField,
+    title: textField,
+    summary: textField,
+    short: textField,
+    order: z.number().finite(),
+    domains: z.array(resumeDomain).min(1),
+  })
+  .passthrough();
+
+const resumeSkillSchema = z
+  .object({
+    collection: z.literal("skills"),
+    slug: slugField,
+    title: textField,
+    summary: textField,
+    order: z.number().finite(),
+  })
+  .passthrough();
+
+const resumeProductSchema = z
+  .object({
+    collection: z.literal("products"),
+    slug: slugField,
+    title: textField,
+    line: z.enum(["sap", "scrm", "self"]),
+    vendor: textField,
+    order: z.number().finite(),
+    stance: z.enum(["contributed", "owned"]),
+    period: periodField,
+    role: textField,
+    audience: textField,
+    summary: textField,
+    modules: requiredStrings.min(1),
+    boundary: textField,
+    contribution: textField,
+    related: requiredStrings,
+    skills: requiredStrings.min(1),
+    wiki: z.array(resumeWikiLink).optional(),
+  })
+  .passthrough();
+
+const resumeProjectSchema = z
+  .object({
+    collection: z.literal("projects"),
+    slug: slugField,
+    title: textField,
+    stage: textField,
+    period: periodField,
+    highlight: z.boolean(),
+    summary: textField,
+    domain: textField,
+    boards: requiredStrings.min(1),
+    skills: requiredStrings.min(1),
+    products: requiredStrings,
+    role: z.string().optional(),
+    deliverables: z.array(z.string().min(1)).optional(),
+    outcome: z.string().optional(),
+    updated_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+    featured_order: z.number().finite().optional(),
+    evidence: z.array(resumeEvidence).optional(),
+    wiki: z.array(resumeWikiLink).optional(),
+  })
+  .passthrough();
+
+export const resumeSchema = z
+  .discriminatedUnion("collection", [
+    resumeProfileSchema,
+    resumeStageSchema,
+    resumeBoardSchema,
+    resumeSkillSchema,
+    resumeProductSchema,
+    resumeProjectSchema,
+  ])
+  .superRefine((data, ctx) => {
+    if (data.collection !== "projects") return;
+    const featured = data.highlight === true && typeof data.featured_order === "number";
+    if (!featured) return;
+    if (!data.role?.trim()) {
+      ctx.addIssue({ code: "custom", path: ["role"], message: "代表案例需要 role" });
+    }
+    if (!data.deliverables?.length) {
+      ctx.addIssue({ code: "custom", path: ["deliverables"], message: "代表案例需要交付物" });
+    }
+    if (!data.outcome?.trim()) {
+      ctx.addIssue({ code: "custom", path: ["outcome"], message: "代表案例需要 outcome" });
+    }
+    if (!data.updated_at) {
+      ctx.addIssue({ code: "custom", path: ["updated_at"], message: "代表案例需要 YYYY-MM-DD" });
+    }
+    if (!data.evidence?.length) {
+      ctx.addIssue({ code: "custom", path: ["evidence"], message: "代表案例至少一条证据" });
+    }
+  });
+
 export const aiforworldSchema = z.object({
   title: z.string().min(1),
   slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
@@ -64,6 +226,7 @@ export const SITE_SCHEMAS = {
   "ai-wiki": aiWikiSchema,
   "autocar-wiki": autocarWikiSchema,
   "fanc-wiki": fancWikiSchema,
+  resume: resumeSchema,
 } as const;
 
 export type SiteSchemaId = keyof typeof SITE_SCHEMAS;
@@ -77,7 +240,7 @@ export function parseFrontmatter(siteId: string, data: unknown) {
   if (!schema) {
     return { success: false as const, error: `未知站点 ${siteId}` };
   }
-  const result = schema.safeParse(data);
+  const result = schema.safeParse(normalizeFrontmatter(data));
   if (!result.success) {
     return {
       success: false as const,
@@ -100,12 +263,15 @@ export function describeSiteSchema(siteId: string) {
   if (!schema) return null;
   const options = siteFieldOptions(siteId as SiteId);
   const portal = siteId === "aiforworld";
+  const resume = siteId === "resume";
   return {
     siteId,
-    required: portal
+    required: portal || resume
       ? ["title", "slug", "collection"]
       : ["title", "slug", "type", "domain", "core_takeaway", "last_updated"],
-    optional: portal
+    optional: resume
+      ? ["按集合校验：profile / stages / boards / skills / products / projects"]
+      : portal
       ? ["summary", "subtitle", "image", "group", "order"]
       : [
           "related",
@@ -154,6 +320,13 @@ export function siteFieldOptions(siteId: SiteId) {
         domains: ["growth", "inflation", "policy", "credit", "allocation"],
         collections: [] as string[],
         schemaTypes: ["Article", "FAQPage", "HowTo"],
+      };
+    case "resume":
+      return {
+        types: [] as string[],
+        domains: [] as string[],
+        collections: [...RESUME_COLLECTIONS],
+        schemaTypes: [] as string[],
       };
   }
 }

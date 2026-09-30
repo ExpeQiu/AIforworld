@@ -1,5 +1,10 @@
+import fs from "fs";
+import path from "path";
+import matter from "gray-matter";
 import { describe, expect, it } from "vitest";
+import { inferResumeCollection } from "@/lib/content-path";
 import { describeSiteSchema, missingRelated, parseFrontmatter } from "@/lib/schema/registry";
+import { normalizeFrontmatter } from "@/lib/utils";
 
 describe("parseFrontmatter", () => {
   it("接受 AI Wiki 合法字段", () => {
@@ -15,7 +20,9 @@ describe("parseFrontmatter", () => {
       vault_source: "概念/Agent-Loop.md",
     });
     expect(result.success).toBe(true);
-    if (result.success) expect(result.data.vault_source).toBe("概念/Agent-Loop.md");
+    if (result.success && "vault_source" in result.data) {
+      expect(result.data.vault_source).toBe("概念/Agent-Loop.md");
+    }
   });
 
   it("拒绝 Autocar 非法 domain", () => {
@@ -57,11 +64,63 @@ describe("parseFrontmatter", () => {
   });
 });
 
+describe("resume schema", () => {
+  it("接受个人简介", () => {
+    const result = parseFrontmatter("resume", {
+      collection: "profile",
+      slug: "profile",
+      title: "邱斌",
+      name: "邱斌",
+      headline: "从汽车服务到 AI 推广",
+      focus: "汽车与 AI",
+    });
+    expect(result.success).toBe(true);
+  });
+
+  it("现有 personal Markdown 能通过履历 schema", () => {
+    const root = path.resolve(process.cwd(), "../personal/content");
+    expect(fs.existsSync(root)).toBe(true);
+    const errors: string[] = [];
+    const walk = (dir: string) => {
+      for (const name of fs.readdirSync(dir)) {
+        const full = path.join(dir, name);
+        if (fs.statSync(full).isDirectory()) {
+          walk(full);
+          continue;
+        }
+        if (!name.endsWith(".md")) continue;
+        const rel = path.relative(root, full);
+        const collection = inferResumeCollection(full);
+        if (!collection) {
+          errors.push(`${rel}: 无法识别集合`);
+          continue;
+        }
+        const parsed = matter(fs.readFileSync(full, "utf8"));
+        const data = normalizeFrontmatter(parsed.data) as Record<string, unknown>;
+        data.collection = collection;
+        data.slug = String(data.slug || (collection === "profile" ? "profile" : ""));
+        data.title = String(data.title || data.name || "");
+        if (collection === "profile") data.name = String(data.name || data.title);
+        const result = parseFrontmatter("resume", data);
+        if (!result.success) errors.push(`${rel}: ${result.error}`);
+      }
+    };
+    walk(root);
+    expect(errors).toEqual([]);
+  });
+});
+
 describe("describeSiteSchema", () => {
   it("给出 AI Wiki 必填与枚举", () => {
     const desc = describeSiteSchema("ai-wiki");
     expect(desc?.required).toContain("core_takeaway");
     expect(desc?.domains).toContain("fundamentals");
+  });
+
+  it("给出履历集合", () => {
+    const desc = describeSiteSchema("resume");
+    expect(desc?.collections).toContain("projects");
+    expect(desc?.collections).toContain("profile");
   });
 });
 

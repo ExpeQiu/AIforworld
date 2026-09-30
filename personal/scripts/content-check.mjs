@@ -299,6 +299,8 @@ export function checkPersonalContent(contentRoot, options = {}) {
     requirePeriod(doc.rel, doc.data);
     requireText(doc.rel, doc.data, "summary");
     if (typeof doc.data.highlight !== "boolean") fail(doc.rel, "highlight", "应为布尔值");
+    if (doc.data.timeline != null && typeof doc.data.timeline !== "boolean") fail(doc.rel, "timeline", "应为布尔值");
+    if (doc.data.listed != null && typeof doc.data.listed !== "boolean") fail(doc.rel, "listed", "应为布尔值");
     const stage = requireText(doc.rel, doc.data, "stage");
     if (stage && !stages.slugs.has(stage)) fail(doc.rel, "stage", `未知阶段 ${stage}`);
     const boardSlugs = readStringList(doc.rel, doc.data, "boards");

@@ -36,7 +36,7 @@ export default async function SkillPage({ params }: { params: Promise<{ slug: st
         {" / "}
         <span>{node.skill.title}</span>
       </nav>
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-500">一人公司</p>
+      <p className="font-mono text-xs uppercase tracking-[0.2em] text-indigo-500">一人公司能力</p>
       <h1 className="mt-2 text-3xl font-semibold text-slate-900">{node.skill.title}</h1>
       {node.skill.summary ? <p className="mt-3 text-lg text-slate-600">{node.skill.summary}</p> : null}
       <BoardChipList boards={node.boards} />

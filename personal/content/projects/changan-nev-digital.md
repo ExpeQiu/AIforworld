@@ -10,7 +10,7 @@ deliverables:
 outcome: 导图只写下项目名称，没有写问题、职责细节和效果。页面保持这个边界，不补写转型方案。
 boards: [auto, strategy]
 domain: industry
-skills: [domain-strategy, judgment]
+skills: [judgment]
 products: []
 summary: Runwise 创新咨询期间的项目实战之一。导图没有展开方案和结果。
 ---

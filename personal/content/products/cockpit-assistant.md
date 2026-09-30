@@ -16,7 +16,7 @@ modules:
 boundary: 助手只做检索与转述。概念如何成立留给 Autocar Wiki。
 contribution: 把座舱文档接到物理 AI 枢纽与座舱概念页，定义助手不另写百科。
 related: [knowledge-space]
-skills: [domain-auto, orchestration, delivery]
+skills: [product, delivery, orchestration]
 wiki:
   - { label: 智能座舱, site: autocar-wiki, type: concept, slug: smart-cockpit }
 ---

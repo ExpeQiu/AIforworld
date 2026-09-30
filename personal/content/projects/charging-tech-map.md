@@ -15,7 +15,7 @@ evidence:
   - { title: "Autocar Wiki · 直流快充", href: "https://autocar.aiforworld.cn/concepts/dc-fast-charging/" }
 boards: [auto]
 domain: edrive
-skills: [domain-auto, judgment]
+skills: [judgment]
 products: []
 summary: 按场景整理慢充、快充、换电与车端约束，避免只比较充电桩铭牌功率。
 wiki:

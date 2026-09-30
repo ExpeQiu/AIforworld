@@ -2,7 +2,7 @@ export function Footer() {
   return (
     <footer className="border-t border-slate-200 py-8">
       <div className="mx-auto max-w-5xl px-4 text-sm text-slate-500 sm:px-8">
-        技能对齐一人公司，项目分汽车 / 战略 / AI 产品，产品收 SAP、SCRM 与自研。Wiki 讲概念如何成立。
+        一人公司能力是判断、产品、交付、分发、系统、经营。领域经验收行业里的项目和产品。
       </div>
     </footer>
   );

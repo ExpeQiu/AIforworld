@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { exportSiteDocuments, rollbackSiteExport } from "@/lib/export-content";
 import { importSiteContent } from "@/lib/import-content";
 import { getSiteDef, resolveSitePaths } from "@/lib/sites-config";
-import { walkMarkdown } from "@/lib/md-io";
+import { readMarkdownFile, walkMarkdown } from "@/lib/md-io";
 import { log } from "@/lib/logger";
 
 export async function exportSite(opts: {
@@ -86,13 +86,18 @@ export async function importSite(opts: {
     let wouldImport = 0;
     let wouldSkip = 0;
     for (const full of files) {
-      const slug = full.replace(/\\/g, "/").split("/").pop()?.replace(/\.md$/, "") || "";
-      const existing = slug
-        ? await prisma.document.findUnique({
-            where: { siteId_slug: { siteId: opts.siteId, slug } },
-            select: { id: true },
-          })
-        : null;
+      const parsed = readMarkdownFile(contentRoot, full);
+      if (!parsed) continue;
+      const existing = await prisma.document.findUnique({
+        where: {
+          siteId_collection_slug: {
+            siteId: opts.siteId,
+            collection: parsed.collection,
+            slug: parsed.slug,
+          },
+        },
+        select: { id: true },
+      });
       if (existing && !opts.overwrite) wouldSkip += 1;
       else wouldImport += 1;
     }

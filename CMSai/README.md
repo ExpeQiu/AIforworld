@@ -1,6 +1,6 @@
 # CMSai
 
-Aiforworld + 三 Wiki 的多站内容后台。库为真源。门户运行时读公开 API；Wiki 仍导出 Markdown 后走各站 `verify.sh`。
+Aiforworld、三 Wiki 与个人履历的多站内容后台。库为真源。门户运行时读公开 API；Wiki 与 personal 导出 Markdown 后走各站 `verify.sh`。
 
 本地：`http://127.0.0.1:3020`  
 默认账号：`admin` / `admin123`（见 `.env.example`）

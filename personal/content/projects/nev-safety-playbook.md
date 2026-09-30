@@ -6,7 +6,7 @@ period: 2022
 highlight: false
 boards: [auto]
 domain: safety
-skills: [domain-auto, judgment]
+skills: [judgment]
 products: []
 summary: 把功能安全、高压与电池安全串成量产导航，而不是单点清单。
 wiki:

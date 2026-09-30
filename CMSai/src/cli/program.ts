@@ -6,7 +6,7 @@ import { describeSiteSchema } from "@/lib/schema/registry";
 import { asRecord, type DocumentStatus } from "@/lib/utils";
 import {
   deleteDocumentBySlug,
-  getDocumentBySlug,
+  resolveDocument,
   listDocuments,
   listVersions,
   restoreVersionBySlug,
@@ -168,7 +168,8 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .command("get")
     .requiredOption("--site <siteId>", "站点 id")
     .requiredOption("--slug <slug>", "文档 slug")
-    .action(async (opts: { site: string; slug: string }) => {
+    .option("--collection <collection>", "集合；履历站 slug 跨集合重复时必填")
+    .action(async (opts: { site: string; slug: string; collection?: string }) => {
       const blocked = guardSite(opts.site, "docs-get", io);
       if (blocked != null) return done(blocked);
       if (demoOf(program)) {
@@ -181,8 +182,9 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
           )
         );
       }
-      const doc = await getDocumentBySlug(opts.site, opts.slug);
-      if (!doc) return done(emitFail(io, "docs-get", "文档不存在", "not_found"));
+      const found = await resolveDocument(opts.site, opts.slug, opts.collection);
+      if (!found.ok) return done(emitFail(io, "docs-get", found.error, found.code));
+      const doc = found.doc;
       done(
         emitOk(
           io,
@@ -291,8 +293,9 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .command("publish")
     .requiredOption("--site <siteId>", "站点 id")
     .requiredOption("--slug <slug>", "文档 slug")
+    .option("--collection <collection>", "集合；履历站 slug 跨集合重复时必填")
     .option("--dry-run", "只预览不写库")
-    .action(async (opts: { site: string; slug: string; dryRun?: boolean }) => {
+    .action(async (opts: { site: string; slug: string; collection?: string; dryRun?: boolean }) => {
       done(await runStatus(io, program, opts, "PUBLISHED", "docs-publish"));
     });
 
@@ -300,8 +303,9 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .command("unpublish")
     .requiredOption("--site <siteId>", "站点 id")
     .requiredOption("--slug <slug>", "文档 slug")
+    .option("--collection <collection>", "集合；履历站 slug 跨集合重复时必填")
     .option("--dry-run", "只预览不写库")
-    .action(async (opts: { site: string; slug: string; dryRun?: boolean }) => {
+    .action(async (opts: { site: string; slug: string; collection?: string; dryRun?: boolean }) => {
       done(await runStatus(io, program, opts, "DRAFT", "docs-unpublish"));
     });
 
@@ -309,9 +313,10 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .command("delete")
     .requiredOption("--site <siteId>", "站点 id")
     .requiredOption("--slug <slug>", "文档 slug")
+    .option("--collection <collection>", "集合；履历站 slug 跨集合重复时必填")
     .option("--force", "确认删除（只删库，不删仓内 MD）")
     .option("--dry-run", "只预览不写库")
-    .action(async (opts: { site: string; slug: string; force?: boolean; dryRun?: boolean }) => {
+    .action(async (opts: { site: string; slug: string; collection?: string; force?: boolean; dryRun?: boolean }) => {
       const blocked = guardSite(opts.site, "docs-delete", io);
       if (blocked != null) return done(blocked);
       if (!opts.force && !opts.dryRun) {
@@ -324,6 +329,7 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
         siteId: opts.site,
         actor: cliActor(),
         slug: opts.slug,
+        collection: opts.collection,
         dryRun: opts.dryRun,
       });
       if (!result.ok) return done(emitFail(io, "docs-delete", result.error, result.code));
@@ -342,7 +348,8 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .command("list")
     .requiredOption("--site <siteId>", "站点 id")
     .requiredOption("--slug <slug>", "文档 slug")
-    .action(async (opts: { site: string; slug: string }) => {
+    .option("--collection <collection>", "集合；履历站 slug 跨集合重复时必填")
+    .action(async (opts: { site: string; slug: string; collection?: string }) => {
       const blocked = guardSite(opts.site, "versions-list", io);
       if (blocked != null) return done(blocked);
       if (demoOf(program)) {
@@ -355,7 +362,7 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
           )
         );
       }
-      const result = await listVersions(opts.site, opts.slug);
+      const result = await listVersions(opts.site, opts.slug, opts.collection);
       if (!result.ok) return done(emitFail(io, "versions-list", result.error, result.code));
       done(emitOk(io, "versions-list", result, formatOf(program)));
     });
@@ -364,9 +371,10 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .command("restore")
     .requiredOption("--site <siteId>", "站点 id")
     .requiredOption("--slug <slug>", "文档 slug")
+    .option("--collection <collection>", "集合；履历站 slug 跨集合重复时必填")
     .requiredOption("--version <n>", "版本号", (v) => Number(v))
     .option("--dry-run", "只预览不写库")
-    .action(async (opts: { site: string; slug: string; version: number; dryRun?: boolean }) => {
+    .action(async (opts: { site: string; slug: string; collection?: string; version: number; dryRun?: boolean }) => {
       const blocked = guardSite(opts.site, "versions-restore", io);
       if (blocked != null) return done(blocked);
       if (demoOf(program)) {
@@ -376,6 +384,7 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
         siteId: opts.site,
         actor: cliActor(),
         slug: opts.slug,
+        collection: opts.collection,
         version: opts.version,
         dryRun: opts.dryRun,
       });
@@ -473,7 +482,7 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
   program
     .command("check")
     .description("校验 related 与导出清单过期文件")
-    .option("--site <siteId>", "站点 id，缺省则四站全检")
+    .option("--site <siteId>", "站点 id，缺省则各内容站全检")
     .action(async (opts: { site?: string }) => {
       if (opts.site) {
         const blocked = guardSite(opts.site, "check", io);
@@ -645,7 +654,7 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
 async function runStatus(
   io: CliIo,
   program: Command,
-  opts: { site: string; slug: string; dryRun?: boolean },
+  opts: { site: string; slug: string; collection?: string; dryRun?: boolean },
   status: DocumentStatus,
   command: string
 ) {
@@ -658,6 +667,7 @@ async function runStatus(
     siteId: opts.site,
     actor: cliActor(),
     slug: opts.slug,
+    collection: opts.collection,
     status,
     dryRun: opts.dryRun,
   });

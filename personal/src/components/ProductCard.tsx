@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { lineLabel, stanceLabel, LINE_TONE, type ProductLine, type ProductStance } from "@/lib/labels";
+import { lineLabel, LINE_TONE, type ProductLine } from "@/lib/labels";
 import { cn } from "@/lib/utils";
 
 type ProductCardData = {
@@ -10,7 +10,6 @@ type ProductCardData = {
   period: string;
   role: string;
   summary: string;
-  stance?: ProductStance;
   audience?: string;
   modules?: string[];
 };
@@ -26,9 +25,6 @@ export function ProductCard({ product, projectCount }: { product: ProductCardDat
         <span className={cn("rounded-full px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider", tone.badge)}>
           {lineLabel(product.line)}
         </span>
-        {product.stance ? (
-          <span className="font-mono text-[10px] uppercase tracking-wider text-slate-500">{stanceLabel(product.stance)}</span>
-        ) : null}
       </div>
       <h2 className="mt-3 pl-2 text-xl font-semibold text-slate-900">
         <Link href={`/products/${product.slug}`} className="hover:text-sky-800">

@@ -4,7 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { log } from "@/lib/logger";
 import { parseCatalogTs, readMarkdownFile, walkMarkdown } from "@/lib/md-io";
 import { resolveSitePaths, SITE_DEFS } from "@/lib/sites-config";
-import { toFrontmatterText } from "@/lib/utils";
+import { parseFrontmatter } from "@/lib/schema/registry";
+import { ensureSite } from "@/lib/services/sites";
+import { normalizeFrontmatter, toFrontmatterText } from "@/lib/utils";
 
 export async function importSiteContent(siteId: string, overwrite = false) {
   const def = SITE_DEFS.find((s) => s.id === siteId);
@@ -14,6 +16,7 @@ export async function importSiteContent(siteId: string, overwrite = false) {
     log("warn", "import_skip_missing_root", { siteId, contentRoot });
     return { imported: 0, skipped: 0, siteId };
   }
+  await ensureSite(def);
 
   const catalogBySlug = new Map<
     string,
@@ -35,7 +38,7 @@ export async function importSiteContent(siteId: string, overwrite = false) {
     const doc = readMarkdownFile(contentRoot, full);
     if (!doc) continue;
     const existing = await prisma.document.findUnique({
-      where: { siteId_slug: { siteId, slug: doc.slug } },
+      where: { siteId_collection_slug: { siteId, collection: doc.collection, slug: doc.slug } },
     });
     if (existing && !overwrite) {
       skipped += 1;
@@ -43,18 +46,32 @@ export async function importSiteContent(siteId: string, overwrite = false) {
     }
 
     const extra = catalogBySlug.get(doc.slug);
-    const frontmatter: Record<string, unknown> = {
+    const frontmatter = normalizeFrontmatter({
       ...doc.data,
-      title: String(doc.data.title ?? doc.slug),
+      title: String(doc.data.title ?? (doc.collection === "profile" ? doc.data.name : doc.slug) ?? doc.slug),
       slug: doc.slug,
-    };
-    if (def.kind === "portal") {
+    }) as Record<string, unknown>;
+    if (def.kind === "portal" || def.kind === "resume") {
       frontmatter.collection = doc.collection;
+    }
+    if (def.kind === "portal") {
       frontmatter.summary = String(doc.data.summary ?? "");
       if (extra?.subtitle) frontmatter.subtitle = extra.subtitle;
       if (extra?.image) frontmatter.image = extra.image;
       if (extra?.group) frontmatter.group = extra.group;
       if (extra?.order != null) frontmatter.order = extra.order;
+    }
+    if (def.kind === "resume" && doc.collection === "profile") {
+      frontmatter.name = String(frontmatter.name ?? frontmatter.title ?? "");
+      frontmatter.title = String(frontmatter.name);
+      frontmatter.slug = "profile";
+    }
+    if (def.kind === "resume") {
+      const parsed = parseFrontmatter(siteId, frontmatter);
+      if (!parsed.success) {
+        throw new Error(`${doc.relPath}: ${parsed.error}`);
+      }
+      Object.assign(frontmatter, parsed.data);
     }
 
     const title = String(frontmatter.title ?? doc.slug);

@@ -18,7 +18,7 @@ modules:
 boundary: 运营层管库，门户管入口，Wiki 管概念，履历管人做成了什么。本站不复制百科正文。
 contribution: 分层架构、导入导出与发布约束，让事实能被找到和引用。
 related: [skill-platform, writing-agent, cockpit-assistant]
-skills: [distribution, orchestration, delivery]
+skills: [product, orchestration, distribution, delivery]
 wiki:
   - { label: GEO 发布, site: aiforworld, type: hub, slug: geo-publishing }
 ---

@@ -15,7 +15,7 @@ evidence:
   - { title: "Autocar Wiki · 电子电气架构", href: "https://autocar.aiforworld.cn/concepts/eea-electrical-architecture/" }
 boards: [auto]
 domain: eea
-skills: [domain-auto, judgment]
+skills: [judgment]
 products: []
 summary: 把电子电气集中化、以太网骨干和 OTA 收成一条线索，安全与合规留在路径上。
 wiki:

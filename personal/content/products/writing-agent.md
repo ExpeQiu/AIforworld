@@ -17,7 +17,7 @@ modules:
 boundary: 可替换的章节工作流，而不是单次提示。不管百科正文怎么写。
 contribution: 拆流程、设计章节状态，用 Agent Loop 编排规划与修订。
 related: [skill-platform, knowledge-space]
-skills: [orchestration, judgment, delivery]
+skills: [product, orchestration, delivery]
 wiki:
   - { label: Agent 系统, site: aiforworld, type: hub, slug: agent-systems }
 ---

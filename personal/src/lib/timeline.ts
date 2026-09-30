@@ -3,11 +3,11 @@ import path from "path";
 import matter from "gray-matter";
 import { logResume } from "@/lib/log";
 import { resolveSkills, type WikiSkill, type ResolvedSkill } from "@/lib/wiki-links";
-import { PRODUCT_LINES, type ProductLine, type ProductStance } from "@/lib/labels";
+import { PRODUCT_GROUPS, PRODUCT_LINES, type ProductLine, type ProductStance } from "@/lib/labels";
 import { uniqueBySlug, uniqueStrings, skillBoards } from "@/lib/skill-matrix";
 import { parseEvidence, type EvidenceItem } from "@/lib/evidence";
 
-export { PRODUCT_LINES, lineLabel, stanceLabel, type ProductLine, type ProductStance } from "@/lib/labels";
+export { PRODUCT_GROUPS, PRODUCT_LINES, lineLabel, stanceLabel, type ProductLine, type ProductStance } from "@/lib/labels";
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
@@ -32,6 +32,11 @@ export type Stage = {
 export type BoardDomain = {
   key: string;
   name: string;
+  /** 为 false 时只用于项目归组，不出现在首页领域卡片上 */
+  card: boolean;
+  /** 为 false 时项目仍可挂此领域，但板块页与首页卡片不列出 */
+  show: boolean;
+  tags: string[];
 };
 
 export type Board = {
@@ -94,6 +99,12 @@ export type Project = {
   resolvedSkills: SkillDim[];
   resolvedProducts: Product[];
   resolvedWiki: ResolvedSkill[];
+  /** 为 false 时不在首页单列，归入所属领域的子能力。 */
+  home: boolean;
+  /** 为 false 时不出现在阶段时间轴，板块页仍保留。 */
+  timeline: boolean;
+  /** 为 false 时仍挂在板块上，但板块页与首页卡片不列出。 */
+  listed: boolean;
   body: string;
 };
 
@@ -166,13 +177,15 @@ function parseDomains(raw: unknown, where: string): BoardDomain[] {
       logResume("warn", "domain_item_invalid", { where, index });
       return;
     }
-    const key = String((item as { key?: unknown }).key ?? "").trim();
-    const name = String((item as { name?: unknown }).name ?? "").trim();
+    const row = item as { key?: unknown; name?: unknown; card?: unknown; show?: unknown; tags?: unknown };
+    const key = String(row.key ?? "").trim();
+    const name = String(row.name ?? "").trim();
     if (!key || !name) {
       logResume("warn", "domain_item_invalid", { where, index });
       return;
     }
-    out.push({ key, name });
+    const tags = parseStringList(row.tags, `${where}[${index}].tags`);
+    out.push({ key, name, card: row.card !== false, show: row.show !== false, tags });
   });
   return out;
 }
@@ -291,7 +304,11 @@ export function listBoards(): Board[] {
       };
     })
     .sort((a, b) => a.order - b.order);
-  logResume("info", "boards_loaded", { count: boards.length, domains: boards.reduce((n, b) => n + b.domains.length, 0) });
+  logResume("info", "boards_loaded", {
+    count: boards.length,
+    domains: boards.reduce((n, b) => n + b.domains.length, 0),
+    tagged: boards.reduce((n, b) => n + b.domains.filter((d) => d.tags.length).length, 0),
+  });
   return boards;
 }
 
@@ -390,6 +407,15 @@ export function listProductsByLine(): { line: ProductLine; label: string; produc
   })).filter((group) => group.products.length > 0);
 }
 
+export function listProductsByGroup(): { key: string; label: string; products: Product[] }[] {
+  const products = listProducts();
+  return PRODUCT_GROUPS.map((group) => ({
+    key: group.key,
+    label: group.label,
+    products: products.filter((product) => (group.lines as readonly ProductLine[]).includes(product.line)),
+  })).filter((group) => group.products.length > 0);
+}
+
 function listProjectsRaw(): Omit<Project, "resolvedSkills" | "resolvedProducts">[] {
   const dir = path.join(CONTENT_ROOT, "projects");
   return listMd(dir).map((f) => {
@@ -416,6 +442,9 @@ function listProjectsRaw(): Omit<Project, "resolvedSkills" | "resolvedProducts">
       productSlugs: parseStringList(data.products, `${String(data.slug ?? f)}.products`),
       wiki,
       resolvedWiki: resolveSkills(wiki),
+      home: data.home !== false,
+      timeline: data.timeline !== false,
+      listed: data.listed !== false,
       body: content.trim(),
     };
   });
@@ -460,7 +489,7 @@ export function getProject(slug: string): Project | null {
 
 export function listFeaturedProjects(limit = 3): Project[] {
   const featured = listProjects()
-    .filter((project) => project.highlight)
+    .filter((project) => project.home && project.highlight)
     .sort((a, b) => {
       const orderA = a.featuredOrder ?? Number.POSITIVE_INFINITY;
       const orderB = b.featuredOrder ?? Number.POSITIVE_INFINITY;
@@ -502,18 +531,29 @@ export function domainForProject(project: Project, board?: Board | null): BoardD
     const found = item.domains.find((d) => d.key === project.domain);
     if (found) return found;
   }
-  return { key: project.domain, name: project.domain };
+  return { key: project.domain, name: project.domain, card: true, show: true, tags: [] };
+}
+
+export function projectsListedOnBoard(board: Board, projects: Project[]): Project[] {
+  const hiddenKeys = new Set(board.domains.filter((domain) => !domain.show).map((domain) => domain.key));
+  const hidden = projects.filter((project) => !project.listed || hiddenKeys.has(project.domain));
+  if (hidden.length) {
+    logResume("info", "board_projects_unlisted", { board: board.slug, slugs: hidden.map((project) => project.slug) });
+  }
+  return projects.filter((project) => project.listed && !hiddenKeys.has(project.domain));
 }
 
 export function groupProjectsByDomain(board: Board, projects: Project[]): DomainGroup[] {
-  const groups = board.domains.map((domain) => ({
-    domain,
-    projects: projects.filter((p) => p.domain === domain.key),
-  }));
+  const groups = board.domains
+    .filter((domain) => domain.show)
+    .map((domain) => ({
+      domain,
+      projects: projects.filter((p) => p.domain === domain.key),
+    }));
   const known = new Set(board.domains.map((d) => d.key));
   const rest = projects.filter((p) => !p.domain || !known.has(p.domain));
   if (rest.length) {
-    groups.push({ domain: { key: "other", name: "其他" }, projects: rest });
+    groups.push({ domain: { key: "other", name: "其他", card: false, show: false, tags: [] }, projects: rest });
   }
   return groups.filter((g) => g.projects.length);
 }

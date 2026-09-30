@@ -1,19 +1,23 @@
 ---
-title: 超境数字化系统
+title: 超境研产销一体化
 slug: chaojing-digital-suite
 stage: chaojing
 period: 2022-06 至 2024-06
-highlight: false
+highlight: true
+featured_order: 3
 role: 数字化规划、自研系统与 SAP 实施范围
 deliverables:
   - 商业化三条线：用户线、整车线、商城线，以及直营 / 加盟 DMS
   - 小程序的活动、购车、商城，和线上商城的商品、订单、支付、物流
   - SAP 的追溯与业财、简道云采购费用、尘锋 SCRM 与七鱼客服
   - 需求从看板到上线公告的管理方式
-outcome: 笔记留下的是系统边界和规划，不是上线后的销量或交付周期。目标台数写在另一张图里，这里不作为成绩。
+outcome: 把门店销售、订单交付、商城和 SAP 收成一套范围，分工图划到研发与制造。留下的是系统边界，不是上线后的销量或交付周期。
+updated_at: "2026-09-29"
+evidence:
+  - { title: "任职阶段 · 超境", href: "/stages/chaojing" }
 boards: [auto]
 domain: dealer
-skills: [domain-auto, delivery, orchestration]
+skills: [product, delivery, orchestration]
 products: []
 summary: 在超境把门店 DMS、订单交付、线上商城和 SAP 实施收成一套数字化范围。
 ---

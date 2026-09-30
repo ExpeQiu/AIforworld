@@ -4,9 +4,10 @@ slug: china-industry-ai
 stage: macro-assets
 period: 2024
 highlight: false
-boards: [strategy, foresight]
+boards: [strategy]
+listed: false
 domain: industry
-skills: [domain-strategy, domain-auto, judgment]
+skills: [judgment]
 products: [knowledge-space]
 summary: 对照制造与出行场景，把「AI + 传统产业」写成可检验的转型条目。
 wiki:

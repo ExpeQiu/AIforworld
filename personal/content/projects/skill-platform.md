@@ -3,10 +3,11 @@ title: 技能中台
 slug: skill-platform
 stage: agent-engineering
 period: 2025
-highlight: true
+highlight: false
+home: false
 boards: [ai-product]
 domain: skill-runtime
-skills: [orchestration, delivery]
+skills: [product, orchestration, delivery]
 products: [skill-platform]
 summary: Router / Loader / Executor 技能平台，让组织能力以 Skill 形式复用。
 wiki:

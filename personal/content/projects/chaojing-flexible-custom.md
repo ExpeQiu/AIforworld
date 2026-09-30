@@ -16,7 +16,7 @@ evidence:
 boards: [auto]
 domain: dealer
 skills: [product, delivery, orchestration]
-products: []
+products: [chaojing-flexible-custom]
 summary: 柔性生产一车一定制。满足不同用户的个性化定制需求，从改装套件到整体定制。
 ---
 

@@ -140,7 +140,7 @@ const resumeProductSchema = z
     collection: z.literal("products"),
     slug: slugField,
     title: textField,
-    line: z.enum(["sap", "scrm", "self"]),
+    line: z.enum(["sap", "scrm", "self", "led"]),
     vendor: textField,
     order: z.number().finite(),
     stance: z.enum(["contributed", "owned"]),

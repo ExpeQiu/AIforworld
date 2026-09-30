@@ -6,6 +6,7 @@ const LINE_CLASS: Record<ProductLine, string> = {
   sap: "bg-violet-50 text-violet-800 hover:bg-violet-100",
   scrm: "bg-emerald-50 text-emerald-800 hover:bg-emerald-100",
   self: "bg-sky-50 text-sky-800 hover:bg-sky-100",
+  led: "bg-amber-50 text-amber-950 hover:bg-amber-100",
 };
 
 type ProductRef = {

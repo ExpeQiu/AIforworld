@@ -1,128 +1,122 @@
 import Link from "next/link";
 import type { ProductNode } from "@/lib/timeline";
-import { groupLabel, lineLabel, LINE_TONE } from "@/lib/labels";
 import { renderMarkdown } from "@/lib/markdown";
-import { DimChipList } from "@/components/DimChip";
-import { SkillChipList } from "@/components/SkillChip";
-import { ProductChip } from "@/components/ProductChip";
-import { ProjectCard } from "@/components/ProjectCard";
-import { cn } from "@/lib/utils";
 
 export function ProductTemplate({ node }: { node: ProductNode }) {
-  const { product, skills, projects, related } = node;
-  const tone = LINE_TONE[product.line];
+  const { product, projects, related } = node;
+  const [primary, ...moreEntries] = product.entries;
+  const open = product.entries.length > 0;
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <nav className="mb-6 text-sm text-slate-500">
-        <Link href="/products" className="hover:underline">
-          数字化产品
+    <article className="mx-auto max-w-6xl px-5 py-12 sm:px-8 sm:py-16">
+      <nav className="text-sm text-stone-500">
+        <Link href="/products" className="hover:text-stone-900 hover:underline">
+          产品
         </Link>
-        {" / "}
-        <span>{groupLabel(product.line)}</span>
-        {" / "}
+        <span aria-hidden> / </span>
         <span>{product.title}</span>
       </nav>
 
-      <header className="relative overflow-hidden rounded-xl border border-slate-200 bg-white">
-        <span className={cn("absolute inset-y-0 left-0 w-1.5", tone.bar)} aria-hidden />
-        <div className="px-6 py-8 pl-8 sm:px-10 sm:pl-12">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className={cn("rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider", tone.badge)}>
-              {lineLabel(product.line)}
-            </span>
-            <span className="rounded-full bg-slate-100 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-600">
-              {groupLabel(product.line)}
-            </span>
-            <span className="font-mono text-[10px] uppercase tracking-wider text-slate-400">{product.vendor}</span>
-          </div>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{product.title}</h1>
-          {product.summary ? <p className="mt-3 max-w-2xl text-lg text-slate-600">{product.summary}</p> : null}
-          <dl className="mt-6 grid gap-4 sm:grid-cols-3">
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">时间</dt>
-              <dd className="mt-1 text-sm text-slate-800">{product.period || "—"}</dd>
+      <header className="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+        <div>
+          <p className="text-sm text-stone-500">{open ? "可以访问" : "公开介绍"}</p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight text-stone-950 sm:text-5xl">{product.title}</h1>
+          {product.summary ? <p className="mt-5 max-w-xl text-lg leading-relaxed text-stone-600">{product.summary}</p> : null}
+          {product.audience ? <p className="mt-4 text-sm text-stone-500">面向{product.audience}</p> : null}
+          {primary ? (
+            <div className="mt-8 flex flex-col items-start gap-3">
+              <a href={primary.href} className="inline-flex rounded-full bg-stone-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-stone-800">
+                {primary.title}
+              </a>
+              {moreEntries.length ? (
+                <ul className="flex flex-wrap gap-x-4 gap-y-2">
+                  {moreEntries.map((entry) => (
+                    <li key={entry.href}>
+                      <a href={entry.href} className="text-sm text-stone-700 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900">
+                        {entry.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">角色</dt>
-              <dd className="mt-1 text-sm text-slate-800">{product.role || "—"}</dd>
-            </div>
-            <div>
-              <dt className="font-mono text-[10px] uppercase tracking-wider text-slate-400">服务对象</dt>
-              <dd className="mt-1 text-sm text-slate-800">{product.audience || "—"}</dd>
-            </div>
-          </dl>
+          ) : (
+            <p className="mt-8 text-sm text-stone-500">这里还没有公开地址，只做介绍。</p>
+          )}
         </div>
+
+        {product.modules.length ? (
+          <aside className="rounded-[1.5rem] bg-white p-7 sm:p-8">
+            <p className="text-xs tracking-[0.14em] text-stone-400">现在提供</p>
+            <ol className="mt-5 divide-y divide-stone-200">
+              {product.modules.map((module, index) => (
+                <li key={module} className="flex items-baseline gap-4 py-3 text-lg text-stone-900">
+                  <span className="font-mono text-xs text-stone-400">{String(index + 1).padStart(2, "0")}</span>
+                  {module}
+                </li>
+              ))}
+            </ol>
+          </aside>
+        ) : null}
       </header>
 
-      <section className="mt-8 grid gap-4 lg:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="font-mono text-[10px] uppercase tracking-wider text-slate-400">产品边界</h2>
-          <p className="mt-3 text-sm leading-relaxed text-slate-700">{product.boundary || "待补边界。"}</p>
-        </div>
-        <div className={cn("rounded-xl border border-slate-200 p-5", tone.soft)}>
-          <h2 className="font-mono text-[10px] uppercase tracking-wider text-slate-500">我的一段</h2>
-          <p className="mt-3 text-sm leading-relaxed">{product.contribution || "待补职责切片。"}</p>
-        </div>
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="font-mono text-[10px] uppercase tracking-wider text-slate-400">证据</h2>
-          <p className="mt-3 text-3xl font-semibold text-slate-900">{projects.length}</p>
-          <p className="mt-1 text-sm text-slate-600">个挂接项目，证明做成了哪一段。</p>
-        </div>
+      <section className="mt-14 grid gap-4 lg:grid-cols-2">
+        {product.audience ? (
+          <div className="rounded-[1.5rem] bg-white p-7">
+            <h2 className="text-sm font-medium text-stone-500">适合谁</h2>
+            <p className="mt-3 text-lg leading-relaxed text-stone-900">{product.audience}</p>
+            {product.body ? <div className="mt-3 text-sm leading-7 text-stone-600">{renderMarkdown(product.body)}</div> : null}
+          </div>
+        ) : null}
+        {product.boundary ? (
+          <div className="rounded-[1.5rem] bg-[#faf6f0] p-7">
+            <h2 className="text-sm font-medium text-stone-500">不在这个产品里</h2>
+            <p className="mt-3 text-base leading-relaxed text-stone-800">{product.boundary}</p>
+          </div>
+        ) : null}
       </section>
 
-      {product.modules.length ? (
-        <section className="mt-10">
-          <h2 className="text-sm uppercase tracking-wider text-slate-400">我碰到的模块</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {product.modules.map((module) => (
-              <li key={module} className="rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800">
-                {module}
+      {related.length ? (
+        <section className="mt-14">
+          <h2 className="text-sm font-medium text-stone-500">可以接着看</h2>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link href={`/products/${item.slug}`} className="block rounded-2xl bg-white px-5 py-4 hover:bg-stone-50">
+                  <span className="font-medium text-stone-950">{item.title}</span>
+                  {item.summary ? <span className="mt-1 block text-sm leading-6 text-stone-600">{item.summary}</span> : null}
+                </Link>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
 
-      {related.length ? (
-        <section className="mt-10">
-          <h2 className="text-sm uppercase tracking-wider text-slate-400">产品链</h2>
-          <ol className="mt-4 flex flex-wrap items-center gap-2">
-            <li>
-              <span className={cn("inline-flex rounded-full px-3 py-1 font-mono text-xs", tone.badge)}>{product.title}</span>
-            </li>
-            {related.map((item) => (
-              <li key={item.slug} className="flex items-center gap-2">
-                <span className="text-slate-300" aria-hidden>
-                  →
-                </span>
-                <ProductChip product={item} />
-              </li>
-            ))}
-          </ol>
+      {product.contribution || projects.length ? (
+        <section className="mt-14 border-t border-stone-200 pt-8">
+          <h2 className="text-sm font-medium text-stone-500">谁在推进</h2>
+          {product.contribution ? <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-600">{product.contribution}</p> : null}
+          {product.period || product.role ? (
+            <p className="mt-2 text-sm text-stone-500">
+              {[product.period, product.role].filter(Boolean).join(" · ")}
+            </p>
+          ) : null}
+          {projects.length ? (
+            <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2">
+              {projects.map((project) => (
+                <li key={project.slug}>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="text-sm text-stone-700 underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900"
+                  >
+                    项目背景 · {project.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </section>
       ) : null}
-
-      <div className="mt-4">
-        <DimChipList skills={skills} />
-        <SkillChipList skills={product.resolvedWiki} />
-      </div>
-
-      {product.body ? (
-        <section className="mt-10 max-w-3xl">
-          <h2 className="text-sm uppercase tracking-wider text-slate-400">补充</h2>
-          <div className="mt-2">{renderMarkdown(product.body)}</div>
-        </section>
-      ) : null}
-
-      <section className="mt-12 space-y-4">
-        <h2 className="text-sm uppercase tracking-wider text-slate-400">关联项目 {projects.length}</h2>
-        {projects.length ? (
-          projects.map((project) => <ProjectCard key={project.slug} project={project} compact />)
-        ) : (
-          <p className="text-sm text-slate-500">暂无挂接项目。</p>
-        )}
-      </section>
     </article>
   );
 }

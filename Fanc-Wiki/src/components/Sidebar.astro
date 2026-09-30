@@ -23,7 +23,7 @@ const sections = buildNavSections(pages);
             : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/80',
         ]}
       >
-        Wiki Index
+        首页
       </a>
 
       {sections.map((section) => {
@@ -115,7 +115,7 @@ const sections = buildNavSections(pages);
   <div class="flex h-full flex-col pt-14">
     <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
       <a href="/" class="mb-4 block rounded-md px-2 py-1.5 font-medium text-zinc-700 dark:text-zinc-300">
-        Wiki Index
+        首页
       </a>
       {sections.map((section) => (
         <details class="nav-section mb-1 group" open={sectionIsActive(section, currentPath)}>

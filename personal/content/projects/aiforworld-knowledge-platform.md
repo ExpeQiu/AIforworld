@@ -10,9 +10,11 @@ deliverables:
 outcome: 门户、三座 Wiki 与履历可以按层找到同一套事实。不把访问量写成成果。
 updated_at: "2026-09-29"
 evidence:
-  - { title: "自研产品 · 知识空间", href: "/products/knowledge-space" }
+  - { title: "产品 · Aiforworld", href: "/products/aiforworld" }
+  - { title: "产品 · 三座 Wiki", href: "/products/knowledge-wikis" }
+  - { title: "产品 · CMSai", href: "/products/cmsai" }
   - { title: "门户", href: "https://www.aiforworld.cn" }
-products: [knowledge-space]
+products: [aiforworld, knowledge-wikis, cmsai]
 boards: [foresight]
 domain: knowledge-platform
 skills: [product, distribution, delivery]

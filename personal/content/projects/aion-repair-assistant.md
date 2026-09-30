@@ -14,7 +14,7 @@ outcome: 在广汽新能源推进远程诊断体系。没有公开的使用量�
 updated_at: "2026-09-29"
 evidence:
   - { title: "任职阶段 · 广汽新能源", href: "/stages/gac-aion" }
-products: []
+products: [aion-repair-assistant]
 boards: [auto]
 domain: dealer
 skills: [product, delivery]

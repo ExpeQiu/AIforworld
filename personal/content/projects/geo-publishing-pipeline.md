@@ -7,7 +7,7 @@ highlight: false
 boards: [ai-product]
 domain: geo
 skills: [distribution, delivery]
-products: [knowledge-space]
+products: [geo-tech-publishing, knowledge-space]
 role: 在吉利推进 GEO 的结构化发布
 summary: 吉利任职期间的 GEO 项目。用语义结构与 Schema 做权威发布，让品牌事实能被生成式引擎稳定引用。
 wiki:

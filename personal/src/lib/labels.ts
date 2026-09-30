@@ -1,7 +1,8 @@
 export const PRODUCT_LINES = [
+  { key: "self", label: "自研" },
+  { key: "led", label: "主导" },
   { key: "sap", label: "SAP" },
   { key: "scrm", label: "SCRM" },
-  { key: "self", label: "自研" },
 ] as const;
 
 export type ProductLine = (typeof PRODUCT_LINES)[number]["key"];
@@ -9,6 +10,7 @@ export type ProductLine = (typeof PRODUCT_LINES)[number]["key"];
 /** 产品页分组：自研，以及三方产品与解决方案。 */
 export const PRODUCT_GROUPS = [
   { key: "self", label: "自研产品", lines: ["self"] },
+  { key: "led", label: "主导产品", lines: ["led"] },
   { key: "partner", label: "三方+解决方案", lines: ["sap", "scrm"] },
 ] as const satisfies readonly { key: string; label: string; lines: readonly ProductLine[] }[];
 
@@ -41,5 +43,10 @@ export const LINE_TONE: Record<ProductLine, { badge: string; bar: string; soft: 
     badge: "bg-sky-100 text-sky-800",
     bar: "bg-sky-600",
     soft: "bg-sky-50 text-sky-900",
+  },
+  led: {
+    badge: "bg-amber-100 text-amber-900",
+    bar: "bg-amber-700",
+    soft: "bg-amber-50 text-amber-950",
   },
 };

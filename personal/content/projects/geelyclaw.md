@@ -11,7 +11,7 @@ outcome: 在吉利汽车推进企业级 AI 平台 Geelyclaw。效果数据未公
 updated_at: "2026-09-29"
 evidence:
   - { title: "任职阶段 · 吉利汽车", href: "/stages/geely-ai" }
-products: []
+products: [geelyclaw]
 boards: [ai-product]
 domain: enterprise-fde
 skills: [product, delivery]

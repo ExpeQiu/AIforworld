@@ -7,7 +7,7 @@ import matter from "gray-matter";
 import yaml from "js-yaml";
 import { joinWikiHref, loadContentPathTemplates } from "../src/lib/content-paths.mjs";
 
-const LINES = new Set(["sap", "scrm", "self"]);
+const LINES = new Set(["sap", "scrm", "self", "led"]);
 const STANCES = new Set(["contributed", "owned"]);
 
 function shouldUseLocalWiki(env = process.env) {
@@ -270,7 +270,7 @@ export function checkPersonalContent(contentRoot, options = {}) {
   for (const doc of products.docs) {
     const slug = typeof doc.data.slug === "string" ? doc.data.slug : "";
     requireText(doc.rel, doc.data, "title");
-    if (!LINES.has(doc.data.line)) fail(doc.rel, "line", "应为 sap、scrm 或 self");
+    if (!LINES.has(doc.data.line)) fail(doc.rel, "line", "应为 sap、scrm、self 或 led");
     requireText(doc.rel, doc.data, "vendor");
     requireNumber(doc.rel, doc.data, "order");
     if (!STANCES.has(doc.data.stance)) fail(doc.rel, "stance", "应为 contributed 或 owned");

@@ -18,7 +18,7 @@ evidence:
 boards: [auto]
 domain: dealer
 skills: [product, delivery, orchestration]
-products: []
+products: [chaojing-digital-suite]
 summary: 在超境把门店 DMS、订单交付、线上商城和 SAP 实施收成一套数字化范围。
 ---
 

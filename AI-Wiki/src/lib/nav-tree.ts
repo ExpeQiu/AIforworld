@@ -34,7 +34,7 @@ export function buildNavSections(pages: CollectionEntry<'wiki'>[]): NavSection[]
   return [
     {
       id: 'topics',
-      label: 'Topics',
+      label: TYPE_LABELS.topic,
       href: '/topics/ai-fundamentals/',
       items: Object.entries(TOPIC_DOMAINS).map(([slug, domain]) => ({
         title: DOMAIN_LABELS[domain],

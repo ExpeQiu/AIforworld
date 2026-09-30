@@ -70,6 +70,7 @@ export type Product = {
   boundary: string;
   contribution: string;
   relatedSlugs: string[];
+  entries: EvidenceItem[];
   order: number;
   summary: string;
   skillSlugs: string[];
@@ -236,7 +237,7 @@ function parseLine(raw: unknown, slug: string): ProductLine {
     return "self";
   }
   const value = String(raw);
-  if (value === "sap" || value === "scrm" || value === "self") return value;
+  if (value === "sap" || value === "scrm" || value === "self" || value === "led") return value;
   logResume("warn", "product_line_invalid", { slug, line: value });
   return "self";
 }
@@ -364,6 +365,9 @@ function listProductsRaw(): Product[] {
       boundary: String(data.boundary ?? "").trim(),
       contribution: String(data.contribution ?? "").trim(),
       relatedSlugs: parseStringList(data.related, `${String(data.slug ?? f)}.related`),
+      entries: parseEvidence(data.entries, (detail) => {
+        logResume("warn", "product_entry_invalid", { slug: String(data.slug ?? f), detail });
+      }),
       order: Number(data.order ?? 0),
       summary: String(data.summary ?? ""),
       skillSlugs,
@@ -639,14 +643,12 @@ export function getProductWithLinks(slug: string): ProductNode | null {
       if (!row) return false;
       return row.slug !== product.slug;
     });
-  if (!related.length) {
-    related.push(...catalog.filter((p) => p.line === product.line && p.slug !== product.slug));
-  }
   logResume("info", "product_page_built", {
     slug,
     projects: projects.length,
     related: related.map((p) => p.slug),
     modules: product.modules.length,
+    entries: product.entries.length,
   });
   return {
     product,

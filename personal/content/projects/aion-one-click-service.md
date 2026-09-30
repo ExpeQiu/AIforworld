@@ -18,7 +18,7 @@ evidence:
 boards: [auto, strategy]
 domain: dealer
 skills: [product, delivery, venture]
-products: []
+products: [aion-one-click-service, sap-crm]
 summary: 2017 年 7 月至 2021 年 5 月在广汽新能源汽车做营销服务平台，把 DMS、CRM、客服、车联和 App 一键服务做成一套服务生态。
 ---
 

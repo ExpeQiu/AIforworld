@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { cache } from "react";
 import matter from "gray-matter";
 import { logResume } from "@/lib/log";
 import { resolveSkills, type WikiSkill, type ResolvedSkill } from "@/lib/wiki-links";
@@ -249,7 +250,7 @@ function parseStance(raw: unknown, slug: string): ProductStance {
   return "contributed";
 }
 
-export function getProfile(): Profile {
+export const getProfile = cache(function getProfile(): Profile {
   const filePath = path.join(CONTENT_ROOT, "profile.md");
   const { data, content } = readMd(filePath);
   return {
@@ -258,9 +259,9 @@ export function getProfile(): Profile {
     focus: String(data.focus ?? ""),
     body: content.trim(),
   };
-}
+});
 
-export function listStages(): Stage[] {
+export const listStages = cache(function listStages(): Stage[] {
   const dir = path.join(CONTENT_ROOT, "stages");
   const stages = listMd(dir)
     .map((f) => {
@@ -279,13 +280,13 @@ export function listStages(): Stage[] {
     .sort((a, b) => b.order - a.order);
   logResume("info", "stages_loaded", { count: stages.length });
   return stages;
-}
+});
 
 export function getStage(slug: string): Stage | null {
   return listStages().find((s) => s.slug === slug) ?? null;
 }
 
-export function listBoards(): Board[] {
+export const listBoards = cache(function listBoards(): Board[] {
   const dir = path.join(CONTENT_ROOT, "boards");
   if (!fs.existsSync(dir)) {
     logResume("warn", "boards_missing", { dir });
@@ -311,13 +312,13 @@ export function listBoards(): Board[] {
     tagged: boards.reduce((n, b) => n + b.domains.filter((d) => d.tags.length).length, 0),
   });
   return boards;
-}
+});
 
 export function getBoard(slug: string): Board | null {
   return listBoards().find((b) => b.slug === slug) ?? null;
 }
 
-export function listSkills(): SkillDim[] {
+export const listSkills = cache(function listSkills(): SkillDim[] {
   const dir = path.join(CONTENT_ROOT, "skills");
   if (!fs.existsSync(dir)) {
     logResume("warn", "skills_missing", { dir });
@@ -337,13 +338,13 @@ export function listSkills(): SkillDim[] {
     .sort((a, b) => a.order - b.order);
   logResume("info", "skills_loaded", { count: skills.length });
   return skills;
-}
+});
 
 export function getSkill(slug: string): SkillDim | null {
   return listSkills().find((s) => s.slug === slug) ?? null;
 }
 
-function listProductsRaw(): Product[] {
+const listProductsRaw = cache(function listProductsRaw(): Product[] {
   const dir = path.join(CONTENT_ROOT, "products");
   if (!fs.existsSync(dir)) {
     logResume("warn", "products_missing", { dir });
@@ -392,7 +393,7 @@ function listProductsRaw(): Product[] {
     logResume("warn", "product_template_incomplete", { slugs: incomplete.map((p) => p.slug) });
   }
   return products;
-}
+});
 
 export function listProducts(): Product[] {
   return listProductsRaw();
@@ -454,7 +455,7 @@ function listProjectsRaw(): Omit<Project, "resolvedSkills" | "resolvedProducts">
   });
 }
 
-export function listProjects(): Project[] {
+export const listProjects = cache(function listProjects(): Project[] {
   const skills = listSkills();
   const skillMap = new Map(skills.map((s) => [s.slug, s]));
   const products = listProductsRaw();
@@ -485,7 +486,7 @@ export function listProjects(): Project[] {
     wiki: projects.reduce((n, p) => n + p.resolvedWiki.length, 0),
   });
   return projects;
-}
+});
 
 export function getProject(slug: string): Project | null {
   return listProjects().find((p) => p.slug === slug) ?? null;
@@ -575,7 +576,7 @@ export function formatPeriod(start: string, end: string) {
   return `${start} — ${end}`;
 }
 
-export function listSkillNodes(): SkillNode[] {
+export const listSkillNodes = cache(function listSkillNodes(): SkillNode[] {
   const skills = listSkills();
   const projects = listProjects();
   const products = listProducts();
@@ -616,7 +617,7 @@ export function listSkillNodes(): SkillNode[] {
     projects: projects.length,
   });
   return nodes;
-}
+});
 
 export function getSkillWithLinks(slug: string): SkillNode | null {
   return listSkillNodes().find((n) => n.skill.slug === slug) ?? null;

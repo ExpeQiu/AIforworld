@@ -7,7 +7,7 @@ highlight: false
 boards: [ai-product]
 domain: geo
 skills: [distribution, delivery]
-products: [geo-tech-publishing, knowledge-space]
+products: [geo-tech-publishing, knowledge-space, geely-europe-tech-center, store-tech-assistant]
 role: 在吉利推进 GEO 的结构化发布
 summary: 吉利任职期间的 GEO 项目。用语义结构与 Schema 做权威发布，让品牌事实能被生成式引擎稳定引用。
 wiki:
@@ -25,7 +25,7 @@ wiki:
 
 ## 做法
 
-按门户 GEO 枢纽约定输出结构化页面，三座 Wiki 共用同一套发布约束。
+按门户 GEO 枢纽约定输出结构化页面，三座 Wiki 共用同一套发布约束。同一段里还做了吉利欧洲技术中心网站和门店技术助手小程序，产品页分开记。
 
 ## 结果
 

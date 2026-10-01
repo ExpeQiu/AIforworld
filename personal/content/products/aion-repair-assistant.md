@@ -16,7 +16,7 @@ modules:
   - 监控大屏
 boundary: 维修助手与诊断仪走同一套远程诊断路径。OTA 只记升级流程，监控大屏只记运营可观测范围。不写维修步骤。
 contribution: 在广汽新能源推进远程诊断体系的产品设计。没有公开的使用量或维修效率数据。
-related: []
+related: [aion-remote-monitor, aion-diagnosis-workorder, aion-ota-precision-fix]
 skills: [product, delivery]
 ---
 

@@ -17,7 +17,7 @@ modules:
   - 会员俱乐部
 boundary: 购车、出行、养修、救援和车主社群放在同一套服务里。不写维修步骤，也不把两套团队人数合成一个口径。
 contribution: 负责服务体系建设和服务系统化，以及 App 一键服务的项目管理。没有公开的下载量或进店量。
-related: [sap-crm]
+related: [aion-one-click-maintain, aion-one-click-pile, aion-one-click-direct]
 skills: [product, delivery, venture]
 ---
 

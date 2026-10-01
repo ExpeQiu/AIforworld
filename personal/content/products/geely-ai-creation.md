@@ -13,7 +13,7 @@ modules:
   - 内容生产
 boundary: 平台服务内容创作。能力边界和上线口径随材料补齐，不先写功能清单。
 contribution: 在吉利汽车推进 AI 创作平台的推广与落地。没有公开的效果数据。
-related: []
+related: [tpdhermes, gspace]
 skills: [product, distribution]
 ---
 

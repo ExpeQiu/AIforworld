@@ -5,6 +5,7 @@ stage: physical-ai
 period: 2025
 highlight: true
 boards: [foresight]
+listed: false
 domain: physical
 skills: [judgment]
 products: [cockpit-assistant, knowledge-space]

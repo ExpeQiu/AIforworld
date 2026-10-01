@@ -14,7 +14,7 @@ outcome: 在广汽新能源推进远程诊断体系。没有公开的使用量�
 updated_at: "2026-09-29"
 evidence:
   - { title: "任职阶段 · 广汽新能源", href: "/stages/gac-aion" }
-products: [aion-repair-assistant]
+products: [aion-repair-assistant, aion-remote-monitor, aion-diagnosis-workorder, aion-ota-precision-fix]
 boards: [auto]
 domain: dealer
 skills: [product, delivery]
@@ -31,7 +31,7 @@ summary: 远程诊断体系建设。覆盖汽车维修助手、诊断仪、OTA �
 
 ## 做法
 
-把维修助手与诊断仪收到同一套远程诊断路径。OTA 只记升级流程，监控大屏只记运营可观测范围。能力边界随材料补齐，这里不先写功能清单。
+把维修助手与诊断仪收到同一套远程诊断路径。OTA 只记升级流程，监控大屏只记运营可观测范围。产品页另记远程监控大屏、远程诊断与工单、OTA 推送精准修复。能力边界随材料补齐，这里不先写功能清单。
 
 ## 结果
 

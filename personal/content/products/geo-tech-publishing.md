@@ -14,7 +14,7 @@ modules:
   - 发布约束
 boundary: 按门户 GEO 枢纽约定输出结构化页面。没有公开的引用量或排名。
 contribution: 在吉利推进 GEO 的结构化发布，不记在自主创业里。
-related: [knowledge-space]
+related: [knowledge-space, geely-europe-tech-center, store-tech-assistant]
 skills: [distribution, delivery]
 ---
 

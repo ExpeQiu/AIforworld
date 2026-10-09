@@ -32,9 +32,15 @@ export default function HomePage() {
         />
       </div>
 
+      <nav aria-label="了解我的工作" className="mt-6 flex flex-wrap gap-3">
+        <a href={featured.length ? "#featured-cases" : "/timeline"} className="rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">查看代表案例</a>
+        <Link href="/timeline" className="rounded-lg border border-slate-300 px-4 py-2 text-sm text-slate-700 hover:bg-white">了解完整经历</Link>
+      </nav>
+
       {featured.length ? (
-        <section className="mt-12">
+        <section id="featured-cases" className="mt-12 scroll-mt-20">
           <h2 className="text-sm uppercase tracking-wider text-slate-400">代表案例</h2>
+          <p className="mt-2 text-sm text-slate-600">从 AI 产品与企业数字化案例，了解我如何理解业务、设计方案并推进交付。</p>
           <div className="mt-4 grid gap-4 lg:grid-cols-3">
             {featured.map((project) => (
               <FeaturedCaseCard key={project.slug} project={project} />
@@ -46,7 +52,7 @@ export default function HomePage() {
       {skillNodes.length ? (
         <section className="mt-14">
           <div className="flex items-baseline justify-between gap-3">
-            <h2 className="text-sm uppercase tracking-wider text-slate-400">一人公司能力</h2>
+            <h2 className="text-sm uppercase tracking-wider text-slate-400">解决企业问题的六项能力</h2>
             <Link href="/skills" className="font-mono text-xs text-sky-800 hover:underline">
               技能图谱
             </Link>

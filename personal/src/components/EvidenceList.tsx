@@ -4,7 +4,7 @@ export function EvidenceList({ items }: { items: EvidenceItem[] }) {
   if (!items.length) return null;
   return (
     <section className="mt-8">
-      <h2 className="text-sm uppercase tracking-wider text-slate-400">证据</h2>
+      <h2 className="text-sm uppercase tracking-wider text-slate-400">相关资料与参考</h2>
       <ul className="mt-3 space-y-2">
         {items.map((item) => (
           <li key={`${item.href}-${item.title}`}>

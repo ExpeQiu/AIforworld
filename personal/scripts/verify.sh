@@ -45,7 +45,9 @@ check() {
 
 check "/"
 check "/timeline"
-check "/projects/writing-agent"
+check "/projects/geely-ai-creation"
+check "/projects/aion-one-click-service"
+check "/projects/chaojing-digital-suite"
 check "/projects/skill-platform"
 check "/projects/dealer-crm"
 check "/skills"

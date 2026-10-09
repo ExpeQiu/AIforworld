@@ -54,10 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <p className="mt-2 text-sm text-slate-500">本人职责：{project.contributionRole}</p>
       ) : null}
       {project.summary ? <p className="mt-3 text-lg text-slate-600">{project.summary}</p> : null}
-      <BoardChipList boards={boardsForProject(project)} />
-      <DimChipList skills={project.resolvedSkills} />
-      <ProductChipList products={project.resolvedProducts} />
-      <SkillChipList skills={project.resolvedWiki} />
+
       {project.deliverables.length ? (
         <section className="mt-8">
           <h2 className="text-sm uppercase tracking-wider text-slate-400">交付物</h2>
@@ -76,6 +73,17 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       ) : null}
       <EvidenceList items={project.evidence} />
       <div className="mt-8">{renderMarkdown(project.body)}</div>
+      <section className="mt-10 border-t border-slate-200 pt-6">
+        <h2 className="text-sm font-medium text-slate-500">相关领域、技能与产品</h2>
+      <BoardChipList boards={boardsForProject(project)} />
+      <DimChipList skills={project.resolvedSkills} />
+      <ProductChipList products={project.resolvedProducts} />
+      <SkillChipList skills={project.resolvedWiki} />
+      </section>
+      <div className="mt-8 flex flex-wrap gap-4 text-sm text-sky-800">
+        <Link href="/#featured-cases" className="hover:underline">返回代表案例</Link>
+        <Link href={`/stages/${project.stage}`} className="hover:underline">查看所属阶段的经历</Link>
+      </div>
       {project.updatedAt ? (
         <p className="mt-10 font-mono text-[10px] uppercase tracking-wider text-slate-400">更新 {project.updatedAt}</p>
       ) : null}

@@ -5,7 +5,6 @@ core_takeaway: Nowcasting 用高频碎片数据实时估计当前季度经济活
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - gdp-and-growth-cycle
   - recession-indicators
   - inventory-cycle
   - labor-market-cycle

@@ -5,7 +5,6 @@ core_takeaway: 科技巨头的AI CapEx潮是美国信用周期的新变量：既
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - ai-value-chain
   - compute-chip-cycle
   - real-interest-rate
   - credit-spread

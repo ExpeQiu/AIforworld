@@ -5,7 +5,6 @@ core_takeaway: YCC 是央行承诺把特定期限收益率钉在目标区间，�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - yield-curve
   - quantitative-easing
   - term-premium
   - central-bank-toolkit

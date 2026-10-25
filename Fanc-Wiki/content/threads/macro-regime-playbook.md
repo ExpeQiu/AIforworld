@@ -5,7 +5,6 @@ core_takeaway: 把增长、通胀、政策与流动性合成可执行情景，�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - asset-allocation-framework
   - all-weather-framework
   - rate-cut-vs-rate-hike
   - stagflation

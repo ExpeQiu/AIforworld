@@ -5,7 +5,6 @@ core_takeaway: 风险平价按风险贡献而非资金权重配置，使债券�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - all-weather-portfolio
   - barbell-strategy
   - asset-allocation-framework
   - government-bonds

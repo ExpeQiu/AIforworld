@@ -5,7 +5,6 @@ core_takeaway: 增长域关注需求、库存、就业与盈利如何共同推�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - gdp-and-growth-cycle
   - inventory-cycle
   - labor-market-cycle
   - output-gap

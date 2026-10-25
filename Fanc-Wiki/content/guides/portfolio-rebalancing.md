@@ -5,7 +5,6 @@ core_takeaway: 再平衡把配置从观点拉回风险预算：用规则卖出�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - asset-allocation-framework
   - equity-bond-correlation
   - risk-parity
   - all-weather-portfolio

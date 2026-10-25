@@ -5,7 +5,6 @@ core_takeaway: 滞胀是增长疲弱与通胀黏性并存的区制，常使股�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inflation-expectation
   - wage-price-spiral
   - commodities
   - gold

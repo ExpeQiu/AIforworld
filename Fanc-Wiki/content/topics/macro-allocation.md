@@ -5,7 +5,6 @@ core_takeaway: 配置域关心不同宏观情景下，哪些资产更占优，�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - risk-premium
   - macro-regime-playbook
   - all-weather-framework
   - asset-allocation-framework

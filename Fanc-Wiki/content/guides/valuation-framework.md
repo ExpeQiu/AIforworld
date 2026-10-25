@@ -5,7 +5,6 @@ core_takeaway: 估值回答的是为未来现金流付了多贵；必须同时�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - risk-premium
   - equities
   - real-interest-rate
   - asset-allocation-framework

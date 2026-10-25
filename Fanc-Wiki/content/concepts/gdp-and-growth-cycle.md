@@ -5,7 +5,6 @@ core_takeaway: 增长周期的关键不是 GDP 单点数值，而是增长动能
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inventory-cycle
   - labor-market-cycle
   - equities
   - asset-allocation-framework

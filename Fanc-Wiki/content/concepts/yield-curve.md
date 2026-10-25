@@ -5,7 +5,6 @@ core_takeaway: 收益率曲线反映增长、通胀和政策预期的综合结�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - duration
   - term-premium
   - real-interest-rate
   - government-bonds

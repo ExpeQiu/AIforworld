@@ -5,7 +5,6 @@ core_takeaway: 同样是利率变化，资产反应取决于发生在什么增�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - central-bank-toolkit
   - government-bonds
   - gold
   - real-interest-rate

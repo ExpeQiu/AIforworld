@@ -5,7 +5,6 @@ core_takeaway: 科技股估值必须分清“现金牛”与“增长赌注”�
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - valuation-framework
   - nasdaq-100
   - equities
   - real-interest-rate

@@ -5,7 +5,6 @@ core_takeaway: QE 通过买债改变准备金与期限溢价，主要作用于�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - central-bank-toolkit
   - term-premium
   - yield-curve
   - government-bonds

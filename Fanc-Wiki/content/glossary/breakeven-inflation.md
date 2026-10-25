@@ -5,7 +5,6 @@ core_takeaway: 盈亏平衡通胀率是名义国债与通胀挂钩债收益率�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inflation-expectation
   - real-interest-rate
   - us-10y-treasury
   - gold

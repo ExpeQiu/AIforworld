@@ -5,7 +5,6 @@ core_takeaway: AI通过三条路径影响资产定价：抬升潜在增长预期
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - nasdaq-100
   - real-interest-rate
   - risk-premium
   - tech-sector-valuation

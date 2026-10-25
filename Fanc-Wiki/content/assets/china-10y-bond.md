@@ -5,7 +5,6 @@ core_takeaway: 中国 10Y 国债映射国内增长、通胀、货币政策与债
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - government-bonds
   - csi-300
   - cny
   - yield-curve

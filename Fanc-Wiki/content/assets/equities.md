@@ -5,7 +5,6 @@ core_takeaway: 股票更像对增长、盈利和估值折现率的联合定价�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - gdp-and-growth-cycle
   - inventory-cycle
   - risk-premium
   - valuation-framework

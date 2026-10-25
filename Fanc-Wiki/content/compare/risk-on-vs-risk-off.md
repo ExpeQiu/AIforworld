@@ -5,7 +5,6 @@ core_takeaway: Risk-on/off 是风险偏好状态的简化标签：on 时追逐�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - credit-spread
   - risk-premium
   - dollar-liquidity
   - gold

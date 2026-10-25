@@ -5,7 +5,6 @@ core_takeaway: 流动性周期描述金融体系可交易资金的松紧，它�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - usd
   - dollar-index
   - dollar-liquidity
   - central-bank-toolkit

@@ -5,7 +5,6 @@ core_takeaway: 商品超级周期是供给资本开支、需求结构与货币�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - commodities
   - cpi-ppi-deflator
   - inflation-expectation
   - gold

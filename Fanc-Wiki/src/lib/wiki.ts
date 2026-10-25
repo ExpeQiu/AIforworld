@@ -57,6 +57,8 @@ export const DOMAIN_LABELS: Record<string, string> = {
   policy: '货币与财政政策',
   credit: '利率、信用与流动性',
   allocation: '估值与资产配置',
+  industry: '产业发展',
+  company: '明星企业',
 };
 
 export const DOMAIN_COLORS: Record<string, string> = {
@@ -65,6 +67,8 @@ export const DOMAIN_COLORS: Record<string, string> = {
   policy: 'bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-200',
   credit: 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200',
   allocation: 'bg-rose-100 text-rose-800 dark:bg-rose-900/40 dark:text-rose-200',
+  industry: 'bg-cyan-100 text-cyan-800 dark:bg-cyan-900/40 dark:text-cyan-200',
+  company: 'bg-indigo-100 text-indigo-800 dark:bg-indigo-900/40 dark:text-indigo-200',
 };
 
 export const TYPE_LABELS: Record<string, string> = {
@@ -81,6 +85,9 @@ export const ASSET_KIND_LABELS: Record<string, string> = {
   asset_class: '大类资产',
   index: '关键指数',
   strategy: '策略',
+  stock: '个股',
+  etf: 'ETF',
+  fund: '基金',
 };
 
 export const SECTION_CONFIG: Record<string, { type: string; title: string }> = {

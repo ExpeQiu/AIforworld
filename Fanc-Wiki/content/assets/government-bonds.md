@@ -5,7 +5,6 @@ core_takeaway: 国债更接近对增长放缓、通胀回落和政策宽松预�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - yield-curve
   - real-interest-rate
   - rate-cut-vs-rate-hike
   - central-bank-toolkit

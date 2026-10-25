@@ -5,7 +5,6 @@ core_takeaway: 美元指数是美元对一篮子主要货币的汇率强度代�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - usd
   - gold
   - commodities
   - brent

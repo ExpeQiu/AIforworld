@@ -5,7 +5,6 @@ core_takeaway: 黄金更接近对实际利率、美元方向与风险偏好的�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - real-interest-rate
   - inflation-expectation
   - rate-cut-vs-rate-hike
   - risk-premium

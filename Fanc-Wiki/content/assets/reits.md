@@ -5,7 +5,6 @@ core_takeaway: REITs 介于股权与债券之间：对利率敏感，又依赖�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - equities
   - government-bonds
   - real-interest-rate
   - rate-cut-vs-rate-hike

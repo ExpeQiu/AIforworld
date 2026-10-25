@@ -5,7 +5,6 @@ core_takeaway: 三类价格指数测量对象不同：CPI 看生活成本，PPI 
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inflation-expectation
   - macro-inflation
   - real-interest-rate
   - gold

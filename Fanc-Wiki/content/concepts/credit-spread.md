@@ -5,7 +5,6 @@ core_takeaway: 信用利差补偿违约、回收与流动性风险，是风险�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - risk-premium
   - risk-on-vs-risk-off
   - liquidity-cycle
   - recession-indicators

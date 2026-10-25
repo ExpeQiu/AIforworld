@@ -5,7 +5,6 @@ core_takeaway: 中证红利表达高股息因子：在增长不确定性上升�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - csi-300
   - equities
   - china-10y-bond
   - risk-premium

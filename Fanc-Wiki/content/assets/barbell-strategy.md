@@ -5,7 +5,6 @@ core_takeaway: 杠铃策略同时持有高安全资产与高凸性风险资产�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - risk-parity
   - all-weather-portfolio
   - asset-allocation-framework
   - government-bonds

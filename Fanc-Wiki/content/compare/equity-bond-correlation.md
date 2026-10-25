@@ -5,7 +5,6 @@ core_takeaway: 股债负相关不是定律；通胀与流动性冲击下相关�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - stagflation
   - risk-premium
   - government-bonds
   - equities

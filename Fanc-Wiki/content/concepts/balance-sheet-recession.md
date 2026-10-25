@@ -5,7 +5,6 @@ core_takeaway: 资产负债表衰退中，私人部门优先偿债修复净值�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - fiscal-expansion
   - quantitative-easing
   - liquidity-cycle
   - gdp-and-growth-cycle

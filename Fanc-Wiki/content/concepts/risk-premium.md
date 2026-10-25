@@ -5,7 +5,6 @@ core_takeaway: 风险溢价决定投资者为什么愿意持有波动更高、�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - equities
   - gold
   - valuation-framework
   - asset-allocation-framework

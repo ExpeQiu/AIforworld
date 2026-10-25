@@ -5,7 +5,6 @@ core_takeaway: 泰勒规则用通胀缺口与产出缺口给出政策利率基�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - central-bank-toolkit
   - output-gap
   - inflation-expectation
   - rate-cut-vs-rate-hike

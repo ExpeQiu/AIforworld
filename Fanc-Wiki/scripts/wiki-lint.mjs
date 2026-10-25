@@ -18,7 +18,7 @@ const TYPE_TO_PATH = {
   glossary: 'glossary',
 };
 
-const VALID_ASSET_KINDS = ['asset_class', 'index', 'strategy'];
+const VALID_ASSET_KINDS = ['asset_class', 'index', 'strategy', 'stock', 'etf', 'fund'];
 
 const REQUIRED = ['title', 'slug', 'type', 'domain', 'core_takeaway', 'last_updated'];
 

@@ -5,7 +5,6 @@ core_takeaway: 财政扩张通过需求脉冲与债券供给两条通道同时�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - central-bank-toolkit
   - rate-cut-vs-rate-hike
   - government-bonds
   - gdp-and-growth-cycle

@@ -5,7 +5,6 @@ core_takeaway: 资产配置的核心是把宏观情景映射到资产胜率，�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - macro-regime-playbook
   - all-weather-framework
   - portfolio-rebalancing
   - equity-bond-correlation

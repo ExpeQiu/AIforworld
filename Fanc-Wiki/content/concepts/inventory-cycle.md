@@ -5,7 +5,6 @@ core_takeaway: 库存周期决定短期生产弹性与盈利波动，是增长�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - gdp-and-growth-cycle
   - labor-market-cycle
   - equities
   - macro-growth

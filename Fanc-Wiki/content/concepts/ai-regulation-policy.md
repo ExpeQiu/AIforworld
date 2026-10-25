@@ -5,7 +5,6 @@ core_takeaway: AI监管从"宽松放任"走向"主动干预"是确定性趋势�
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - ai-value-chain
   - ai-capex-and-rates
   - tech-sector-valuation
   - real-interest-rate

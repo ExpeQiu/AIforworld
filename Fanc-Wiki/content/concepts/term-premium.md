@@ -5,7 +5,6 @@ core_takeaway: 期限溢价是长端利率中超出预期短期利率路径的�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - yield-curve
   - quantitative-easing
   - government-bonds
   - us-10y-treasury

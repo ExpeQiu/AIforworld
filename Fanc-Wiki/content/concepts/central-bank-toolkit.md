@@ -5,7 +5,6 @@ core_takeaway: 政策利率、公开市场操作和资产负债表工具共同�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - quantitative-easing
   - fiscal-expansion
   - term-premium
   - rate-cut-vs-rate-hike

@@ -5,7 +5,6 @@ core_takeaway: 人民币定价同时受国内政策、跨境资本与美元流�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - usd
   - dollar-index
   - central-bank-toolkit
   - fiscal-expansion

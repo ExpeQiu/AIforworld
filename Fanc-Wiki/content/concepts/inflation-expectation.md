@@ -5,7 +5,6 @@ core_takeaway: 通胀预期比当期通胀更影响长期利率、黄金和政�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - breakeven-inflation
   - real-interest-rate
   - gold
   - commodity-supercycle

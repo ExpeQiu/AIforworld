@@ -5,7 +5,6 @@ core_takeaway: 实际利率是黄金、成长资产和估值扩张的重要定�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inflation-expectation
   - gold
   - government-bonds
   - yield-curve

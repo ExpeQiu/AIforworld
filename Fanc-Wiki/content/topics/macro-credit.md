@@ -5,7 +5,6 @@ core_takeaway: 信用与利率条件决定资金价格和折现率，是资产�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - yield-curve
   - duration
   - term-premium
   - credit-spread

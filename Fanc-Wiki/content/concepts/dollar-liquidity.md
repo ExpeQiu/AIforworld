@@ -5,7 +5,6 @@ core_takeaway: 美元流动性描述全球获取美元融资的难易，危机�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - usd
   - dollar-index
   - liquidity-cycle
   - gold

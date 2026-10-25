@@ -5,7 +5,6 @@ core_takeaway: 劳动力市场决定收入、消费韧性与工资通胀粘性�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - gdp-and-growth-cycle
   - inventory-cycle
   - inflation-expectation
   - rate-cut-vs-rate-hike

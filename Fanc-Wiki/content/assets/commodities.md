@@ -5,7 +5,6 @@ core_takeaway: 商品交易的是供需缺口、库存与美元流动性，常�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - commodity-supercycle
   - cpi-ppi-deflator
   - inflation-expectation
   - usd

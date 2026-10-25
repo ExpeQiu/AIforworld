@@ -5,7 +5,6 @@ core_takeaway: 纳斯达克 100 是长久期成长现金流的集中表达，对
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - sp500
   - equities
   - real-interest-rate
   - risk-premium

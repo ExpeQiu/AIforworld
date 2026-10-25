@@ -5,7 +5,6 @@ core_takeaway: 通胀域决定名义增长含金量，也影响利率中枢、�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inflation-expectation
   - breakeven-inflation
   - cpi-ppi-deflator
   - stagflation

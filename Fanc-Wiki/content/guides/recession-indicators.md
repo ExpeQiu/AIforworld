@@ -5,7 +5,6 @@ core_takeaway: 衰退研判应组合领先、同步与金融条件指标，避�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - output-gap
   - gdp-and-growth-cycle
   - labor-market-cycle
   - yield-curve

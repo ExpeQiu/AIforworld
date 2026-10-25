@@ -5,7 +5,6 @@ core_takeaway: 布伦特是全球油价的关键基准，既影响通胀与政�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - commodities
   - cpi-ppi-deflator
   - inflation-expectation
   - dollar-index

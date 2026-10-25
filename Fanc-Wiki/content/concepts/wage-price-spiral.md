@@ -5,7 +5,6 @@ core_takeaway: 工资-价格螺旋描述物价与工资互相强化的正反馈�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - inflation-expectation
   - labor-market-cycle
   - stagflation
   - central-bank-toolkit

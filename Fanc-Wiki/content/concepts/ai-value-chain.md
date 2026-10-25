@@ -5,7 +5,6 @@ core_takeaway: AI产业链利润分布极度不均：上游芯片享暴利、中
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - ai-and-asset-pricing
   - tech-sector-valuation
   - compute-chip-cycle
   - ai-capex-and-rates

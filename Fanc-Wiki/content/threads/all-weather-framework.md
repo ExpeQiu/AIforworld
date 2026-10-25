@@ -5,7 +5,6 @@ core_takeaway: 全天候框架用增长×通胀四象限分配风险，承认预
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - all-weather-portfolio
   - risk-parity
   - asset-allocation-framework
   - portfolio-rebalancing

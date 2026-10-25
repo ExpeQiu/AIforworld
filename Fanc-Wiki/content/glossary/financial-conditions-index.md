@@ -5,7 +5,6 @@ core_takeaway: 金融条件指数把利率、汇率、股价与利差等压缩�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - liquidity-cycle
   - credit-spread
   - yield-curve
   - dollar-liquidity

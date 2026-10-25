@@ -5,7 +5,6 @@ core_takeaway: 产出缺口衡量实际产出相对潜在产出的偏离，是�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - gdp-and-growth-cycle
   - labor-market-cycle
   - inflation-expectation
   - central-bank-toolkit

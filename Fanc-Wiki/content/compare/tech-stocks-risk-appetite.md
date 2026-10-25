@@ -5,7 +5,6 @@ core_takeaway: 科技股在Risk-on中常领涨，但AI时代科技股的避险�
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - risk-on-vs-risk-off
   - nasdaq-100
   - equities
   - risk-premium

@@ -5,7 +5,6 @@ core_takeaway: 久期衡量债券价格对收益率变化的敏感度，是利�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - government-bonds
   - yield-curve
   - term-premium
   - us-10y-treasury

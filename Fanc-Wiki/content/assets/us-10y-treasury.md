@@ -5,7 +5,6 @@ core_takeaway: 美债 10Y 是全球折现率锚之一，拆成实际利率、通
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - government-bonds
   - yield-curve
   - real-interest-rate
   - inflation-expectation

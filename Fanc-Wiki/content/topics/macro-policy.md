@@ -5,7 +5,6 @@ core_takeaway: 政策域决定流动性供给、融资成本和风险偏好，�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - central-bank-toolkit
   - taylor-rule
   - yield-curve-control
   - fiscal-expansion

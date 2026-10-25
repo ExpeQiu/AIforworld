@@ -7,7 +7,7 @@ geo_publish: true
 schema_type: Article
 core_takeaway: "Call/Put OI 最大行权价是机构期权卖方（庄家）的防御城墙，可作为反向指标揭示支撑/阻力真实位置。"
 last_updated: "2026-09-17"
-related: [liquidity-cycle, credit-spread, inventory-cycle, dollar-liquidity, risk-premium, barbell-strategy, market-maker]
+related: [liquidity-cycle, credit-spread, inventory-cycle, dollar-liquidity, risk-premium, barbell-strategy]
 ---
 
 # 期权未平仓合约分布（OI Distribution）

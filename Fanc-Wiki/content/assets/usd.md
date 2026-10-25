@@ -5,7 +5,6 @@ core_takeaway: 美元既是汇率资产，也是全球流动性的计价与融�
 last_updated: '2026-08-10'
 geo_publish: true
 related:
-  - dollar-index
   - liquidity-cycle
   - real-interest-rate
   - gold

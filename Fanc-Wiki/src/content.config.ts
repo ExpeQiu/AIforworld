@@ -4,7 +4,15 @@ import { z } from 'astro/zod';
 
 const pageTypes = ['topic', 'concept', 'asset', 'compare', 'guide', 'thread', 'glossary'] as const;
 
-const domains = ['growth', 'inflation', 'policy', 'credit', 'allocation'] as const;
+const domains = [
+  'growth',
+  'inflation',
+  'policy',
+  'credit',
+  'allocation',
+  'industry',
+  'company',
+] as const;
 
 const wiki = defineCollection({
   loader: glob({ base: './content', pattern: '**/*.{md,mdx}' }),
@@ -21,7 +29,7 @@ const wiki = defineCollection({
     tags: z.array(z.string()).optional(),
     confidence: z.string().optional(),
     sources: z.array(z.string()).optional(),
-    asset_kind: z.enum(['asset_class', 'index', 'strategy']).optional(),
+    asset_kind: z.enum(['asset_class', 'index', 'strategy', 'stock', 'etf', 'fund']).optional(),
     asset_tags: z.array(z.string()).optional(),
     region: z.enum(['cn', 'us', 'global']).optional(),
     benchmark: z.string().optional(),

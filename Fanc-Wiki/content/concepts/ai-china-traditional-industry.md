@@ -6,7 +6,6 @@ core_takeaway: >-
 last_updated: '2026-08-11'
 geo_publish: true
 related:
-  - ai-value-chain
   - ai-and-asset-pricing
   - ai-regulation-policy
   - equities

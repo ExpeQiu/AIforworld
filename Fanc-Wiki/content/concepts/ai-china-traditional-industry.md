@@ -2,7 +2,7 @@
 title: AI+中国传统产业转型
 slug: ai-china-traditional-industry
 core_takeaway: >-
-  AI对中国传统产业的改造处于早期阶段，制造业/医疗/教育/金融的渗透率差异巨大；出口管制倒逼自主替代提速，但劳动力市场摩擦（AI替代vs稳就业）将成政策核心矛盾。
+  AI改造中国传统产业仍处早期，制造业/医疗/教育/金融渗透率差异巨大；出口管制倒逼自主替代提速，劳动力市场摩擦（AI替代vs稳就业）将成政策核心矛盾。
 last_updated: '2026-08-11'
 geo_publish: true
 related:

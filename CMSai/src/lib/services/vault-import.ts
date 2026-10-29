@@ -120,7 +120,7 @@ export async function importVault(opts: {
   const { pages, skipped } = collectVaultPages(opts.siteId, opts.vaultRoot);
   const existing = await prisma.document.findMany({
     where: { siteId: opts.siteId },
-    select: { slug: true, title: true, body: true },
+    select: { slug: true, title: true, body: true, status: true },
   });
   const current = new Map(existing.map((d) => [d.slug, d]));
   const added: string[] = [];
@@ -185,14 +185,20 @@ export async function importVault(opts: {
     if (invalid.some((i) => i.slug === page.slug)) continue;
     if (conflicts.includes(page.slug)) continue;
     if (unchanged.includes(page.slug)) continue;
+    const found = current.get(page.slug);
     const result = await upsertDocumentBySlug({
       siteId: opts.siteId,
       actor: opts.actor,
+      // 本批全部 slug 作为「已存在的兄弟页」，避免相互引用的新页互相阻塞
+      extraSiblings: pages.map((p) => p.slug),
       input: {
         slug: page.slug,
         title: page.title,
         body: page.body,
-        status: "DRAFT",
+        // 保留既有发布状态，仅新页落 DRAFT。
+        // 若覆盖写入一律置 DRAFT：export(发布模式)只导出 PUBLISHED，会跳过该页，
+        // applyManifest 随后把它从 content/ 裁掉 -> 页面凭空消失。
+        status: found?.status ?? "DRAFT",
         frontmatter: page.frontmatter,
       },
     });

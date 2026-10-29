@@ -56,7 +56,13 @@ export function prepareDocumentPayload(siteId: string, input: DocumentInput): Pr
   return { ok: true, collection, parsed: asRecord(parsed.data) };
 }
 
-async function siblingSlugs(siteId: string, excludeId?: string, extraSlug?: string, collection?: string) {
+async function siblingSlugs(
+  siteId: string,
+  excludeId?: string,
+  extraSlug?: string,
+  collection?: string,
+  extraSlugs: string[] = [],
+) {
   const siblings = await prisma.document.findMany({
     where: {
       siteId,
@@ -67,6 +73,8 @@ async function siblingSlugs(siteId: string, excludeId?: string, extraSlug?: stri
   });
   const slugs = new Set(siblings.map((d) => d.slug));
   if (extraSlug) slugs.add(extraSlug);
+  // 同批次待写入的兄弟页也算存在：否则相互引用的新页会互相阻塞（循环依赖）
+  for (const s of extraSlugs) slugs.add(s);
   return slugs;
 }
 
@@ -74,12 +82,19 @@ export async function validateDocument(opts: {
   siteId: string;
   input: DocumentInput;
   skipRelated?: boolean;
+  extraSiblings?: string[];
 }): Promise<PreparedDocument | ServiceError> {
   const prepared = prepareDocumentPayload(opts.siteId, opts.input);
   if (!prepared.ok) return prepared;
   if (opts.skipRelated) return prepared;
 
-  const slugs = await siblingSlugs(opts.siteId, opts.input.id, opts.input.slug, prepared.collection);
+  const slugs = await siblingSlugs(
+    opts.siteId,
+    opts.input.id,
+    opts.input.slug,
+    prepared.collection,
+    opts.extraSiblings,
+  );
   const related = (prepared.parsed as { related?: string[] }).related;
   const missing = missingRelated(related, slugs);
   if (missing.length) {
@@ -159,8 +174,13 @@ export async function saveDocument(opts: {
   actor: string;
   input: DocumentInput;
   dryRun?: boolean;
+  extraSiblings?: string[];
 }): Promise<{ ok: true; id: string; created: boolean; version: number; dryRun?: boolean } | ServiceError> {
-  const prepared = await validateDocument({ siteId: opts.siteId, input: opts.input });
+  const prepared = await validateDocument({
+    siteId: opts.siteId,
+    input: opts.input,
+    extraSiblings: opts.extraSiblings,
+  });
   if (!prepared.ok) return prepared;
 
   const slug = String((prepared.parsed as { slug?: string }).slug || opts.input.slug);
@@ -256,6 +276,7 @@ export async function upsertDocumentBySlug(opts: {
   actor: string;
   input: DocumentInput;
   dryRun?: boolean;
+  extraSiblings?: string[];
 }) {
   const prepared = prepareDocumentPayload(opts.siteId, opts.input);
   if (!prepared.ok) return prepared;

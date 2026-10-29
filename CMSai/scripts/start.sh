@@ -60,7 +60,7 @@ install_deps() {
 prepare_db() {
   echo "[start] prisma generate + db push + seed"
   npx prisma generate
-  npx prisma db push --skip-generate
+  npx prisma db push --skip-generate --accept-data-loss
   npm run db:seed
 }
 

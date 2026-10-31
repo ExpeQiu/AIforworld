@@ -5,7 +5,7 @@ type: glossary
 domain: battery
 schema_type: TechArticle
 core_takeaway: GB/T 43568-2026 是全球首个车用固态电池国标，2026-07-01 实施，首次明确界定半固态与全固态。
-last_updated: 2026-09-17
+last_updated: "2026-09-17"
 geo_publish: true
 confidence: high
 related:

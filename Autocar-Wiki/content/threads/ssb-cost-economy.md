@@ -5,7 +5,7 @@ type: thread
 domain: battery
 schema_type: TechArticle
 core_takeaway: 全固态贵 3-5 倍，半固态降至 1.2 元/Wh 普及区间，比亚迪 2030 '固液同价'将颠覆行业格局。
-last_updated: 2026-09-17
+last_updated: "2026-09-17"
 geo_publish: true
 confidence: high
 related:

@@ -26,8 +26,12 @@ run_step() {
     log "ok step=${name} skipped=npm"
     return 0
   fi
-  if ! "$@" >>"$BUILD_LOG" 2>&1; then
-    local code=$?
+  # 注意：不要用 `if ! cmd; then code=$?` —— `!` 取反后 $? 恒为 0，
+  # 失败会以 exit=0 上报，构建中断却对外显示 build ok，
+  # 结果 publish 脚本继续用旧 dist 去 rsync 上线（2026-10-31 实测踩中）。
+  local code=0
+  "$@" >>"$BUILD_LOG" 2>&1 || code=$?
+  if [[ "$code" -ne 0 ]]; then
     log "FAIL step=${name} exit=${code} log=${BUILD_LOG}"
     exit "$code"
   fi

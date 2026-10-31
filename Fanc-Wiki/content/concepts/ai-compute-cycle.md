@@ -257,7 +257,7 @@ AI 算力周期最大的误解是把它当成「AI 概念股炒作」。
 - [[nvidia-and-tsmc]] — L3 公司：英伟达 + 台积电
 - [[soxx-etf]] — L4 投资：iShares 半导体 ETF
 - [[anthropic-ipo-facts]] — L3 企业：Anthropic 招股书 33 个事实（算力承诺与现金流口径）
-- [[ai-capital-expenditure]] — AI 资本开支追踪
+- [[ai-capex-and-rates]] — AI 资本开支与利率
 - [[dollar-liquidity]] — 美元流动性
 
 ---

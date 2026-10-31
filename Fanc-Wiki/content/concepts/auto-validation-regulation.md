@@ -1,7 +1,7 @@
 ---
 title: 汽车研发验证准入新规：从「速度竞赛」到「验证充分性」
 slug: auto-validation-regulation
-core_takeaway: 报道口径：2026-10-10 四部门征求意见稿要求环境适应性验证满一年含「两冬一夏」、可靠性里程不低于 3 万公里，关键软硬件不得采信供应商报告；监管正把验证充分性变成可执法门槛。
+core_takeaway: 四部门征求意见稿要求环境适应性验证满一年含「两冬一夏」、可靠性里程不低于 3 万公里，关键软硬件不得采信供应商报告；验证充分性成准入门槛。
 last_updated: '2026-10-31'
 geo_publish: true
 schema_type: Article

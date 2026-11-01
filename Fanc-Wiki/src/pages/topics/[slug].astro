@@ -15,14 +15,22 @@ import {
 type WikiEntry = CollectionEntry<'wiki'>;
 
 export async function getStaticPaths() {
-  return Object.keys(TOPIC_DOMAINS).map((slug) => ({ params: { slug } }));
+  const all = await getCollection('wiki');
+  // topic 页按内容集合驱动，而不是写死 TOPIC_DOMAINS 的 5 个 slug ——
+// 写死会导致新增 topic 页（如 ai-ends-secular-stagnation）构建不出路由、dist 里没有产物。
+  const topicSlugs = all
+    .filter((p: WikiEntry) => p.data.type === 'topic' && p.data.geo_publish !== false)
+    .map((p: WikiEntry) => p.data.slug);
+  const extra = Object.keys(TOPIC_DOMAINS).filter((s) => !topicSlugs.includes(s));
+  return [...topicSlugs, ...extra].map((slug) => ({ params: { slug } }));
 }
 
 const { slug } = Astro.params;
-const domain = TOPIC_DOMAINS[slug!];
 const pages = await getCollection('wiki');
 const published: WikiEntry[] = pages.filter((p: WikiEntry) => p.data.geo_publish !== false);
 const topicEntry = published.find((p: WikiEntry) => p.data.type === 'topic' && p.data.slug === slug);
+// 域名归属：优先用 topic 页自身的 domain；没有对应 topic 页时回落到 TOPIC_DOMAINS 映射
+const domain = topicEntry?.data.domain ?? TOPIC_DOMAINS[slug!] ?? topicEntry?.data.domain ?? 'policy';
 const items = filterResearchDomainPages(published, domain);
 const assetItems = filterAssetDomainPages(published, domain);
 const rendered = topicEntry ? await render(topicEntry) : null;

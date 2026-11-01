@@ -268,12 +268,12 @@ SOXX ETF + 个股（投资）
 
 ## 十、相关条目
 
-- [[ai-compute-cycle]] — L1 宏观：AI 算力周期
-- [[nvidia-and-tsmc]] — L3 公司：英伟达 + 台积电
-- [[soxx-etf]] — L4 投资：iShares 半导体 ETF
-- [[hbm-memory]] — HBM 内存深度
-- [[cowos-packaging]] — CoWoS 封装深度
-- [[advanced-node]] — 先进制程深度
+- [L1 宏观：AI 算力周期](/concepts/ai-compute-cycle/)
+- [L3 公司：英伟达 + 台积电](/concepts/nvidia-and-tsmc/)
+- [L4 投资：iShares 半导体 ETF](/assets/soxx-etf/)
+- HBM 内存深度（规划中，未建页）
+- CoWoS 封装深度（规划中，未建页）
+- 先进制程深度（规划中，未建页）
 
 ---
 

@@ -66,7 +66,7 @@ sources:
 | **代码** | NVDA（NASDAQ）|
 | **市值** | $4.5 万亿（2026-10）|
 | **交易所** | NASDAQ |
-| **所属产业** | [[semiconductor-industry]] |
+| **所属产业** | [半导体产业](/concepts/semiconductor-industry/) |
 | **核心业务** | GPU + AI 加速 + 网络 + CUDA 软件 |
 | **创始人** | 黄仁勋（Jensen Huang）|
 | **成立** | 1993 |
@@ -147,7 +147,7 @@ DGX Cloud / NVIDIA AI Cloud（订阅服务）
 | **代码** | TSM（NYSE ADR）/ 2330.TW（TWSE）|
 | **市值** | $1.5 万亿（2026-10）|
 | **交易所** | NYSE / TWSE |
-| **所属产业** | [[semiconductor-industry]] |
+| **所属产业** | [半导体产业](/concepts/semiconductor-industry/) |
 | **核心业务** | 晶圆代工 + 先进封装 + 特殊制程 |
 | **创始人** | 张忠谋 |
 | **成立** | 1987 |
@@ -365,12 +365,12 @@ SOXX ETF + 个股（投资）
 
 ## 十、相关条目
 
-- [[ai-compute-cycle]] — L1 宏观：AI 算力周期
-- [[semiconductor-industry]] — L2 产业：半导体
-- [[soxx-etf]] — L4 投资：iShares 半导体 ETF
-- [[hbm-memory]] — HBM 内存
-- [[cowos-packaging]] — CoWoS 封装
-- [[cuda-ecosystem]] — CUDA 软件生态
+- [L1 宏观：AI 算力周期](/concepts/ai-compute-cycle/)
+- [L2 产业：半导体](/concepts/semiconductor-industry/)
+- [L4 投资：iShares 半导体 ETF](/assets/soxx-etf/)
+- HBM 内存（规划中，未建页）
+- CoWoS 封装（规划中，未建页）
+- CUDA 软件生态（规划中，未建页）
 
 ---
 

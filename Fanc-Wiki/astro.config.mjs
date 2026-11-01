@@ -2,6 +2,8 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import { remarkWikiLinks } from './src/lib/remark-wiki-links.mjs';
+import { SLUG_SECTION_MAP } from './src/lib/slug-section-map.js';
 
 function remarkStripFaq() {
   return (tree) => {
@@ -24,7 +26,7 @@ export default defineConfig({
   site,
   trailingSlash: 'always',
   markdown: {
-    remarkPlugins: [remarkStripFaq],
+    remarkPlugins: [remarkStripFaq, [remarkWikiLinks, SLUG_SECTION_MAP]],
     shikiConfig: {
       theme: 'github-dark',
     },

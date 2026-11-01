@@ -316,11 +316,11 @@ SOXX ETF（投资，本页）
 
 ## 十一、相关条目
 
-- [[ai-compute-cycle]] — L1 宏观：AI 算力周期
-- [[semiconductor-industry]] — L2 产业：半导体
-- [[nvidia-and-tsmc]] — L3 公司：英伟达 + 台积电
-- [[smh-etf]] — VanEck SMH 半导体 ETF
-- [[ftec-etf]] — Fidelity 科技 ETF
+- [L1 宏观：AI 算力周期](/concepts/ai-compute-cycle/)
+- [L2 产业：半导体](/concepts/semiconductor-industry/)
+- [L3 公司：英伟达 + 台积电](/concepts/nvidia-and-tsmc/)
+- VanEck SMH 半导体 ETF（规划中，未建页）
+- Fidelity 科技 ETF（规划中，未建页）
 
 ---
 

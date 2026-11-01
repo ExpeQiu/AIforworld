@@ -253,12 +253,12 @@ AI 算力周期最大的误解是把它当成「AI 概念股炒作」。
 
 ## 十、相关条目
 
-- [[semiconductor-industry]] — L2 产业：半导体景气周期
-- [[nvidia-and-tsmc]] — L3 公司：英伟达 + 台积电
-- [[soxx-etf]] — L4 投资：iShares 半导体 ETF
-- [[anthropic-ipo-facts]] — L3 企业：Anthropic 招股书 33 个事实（算力承诺与现金流口径）
-- [[ai-capex-and-rates]] — AI 资本开支与利率
-- [[dollar-liquidity]] — 美元流动性
+- [L2 产业：半导体景气周期](/concepts/semiconductor-industry/)
+- [L3 公司：英伟达 + 台积电](/concepts/nvidia-and-tsmc/)
+- [L4 投资：iShares 半导体 ETF](/assets/soxx-etf/)
+- [L3 企业：Anthropic 招股书 33 个事实（算力承诺与现金流口径）](/concepts/anthropic-ipo-facts/)
+- [AI 资本开支与利率](/concepts/ai-capex-and-rates/)
+- [美元流动性](/concepts/dollar-liquidity/)
 
 ---
 

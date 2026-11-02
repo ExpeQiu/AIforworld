@@ -72,9 +72,9 @@ function CoverageChart({
       {axes.map((axis) => (
         <line key={axis.skill.slug} x1={cx} y1={cy} x2={axis.x} y2={axis.y} stroke="#e2e8f0" />
       ))}
-      <polygon points={polygon} fill="rgba(79, 70, 229, 0.16)" stroke="#4338ca" strokeWidth="1.5" />
+      <polygon points={polygon} fill="rgba(53, 98, 76, 0.16)" stroke="#35624c" strokeWidth="1.5" />
       {points.map((p) => (
-        <circle key={p.skill.slug} cx={p.x} cy={p.y} r="3.5" fill="#4338ca" />
+        <circle key={p.skill.slug} cx={p.x} cy={p.y} r="3.5" fill="#35624c" />
       ))}
       {axes.map((axis) => (
         <text
@@ -158,7 +158,7 @@ export function SkillAtlas({
                   type="button"
                   onClick={() => toggleSkill(skill.slug)}
                   aria-pressed={filter.skill === skill.slug}
-                  className={filter.skill === skill.slug ? "text-indigo-800" : "hover:text-slate-700"}
+                  className={filter.skill === skill.slug ? "text-emerald-800" : "hover:text-slate-700"}
                 >
                   {skill.title} {skill.projects.length}
                 </button>
@@ -173,8 +173,10 @@ export function SkillAtlas({
         <p className="mt-2 max-w-2xl text-sm text-slate-600">
           格子是该技能与该板块的项目交集（同一项目只计一次）。点选后下方清单只展示交集；跨板块表示该技能在全部内容里覆盖至少两个板块。
         </p>
-        <div className="mt-5 overflow-x-auto">
+        <p className="mt-3 text-xs text-slate-500 sm:hidden">横向滑动矩阵查看全部领域，或使用下方技能清单。</p>
+        <div className="mt-5 overflow-x-auto" role="region" aria-label="技能与领域项目矩阵，可横向滚动" tabIndex={0}>
           <table className="w-full min-w-[560px] border-collapse text-sm">
+            <caption className="sr-only">技能与领域关联项目数量，选择非空单元格查看交集。</caption>
             <thead>
               <tr>
                 <th className="w-28 py-2 text-left font-mono text-[10px] uppercase tracking-wider text-slate-400">技能</th>
@@ -186,7 +188,7 @@ export function SkillAtlas({
                       aria-pressed={filter.board === board.slug && !filter.skill}
                       className={cn(
                         "font-mono text-[10px] uppercase tracking-wider",
-                        filter.board === board.slug ? "text-indigo-800" : "text-slate-400 hover:text-slate-600",
+                        filter.board === board.slug ? "text-emerald-800" : "text-slate-400 hover:text-slate-600",
                       )}
                     >
                       {board.short || board.title}
@@ -205,7 +207,7 @@ export function SkillAtlas({
                       aria-pressed={filter.skill === skill.slug && !filter.board}
                       className={cn(
                         "text-left text-sm",
-                        filter.skill === skill.slug ? "font-medium text-indigo-800" : "text-slate-700 hover:text-indigo-800",
+                        filter.skill === skill.slug ? "font-medium text-emerald-800" : "text-slate-700 hover:text-emerald-800",
                       )}
                     >
                       {skill.title}
@@ -227,11 +229,11 @@ export function SkillAtlas({
                           className={cn(
                             "mx-auto flex h-10 w-full max-w-[72px] items-center justify-center rounded font-mono text-sm",
                             count === 0 && "cursor-default text-slate-300",
-                            count > 0 && !selected && "text-indigo-900 hover:ring-1 hover:ring-indigo-300",
-                            selected && "ring-2 ring-indigo-700 text-indigo-950",
+                            count > 0 && !selected && "text-emerald-900 hover:ring-1 hover:ring-emerald-300",
+                            selected && "ring-2 ring-emerald-700 text-emerald-950",
                           )}
                           style={
-                            count > 0 ? { backgroundColor: `rgba(79, 70, 229, ${0.08 + heat * 0.28})` } : undefined
+                            count > 0 ? { backgroundColor: `rgba(53, 98, 76, ${0.08 + heat * 0.28})` } : undefined
                           }
                         >
                           {count || "·"}
@@ -255,7 +257,7 @@ export function SkillAtlas({
               aria-pressed={filter.crossOnly}
               className={cn(
                 "rounded-full px-3 py-1 font-mono text-xs",
-                filter.crossOnly ? "bg-indigo-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-indigo-50",
+                filter.crossOnly ? "bg-emerald-800 text-white" : "bg-slate-100 text-slate-700 hover:bg-emerald-50",
               )}
             >
               仅跨板块 {crossCount}
@@ -276,17 +278,19 @@ export function SkillAtlas({
       </section>
 
       <section className="mt-12">
-        <h2 className="text-sm uppercase tracking-wider text-slate-400">
+        <h2 aria-live="polite" className="text-sm uppercase tracking-wider text-slate-400">
           技能清单 {rows.length}
           {active ? ` / ${skills.length}` : ""}
         </h2>
         <ul className="mt-4 space-y-5">
           {rows.map((row) => (
             <li key={row.skill.slug} className="border-t border-slate-200 pt-4">
+              <details open={active}>
+                <summary className="cursor-pointer py-2 text-base text-slate-800">{row.skill.title}<span className="ml-4 text-xs text-slate-500">{row.projects.length} 项关联实践 · 展开查看</span></summary>
               <div className="flex flex-wrap items-center gap-2">
                 <DimChip skill={row.skill} />
                 {row.crossBoard ? (
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-indigo-700">跨板块</span>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-emerald-700">跨板块</span>
                 ) : null}
               </div>
               {row.skill.summary ? <p className="mt-2 text-sm text-slate-600">{row.skill.summary}</p> : null}
@@ -323,6 +327,7 @@ export function SkillAtlas({
                     ))
                   : "无项目"}
               </p>
+              </details>
             </li>
           ))}
         </ul>

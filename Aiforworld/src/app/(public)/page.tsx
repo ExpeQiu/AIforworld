@@ -1,48 +1,103 @@
 import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BookOpen, Braces, Compass, Layers3, Network, Route } from "lucide-react";
+import { AgentNetwork } from "@/components/web/AgentNetwork";
+import { catalogHref, getCatalogByGroup } from "@/lib/catalog";
 import { getSiteSettings } from "@/lib/site";
+import "./home.css";
 
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const site = await getSiteSettings();
+  const [site, topics] = await Promise.all([
+    getSiteSettings(),
+    // Editorial recommendations are optional; the portal remains available
+    // when the catalog service is temporarily unavailable.
+    getCatalogByGroup("hub").catch(() => []),
+  ]);
+  const showTopics = site.hubSections.some((section) => section.group === "hub" && section.visible);
+  const featured = showTopics ? topics.slice(0, 4) : [];
+  const wikiDetails: Record<string, { eyebrow: string; tags: string[]; icon: typeof Braces; className: string }> = {
+    "ai-wiki": { eyebrow: "INTELLIGENCE", tags: ["基础概念", "产品选型", "工程实践"], icon: Braces, className: "af-world-ai" },
+    "autocar-wiki": { eyebrow: "MOBILITY", tags: ["智能驾驶", "智能座舱", "物理 AI"], icon: Route, className: "af-world-auto" },
+    "fanc-wiki": { eyebrow: "FINANCE", tags: ["宏观经济", "资产定价", "配置框架"], icon: AudioLines, className: "af-world-finance" },
+  };
+  const paths = [
+    { href: "/space", icon: Layers3, title: "建立全局视角", description: "从知识体系出发，看见领域之间的联系。", label: "知识体系" },
+    { href: "/map", icon: Compass, title: "找到你的坐标", description: "沿知识地图探索，让好奇心带你走得更远。", label: "知识地图" },
+    { href: "/media", icon: BookOpen, title: "把想法变成作品", description: "浏览素材与文档，为下一次创作积累灵感。", label: "素材中心" },
+  ];
   return (
-    <div>
-      <section className="relative isolate overflow-hidden bg-slate-950 text-white">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          style={{
-            backgroundImage:
-              "radial-gradient(ellipse 80% 60% at 70% 20%, #0284c7 0%, transparent 55%), radial-gradient(ellipse 50% 40% at 10% 80%, #334155 0%, transparent 50%)",
-          }}
-          aria-hidden
-        />
-        <div className="relative mx-auto flex min-h-[calc(100vh-3.5rem)] max-w-7xl flex-col justify-center px-4 py-20 sm:px-8 lg:px-12">
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-sky-300/80">
-            Brand Portal
-          </p>
-          <h1 className="mt-4 max-w-3xl text-5xl font-semibold tracking-tight sm:text-6xl md:text-7xl">
-            {site.name}
-          </h1>
-          <p className="mt-5 max-w-xl text-xl text-white/80 sm:text-2xl">
-            {site.slogan}
-          </p>
-          <div className="mt-10 flex flex-wrap gap-4">
-            {site.heroCtas.map((cta, i) => (
-              <Link
-                key={`${cta.href}-${cta.label}`}
-                href={cta.href}
-                className={
-                  i === 0
-                    ? "rounded-md bg-white px-5 py-2.5 text-sm font-medium text-slate-950 transition hover:bg-sky-100"
-                    : "rounded-md border border-white/30 px-5 py-2.5 text-sm font-medium text-white transition hover:border-white hover:bg-white/10"
-                }
-              >
-                {cta.label}
-              </Link>
-            ))}
+    <div className="af-home">
+      <section className="af-hero" aria-labelledby="home-title">
+        <div className="af-shell af-hero-grid">
+          <div className="af-hero-copy">
+            <p className="af-eyebrow af-hero-eyebrow"><span className="af-status-dot" /> AIFORWORLD · OPEN KNOWLEDGE SPACE</p>
+            <h1 id="home-title">{site.slogan}<span>让知识，连接世界。</span></h1>
+            <p className="af-hero-description">在技术、出行与经济的交汇处，<br className="af-desktop-break" />理解变化，连接新知，探索 AI 时代的更多可能。</p>
+            <div className="af-hero-actions">
+              {site.heroCtas.map((cta, index) => (
+                <Link key={`${cta.href}-${cta.label}`} href={cta.href} className={index === 0 ? "af-button af-button-primary" : "af-button af-button-quiet"}>
+                  {cta.label}{index === 0 ? <ArrowUpRight size={18} /> : <ArrowRight size={16} />}
+                </Link>
+              ))}
+            </div>
+            <div className="af-hero-footnote"><span className="af-tiny-orbit" aria-hidden="true" /><span>跨越领域的边界，让每一个想法都有回响。</span></div>
           </div>
+          <AgentNetwork />
+        </div>
+        <div className="af-shell af-hero-baseline">
+          <span>EXPLORE THE CONNECTIONS</span>
+          <div><span>人工智能</span><i /><span>智能出行</span><i /><span>经济金融</span></div>
+          <a href="#knowledge-worlds">向下探索 <ArrowDown size={13} /></a>
         </div>
       </section>
+
+      <section id="knowledge-worlds" className="af-worlds af-shell" aria-labelledby="worlds-title">
+        <div className="af-section-heading">
+          <div><p className="af-eyebrow"><span>01 /</span> CONNECTED WORLDS</p><h2 id="worlds-title">三个领域，无限连接。</h2></div>
+          <p className="af-section-description">从一个问题出发，走进一片知识的世界。<br />在不同领域之间，发现新的理解与启发。</p>
+        </div>
+        <div className="af-world-grid">
+          {site.wikiLinks.map((wiki, index) => {
+            const detail = wikiDetails[wiki.key];
+            const Icon = detail?.icon ?? Network;
+            return (
+              <a key={wiki.key} href={wiki.href} target="_blank" rel="noopener noreferrer" className={`af-world-card ${detail?.className ?? ""}`} aria-label={`探索 ${wiki.label}（新窗口）`}>
+                <div className="af-world-card-top"><span>{detail?.eyebrow ?? "KNOWLEDGE"}</span><ArrowUpRight size={21} /></div>
+                <div className="af-world-art" aria-hidden="true"><div className="af-world-art-ring" /><div className="af-world-art-ring af-world-art-ring-two" /><Icon size={52} strokeWidth={1} /><span>0{index + 1}</span></div>
+                <h3>{wiki.label}</h3><p>{wiki.summary}</p>
+                {detail && <div className="af-world-tags">{detail.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>}
+                <div className="af-world-link">进入知识库 <ArrowRight size={16} /></div>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+
+      {featured.length > 0 && <section className="af-topics af-shell" aria-labelledby="topics-title">
+        <div className="af-section-heading">
+          <div><p className="af-eyebrow"><span>02 /</span> IDEAS WORTH EXPLORING</p><h2 id="topics-title">沿着好奇心，继续深入。</h2></div>
+          <Link href="/hub" className="af-text-link">探索全部主题 <ArrowUpRight size={18} /></Link>
+        </div>
+        <div className="af-topic-layout">
+          <Link href={catalogHref(featured[0])} className="af-featured-topic">
+            <div className="af-featured-art" aria-hidden="true">
+              <svg viewBox="0 0 600 270" fill="none"><g stroke="currentColor" strokeWidth=".8"><path d="M-20 215 140 120 300 170 460 70 620 140M-20 80 140 120 300 45 460 70 620-20M140 120 140 270M300 45v225M460 70v200" opacity=".3" />{[[140,120],[300,170],[300,45],[460,70]].map(([x,y],index)=><g key={index}><circle cx={x} cy={y} r="32" fill="#172322" /><circle cx={x} cy={y} r="23" opacity=".4" /><circle cx={x} cy={y} r="5" fill="currentColor" stroke="none" /></g>)}</g><text x="175" y="118" fill="currentColor" fontSize="11" letterSpacing="2">THINK</text><text x="335" y="168" fill="currentColor" fontSize="11" letterSpacing="2">CONNECT</text><text x="495" y="68" fill="currentColor" fontSize="11" letterSpacing="2">CREATE</text></svg>
+              <span className="af-featured-label">IN FOCUS / 主题精选</span>
+            </div>
+            <div className="af-featured-content"><p>{featured[0].subtitle}</p><h3>{featured[0].title}<ArrowUpRight size={26} /></h3><div>{featured[0].summary}</div></div>
+          </Link>
+          <div className="af-topic-list">
+            {featured.slice(1).map((topic, index) => <Link key={topic.slug} href={catalogHref(topic)} className="af-topic-row"><span className="af-topic-number">0{index + 2}</span><div><h3>{topic.title}</h3><p>{topic.subtitle}</p></div><ArrowUpRight size={20} /></Link>)}
+            <Link href="/techIP" className="af-topic-more"><span>从理解到实践，探索<span className="af-inline-strong">能力 IP</span></span><ArrowRight size={17} /></Link>
+          </div>
+        </div>
+      </section>}
+
+      <section className="af-paths" aria-labelledby="paths-title"><div className="af-shell">
+        <div className="af-paths-intro"><p className="af-eyebrow"><span>{featured.length ? "03" : "02"} /</span> FIND YOUR OWN PATH</p><h2 id="paths-title">每一种好奇，<br />都有一条探索的路。</h2><span className="af-paths-asterisk" aria-hidden="true">✳</span></div>
+        <div className="af-path-grid">{paths.map((path) => <Link key={path.href} href={path.href} className="af-path-card"><path.icon size={24} strokeWidth={1.5} /><h3>{path.title}</h3><p>{path.description}</p><span>{path.label}<ArrowUpRight size={18} /></span></Link>)}</div>
+      </div></section>
     </div>
   );
 }

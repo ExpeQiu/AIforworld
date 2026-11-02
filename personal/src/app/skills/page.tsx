@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { SectionHero, SectionShell } from "@/components/sections/SectionShell";
 import { listBoards, listProducts, listSkillNodes } from "@/lib/timeline";
 import { SkillAtlas } from "@/components/SkillAtlas";
 import type { MatrixSkill } from "@/lib/skill-matrix";
@@ -30,15 +32,10 @@ export default function SkillsPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-8">
-      <p className="font-mono text-xs uppercase tracking-[0.2em] text-slate-400">Skills</p>
-      <h1 className="mt-3 text-3xl font-semibold text-slate-900">技能图谱</h1>
-      <p className="mt-2 max-w-2xl text-sm text-slate-600">
-        以业务判断和产品设计明确问题，通过自研交付与系统集成落实方案，再以应用推广和持续经营推动使用与迭代。六项能力共同支撑企业 AI 解决方案。矩阵展示关联项目数量，不代表能力评分；产品标签不随板块筛选变化。
-      </p>
-      <div className="mt-10">
-        <SkillAtlas skills={skills} boards={boards} products={products} />
-      </div>
-    </div>
+    <SectionShell active="/skills" theme="skills">
+      <SectionHero label="CAPABILITIES / 技能" title={"能力，落在具体工作里。"} description="以判断明确问题，以产品与交付落实方案，再通过分发、系统与经营推动使用、复用和迭代。" aside={<><span className="section-eyebrow">FROM SKILLS TO PRACTICE</span><p>先了解六项能力，再按领域查看相关项目。数量用于浏览内容，不代表能力评分。</p><a href="#atlas">探索项目关系 ↓</a></>} />
+      <div className="capability-index">{nodes.map((node, index) => <Link href={`/skills/${node.skill.slug}`} key={node.skill.slug}><span className="section-eyebrow">0{index + 1}</span><h2>{node.skill.title}<span>↗</span></h2><p>{node.skill.summary}</p><small>查看能力与相关实践 →</small></Link>)}</div>
+      <section className="atlas-section" id="atlas"><div className="section-heading-block"><p className="section-eyebrow">EXPLORE CONNECTIONS</p><h2>从一个领域，找到相关实践。</h2><p>选择技能、领域或矩阵交叉点筛选项目；产品关联保持完整，便于继续了解产品。</p></div><SkillAtlas skills={skills} boards={boards} products={products} /></section>
+    </SectionShell>
   );
 }

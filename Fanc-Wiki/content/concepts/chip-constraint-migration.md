@@ -1,8 +1,8 @@
 ---
-title: "推理芯片的约束迁移与出清语法：从晶圆产能到电网的四十二年"
-slug: "chip-constraint-migration"
-core_takeaway: "利润池跟着约束走，不跟着芯片走。本轮约束已从晶圆、HBM 迁到电力与并网；周期出清的形式是并购而非破产，跟踪指标应改为并购与并网进度。"
-last_updated: "2026-11-02"
+title: 推理芯片的约束迁移与出清语法：从晶圆产能到电网的四十二年
+slug: chip-constraint-migration
+core_takeaway: 利润池跟着约束走，不跟着芯片走。本轮约束已从晶圆、HBM 迁到电力与并网；周期出清的形式是并购而非破产，跟踪指标应改为并购与并网进度。
+last_updated: '2026-11-02'
 geo_publish: true
 related:
   - compute-chip-cycle
@@ -14,9 +14,9 @@ related:
   - ai-capex-and-rates
   - real-interest-rate
 sources:
-  - "《推理芯片的四十二年（1985-2026）：周期重建与行业深研》（kimi.page，2026-07-22，数据截至 2026-07-18）"
-  - "该报告转引的公司财报数据：NVIDIA 季度数据中心收入、Top-4 云厂商资本开支指引"
-  - "该报告整理的 1975-2026 年 14 家半导体公司样本结局记录"
+  - 《推理芯片的四十二年（1985-2026）：周期重建与行业深研》（kimi.page，2026-07-22，数据截至 2026-07-18）
+  - 该报告转引的公司财报数据：NVIDIA 季度数据中心收入、Top-4 云厂商资本开支指引
+  - 该报告整理的 1975-2026 年 14 家半导体公司样本结局记录
 type: concept
 domain: industry
 schema_type: Article

@@ -1,22 +1,11 @@
 ---
-title: "英伟达与台积电"
-slug: "nvidia-and-tsmc"
-type: concept
-domain: company
-asset_tags: []
-region: global
-ticker: NVDA / TSM
-exchange: NASDAQ / NYSE
-industry_slug: semiconductor-industry
-market_cap: mega
-moat:
-  - tech
-  - network
-  - cost
-core_takeaway: "英伟达（GPU 龙头）+ 台积电（制造龙头）= AI 算力时代的双寡头。英伟达垄断 AI 加速芯片（CUDA 生态 + GPU 架构），台积电垄断先进制程 + CoWoS 封装。"
-last_updated: "2026-10-02"
+title: 英伟达与台积电
+slug: nvidia-and-tsmc
+core_takeaway: >-
+  英伟达（GPU 龙头）+ 台积电（制造龙头）= AI 算力时代的双寡头。英伟达垄断 AI 加速芯片（CUDA 生态 + GPU 架构），台积电垄断先进制程
+  + CoWoS 封装。
+last_updated: '2026-10-02'
 geo_publish: true
-schema_type: Article
 related:
   - compute-chip-cycle
   - semiconductor-industry
@@ -34,13 +23,17 @@ tags:
   - AI 龙头
 confidence: high
 sources:
-  - "英伟达 FY2027 Q2 财报（2026-08）"
-  - "台积电 2026-Q3 法说会"
-  - "Mercury Research GPU 市场份额 2026"
-  - "Counterpoint Research 2026 智能手机 AP 市场份额"
-  - "TrendForce 代工市场份额 2026"
+  - 英伟达 FY2027 Q2 财报（2026-08）
+  - 台积电 2026-Q3 法说会
+  - Mercury Research GPU 市场份额 2026
+  - Counterpoint Research 2026 智能手机 AP 市场份额
+  - TrendForce 代工市场份额 2026
+type: concept
+domain: company
+schema_type: Article
+asset_tags: []
+region: global
 ---
-
 # 英伟达与台积电（L3 公司）
 
 > **AI 算力时代的双寡头**：英伟达垄断 AI 加速芯片（CUDA 生态 + GPU 架构）+ 台积电垄断先进制程 + CoWoS 封装。

@@ -4,9 +4,6 @@ slug: china-auto-development-speed
 core_takeaway: 报道口径：基于已有平台，国内车企整车开发周期已压到 18–24 个月，压缩来自对标定义、现成供应链与加班，代价是验证缺口被推给上游、售后与市场。
 last_updated: '2026-10-31'
 geo_publish: true
-schema_type: Article
-type: concept
-domain: industry
 related:
   - eu-auto-export-quota
   - next-five-durables
@@ -18,8 +15,10 @@ related:
   - macro-growth
 sources:
   - 晚点 LatePost《解密「速成车」：一辆车怎样更快造出来？》（2026-10-28 发布，2026-10-31 归档）
+type: concept
+domain: industry
+schema_type: Article
 ---
-
 > **来源与口径**：本页全部内容出自晚点 LatePost 对多家车企整车厂、Tier 1、模具厂、电池厂工程师的访谈整理稿（2026-10-28 发布，2026-10-31 归档）。所有数字、周期与比例均为**报道/受访者口径**，不是本页独立核验的统计；前瞻性表述（如周期可能回到 18–21 个月）保持前瞻，不写成已发生事实。
 
 ## 一句话定义

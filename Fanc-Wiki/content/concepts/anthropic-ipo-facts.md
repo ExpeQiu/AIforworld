@@ -1,12 +1,9 @@
 ---
-title: "Anthropic 招股书 33 个事实：AI 投资叙事的第一份公开体检"
-slug: "anthropic-ipo-facts"
-type: concept
-domain: company
-core_takeaway: "素材披露：Anthropic 承诺约 8550 亿美元算力且大半不可撤销，算力占营收 55%，AI 投资叙事第一次有了可检验的锚。"
-last_updated: "2026-10-31"
+title: Anthropic 招股书 33 个事实：AI 投资叙事的第一份公开体检
+slug: anthropic-ipo-facts
+core_takeaway: 素材披露：Anthropic 承诺约 8550 亿美元算力且大半不可撤销，算力占营收 55%，AI 投资叙事第一次有了可检验的锚。
+last_updated: '2026-10-31'
 geo_publish: true
-schema_type: Article
 related:
   - ai-compute-cycle
   - ai-value-chain
@@ -24,9 +21,11 @@ tags:
   - 投资
 confidence: medium
 sources:
-  - "晚点小数据《可能不喜欢，但无法忽视：Anthropic 招股书披露的 33 个事实》（归档 2026-10-30）"
+  - 晚点小数据《可能不喜欢，但无法忽视：Anthropic 招股书披露的 33 个事实》（归档 2026-10-30）
+type: concept
+domain: company
+schema_type: Article
 ---
-
 > **来源与口径**：本页全部内容出自晚点小数据对 Anthropic 招股书披露事实的第三方整理稿（2026-10-30 归档）。文中的数字与制度描述均为**招股书披露 / 素材转述**，不是本页独立核验的事实；素材未给出的量化数据一律标注「素材未给出」。前瞻口径（如「未来十年」）保持前瞻。
 
 ## 一句话定义

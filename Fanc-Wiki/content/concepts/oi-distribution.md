@@ -1,15 +1,20 @@
 ---
-title: "期权未平仓合约分布（OI Distribution）"
-slug: "oi-distribution"
+title: 期权未平仓合约分布（OI Distribution）
+slug: oi-distribution
+core_takeaway: Call/Put OI 最大行权价是机构期权卖方（庄家）的防御城墙，可作为反向指标揭示支撑/阻力真实位置。
+last_updated: '2026-09-17'
+geo_publish: true
+related:
+  - liquidity-cycle
+  - credit-spread
+  - inventory-cycle
+  - dollar-liquidity
+  - risk-premium
+  - barbell-strategy
 type: concept
 domain: allocation
-geo_publish: true
 schema_type: Article
-core_takeaway: "Call/Put OI 最大行权价是机构期权卖方（庄家）的防御城墙，可作为反向指标揭示支撑/阻力真实位置。"
-last_updated: "2026-09-17"
-related: [liquidity-cycle, credit-spread, inventory-cycle, dollar-liquidity, risk-premium, barbell-strategy]
 ---
-
 # 期权未平仓合约分布（OI Distribution）
 
 > 期权链上的"庄家防御工事地图"——通过未平仓合约（Open Interest）的分布，反推机构期权卖方（Market Maker / 大资金）愿意捍卫的价格边界。

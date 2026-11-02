@@ -1,14 +1,9 @@
 ---
-title: "半导体产业"
-slug: "semiconductor-industry"
-type: concept
-domain: industry
-asset_tags: []
-region: global
-core_takeaway: "AI 算力周期驱动半导体景气上行——先进制程 / HBM / CoWoS 三大瓶颈环节持续供不应求，2026-Q4 处于主升浪。"
-last_updated: "2026-10-02"
+title: 半导体产业
+slug: semiconductor-industry
+core_takeaway: AI 算力周期驱动半导体景气上行——先进制程 / HBM / CoWoS 三大瓶颈环节持续供不应求，2026-Q4 处于主升浪。
+last_updated: '2026-10-02'
 geo_publish: true
-schema_type: Article
 related:
   - compute-chip-cycle
   - ai-value-chain
@@ -25,14 +20,18 @@ tags:
   - 先进制程
 confidence: high
 sources:
-  - "SIA 全球半导体销售数据 2026"
-  - "SEMI 晶圆厂利用率报告 2026-Q3"
-  - "TrendForce 2026 半导体产业预测"
-  - "Gartner 半导体魔力象限 2026"
-  - "台积电法说会 2026-Q3"
-  - "SK Hynix HBM 产能规划 2026"
+  - SIA 全球半导体销售数据 2026
+  - SEMI 晶圆厂利用率报告 2026-Q3
+  - TrendForce 2026 半导体产业预测
+  - Gartner 半导体魔力象限 2026
+  - 台积电法说会 2026-Q3
+  - SK Hynix HBM 产能规划 2026
+type: concept
+domain: industry
+schema_type: Article
+asset_tags: []
+region: global
 ---
-
 # 半导体产业（L2 产业）
 
 > **AI 算力周期驱动半导体景气上行**——先进制程 / HBM / CoWoS 三大瓶颈环节持续供不应求，2026-Q4 处于主升浪。

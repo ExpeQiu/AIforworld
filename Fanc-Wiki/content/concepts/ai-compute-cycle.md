@@ -1,14 +1,9 @@
 ---
-title: "AI 算力周期"
-slug: "ai-compute-cycle"
-type: concept
-domain: growth
-asset_tags: []
-region: global
-core_takeaway: "AI 算力周期 = 2026 顶级宏观叙事——资本开支驱动的算力需求爆发；2026-10 起关键变量从订单总额转为订单的不可撤销程度与期限结构。"
-last_updated: "2026-10-31"
+title: AI 算力周期
+slug: ai-compute-cycle
+core_takeaway: AI 算力周期 = 2026 顶级宏观叙事——资本开支驱动的算力需求爆发；2026-10 起关键变量从订单总额转为订单的不可撤销程度与期限结构。
+last_updated: '2026-10-31'
 geo_publish: true
-schema_type: Article
 related:
   - ai-capex-and-rates
   - compute-chip-cycle
@@ -27,14 +22,18 @@ tags:
   - 半导体
 confidence: high
 sources:
-  - "Microsoft FY2026 Q1 财报 AI 资本开支指引"
-  - "Meta FY2026 AI 资本开支规划"
-  - "Google FY2026 AI 资本开支指引"
-  - "美联储 2026-Q3 议息会议纪要"
-  - "S&P Global AI 资本开支追踪 2026"
-  - "晚点小数据《Anthropic 招股书披露的 33 个事实》（算力承诺与现金流口径，归档 2026-10-30）"
+  - Microsoft FY2026 Q1 财报 AI 资本开支指引
+  - Meta FY2026 AI 资本开支规划
+  - Google FY2026 AI 资本开支指引
+  - 美联储 2026-Q3 议息会议纪要
+  - S&P Global AI 资本开支追踪 2026
+  - 晚点小数据《Anthropic 招股书披露的 33 个事实》（算力承诺与现金流口径，归档 2026-10-30）
+type: concept
+domain: growth
+schema_type: Article
+asset_tags: []
+region: global
 ---
-
 # AI 算力周期（L1 宏观）
 
 > **2026 顶级宏观叙事**：AI 资本开支驱动的算力需求爆发 → 全球半导体景气上行 → 美元流动性扩张是关键宏观变量。

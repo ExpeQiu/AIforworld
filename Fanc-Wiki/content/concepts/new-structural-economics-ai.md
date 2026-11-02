@@ -1,12 +1,9 @@
 ---
-title: "新结构经济学看 AI：为什么主流范式装不下 AI"
-slug: "new-structural-economics-ai"
-type: concept
-domain: growth
-core_takeaway: "演讲主张：主流生产函数参数已过载、装不下 AI；新结构经济学按人力资本与 AI 增强资本细分，可承接非线性技术变革。"
-last_updated: "2026-10-31"
+title: 新结构经济学看 AI：为什么主流范式装不下 AI
+slug: new-structural-economics-ai
+core_takeaway: 演讲主张：主流生产函数参数已过载、装不下 AI；新结构经济学按人力资本与 AI 增强资本细分，可承接非线性技术变革。
+last_updated: '2026-10-31'
 geo_publish: true
-schema_type: Article
 related:
   - ai-compute-cycle
   - ai-and-asset-pricing
@@ -25,9 +22,13 @@ tags:
   - 要素禀赋
 confidence: medium
 sources:
-  - "新经济学家智库《对话 Warren Young：新结构经济学更适合分析 AI 经济问题》（2026-10-23 北大新结构经济研究院讲座后座谈，2026-10-30 归档）"
+  - >-
+    新经济学家智库《对话 Warren Young：新结构经济学更适合分析 AI 经济问题》（2026-10-23
+    北大新结构经济研究院讲座后座谈，2026-10-30 归档）
+type: concept
+domain: growth
+schema_type: Article
 ---
-
 > **来源与口径**：本页全部内容出自新经济学家智库对以色列巴伊兰大学经济学荣休教授 **Warren Young** 2026-10-23 北大新结构经济研究院讲座后座谈的专稿整理（2026-10-30 归档）。文中的理论主张均为**演讲主张 / 素材转述**，不是本页独立验证的事实；素材未给出的量化数据一律标注「素材未给出」。
 
 ## 一句话定义

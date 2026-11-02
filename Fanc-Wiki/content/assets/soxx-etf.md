@@ -1,27 +1,11 @@
 ---
-title: "iShares 半导体 ETF (SOXX)"
-slug: "soxx-etf"
-type: asset
-domain: allocation
-asset_kind: etf
-asset_tags:
-  - 半导体
-  - AI
-  - 美股
-region: us
-ticker: SOXX
-exchange: NASDAQ
-related_companies:
-  - nvidia
-  - tsm
-  - amd
-  - intel
-  - broadcom
-  - qorvo
-core_takeaway: "SOXX = 美国半导体行业 ETF，覆盖 30+ 标的，英伟达 20%+ / 台积电 13%+ / 博通 8%+——是参与 AI 算力周期最高效的工具之一。"
-last_updated: "2026-10-02"
+title: iShares 半导体 ETF (SOXX)
+slug: soxx-etf
+core_takeaway: >-
+  SOXX = 美国半导体行业 ETF，覆盖 30+ 标的，英伟达 20%+ / 台积电 13%+ / 博通 8%+——是参与 AI
+  算力周期最高效的工具之一。
+last_updated: '2026-10-02'
 geo_publish: true
-schema_type: Article
 related:
   - tech-sector-valuation
   - nasdaq-100
@@ -37,12 +21,20 @@ tags:
   - 投资
 confidence: high
 sources:
-  - "iShares SOXX 官方资料 2026"
-  - "FactSet ETF 数据 2026-10"
-  - "Bloomberg SOXX 持仓数据 2026"
-  - "S&P Global Semiconductor Index 编制方法 2026"
+  - iShares SOXX 官方资料 2026
+  - FactSet ETF 数据 2026-10
+  - Bloomberg SOXX 持仓数据 2026
+  - S&P Global Semiconductor Index 编制方法 2026
+type: asset
+domain: allocation
+schema_type: Article
+asset_kind: etf
+asset_tags:
+  - 半导体
+  - AI
+  - 美股
+region: us
 ---
-
 # iShares 半导体 ETF（SOXX）（L4 投资）
 
 > **SOXX = 美国半导体行业 ETF**，覆盖 30+ 标的，英伟达 20%+ / 台积电 13%+ / 博通 8%+——是参与 AI 算力周期最高效的工具之一。

@@ -1,8 +1,8 @@
 ---
-title: "中美利差倒挂：从人民币韧性到美国债务隐忧"
-slug: "us-china-rate-inversion"
-core_takeaway: "10 年美债 5% 对 10 年国债 1.7%，利差 300+bp 源于中美通胀与货币政策预期分化。人民币升值的核心驱动是货物贸易顺差而非外资增持叙事。"
-last_updated: "2026-11-02"
+title: 中美利差倒挂：从人民币韧性到美国债务隐忧
+slug: us-china-rate-inversion
+core_takeaway: 10 年美债 5% 对 10 年国债 1.7%，利差 300+bp 源于中美通胀与货币政策预期分化。人民币升值的核心驱动是货物贸易顺差而非外资增持叙事。
+last_updated: '2026-11-02'
 geo_publish: true
 related:
   - us-10y-treasury
@@ -14,9 +14,9 @@ related:
   - risk-premium
   - china-us-decoupling
 sources:
-  - "管涛（华福证券首席经济学家）《透视中美利差倒挂——从人民币韧性到美国债务隐忧》（微信公众号，2026-09-17 归档）"
-  - "原文转引的国际收支数据：上轮人民币升值期季均外资流入与本轮对比"
-  - "原文转引的 SWIFT 与央行储备口径人民币国际排名"
+  - 管涛（华福证券首席经济学家）《透视中美利差倒挂——从人民币韧性到美国债务隐忧》（微信公众号，2026-09-17 归档）
+  - 原文转引的国际收支数据：上轮人民币升值期季均外资流入与本轮对比
+  - 原文转引的 SWIFT 与央行储备口径人民币国际排名
 type: concept
 domain: credit
 schema_type: Article

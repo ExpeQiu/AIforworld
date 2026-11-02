@@ -4,9 +4,6 @@ slug: auto-validation-regulation
 core_takeaway: 四部门征求意见稿要求环境适应性验证满一年含「两冬一夏」、可靠性里程不低于 3 万公里，关键软硬件不得采信供应商报告；验证充分性成准入门槛。
 last_updated: '2026-10-31'
 geo_publish: true
-schema_type: Article
-type: concept
-domain: policy
 related:
   - china-auto-development-speed
   - eu-auto-export-quota
@@ -18,8 +15,10 @@ related:
   - macro-growth
 sources:
   - 晚点 LatePost《解密「速成车」：一辆车怎样更快造出来？》（2026-10-28 发布，2026-10-31 归档）
+type: concept
+domain: policy
+schema_type: Article
 ---
-
 > **来源与口径**：本页内容出自晚点 LatePost 的行业深度稿（2026-10-28 发布，2026-10-31 归档），其中政策条款为报道转述的**公开征求意见稿**与监管表态。本页**不构成法律或合规意见**；政策以主管部门正式发布文本为准。
 
 ## 一句话定义

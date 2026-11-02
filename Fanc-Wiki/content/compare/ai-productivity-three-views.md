@@ -1,8 +1,8 @@
 ---
-title: "AI 对经济增长与生产率影响的三种观点：乐观、温和与悲观"
-slug: "ai-productivity-three-views"
-core_takeaway: "AI 对增长的贡献取决于约束在哪：乐观派看递归自我改进，主流温和派看四大瓶颈，悲观派看瓶颈更严与需求内生性。温和路径概率最大。"
-last_updated: "2026-11-02"
+title: AI 对经济增长与生产率影响的三种观点：乐观、温和与悲观
+slug: ai-productivity-three-views
+core_takeaway: AI 对增长的贡献取决于约束在哪：乐观派看递归自我改进，主流温和派看四大瓶颈，悲观派看瓶颈更严与需求内生性。温和路径概率最大。
+last_updated: '2026-11-02'
 geo_publish: true
 related:
   - ai-capex-and-rates
@@ -14,9 +14,9 @@ related:
   - risk-premium
   - ai-value-chain
 sources:
-  - "李佳论（腾讯集团高级经济学家）、孙明春（腾讯集团高级经济顾问）《AI对经济增长与生产率影响的三种观点：乐观、温和与悲观》（2026-07-31）"
-  - "原文所引：Epoch AI GATE 模型；科里内克关于递归式自我改进与奇点的研究；CEPR 关于劳动收入份额下降情景的研究"
-  - "原文所引微观调查：近 90% 企业高管观点；欧洲 1.2 万家企业调查"
+  - 李佳论（腾讯集团高级经济学家）、孙明春（腾讯集团高级经济顾问）《AI对经济增长与生产率影响的三种观点：乐观、温和与悲观》（2026-07-31）
+  - 原文所引：Epoch AI GATE 模型；科里内克关于递归式自我改进与奇点的研究；CEPR 关于劳动收入份额下降情景的研究
+  - 原文所引微观调查：近 90% 企业高管观点；欧洲 1.2 万家企业调查
 type: compare
 domain: growth
 schema_type: FAQPage

@@ -1,7 +1,7 @@
 ---
-title: "AI 终结长期停滞论与国债供给终结安全资产荒：美债利率上行的双解释框架"
-slug: "ai-ends-secular-stagnation"
-core_takeaway: "美债利率上行的两个互补解释：AI 作为重资产技术革命抬升自然利率，国债供给增量与逆全球化缓解安全资产荒。两者药方一致，都是财政扩张。"
+title: AI 终结长期停滞论与国债供给终结安全资产荒：美债利率上行的双解释框架
+slug: ai-ends-secular-stagnation
+core_takeaway: 美债利率上行的两个互补解释：AI 作为重资产技术革命抬升自然利率，国债供给增量与逆全球化缓解安全资产荒。两者药方一致，都是财政扩张。
 last_updated: '2026-11-02'
 geo_publish: true
 related:
@@ -14,10 +14,16 @@ related:
   - risk-premium
   - dollar-index
 sources:
-  - "彭文生《从AI经济与安全资产看美债利率与国际货币变局》2026 国际货币论坛演讲文字整理稿（2026-10-18 演讲，2026-10-21 归档）"
-  - "Summers, L. H. (2015). Demand Side Secular Stagnation. American Economic Review, 105(5), 60-65"
-  - "Caballero, R. J., Farhi, E., & Gourinchas, P. O. (2017). The Safe Assets Shortage Conundrum. Journal of Economic Perspectives, 31(3), 29-46"
-  - "Mak I, Vaccaro-Grange E. Gold in Central Bank Reserves. IMF Notes No.2026/007"
+  - 彭文生《从AI经济与安全资产看美债利率与国际货币变局》2026 国际货币论坛演讲文字整理稿（2026-10-18 演讲，2026-10-21 归档）
+  - >-
+    Summers, L. H. (2015). Demand Side Secular Stagnation. American Economic
+    Review, 105(5), 60-65
+  - >-
+    Caballero, R. J., Farhi, E., & Gourinchas, P. O. (2017). The Safe Assets
+    Shortage Conundrum. Journal of Economic Perspectives, 31(3), 29-46
+  - >-
+    Mak I, Vaccaro-Grange E. Gold in Central Bank Reserves. IMF Notes
+    No.2026/007
 type: concept
 domain: policy
 schema_type: Article

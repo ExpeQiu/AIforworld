@@ -1,12 +1,9 @@
 ---
-title: "被动底盘 vs 主动控制底盘"
-slug: "passive-vs-active-chassis"
-type: compare
-domain: adas
+title: 被动底盘 vs 主动控制底盘
+slug: passive-vs-active-chassis
+core_takeaway: 越野底盘正从被动机械锁止转向主动毫秒级控制，多技术路线（高压液压/线控/AI 数字底盘）并行。
+last_updated: '2026-09-17'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: "越野底盘正从被动机械锁止转向主动毫秒级控制，多技术路线（高压液压/线控/AI 数字底盘）并行。"
-last_updated: "2026-09-17"
 related:
   - off-road-architecture
   - body-on-frame
@@ -19,11 +16,13 @@ tags:
   - 线控
 confidence: high
 sources:
-  - "腾讯新闻 主动控制时代 底盘竞争 2026"
-  - "今日头条 吉利 GTA AI 全地形数字底盘 2026-08-29"
-  - "太平洋汽车网 经典硬派越野评测 2026"
+  - 腾讯新闻 主动控制时代 底盘竞争 2026
+  - 今日头条 吉利 GTA AI 全地形数字底盘 2026-08-29
+  - 太平洋汽车网 经典硬派越野评测 2026
+type: compare
+domain: adas
+schema_type: TechArticle
 ---
-
 # 被动底盘 vs 主动控制底盘
 
 > 越野底盘设计理念正在被改写：从依赖**非承载式车身的物理抗冲击能力**，转向由**传感器与高压液压阀主导的毫秒级车身姿态调整**。

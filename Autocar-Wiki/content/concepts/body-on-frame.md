@@ -1,12 +1,9 @@
 ---
-title: "非承载式车身"
-slug: "body-on-frame"
-type: concept
-domain: adas
+title: 非承载式车身
+slug: body-on-frame
+core_takeaway: 非承载式车身是硬派越野的物理基础——梯形车架独立承受冲击，2026 正演化为半承载嵌入式大梁。
+last_updated: '2026-09-17'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: "非承载式车身是硬派越野的物理基础——梯形车架独立承受冲击，2026 正演化为半承载嵌入式大梁。"
-last_updated: "2026-09-17"
 related:
   - off-road-architecture
   - body-structure-nev
@@ -18,12 +15,14 @@ tags:
   - 底盘结构
 confidence: high
 sources:
-  - "BitAuto 非承载式车身百科"
-  - "太平洋汽车网 经典硬派越野车评测 2026"
-  - "CarsOnDisplay Body-on-Frame Comeback 2026"
-  - "今日头条 吉利 GTA 架构 2026-08-29"
+  - BitAuto 非承载式车身百科
+  - 太平洋汽车网 经典硬派越野车评测 2026
+  - CarsOnDisplay Body-on-Frame Comeback 2026
+  - 今日头条 吉利 GTA 架构 2026-08-29
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 非承载式车身
 
 > 非承载式车身（Body-on-Frame）= 拥有独立、贯穿车体前后的刚性车架（俗称「大梁」），所有部件都固定在车架上，车架本身通过弹性元件与车轮连接。

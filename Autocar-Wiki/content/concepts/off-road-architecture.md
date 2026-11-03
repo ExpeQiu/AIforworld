@@ -1,12 +1,9 @@
 ---
-title: "越野架构"
-slug: "off-road-architecture"
-type: concept
-domain: adas
+title: 越野架构
+slug: off-road-architecture
+core_takeaway: 越野架构正从老三样（非承载+分动箱+整体桥）跃迁到新三样（电驱动+智能化+生态）。
+last_updated: '2026-09-17'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: "越野架构正从老三样（非承载+分动箱+整体桥）跃迁到新三样（电驱动+智能化+生态）。"
-last_updated: "2026-09-17"
 related:
   - body-on-frame
   - skateboard-platform
@@ -23,13 +20,15 @@ tags:
   - 云辇
 confidence: high
 sources:
-  - "太平洋汽车网 2026 经典硬派越野车评测"
-  - "CarsOnDisplay Body-on-Frame Comeback 2026"
-  - "BitAuto 非承载式车身百科"
-  - "腾讯新闻 主动控制时代 底盘竞争 2026"
-  - "今日头条 吉利 GTA 原生新能源越野架构 2026-08-29"
+  - 太平洋汽车网 2026 经典硬派越野车评测
+  - CarsOnDisplay Body-on-Frame Comeback 2026
+  - BitAuto 非承载式车身百科
+  - 腾讯新闻 主动控制时代 底盘竞争 2026
+  - 今日头条 吉利 GTA 原生新能源越野架构 2026-08-29
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 越野架构
 
 > 越野架构 = 决定车辆"能不能去野外、能在多极端的环境跑、能跑多舒适地回来"的整套技术体系。2026 年正发生**老三样 → 新三样**的范式跃迁。

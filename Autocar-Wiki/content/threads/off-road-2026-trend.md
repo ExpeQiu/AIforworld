@@ -1,20 +1,19 @@
 ---
 title: 越野架构 2026 演进 新三样替代老三样
 slug: off-road-2026-trend
-type: thread
-domain: adas
-schema_type: TechArticle
 core_takeaway: 2026 越野行业从老三样（非承载+分动箱+整体桥）跃迁到新三样（电驱动+智能化+生态布局）。
-last_updated: "2026-09-17"
+last_updated: '2026-09-17'
 geo_publish: true
-confidence: high
 related:
   - body-on-frame
   - electric-drive
   - off-road-architecture
   - skateboard-platform
   - smart-cockpit
-
+confidence: high
+type: thread
+domain: adas
+schema_type: TechArticle
 ---
 # 越野架构 2026 演进 · 新三样替代老三样
 

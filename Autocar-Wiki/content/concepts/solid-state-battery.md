@@ -1,13 +1,9 @@
 ---
 title: 固态电池
 slug: solid-state-battery
-type: concept
-domain: battery
-schema_type: TechArticle
 core_takeaway: 固态电池是用固体电解质替代液态电解液的下一代电池，2026 是半固态量产冲刺 + 全固态测试元年。
-last_updated: "2026-09-17"
+last_updated: '2026-09-17'
 geo_publish: true
-confidence: high
 related:
   - battery-system
   - catl-byd-toyota-ssb-race
@@ -17,7 +13,10 @@ related:
   - ssb-cost-economy
   - ssb-standard-2026
   - thermal-management
-
+confidence: high
+type: concept
+domain: battery
+schema_type: TechArticle
 ---
 # 固态电池
 

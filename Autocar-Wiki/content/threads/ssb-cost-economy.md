@@ -1,20 +1,19 @@
 ---
 title: 固态电池成本经济学与装车时间线
 slug: ssb-cost-economy
-type: thread
-domain: battery
-schema_type: TechArticle
 core_takeaway: 全固态贵 3-5 倍，半固态降至 1.2 元/Wh 普及区间，比亚迪 2030 '固液同价'将颠覆行业格局。
-last_updated: "2026-09-17"
+last_updated: '2026-09-17'
 geo_publish: true
-confidence: high
 related:
   - catl-byd-toyota-ssb-race
   - off-road-architecture
   - semisolid-vs-fullsolid
   - solid-state-battery
   - ssb-standard-2026
-
+confidence: high
+type: thread
+domain: battery
+schema_type: TechArticle
 ---
 # 固态电池成本经济学与装车时间线
 

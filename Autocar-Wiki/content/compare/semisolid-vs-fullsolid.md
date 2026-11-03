@@ -1,12 +1,9 @@
 ---
-title: "半固态 vs 全固态电池"
-slug: "semisolid-vs-fullsolid"
-type: compare
-domain: adas
+title: 半固态 vs 全固态电池
+slug: semisolid-vs-fullsolid
+core_takeaway: 半固态（液态 5-20%，2026 量产）与全固态（0 液态，2030 后）是两条技术路径，消费级全固态仍需等 4 年。
+last_updated: '2026-09-17'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: "半固态（液态 5-20%，2026 量产）与全固态（0 液态，2030 后）是两条技术路径，消费级全固态仍需等 4 年。"
-last_updated: "2026-09-17"
 related:
   - solid-state-battery
   - catl-byd-toyota-ssb-race
@@ -20,12 +17,14 @@ tags:
   - 电池
 confidence: high
 sources:
-  - "今日头条 固态电池冲刺 2026 院士解读"
-  - "腾讯证券 2026年固态电池量产冲刺"
-  - "腾讯新闻 固态电池量产倒计时"
-  - "国标 GB/T 43568-2026"
+  - 今日头条 固态电池冲刺 2026 院士解读
+  - 腾讯证券 2026年固态电池量产冲刺
+  - 腾讯新闻 固态电池量产倒计时
+  - 国标 GB/T 43568-2026
+type: compare
+domain: adas
+schema_type: TechArticle
 ---
-
 # 半固态 vs 全固态电池
 
 > **半固态 ≠ 全固态**——国家国标 GB/T 43568-2026 明确区分，前者是过渡路径，后者是终极形态。

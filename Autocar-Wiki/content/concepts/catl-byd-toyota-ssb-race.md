@@ -1,12 +1,9 @@
 ---
-title: "固态电池三强对决 宁德 比亚迪 丰田"
-slug: "catl-byd-toyota-ssb-race"
-type: concept
-domain: adas
+title: 固态电池三强对决 宁德 比亚迪 丰田
+slug: catl-byd-toyota-ssb-race
+core_takeaway: 宁德客户广泛先撞线 / 比亚迪自配套 2027 装车 / 丰田推迟 2028——三强路径错位，时间表决定短期格局。
+last_updated: '2026-09-17'
 geo_publish: true
-schema_type: TechArticle
-core_takeaway: "宁德客户广泛先撞线 / 比亚迪自配套 2027 装车 / 丰田推迟 2028——三强路径错位，时间表决定短期格局。"
-last_updated: "2026-09-17"
 related:
   - solid-state-battery
   - semisolid-vs-fullsolid
@@ -20,12 +17,14 @@ tags:
   - 三强对决
 confidence: high
 sources:
-  - "腾讯新闻 固态电池量产倒计时 丰田 宁德 比亚迪 2026"
-  - "网易新闻 丰田 宁德时代 比亚迪攻关固态电池 2026"
-  - "有驾 固态电池三强对决 2026"
-  - "今日头条 比亚迪王传福全固态已造出来 2026-04"
+  - 腾讯新闻 固态电池量产倒计时 丰田 宁德 比亚迪 2026
+  - 网易新闻 丰田 宁德时代 比亚迪攻关固态电池 2026
+  - 有驾 固态电池三强对决 2026
+  - 今日头条 比亚迪王传福全固态已造出来 2026-04
+type: concept
+domain: adas
+schema_type: TechArticle
 ---
-
 # 固态电池三强对决 · 宁德 / 比亚迪 / 丰田
 
 > 2026 固态电池冲刺进入决战阶段。三家玩家**技术路线各异、时间表错位、商业模式截然不同**——宁德客户广 / 比亚迪自配套 / 丰田推迟 2028。

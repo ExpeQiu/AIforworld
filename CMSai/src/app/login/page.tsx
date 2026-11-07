@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { withBasePath } from "@/lib/site-base";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -32,10 +33,11 @@ export default function LoginPage() {
               identifier,
               password,
               redirect: false,
+              callbackUrl: withBasePath("/"),
             });
             setPending(false);
             if (!result?.ok) {
-              setError("账号或密码错误");
+              setError(result?.error === "CredentialsSignin" ? "账号或密码错误" : "登录失败，请重试");
               return;
             }
             router.push("/");

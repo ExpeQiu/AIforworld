@@ -34,6 +34,7 @@ export function DocsFilters({
           <option value="">全部</option>
           <option value="PUBLISHED">已发布</option>
           <option value="DRAFT">草稿</option>
+          <option value="ARCHIVED">已归档</option>
         </Select>
       </div>
       <div>

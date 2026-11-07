@@ -5,7 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export type DocumentStatus = "DRAFT" | "PUBLISHED";
+export type DocumentStatus = "DRAFT" | "PUBLISHED" | "ARCHIVED";
 
 export function asRecord(value: unknown): Record<string, unknown> {
   if (typeof value === "string") {

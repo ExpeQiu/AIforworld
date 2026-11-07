@@ -1,11 +1,16 @@
 import { timingSafeEqual } from "crypto";
+import {
+  resolvedAgentToken,
+  resolvedAllowCidrs,
+  resolvedAllowDestructive,
+} from "./gateway-config";
 
 export function getAgentToken(): string {
-  return process.env.CMS_AGENT_TOKEN?.trim() || "";
+  return resolvedAgentToken();
 }
 
 export function agentAllowDestructive(): boolean {
-  return process.env.CMS_AGENT_ALLOW_DESTRUCTIVE === "true";
+  return resolvedAllowDestructive();
 }
 
 export function extractAgentToken(request: Request): string {
@@ -37,7 +42,7 @@ export type AgentAuthResult =
   | { ok: true }
   | { ok: false; error: string; code: "token" | "not_configured" };
 
-/** HTTP/MCP：必须配置 CMS_AGENT_TOKEN 且匹配 */
+/** HTTP/MCP：必须配置 Token（文件或 CMS_AGENT_TOKEN）且匹配 */
 export function assertAgentToken(provided: string): AgentAuthResult {
   const expected = getAgentToken();
   if (!expected) {
@@ -50,7 +55,7 @@ export function assertAgentToken(provided: string): AgentAuthResult {
 }
 
 export function parseAllowCidrs(): string[] {
-  return (process.env.CMS_AGENT_ALLOW_CIDRS || "")
+  return resolvedAllowCidrs()
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

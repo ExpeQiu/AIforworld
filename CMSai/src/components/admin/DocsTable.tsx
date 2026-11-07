@@ -57,6 +57,14 @@ export function DocsTable({ rows }: { rows: DocRow[] }) {
         </Button>
         <Button
           size="sm"
+          variant="outline"
+          disabled={pending || selected.length === 0}
+          onClick={() => run(() => setDocumentsStatusAction(selected, "ARCHIVED"), "已归档")}
+        >
+          批量归档
+        </Button>
+        <Button
+          size="sm"
           variant="danger"
           disabled={pending || selected.length === 0}
           onClick={() => {
@@ -101,7 +109,13 @@ export function DocsTable({ rows }: { rows: DocRow[] }) {
                 <td className="px-4 py-2 font-mono text-xs">{doc.slug}</td>
                 <td className="px-4 py-2">{doc.collection}</td>
                 <td className="px-4 py-2">
-                  <Badge tone={doc.status === "PUBLISHED" ? "green" : "amber"}>{doc.status}</Badge>
+                  <Badge
+                    tone={
+                      doc.status === "PUBLISHED" ? "green" : doc.status === "ARCHIVED" ? "zinc" : "amber"
+                    }
+                  >
+                    {doc.status === "ARCHIVED" ? "已归档" : doc.status}
+                  </Badge>
                 </td>
                 <td className="px-4 py-2 text-zinc-500">
                   {doc.updatedAt}
@@ -111,7 +125,7 @@ export function DocsTable({ rows }: { rows: DocRow[] }) {
                   <div className="flex gap-2">
                     <button
                       className="text-xs text-sky-700 hover:underline"
-                      disabled={pending}
+                      disabled={pending || doc.status === "ARCHIVED"}
                       onClick={() =>
                         run(
                           () =>
@@ -124,6 +138,13 @@ export function DocsTable({ rows }: { rows: DocRow[] }) {
                       }
                     >
                       {doc.status === "PUBLISHED" ? "撤稿" : "发布"}
+                    </button>
+                    <button
+                      className="text-xs text-zinc-600 hover:underline"
+                      disabled={pending || doc.status === "ARCHIVED"}
+                      onClick={() => run(() => setDocumentsStatusAction([doc.id], "ARCHIVED"), "已归档")}
+                    >
+                      归档
                     </button>
                     <button
                       className="text-xs text-red-700 hover:underline"

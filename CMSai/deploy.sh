@@ -33,8 +33,6 @@ rsync -az --delete \
   --exclude Users \
   --exclude '._*' \
   --exclude .DS_Store \
-  --exclude Users 
-
   "${ROOT}/" "${USER}@${HOST}:${REMOTE_PATH}/"
 
 rsync -az -e "$RSYNC_RSH" \

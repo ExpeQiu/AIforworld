@@ -318,16 +318,18 @@ export async function setDocumentsStatus(opts: {
     where: { siteId: opts.siteId, id: { in: opts.ids } },
     data: { status: opts.status },
   });
+  const action =
+    opts.status === "PUBLISHED" ? "publish" : opts.status === "ARCHIVED" ? "archive" : "unpublish";
   await prisma.auditLog.create({
     data: {
       actor: opts.actor,
-      action: opts.status === "PUBLISHED" ? "publish" : "unpublish",
+      action,
       siteId: opts.siteId,
       detail: `ids=${opts.ids.join(",")} count=${result.count}`,
     },
   });
   log("info", "doc_status", { siteId: opts.siteId, status: opts.status, count: result.count, actor: opts.actor });
-  if (opts.status === "PUBLISHED") {
+  if (opts.status === "PUBLISHED" || opts.status === "ARCHIVED" || opts.status === "DRAFT") {
     await revalidatePortal(["/", "/articles", "/hub", "/techIP", "/media"]);
   }
   return { ok: true, count: result.count };

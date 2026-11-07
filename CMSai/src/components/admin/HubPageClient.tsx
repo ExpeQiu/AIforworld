@@ -214,6 +214,7 @@ export function HubPageClient({
                   >
                     <option value="PUBLISHED">已发布</option>
                     <option value="DRAFT">草稿（门户不显示）</option>
+                    <option value="ARCHIVED">已归档</option>
                   </Select>
                 </div>
                 <div className="md:col-span-2">

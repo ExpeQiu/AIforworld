@@ -3,7 +3,7 @@ import path from "path";
 import matter from "gray-matter";
 import type { CmsDoc } from "@/lib/cms-client";
 import { allowLocalContentFallback } from "@/lib/content";
-import { isCmsMockMode, isCmsRequestError } from "@/lib/cms-client";
+import { isCmsMockMode, isCmsRequestError, resolveCmsMediaUrl } from "@/lib/cms-client";
 import { logPortal } from "@/lib/portal-log";
 
 const ARTICLES_ROOT = path.join(process.cwd(), "content", "articles");
@@ -22,6 +22,10 @@ export type ArticlePost = {
   series: string;
   title: string;
   summary: string;
+  /** 公众号体副标题；无则页头回退 summary */
+  subtitle: string;
+  /** 封面图 URL（可经 resolveCmsMediaUrl） */
+  image: string;
   part: number;
   techIps: string[];
   /** YYYY-MM-DD */
@@ -104,6 +108,8 @@ function readPostFile(series: string, slug: string): ArticlePost | null {
       series: String(data.series ?? series),
       title: String(data.title ?? slug),
       summary: String(data.summary ?? ""),
+      subtitle: String(data.subtitle ?? ""),
+      image: resolveCmsMediaUrl(String(data.image ?? "")),
       part: Number(data.part ?? 0),
       techIps: asStringArray(data.tech_ips),
       publishedAt,
@@ -171,6 +177,8 @@ function docToPost(doc: CmsDoc): ArticlePost | null {
     series,
     title: doc.title,
     summary: doc.summary,
+    subtitle: String(doc.subtitle ?? ""),
+    image: resolveCmsMediaUrl(String(doc.image ?? "")),
     part: Number(doc.part ?? doc.order ?? 0),
     techIps: asStringArray(doc.tech_ips),
     publishedAt: parsePublishedAt(doc.published_at) || parsePublishedAt(doc.updatedAt),

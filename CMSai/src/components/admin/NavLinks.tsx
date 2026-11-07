@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bot,
   Briefcase,
   Clock,
   FileText,
@@ -32,6 +33,7 @@ const PORTAL_NAV: NavItem[] = [
   { href: "/map", label: "知识地图", icon: Map, match: ["/map"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
   { href: "/sites", label: "品牌与外链", icon: Settings },
+  { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 
@@ -40,6 +42,7 @@ const WIKI_NAV: NavItem[] = [
   { href: "/", label: "概览", icon: Home },
   { href: "/docs", label: "文档", icon: FileText, match: ["/docs"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
+  { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 
@@ -53,6 +56,7 @@ const RESUME_NAV: NavItem[] = [
   { href: "/projects", label: "项目", icon: Briefcase, match: ["/projects"] },
   { href: "/docs", label: "全部文档", icon: FileText, match: ["/docs"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
+  { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 

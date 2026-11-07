@@ -36,15 +36,16 @@ npm run cmsai -- health --format json --demo
 
 ## HTTP JSON（云上）
 
-需配置 `CMS_AGENT_TOKEN`。云上经 HTTPS 反代对外开放（任意机器可连）：
+需配置 `CMS_AGENT_TOKEN`。云上整站挂在 `/cmsai`（任意机器可连）：
 
-- Base：`https://www.aiforworld.cn/api/agent/v1`
-- Health：`https://www.aiforworld.cn/cmsai-health`
-- 部署：`bash CMSai/deploy.sh` → `/opt/cmsai` + systemd `cmsai`
+- 后台：`https://www.aiforworld.cn/cmsai/login`
+- Agent Base：`https://www.aiforworld.cn/cmsai/api/agent/v1`
+- Health：`https://www.aiforworld.cn/cmsai/api/health`
+- 部署：`bash CMSai/deploy.sh` → `/opt/cmsai` + `CMS_BASE_PATH=/cmsai`
 
 ```bash
 export CMS_AGENT_TOKEN='…'   # 服务器 /root/cmsai-agent-token.txt
-export BASE=https://www.aiforworld.cn
+export BASE=https://www.aiforworld.cn/cmsai
 
 curl -sS -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
   $BASE/api/agent/v1/manifest
@@ -63,10 +64,10 @@ curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
 
 | 路径 | 说明 |
 |------|------|
-| `GET /api/agent/v1/manifest` | 命令清单 |
-| `POST /api/agent/v1/commands/:name` | 执行命令；body=params |
-| `GET /api/agent/v1/jobs/:id` | 长任务状态 |
-| `POST\|GET /api/agent/v1/mcp` | MCP Streamable HTTP |
+| `GET /cmsai/api/agent/v1/manifest` | 命令清单 |
+| `POST /cmsai/api/agent/v1/commands/:name` | 执行命令；body=params |
+| `GET /cmsai/api/agent/v1/jobs/:id` | 长任务状态 |
+| `POST\|GET /cmsai/api/agent/v1/mcp` | MCP Streamable HTTP |
 
 与门户 `CMS_API_TOKEN` 分离。破坏性命令默认 403，除非 `CMS_AGENT_ALLOW_DESTRUCTIVE=true` 且 `confirm=true`。
 

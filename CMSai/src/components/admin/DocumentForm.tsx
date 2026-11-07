@@ -2,7 +2,11 @@
 
 import { useRef, useState, useTransition, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { saveDocumentAction } from "@/lib/actions/documents";
+import {
+  deleteDocumentsAction,
+  saveDocumentAction,
+  setDocumentsStatusAction,
+} from "@/lib/actions/documents";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -510,6 +514,7 @@ export function DocumentForm({
         <Select value={status} onChange={(e) => setStatus(e.target.value as DocumentStatus)}>
           <option value="DRAFT">草稿</option>
           <option value="PUBLISHED">已发布</option>
+          <option value="ARCHIVED">已归档</option>
         </Select>
       </Field>
       {kind === "wiki" ? (
@@ -579,12 +584,20 @@ export function DocumentForm({
           <Field label="摘要">
             <Input value={summary} onChange={(e) => setSummary(e.target.value)} />
           </Field>
-          {(collection === "hub" || collection === "techIP" || collection === "media") && (
-            <Field label="副标题（catalog）">
+          {(collection === "hub" ||
+            collection === "techIP" ||
+            collection === "media" ||
+            collection === "articles" ||
+            collection === "articleSeries") && (
+            <Field label={collection === "articles" || collection === "articleSeries" ? "副标题" : "副标题（catalog）"}>
               <Input value={subtitle} onChange={(e) => setSubtitle(e.target.value)} />
             </Field>
           )}
-          {(collection === "hub" || collection === "techIP" || collection === "media") && (
+          {(collection === "hub" ||
+            collection === "techIP" ||
+            collection === "media" ||
+            collection === "articles" ||
+            collection === "articleSeries") && (
             <Field label="封面图 URL">
               <Input value={image} onChange={(e) => setImage(e.target.value)} />
               <div className="mt-2">
@@ -716,6 +729,56 @@ export function DocumentForm({
         <Button type="submit" disabled={pending}>
           {pending ? "保存中…" : "保存"}
         </Button>
+        {initial?.id ? (
+          <>
+            <Button
+              type="button"
+              variant="danger"
+              disabled={pending}
+              onClick={() => {
+                if (!confirm(`确认删除「${title || slug}」？仅删库，不删前台仓文件。此操作不可恢复。`)) {
+                  return;
+                }
+                setError("");
+                setOkMsg("");
+                start(async () => {
+                  const result = await deleteDocumentsAction([initial.id]);
+                  if (!result.ok) {
+                    setError("删除失败");
+                    return;
+                  }
+                  console.info("[cmsai] doc_delete_from_form", { id: initial.id, slug });
+                  router.push("/docs");
+                  router.refresh();
+                });
+              }}
+            >
+              删除
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              disabled={pending || status === "ARCHIVED"}
+              onClick={() => {
+                setError("");
+                setOkMsg("");
+                start(async () => {
+                  const result = await setDocumentsStatusAction([initial.id], "ARCHIVED");
+                  if (!result.ok) {
+                    setError("归档失败");
+                    return;
+                  }
+                  setStatus("ARCHIVED");
+                  setOkMsg("已归档");
+                  console.info("[cmsai] doc_archive_from_form", { id: initial.id, slug });
+                  router.refresh();
+                });
+              }}
+            >
+              {status === "ARCHIVED" ? "已归档" : "归档"}
+            </Button>
+          </>
+        ) : null}
         {kind === "portal" && slug ? (
           <PreviewLinks collection={collection} slug={slug} status={status} series={series || undefined} />
         ) : null}

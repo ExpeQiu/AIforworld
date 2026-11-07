@@ -17,7 +17,8 @@ PORT=3020
 HOSTNAME=127.0.0.1
 DATABASE_URL="file:./storage/cmsai.db"
 NEXTAUTH_SECRET="${NEXTAUTH}"
-NEXTAUTH_URL="http://127.0.0.1:3020"
+NEXTAUTH_URL="https://www.aiforworld.cn/cmsai"
+CMS_BASE_PATH="/cmsai"
 SEED_ADMIN_PASSWORD="${ADMIN_PW}"
 ADMIN_USER="admin"
 SITE_AIFORWORLD_ROOT="/opt/aiforworld"
@@ -50,6 +51,16 @@ else
     chmod 600 /root/cmsai-agent-token.txt
   fi
   grep -q '^NEXT_DIST_DIR=' .env || echo 'NEXT_DIST_DIR=.next-prod' >> .env
+  if grep -q '^CMS_BASE_PATH=' .env; then
+    sed -i 's|^CMS_BASE_PATH=.*|CMS_BASE_PATH="/cmsai"|' .env
+  else
+    echo 'CMS_BASE_PATH="/cmsai"' >> .env
+  fi
+  if grep -q '^NEXTAUTH_URL=' .env; then
+    sed -i 's|^NEXTAUTH_URL=.*|NEXTAUTH_URL="https://www.aiforworld.cn/cmsai"|' .env
+  else
+    echo 'NEXTAUTH_URL="https://www.aiforworld.cn/cmsai"' >> .env
+  fi
 fi
 
 mkdir -p storage logs
@@ -62,9 +73,10 @@ set -a && source .env && set +a
 npx prisma db push --skip-generate --accept-data-loss
 npx tsx prisma/seed.ts
 
-echo "[remote] next build"
+echo "[remote] next build basePath=${CMS_BASE_PATH:-}"
 rm -rf .next-prod
 export NEXT_DIST_DIR=.next-prod
+export CMS_BASE_PATH="${CMS_BASE_PATH:-/cmsai}"
 npx next build
 
 cat > /etc/systemd/system/cmsai.service << 'UNIT'
@@ -99,17 +111,20 @@ systemctl enable cmsai.service
 systemctl restart cmsai.service
 
 WWW_CONF="/www/server/panel/vhost/nginx/www.aiforworld.cn.conf"
-if [ -f "$WWW_CONF" ] && ! grep -q 'location ^~ /api/agent/' "$WWW_CONF"; then
+if [ -f "$WWW_CONF" ]; then
   cp -a "$WWW_CONF" "${WWW_CONF}.bak.$(date +%Y%m%d%H%M%S)"
   python3 - "$WWW_CONF" <<'PY'
 from pathlib import Path
+import re
 import sys
 p = Path(sys.argv[1])
 text = p.read_text()
 snippet = """
-    location ^~ /api/agent/ {
+    location ^~ /cmsai {
         proxy_pass http://127.0.0.1:3020;
         proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -121,32 +136,55 @@ snippet = """
         proxy_buffering off;
     }
 
+    location ^~ /api/agent/ {
+        return 308 /cmsai$request_uri;
+    }
+
+    location ^~ /api/auth/ {
+        return 308 /cmsai$request_uri;
+    }
+
     location = /cmsai-health {
-        proxy_pass http://127.0.0.1:3020/api/health;
-        proxy_http_version 1.1;
-        proxy_set_header Host $host;
+        return 308 /cmsai/api/health;
     }
 
 """
+# 去掉旧的 agent / cmsai-health 块，再插入统一片段
+text = re.sub(
+    r"\n    location \^~ /api/agent/ \{.*?\n    \}\n",
+    "\n",
+    text,
+    flags=re.S,
+)
+text = re.sub(
+    r"\n    location = /cmsai-health \{.*?\n    \}\n",
+    "\n",
+    text,
+    flags=re.S,
+)
+text = re.sub(
+    r"\n    location \^~ /cmsai \{.*?\n    \}\n",
+    "\n",
+    text,
+    flags=re.S,
+)
 needle = "    location / {\n        proxy_pass http://127.0.0.1:3010;"
-if "location ^~ /api/agent/" in text:
-    print("[remote] nginx agent location already present")
-elif needle not in text:
+if needle not in text:
     raise SystemExit("nginx needle not found")
-else:
-    p.write_text(text.replace(needle, snippet + needle, 1))
-    print("[remote] nginx agent location inserted")
+p.write_text(text.replace(needle, snippet + needle, 1))
+print("[remote] nginx /cmsai location applied")
 PY
   nginx -t && nginx -s reload
 else
-  echo "[remote] nginx skip insert"
-  nginx -t && nginx -s reload || true
+  echo "[remote] nginx conf missing" >&2
+  exit 1
 fi
 
-echo "[remote] wait health"
+HEALTH_PATH="/cmsai/api/health"
+echo "[remote] wait health ${HEALTH_PATH}"
 ok=0
 for _ in $(seq 1 90); do
-  if curl -sf --max-time 2 http://127.0.0.1:3020/api/health >/dev/null; then
+  if curl -sf --max-time 2 "http://127.0.0.1:3020${HEALTH_PATH}" >/dev/null; then
     echo "cmsai healthy"
     ok=1
     break
@@ -154,12 +192,11 @@ for _ in $(seq 1 90); do
   sleep 1
 done
 systemctl is-active cmsai.service || true
-curl -sS http://127.0.0.1:3020/api/health || true
+curl -sS "http://127.0.0.1:3020${HEALTH_PATH}" || true
 echo
 if [ "$ok" != 1 ]; then
   echo "[remote] health failed; last logs:" >&2
   tail -n 100 /var/log/cmsai/app-error.log 2>/dev/null || true
-  tail -n 50 /var/log/cmsai/app.log 2>/dev/null || true
   journalctl -u cmsai.service -n 50 --no-pager || true
   exit 1
 fi

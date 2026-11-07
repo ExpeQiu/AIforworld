@@ -28,6 +28,14 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { protocol: "https", hostname: "images.unsplash.com", pathname: "/**" },
       cmsImagePattern(),
+
+      // 媒体库图片走公网 hostname 回源：门户与 CMSai 同域不同端口，
+      // next/image 的优化器需能按公网 URL 取图（/cmsai 由 nginx 反代到 CMSai）
+      {
+        protocol: "https",
+        hostname: "www.aiforworld.cn",
+        pathname: "/cmsai/api/public/media/**",
+      },
     ],
   },
   async redirects() {

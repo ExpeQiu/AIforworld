@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { MediaItem } from "@/components/admin/MediaLibrary";
 import { MEDIA_KINDS, mediaKindLabel } from "@/lib/media-kinds";
+import { mediaDisplayUrl } from "@/lib/media-url";
 import { cn } from "@/lib/utils";
 
 type InsertKind = "image" | "video";
@@ -123,7 +124,7 @@ export function BodyMediaInsert({
               </select>
             </div>
             {library.length === 0 ? (
-              <p className="text-xs text-[var(--muted)]">暂无素材，请先到「创意」页上传</p>
+              <p className="text-xs text-[var(--muted)]">暂无素材，请先到「媒体库」上传</p>
             ) : (
               <div className="grid max-h-40 grid-cols-4 gap-2 overflow-auto">
                 {library.map((item) => {
@@ -141,7 +142,7 @@ export function BodyMediaInsert({
                       }
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={item.url} alt={item.filename} className="h-14 w-full object-cover" />
+                      <img src={mediaDisplayUrl(item.url)} alt={item.filename} className="h-14 w-full object-cover" />
                       <p className="truncate px-1 py-0.5 text-[10px] text-[var(--muted)]">{mediaKindLabel(item.kind)}</p>
                     </button>
                   );

@@ -1,11 +1,18 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState, useTransition } from "react";
-import { deleteMediaAction, uploadMediaAction } from "@/lib/actions/media";
+import { useRouter } from "next/navigation";
+import {
+  deleteMediaAction,
+  publishMediaToCreativeAction,
+  uploadMediaAction,
+} from "@/lib/actions/media";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Select } from "@/components/ui/select";
 import { MEDIA_KINDS, mediaKindLabel, type MediaKindId } from "@/lib/media-kinds";
+import { mediaDisplayUrl } from "@/lib/media-url";
 import { cn } from "@/lib/utils";
 
 export type MediaItem = {
@@ -18,7 +25,14 @@ export type MediaItem = {
   createdAt: string;
 };
 
-export function MediaLibrary({ items }: { items: MediaItem[] }) {
+export function MediaLibrary({
+  items,
+  canPublishToCreative = false,
+}: {
+  items: MediaItem[];
+  canPublishToCreative?: boolean;
+}) {
+  const router = useRouter();
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
@@ -89,6 +103,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
             else {
               setOk(`已上传到「${mediaKindLabel(result.kind)}」`);
               e.currentTarget.reset();
+              router.refresh();
             }
           });
         }}
@@ -117,7 +132,19 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
         </Button>
       </form>
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
-      {ok ? <p className="text-sm text-emerald-700">{ok}</p> : null}
+      {ok ? (
+        <p className="text-sm text-emerald-700">
+          {ok}
+          {canPublishToCreative && ok.includes("已上传") ? (
+            <>
+              {" · "}
+              <Link href="/creative" className="underline">
+                查看创意
+              </Link>
+            </>
+          ) : null}
+        </p>
+      ) : null}
 
       {visible.length === 0 ? (
         <p className="text-sm text-[var(--muted)]">
@@ -128,7 +155,11 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
           {visible.map((item) => (
             <Card key={item.id} className="space-y-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={item.url} alt={item.filename} className="h-36 w-full rounded object-cover" />
+              <img
+                src={mediaDisplayUrl(item.url)}
+                alt={item.filename}
+                className="h-36 w-full rounded object-cover"
+              />
               <div className="flex items-center justify-between gap-2">
                 <p className="truncate text-sm font-medium">{item.filename}</p>
                 <span className="shrink-0 rounded bg-[var(--background)] px-1.5 py-0.5 text-[10px] text-[var(--muted)]">
@@ -136,7 +167,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
                 </span>
               </div>
               <p className="font-mono text-xs text-[var(--muted)]">{item.url}</p>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <Button
                   type="button"
                   size="sm"
@@ -145,6 +176,30 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
                 >
                   复制路径
                 </Button>
+                {canPublishToCreative ? (
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={pending}
+                    onClick={() => {
+                      setError("");
+                      setOk("");
+                      start(async () => {
+                        const result = await publishMediaToCreativeAction(item.id);
+                        if (!result.ok) {
+                          setError(result.error);
+                          return;
+                        }
+                        setOk(`已发布到创意草稿「${result.title}」`);
+                        router.push(`/docs/${result.documentId}`);
+                        router.refresh();
+                      });
+                    }}
+                  >
+                    发布到创意
+                  </Button>
+                ) : null}
                 <Button
                   type="button"
                   size="sm"
@@ -154,6 +209,7 @@ export function MediaLibrary({ items }: { items: MediaItem[] }) {
                     start(async () => {
                       const result = await deleteMediaAction(item.id);
                       if (!result.ok) setError(result.error);
+                      else router.refresh();
                     })
                   }
                 >

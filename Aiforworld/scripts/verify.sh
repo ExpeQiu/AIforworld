@@ -46,6 +46,14 @@ check "/articles"
 check "/articles/personal-agent-os"
 check "/articles/personal-agent-os/why-personal-agent"
 check "/articles/personal-agent-os/essay-longform-sample"
+# MarkdownBody：样例文应渲染引用与表格（非 split 原文）
+ESSAY_HTML="$(curl -sf "$BASE_URL/articles/personal-agent-os/essay-longform-sample" || true)"
+if grep -q '<blockquote' <<<"$ESSAY_HTML" && grep -q '<table' <<<"$ESSAY_HTML"; then
+  echo "[verify] ok essay markdown"
+else
+  echo "[verify] FAIL essay markdown under-rendered (need blockquote+table)" >&2
+  fail=1
+fi
 check "/archive/space"
 check "/map"
 check "/media"

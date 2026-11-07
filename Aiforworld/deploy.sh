@@ -37,13 +37,14 @@ fi
 
 export NODE_ENV=production
 export PORT="${PORT:-3010}"
+# 构建期强制 Mock，避免本机无 CMSai 时 generateStaticParams 失败；运行时由远程 .env 接真源
 export CMS_MOCK_MODE=true
 export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://www.aiforworld.cn}"
 export NEXT_PUBLIC_AI_WIKI_URL="${NEXT_PUBLIC_AI_WIKI_URL:-https://aiwiki.aiforworld.cn}"
 export NEXT_PUBLIC_AUTOCAR_WIKI_URL="${NEXT_PUBLIC_AUTOCAR_WIKI_URL:-https://autocar.aiforworld.cn}"
 export NEXT_PUBLIC_FANC_WIKI_URL="${NEXT_PUBLIC_FANC_WIKI_URL:-https://fanc.aiforworld.cn}"
 
-echo "==> 生产构建 DIST=${DIST} SITE_URL=${NEXT_PUBLIC_SITE_URL} MOCK=${CMS_MOCK_MODE}"
+echo "==> 生产构建 DIST=${DIST} SITE_URL=${NEXT_PUBLIC_SITE_URL} build_MOCK=${CMS_MOCK_MODE} (runtime uses remote .env)"
 rm -rf "$DIST"
 npx next build
 
@@ -101,17 +102,42 @@ echo "==> 远程 .env / systemd / 启动"
 "${SSH[@]}" "${USER}@${HOST}" "bash -s" << REMOTE
 set -euo pipefail
 REMOTE_PATH="${REMOTE_PATH}"
-if [ ! -f "\${REMOTE_PATH}/.env" ]; then
-  cat > "\${REMOTE_PATH}/.env" << 'ENV'
+CMSAI_ENV="/opt/cmsai/.env"
+API_TOKEN=""
+if [ -f "\${CMSAI_ENV}" ]; then
+  API_TOKEN=\$(grep '^CMS_API_TOKEN=' "\${CMSAI_ENV}" | head -1 | cut -d= -f2- | tr -d '"')
+fi
+REVALIDATE_SECRET_VALUE="aiforworld-revalidate-change-me"
+if [ -f "\${REMOTE_PATH}/.env" ] && grep -q '^REVALIDATE_SECRET=' "\${REMOTE_PATH}/.env"; then
+  REVALIDATE_SECRET_VALUE=\$(grep '^REVALIDATE_SECRET=' "\${REMOTE_PATH}/.env" | head -1 | cut -d= -f2- | tr -d '"')
+elif [ -f "\${CMSAI_ENV}" ] && grep -q '^REVALIDATE_SECRET=' "\${CMSAI_ENV}"; then
+  REVALIDATE_SECRET_VALUE=\$(grep '^REVALIDATE_SECRET=' "\${CMSAI_ENV}" | head -1 | cut -d= -f2- | tr -d '"')
+fi
+if [ -z "\${API_TOKEN}" ]; then
+  echo "WARN: /opt/cmsai/.env 无 CMS_API_TOKEN，门户将无法读公开 API" >&2
+fi
+cat > "\${REMOTE_PATH}/.env" << ENV
 NODE_ENV=production
 PORT=3010
 HOSTNAME=127.0.0.1
-CMS_MOCK_MODE=true
+CMS_MOCK_MODE=false
+CMS_API_URL=http://127.0.0.1:3020/cmsai
+CMS_API_TOKEN=\${API_TOKEN}
+REVALIDATE_SECRET=\${REVALIDATE_SECRET_VALUE}
 NEXT_PUBLIC_SITE_URL=https://www.aiforworld.cn
 NEXT_PUBLIC_AI_WIKI_URL=https://aiwiki.aiforworld.cn
 NEXT_PUBLIC_AUTOCAR_WIKI_URL=https://autocar.aiforworld.cn
 NEXT_PUBLIC_FANC_WIKI_URL=https://fanc.aiforworld.cn
 ENV
+chmod 600 "\${REMOTE_PATH}/.env"
+# 同步 CMSai 发布后刷新门户
+if [ -f "\${CMSAI_ENV}" ]; then
+  grep -q '^PORTAL_REVALIDATE_URL=' "\${CMSAI_ENV}" || echo 'PORTAL_REVALIDATE_URL="http://127.0.0.1:3010/api/revalidate"' >> "\${CMSAI_ENV}"
+  if grep -q '^REVALIDATE_SECRET=' "\${CMSAI_ENV}"; then
+    sed -i "s|^REVALIDATE_SECRET=.*|REVALIDATE_SECRET=\"\${REVALIDATE_SECRET_VALUE}\"|" "\${CMSAI_ENV}"
+  else
+    echo "REVALIDATE_SECRET=\"\${REVALIDATE_SECRET_VALUE}\"" >> "\${CMSAI_ENV}"
+  fi
 fi
 mkdir -p "\${REMOTE_PATH}/acme/.well-known/acme-challenge" /var/log/aiforworld
 cp -a "\${REMOTE_PATH}/deploy/aiforworld.service" /etc/systemd/system/aiforworld.service

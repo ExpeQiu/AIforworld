@@ -9,15 +9,20 @@ export const revalidate = 60;
 type Props = { params: Promise<{ series: string; slug: string }> };
 
 export async function generateStaticParams() {
-  const seriesList = await listSeries();
-  const params: Array<{ series: string; slug: string }> = [];
-  for (const series of seriesList) {
-    const posts = await listPosts(series.slug);
-    for (const post of posts) {
-      params.push({ series: series.slug, slug: post.slug });
+  try {
+    const seriesList = await listSeries();
+    const params: Array<{ series: string; slug: string }> = [];
+    for (const series of seriesList) {
+      const posts = await listPosts(series.slug);
+      for (const post of posts) {
+        params.push({ series: series.slug, slug: post.slug });
+      }
     }
+    return params;
+  } catch (err) {
+    console.warn("[articles] generateStaticParams failed; ISR on demand", err);
+    return [];
   }
-  return params;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

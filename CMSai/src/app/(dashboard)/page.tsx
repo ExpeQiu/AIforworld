@@ -19,6 +19,7 @@ const RESUME_LINKS = [
   { href: "/skills", label: "技能" },
   { href: "/products", label: "产品" },
   { href: "/projects", label: "项目" },
+  { href: "/media", label: "媒体库" },
 ] as const;
 
 export default async function OverviewPage() {
@@ -201,6 +202,9 @@ export default async function OverviewPage() {
             <Link className="text-[#2f5d3a] hover:underline" href="/creative">
               创意
             </Link>
+            <Link className="text-[#2f5d3a] hover:underline" href="/media">
+              媒体库
+            </Link>
             <Link className="text-[#2f5d3a] hover:underline" href="/map">
               知识地图
             </Link>
@@ -212,9 +216,14 @@ export default async function OverviewPage() {
             </Link>
           ))
         ) : (
-          <Link className="text-[#2f5d3a] hover:underline" href="/docs">
-            管理文档
-          </Link>
+          <>
+            <Link className="text-[#2f5d3a] hover:underline" href="/docs">
+              管理文档
+            </Link>
+            <Link className="text-[#2f5d3a] hover:underline" href="/media">
+              媒体库
+            </Link>
+          </>
         )}
         <Link className="text-[#2f5d3a] hover:underline" href="/export">
           导出并校验

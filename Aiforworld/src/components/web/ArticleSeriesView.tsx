@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ArticlePost, ArticleSeries } from "@/lib/articles";
+import { MarkdownBody } from "@/components/web/MarkdownBody";
 
 type Props = {
   series: ArticleSeries;
@@ -36,13 +37,7 @@ export function ArticleSeriesView({ series, posts, techIpLabels }: Props) {
         </ul>
       </header>
 
-      {series.body ? (
-        <div className="prose-slate mt-8 space-y-4 text-slate-700 leading-relaxed">
-          {series.body.split(/\n\n+/).map((block, idx) => (
-            <p key={idx}>{block}</p>
-          ))}
-        </div>
-      ) : null}
+      {series.body ? <MarkdownBody source={series.body} className="prose-slate mt-8" /> : null}
 
       <section className="mt-12">
         <h2 className="text-sm font-normal uppercase tracking-wider text-slate-400">目录</h2>

@@ -1,9 +1,8 @@
 import { prisma } from "@/lib/prisma";
 import { normalizeMediaKind } from "@/lib/media-kinds";
+import { mediaPublicPath } from "@/lib/media-url";
 
-export function mediaPublicPath(id: string): string {
-  return `/api/public/media/${id}`;
-}
+export { mediaPublicPath, mediaDisplayUrl } from "@/lib/media-url";
 
 export async function listSiteMedia(siteId: string) {
   const rows = await prisma.mediaAsset.findMany({

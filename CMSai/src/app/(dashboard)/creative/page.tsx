@@ -2,11 +2,9 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { DocsTable } from "@/components/admin/DocsTable";
-import { MediaLibrary } from "@/components/admin/MediaLibrary";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSiteId } from "@/lib/site-context";
 import { getSiteDef } from "@/lib/sites-config";
-import { listSiteMedia } from "@/lib/media-list";
 import { asRecord, str } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +14,7 @@ export default async function CreativePage() {
   const def = getSiteDef(siteId);
   if (def?.kind !== "portal") redirect("/media");
 
-  const [mediaDocs, portalDocs, items] = await Promise.all([
+  const [mediaDocs, portalDocs] = await Promise.all([
     prisma.document.findMany({
       where: { siteId, collection: "media" },
       orderBy: [{ updatedAt: "desc" }],
@@ -25,22 +23,34 @@ export default async function CreativePage() {
       where: { siteId, collection: "docs" },
       orderBy: [{ updatedAt: "desc" }],
     }),
-    listSiteMedia(siteId),
   ]);
 
   return (
     <div className="space-y-8">
       <div>
         <h2 className="text-2xl font-semibold">创意</h2>
-        <p className="text-sm text-[var(--muted)]">对齐门户 /media；文档区对应 #docs</p>
+        <p className="text-sm text-[var(--muted)]">
+          对齐门户 /media；文档区对应 #docs。图片上传与管理已迁至{" "}
+          <Link href="/media" className="text-[#2f5d3a] hover:underline">
+            媒体库
+          </Link>
+          ，可将素材发布为本页「创意素材」。
+        </p>
       </div>
 
       <section className="space-y-3">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-medium">创意素材</h3>
-          <Link href="/docs/new?collection=media">
-            <Button size="sm">新建素材页</Button>
-          </Link>
+          <div className="flex gap-2">
+            <Link href="/media">
+              <Button size="sm" variant="outline">
+                媒体库
+              </Button>
+            </Link>
+            <Link href="/docs/new?collection=media">
+              <Button size="sm">新建素材页</Button>
+            </Link>
+          </div>
         </div>
         <DocsTable
           rows={mediaDocs.map((doc) => ({
@@ -75,15 +85,6 @@ export default async function CreativePage() {
             type: "",
           }))}
         />
-      </section>
-
-      <section className="space-y-3">
-        <h3 className="text-lg font-medium">素材库上传</h3>
-        <p className="text-sm text-[var(--muted)]">
-          按类型归档（封面 / 插画 / 品牌 / 截图 / 其他）；上传后可在封面选择。公开地址为{" "}
-          <code>/api/public/media/id</code>。
-        </p>
-        <MediaLibrary items={items} />
       </section>
     </div>
   );

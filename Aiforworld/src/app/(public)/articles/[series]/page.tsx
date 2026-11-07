@@ -9,8 +9,13 @@ export const revalidate = 60;
 type Props = { params: Promise<{ series: string }> };
 
 export async function generateStaticParams() {
-  const series = await listSeries();
-  return series.map((s) => ({ series: s.slug }));
+  try {
+    const series = await listSeries();
+    return series.map((s) => ({ series: s.slug }));
+  } catch (err) {
+    console.warn("[articles] series generateStaticParams failed; ISR on demand", err);
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

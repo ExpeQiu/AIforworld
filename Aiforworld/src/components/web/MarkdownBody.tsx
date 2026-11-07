@@ -12,8 +12,17 @@ function isInternalHref(href: string): boolean {
   return href.startsWith("/") && !href.startsWith("//");
 }
 
+/** CMS 偶发把 YAML 写进 body，渲染前剥掉，避免 `---` / `tags:` 原文露出 */
+function stripLeakedFrontmatter(raw: string): string {
+  const text = raw.replace(/^\uFEFF/, "").trimStart();
+  if (!text.startsWith("---")) return text.trim();
+  const match = text.match(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/);
+  if (!match) return text.trim();
+  return text.slice(match[0].length).trim();
+}
+
 export function MarkdownBody({ source, className }: Props) {
-  const text = source.trim();
+  const text = stripLeakedFrontmatter(source);
   if (!text) return null;
 
   return (
@@ -36,6 +45,8 @@ export function MarkdownBody({ source, className }: Props) {
             <h4 className="mt-5 text-base font-medium text-slate-900">{children}</h4>
           ),
           p: ({ children }) => <p className="mt-4 leading-relaxed text-slate-700">{children}</p>,
+          strong: ({ children }) => <strong className="font-semibold text-slate-900">{children}</strong>,
+          em: ({ children }) => <em className="italic text-slate-800">{children}</em>,
           ul: ({ children }) => (
             <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700">{children}</ul>
           ),

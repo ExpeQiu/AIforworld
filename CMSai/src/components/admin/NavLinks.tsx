@@ -8,6 +8,7 @@ import {
   Clock,
   FileText,
   Home,
+  Images,
   LayoutGrid,
   Map,
   Newspaper,
@@ -24,12 +25,13 @@ import type { SiteKind } from "@/lib/sites-config";
 
 type NavItem = { href: string; label: string; icon: typeof Home; match?: string[] };
 
-/** 门户：对齐 www 主轴 */
+/** 门户：对齐 www 主轴；媒体库独立于创意 */
 const PORTAL_NAV: NavItem[] = [
   { href: "/", label: "概览", icon: Home },
   { href: "/hub", label: "知识枢纽", icon: LayoutGrid, match: ["/hub"] },
   { href: "/content", label: "内容", icon: Newspaper, match: ["/content"] },
-  { href: "/creative", label: "创意", icon: Sparkles, match: ["/creative", "/media"] },
+  { href: "/creative", label: "创意", icon: Sparkles, match: ["/creative"] },
+  { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
   { href: "/map", label: "知识地图", icon: Map, match: ["/map"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
   { href: "/sites", label: "品牌与外链", icon: Settings },
@@ -37,10 +39,11 @@ const PORTAL_NAV: NavItem[] = [
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 
-/** Wiki：文档维护 + 导出 */
+/** Wiki：文档 + 媒体库（正文/封面可嵌入） */
 const WIKI_NAV: NavItem[] = [
   { href: "/", label: "概览", icon: Home },
   { href: "/docs", label: "文档", icon: FileText, match: ["/docs"] },
+  { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
   { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
@@ -55,6 +58,7 @@ const RESUME_NAV: NavItem[] = [
   { href: "/products", label: "产品", icon: Package, match: ["/products"] },
   { href: "/projects", label: "项目", icon: Briefcase, match: ["/projects"] },
   { href: "/docs", label: "全部文档", icon: FileText, match: ["/docs"] },
+  { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
   { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },

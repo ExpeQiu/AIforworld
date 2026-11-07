@@ -66,7 +66,7 @@ async function run(
 }
 
 export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<number> {
-  let lastCode = EXIT.OK;
+  let lastCode: number = EXIT.OK;
   const done = (code: number) => {
     lastCode = code;
     return code;

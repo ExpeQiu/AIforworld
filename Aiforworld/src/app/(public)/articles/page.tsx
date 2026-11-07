@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { ArticlesIndex } from "@/components/web/ArticlesIndex";
 import { getCatalogByGroup } from "@/lib/catalog";
-import { listPosts, listPostsByTechIp, listSeries } from "@/lib/articles";
+import {
+  listPosts,
+  listPostsByTechIp,
+  listSeries,
+  type ArticlePost,
+} from "@/lib/articles";
 
 export const revalidate = 60;
 
@@ -12,20 +17,13 @@ export const metadata: Metadata = {
 
 type Props = { searchParams: Promise<{ ip?: string }> };
 
+type ArticleRow = ArticlePost & { seriesTitle: string };
+
 export default async function ArticlesPage({ searchParams }: Props) {
   const { ip } = await searchParams;
   const techIpFilter = ip?.trim() || null;
 
-  let articles: Array<{
-    slug: string;
-    series: string;
-    title: string;
-    summary: string;
-    part: number;
-    techIps: string[];
-    body: string;
-    seriesTitle: string;
-  }> = [];
+  let articles: ArticleRow[] = [];
 
   if (techIpFilter) {
     articles = await listPostsByTechIp(techIpFilter);

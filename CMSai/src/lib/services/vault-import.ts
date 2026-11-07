@@ -6,6 +6,7 @@ import { log } from "@/lib/logger";
 import { prepareDocumentPayload, upsertDocumentBySlug, type DocumentInput } from "@/lib/services/documents";
 import { fileHash } from "@/lib/services/content-check";
 import { getSiteDef } from "@/lib/sites-config";
+import type { DocumentStatus } from "@/lib/utils";
 import { getSiteVaultSpec, loadVaultMap, resolveVaultRoot } from "@/lib/vault-map";
 
 const DEFAULT_DOMAIN: Record<string, string> = {
@@ -198,7 +199,7 @@ export async function importVault(opts: {
         // 保留既有发布状态，仅新页落 DRAFT。
         // 若覆盖写入一律置 DRAFT：export(发布模式)只导出 PUBLISHED，会跳过该页，
         // applyManifest 随后把它从 content/ 裁掉 -> 页面凭空消失。
-        status: found?.status ?? "DRAFT",
+        status: (found?.status as DocumentStatus | undefined) ?? "DRAFT",
         frontmatter: page.frontmatter,
       },
     });

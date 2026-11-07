@@ -36,22 +36,29 @@ npm run cmsai -- health --format json --demo
 
 ## HTTP JSON（云上）
 
-需配置 `CMS_AGENT_TOKEN`。CMSai 不对公网解析，经隧道 / 内网 / 反代访问。
+需配置 `CMS_AGENT_TOKEN`。云上经 HTTPS 反代对外开放（任意机器可连）：
+
+- Base：`https://www.aiforworld.cn/api/agent/v1`
+- Health：`https://www.aiforworld.cn/cmsai-health`
+- 部署：`bash CMSai/deploy.sh` → `/opt/cmsai` + systemd `cmsai`
 
 ```bash
+export CMS_AGENT_TOKEN='…'   # 服务器 /root/cmsai-agent-token.txt
+export BASE=https://www.aiforworld.cn
+
 curl -sS -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
-  http://127.0.0.1:3020/api/agent/v1/manifest
+  $BASE/api/agent/v1/manifest
 
 curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
   -H "Content-Type: application/json" -H "X-CMS-Actor: cli:openclaw" \
   -d '{"demo":true}' \
-  http://127.0.0.1:3020/api/agent/v1/commands/health
+  $BASE/api/agent/v1/commands/health
 
-# 写操作须 confirm
+# 写操作须 confirm + markdown
 curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"site":"ai-wiki","confirm":true,"status":"DRAFT","markdown":"---\nslug: x\ntitle: X\n..."}' \
-  http://127.0.0.1:3020/api/agent/v1/commands/docs-upsert
+  $BASE/api/agent/v1/commands/docs-upsert
 ```
 
 | 路径 | 说明 |

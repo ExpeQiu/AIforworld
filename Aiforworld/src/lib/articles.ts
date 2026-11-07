@@ -220,7 +220,7 @@ export async function listPosts(series: string): Promise<ArticlePost[]> {
     const docs = await fetchCmsDocs("articles");
     return docs
       .map(docToPost)
-      .filter((p): p is ArticlePost => Boolean(p) && p.series === series)
+      .filter((p): p is ArticlePost => p != null && p.series === series)
       .sort((a, b) => a.part - b.part || a.title.localeCompare(b.title, "zh"));
   } catch (err) {
     logPortal("error", "articles_posts_cms_failed", { series, err: String(err) });

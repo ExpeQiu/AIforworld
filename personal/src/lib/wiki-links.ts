@@ -116,3 +116,11 @@ export function resolveSkills(skills: WikiSkill[] | undefined): ResolvedSkill[] 
   const bases = loadSiteBases();
   return skills.map((s) => resolveSkill(s, bases)).filter((s): s is ResolvedSkill => Boolean(s));
 }
+
+/** Aiforworld 门户首页（开发用 local_url，生产用 public_url） */
+export function getAiforworldHomeHref(): string {
+  const row = loadSiteBases().aiforworld || FALLBACK_SITES.aiforworld;
+  const useLocal = shouldUseLocalWiki();
+  const raw = (useLocal ? row.local_url : row.public_url) || FALLBACK_SITES.aiforworld.public_url;
+  return String(raw).replace(/\/$/, "") || "https://www.aiforworld.cn";
+}

@@ -6,7 +6,7 @@
     "cmsai": "bin/cmsai"
   },
   "prisma": {
-    "seed": "tsx prisma/seed.ts"
+    "seed": "npx tsx prisma/seed.ts"
   },
   "scripts": {
     "dev": "NEXT_DIST_DIR=.next-dev next dev -H 127.0.0.1 -p ${PORT:-3020}",

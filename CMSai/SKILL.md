@@ -1,10 +1,11 @@
 ---
 name: cmsai
-description: CMSai 多站内容 CLI，供 OpenClaw / Hermes / Cursor 用 Bash 读写 SQLite 真源并导出 Markdown
-version: 0.1.0
+description: CMSai 多站内容 CLI / HTTP / MCP，供 OpenClaw / Hermes / Codex 读写 SQLite 真源并导出 Markdown
+version: 0.2.0
 metadata:
   cli_command: cmsai
   requires_install: true
+  agent_http_base: /api/agent/v1
   agent_safe_commands:
     - health
     - sites-list
@@ -23,7 +24,7 @@ metadata:
 
 # cmsai
 
-CMSai 同仓 TypeScript CLI。库为真源。Agent 用 Bash 调用，stdout 为 JSON，日志在 stderr。
+CMSai 同仓 TypeScript。库为真源。接入面：本机 Bash CLI、HTTP JSON（`/api/agent/v1`）、MCP（`cmsai mcp` 或 `/api/agent/v1/mcp`）。stdout / HTTP body 为同构 JSON，日志在 stderr 或 `logs/agent.log`。
 
 ## 前置条件
 
@@ -36,7 +37,7 @@ npx tsx src/cli/index.ts --version
 
 或 `bin/cmsai` / `npm run cmsai --`。
 
-环境变量：`DATABASE_URL`、`SITE_*_ROOT`、`CMS_CLI_ACTOR`（OpenClaw 设 `cli:openclaw`）。若设置了 `CMS_CLI_TOKEN`，调用须带 `--token` 或 `CMS_CLI_AUTH`。
+环境变量：`DATABASE_URL`、`SITE_*_ROOT`、`CMS_CLI_ACTOR`（OpenClaw 设 `cli:openclaw`）。若设置了 `CMS_CLI_TOKEN`，CLI 调用须带 `--token` 或 `CMS_CLI_AUTH`。云上 Agent 另需 `CMS_AGENT_TOKEN`（与门户 `CMS_API_TOKEN` 分离）。
 
 ## Agent 推荐命令
 
@@ -158,11 +159,29 @@ npx tsx src/cli/index.ts export --site ai-wiki --format json
 - stderr = 结构化日志
 - 退出码：`0` 成功；`2` 校验；`3` 未找到；`4` token；`5` 导出/verify；其它 `1`
 
-## OpenClaw 调用
+## OpenClaw / Hermes（本机 Bash）
 
 ```bash
 npx tsx src/cli/index.ts docs get --site ai-wiki --slug agent-loop --format json
 sessions_spawn(task="npx tsx src/cli/index.ts export --site ai-wiki --verify --format json", taskName="cmsai-export")
 ```
 
-`cliBackends` 不是本 CLI 的接入点。
+## 云上 HTTP JSON
+
+```bash
+curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
+  -H "Content-Type: application/json" -H "X-CMS-Actor: cli:openclaw" \
+  -d '{"demo":true}' \
+  http://127.0.0.1:3020/api/agent/v1/commands/health
+```
+
+写操作 body 带 `confirm: true`；正文用 `markdown` 字段。`export-site-verify` 返回 `jobId`，再 `GET /api/agent/v1/jobs/{id}`。
+
+## Codex / Cursor MCP
+
+```bash
+cmsai mcp
+# 或远程 MCP URL: http://127.0.0.1:3020/api/agent/v1/mcp （Bearer CMS_AGENT_TOKEN）
+```
+
+`cliBackends` 不是本 CLI 的接入点；远程优先 HTTP JSON 或 MCP。

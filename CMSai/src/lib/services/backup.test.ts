@@ -29,16 +29,23 @@ describe("backup restore isolation", () => {
     fs.writeFileSync(path.join(storage, "media.txt"), "pic", "utf8");
     fs.writeFileSync(path.join(space, "architecture", "knowledge-space.yml"), "sites: []\n", "utf8");
 
-    const dest = path.join(space, "backups", "one");
-    const result = backupCms({ cwd: cms, dest, spaceRoot: space });
-    expect(result.db).toBe(true);
-    expect(result.storage).toBe(true);
-    expect(fs.existsSync(path.join(dest, "MANIFEST.txt"))).toBe(true);
+    const prevDb = process.env.DATABASE_URL;
+    process.env.DATABASE_URL = `file:${path.join(storage, "cmsai.db")}`;
+    try {
+      const dest = path.join(space, "backups", "one");
+      const result = backupCms({ cwd: cms, dest, spaceRoot: space });
+      expect(result.db).toBe(true);
+      expect(result.storage).toBe(true);
+      expect(fs.existsSync(path.join(dest, "MANIFEST.txt"))).toBe(true);
 
-    const target = path.join(space, "logs", "restore-one");
-    restoreCms({ src: dest, target, cmsRoot: cms, spaceRoot: space });
-    expect(fs.readFileSync(path.join(target, "CMSai", "storage", "cmsai.db"), "utf8")).toBe("db-bytes");
-    expect(fs.readFileSync(path.join(cms, "storage", "cmsai.db"), "utf8")).toBe("db-bytes");
-    expect(() => restoreCms({ src: dest, target: cms, cmsRoot: cms, spaceRoot: space })).toThrow(/拒绝覆盖/);
+      const target = path.join(space, "logs", "restore-one");
+      restoreCms({ src: dest, target, cmsRoot: cms, spaceRoot: space });
+      expect(fs.readFileSync(path.join(target, "CMSai", "storage", "cmsai.db"), "utf8")).toBe("db-bytes");
+      expect(fs.readFileSync(path.join(cms, "storage", "cmsai.db"), "utf8")).toBe("db-bytes");
+      expect(() => restoreCms({ src: dest, target: cms, cmsRoot: cms, spaceRoot: space })).toThrow(/拒绝覆盖/);
+    } finally {
+      if (prevDb === undefined) delete process.env.DATABASE_URL;
+      else process.env.DATABASE_URL = prevDb;
+    }
   });
 });

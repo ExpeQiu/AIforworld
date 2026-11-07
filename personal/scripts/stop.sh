@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# 履历站停止：pid + 端口
+# 履历站停止：launchd bootout + pid + 端口
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PORT="${PORT:-3011}"
+LABEL="cn.aiforworld.personal"
+UID_NUM="$(id -u)"
 PID_FILE="${ROOT}/.resume.pid"
 LOG_DIR="${ROOT}/logs"
 mkdir -p "$LOG_DIR"
@@ -12,6 +14,13 @@ LOG="${LOG_DIR}/resume-stop-$(date +%Y%m%d-%H%M%S).log"
 log() {
   echo "[resume-stop] $*" | tee -a "$LOG"
 }
+
+if command -v launchctl >/dev/null 2>&1; then
+  if launchctl print "gui/${UID_NUM}/${LABEL}" >/dev/null 2>&1; then
+    log "launchctl bootout ${LABEL}"
+    launchctl bootout "gui/${UID_NUM}/${LABEL}" 2>/dev/null || true
+  fi
+fi
 
 if [[ -f "$PID_FILE" ]]; then
   PID="$(cat "$PID_FILE" 2>/dev/null || true)"

@@ -57,12 +57,22 @@ if [[ ! -f "$NEXT_ENTRY" ]]; then
   exit 1
 fi
 
+# 允许启动时覆盖 mock（launchd 不继承交互 shell 的 env）
+CMS_MOCK_MODE_VALUE="${CMS_MOCK_MODE:-}"
+CMS_CONTENT_FALLBACK_VALUE="${CMS_CONTENT_FALLBACK:-}"
+
 # 运行脚本放本机无空格路径，避免 launchd EX_CONFIG
 cat >"$RUN_SCRIPT" <<EOF
 #!/bin/bash
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:\${PATH:-}"
 export PORT="${PORT}"
+if [[ -n "${CMS_MOCK_MODE_VALUE}" ]]; then
+  export CMS_MOCK_MODE="${CMS_MOCK_MODE_VALUE}"
+fi
+if [[ -n "${CMS_CONTENT_FALLBACK_VALUE}" ]]; then
+  export CMS_CONTENT_FALLBACK="${CMS_CONTENT_FALLBACK_VALUE}"
+fi
 cd "${ROOT}"
 exec "${NODE_BIN}" "${NEXT_ENTRY}" dev -H "${HOST}" -p "${PORT}"
 EOF

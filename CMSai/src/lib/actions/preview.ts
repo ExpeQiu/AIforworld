@@ -9,11 +9,12 @@ export async function createPreviewLinkAction(input: {
   collection: string;
   slug: string;
   status: string;
+  series?: string;
 }) {
   await requireAdminSession();
   const siteId = await getCurrentSiteId();
   const base = portalPublicUrl();
-  const href = portalHref(input.collection, input.slug);
+  const href = portalHref(input.collection, input.slug, { series: input.series });
   if (input.status === "PUBLISHED") {
     return { ok: true as const, url: `${base}${href}` };
   }

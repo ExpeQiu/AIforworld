@@ -61,6 +61,16 @@ export const CATALOG: CatalogItem[] = [
       "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=1200&q=80",
   },
   {
+    slug: "personal-agent",
+    title: "Personal Agent",
+    subtitle: "个人侧超级智能体",
+    summary:
+      "身份、长期记忆、技能加载与跨端闭环，把个人 Agent 做成可延续的操作系统。",
+    group: "tech-ip",
+    image:
+      "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
     slug: "coding-agents",
     title: "编码 Agent",
     subtitle: "Cursor / Claude Code / Codex",

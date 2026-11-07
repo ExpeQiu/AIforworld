@@ -7,9 +7,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-zinc-900 text-white hover:bg-zinc-800",
-        outline: "border border-zinc-200 bg-white hover:bg-zinc-50",
-        ghost: "hover:bg-zinc-100",
+        default: "bg-[var(--primary)] text-[var(--primary-fg)] hover:opacity-90",
+        outline: "border border-[var(--border)] bg-[var(--card)] hover:bg-white/70",
+        ghost: "hover:bg-black/5",
         danger: "bg-red-700 text-white hover:bg-red-800",
       },
       size: {

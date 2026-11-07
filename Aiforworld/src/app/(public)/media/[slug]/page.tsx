@@ -32,11 +32,11 @@ export default async function MediaDetailPage({ params }: Props) {
         summary={doc.summary}
         body={doc.body}
         listHref="/media"
-        listLabel="素材中心"
+        listLabel="创意中心"
       />
-      <div className="mx-auto max-w-3xl px-4 pb-12">
+      <div className="mx-auto max-w-7xl px-4 pb-12 sm:px-8 lg:px-12">
         <Link href="/media" className="text-sm text-sky-700 hover:underline">
-          ← 返回素材中心
+          ← 返回创意中心
         </Link>
       </div>
     </>

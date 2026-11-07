@@ -1,6 +1,6 @@
-# CMSai CLI
+# CMSai CLI 与 Agent Gateway
 
-命令 `cmsai`。给本机脚本与 OpenClaw 等 Agent 用。库仍是真源，契约见 [SKILL.md](../SKILL.md) 与 [agent/manifest.json](../agent/manifest.json)。进程启停见工作区 [`bin/space`](../../guide/CLI.md)，不要用本命令管端口。
+命令 `cmsai`。给本机脚本与 OpenClaw / Hermes / Codex 等用。库仍是真源，契约见 [SKILL.md](../SKILL.md) 与 [agent/manifest.json](../agent/manifest.json)。进程启停见工作区 [`bin/space`](../../guide/CLI.md)，不要用本命令管端口。云上双传输见 [ADR-007](../ADR/ADR-007-Agent-Gateway-HTTP-MCP.md)。
 
 ```bash
 npx tsx src/cli/index.ts --help
@@ -17,24 +17,65 @@ npm run cmsai -- health --format json --demo
 | `sites list` | 内容站点（门户、三 Wiki、个人履历 `resume`） |
 | `space show` | 知识空间分层、六站与跨站桥 |
 | `schema show --site` | 该站 frontmatter 字段 |
-| `docs list/get/validate` | 只读 |
-| `docs upsert --file` | 按集合 + slug 创建或更新。履历文件可从目录推断集合 |
+| `docs list/get/validate` | 只读；validate/upsert 支持 `--file` 或 `--markdown` |
+| `docs upsert` | 按集合 + slug 创建或更新 |
 | `docs publish/unpublish` | 改状态 |
 | `docs delete --force` | 只删库 |
 | `versions list/restore` | 版本 |
 | `export` / `import` | 导出到仓 / 从仓导入。`export --include-draft` 为预览；`export --rollback` 回滚上一成功版本 |
 | `check [--site]` | related 与 `.cms-manifest.json` 过期文件；有错误退出 2 |
 | `vault map [--site]` | Obsidian 中文目录 ↔ CMS type ↔ Wiki `content/` |
-| `vault import --site` | 从本机 Vault 导入 Wiki，默认 dry-run，`--apply` 写草稿，冲突需 `--overwrite` |
+| `vault import --site` | 从本机 Vault 导入 Wiki，默认 dry-run，`--apply` 写草稿，冲突需 `--overwrite`（仅本机） |
 | `backup [--out]` | SQLite `.backup`、媒体与登记表 |
 | `restore --from --target` | 恢复到隔离目录，拒绝覆盖业务根 |
+| `mcp` | 启动 MCP stdio（供 Codex / Cursor） |
 
 全局：`--format json|table`（默认 json）、`--demo`、`--dry-run`（写入）、`-v/-q`、`--token`。
 
 退出码：`0` 成功；`2` 校验；`3` 未找到；`4` token；`5` 导出/verify；其它 `1`。
 
-## Agent
+## HTTP JSON（云上）
 
-写文：先落 Markdown 文件，再 `docs upsert --file`。禁止交互。`export --verify` 用后台任务。删除不要自动跑。
+需配置 `CMS_AGENT_TOKEN`。CMSai 不对公网解析，经隧道 / 内网 / 反代访问。
 
-`CMS_CLI_ACTOR` 写入审计；写操作追加 `logs/cli.log`。
+```bash
+curl -sS -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
+  http://127.0.0.1:3020/api/agent/v1/manifest
+
+curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
+  -H "Content-Type: application/json" -H "X-CMS-Actor: cli:openclaw" \
+  -d '{"demo":true}' \
+  http://127.0.0.1:3020/api/agent/v1/commands/health
+
+# 写操作须 confirm
+curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"site":"ai-wiki","confirm":true,"status":"DRAFT","markdown":"---\nslug: x\ntitle: X\n..."}' \
+  http://127.0.0.1:3020/api/agent/v1/commands/docs-upsert
+```
+
+| 路径 | 说明 |
+|------|------|
+| `GET /api/agent/v1/manifest` | 命令清单 |
+| `POST /api/agent/v1/commands/:name` | 执行命令；body=params |
+| `GET /api/agent/v1/jobs/:id` | 长任务状态 |
+| `POST\|GET /api/agent/v1/mcp` | MCP Streamable HTTP |
+
+与门户 `CMS_API_TOKEN` 分离。破坏性命令默认 403，除非 `CMS_AGENT_ALLOW_DESTRUCTIVE=true` 且 `confirm=true`。
+
+## MCP
+
+```bash
+# stdio（本机或 SSH）
+cmsai mcp
+
+# 远程：同一 Agent Token，URL 指向 /api/agent/v1/mcp
+```
+
+工具名与 manifest `commands[].name` 一致；写类工具需 `confirm=true`。
+
+## Agent 习惯
+
+写文：远程传 `markdown`；本机可先落文件再 `docs upsert --file`。禁止交互。`export --verify` 在 HTTP/MCP 为异步 `jobId`。删除不要自动跑。`vault import` 仅 CLI。
+
+`CMS_CLI_ACTOR` → `logs/cli.log`；HTTP/MCP → `logs/agent.log`（可用 `X-CMS-Actor`）。

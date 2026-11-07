@@ -23,3 +23,4 @@ CMSai 是 Web 内容后台（ADR-001）。需要让 OpenClaw / Hermes / Cursor �
 - 审计 `actor` 为 `CMS_CLI_ACTOR`（默认 `cli:local`）。
 - 删除标 `agent_safe: false`；`export --verify` 标 `background_only`。
 - 不自动 git commit / deploy（ADR-002）。
+- CLI 是适配器之一：命令实现在 `src/lib/agent/dispatch.ts`；云上 HTTP/MCP 见 [ADR-007](ADR-007-Agent-Gateway-HTTP-MCP.md)。

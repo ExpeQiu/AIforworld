@@ -5,9 +5,11 @@ import { ArrowUpRight } from "lucide-react";
 export function Footer({
   siteName,
   wikiLinks,
+  productsHref,
 }: {
   siteName: string;
   wikiLinks: CmsWikiLink[];
+  productsHref: string;
 }) {
   const currentYear = new Date().getFullYear();
 
@@ -37,7 +39,7 @@ export function Footer({
         </div>
         <div className="flex flex-col-reverse justify-between gap-5 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
           <p className="font-mono text-[9px] tracking-wide text-[#829887]">© {currentYear} {siteName}. 保留所有权利。</p>
-          <nav aria-label="页脚导航" className="flex flex-wrap gap-x-6 gap-y-3 text-[10px] text-[#9cafa0]"><Link href="/hub" className="hover:text-[#d2f59a]">知识枢纽</Link><Link href="/space" className="hover:text-[#d2f59a]">知识体系</Link><Link href="/map" className="hover:text-[#d2f59a]">知识地图</Link><Link href="/media" className="hover:text-[#d2f59a]">素材中心</Link></nav>
+          <nav aria-label="页脚导航" className="flex flex-wrap gap-x-6 gap-y-3 text-[10px] text-[#9cafa0]"><Link href="/hub" className="hover:text-[#d2f59a]">知识枢纽</Link><Link href="/articles" className="hover:text-[#d2f59a]">内容</Link><a href={productsHref} target="_blank" rel="noopener noreferrer" className="hover:text-[#d2f59a]">产品</a><Link href="/media" className="hover:text-[#d2f59a]">创意</Link><Link href="/map" className="hover:text-[#d2f59a]">知识地图</Link><Link href="/archive/space" className="hover:text-[#d2f59a]">知识体系归档</Link></nav>
         </div>
       </div>
     </footer>

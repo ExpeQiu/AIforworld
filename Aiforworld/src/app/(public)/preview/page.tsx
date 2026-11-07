@@ -16,7 +16,7 @@ export default async function PreviewPage({ searchParams }: Props) {
   const listHref =
     doc.collection === "techIP" ? "/techIP" : doc.collection === "media" ? "/media" : "/hub";
   const listLabel =
-    doc.collection === "techIP" ? "能力 IP" : doc.collection === "media" ? "素材中心" : "知识枢纽";
+    doc.collection === "techIP" ? "能力 IP" : doc.collection === "media" ? "创意中心" : "知识枢纽";
 
   return (
     <div>

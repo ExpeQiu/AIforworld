@@ -3,7 +3,7 @@ import { collectionFromType } from "@/lib/content-path";
 import { missingRelated, parseFrontmatter } from "@/lib/schema/registry";
 import { getSiteDef } from "@/lib/sites-config";
 import { log } from "@/lib/logger";
-import { revalidatePortal } from "@/lib/revalidate-portal";
+import { portalPathsForCollection, revalidatePortal } from "@/lib/revalidate-portal";
 import { asRecord, toFrontmatterText, type DocumentStatus } from "@/lib/utils";
 
 export type DocumentInput = {
@@ -231,7 +231,9 @@ export async function saveDocument(opts: {
         }),
       ]);
       log("info", "doc_update", { siteId: opts.siteId, documentId: opts.input.id, slug: opts.input.slug, actor: opts.actor });
-      if (opts.input.status === "PUBLISHED") await revalidatePortal();
+      if (opts.input.status === "PUBLISHED") {
+        await revalidatePortal(portalPathsForCollection(prepared.collection));
+      }
       return { ok: true, id: opts.input.id, created: false, version };
     }
 
@@ -260,7 +262,9 @@ export async function saveDocument(opts: {
       },
     });
     log("info", "doc_create", { siteId: opts.siteId, documentId: created.id, slug: opts.input.slug, actor: opts.actor });
-    if (opts.input.status === "PUBLISHED") await revalidatePortal();
+    if (opts.input.status === "PUBLISHED") {
+      await revalidatePortal(portalPathsForCollection(prepared.collection));
+    }
     return { ok: true, id: created.id, created: true, version: 1 };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
@@ -323,7 +327,9 @@ export async function setDocumentsStatus(opts: {
     },
   });
   log("info", "doc_status", { siteId: opts.siteId, status: opts.status, count: result.count, actor: opts.actor });
-  if (opts.status === "PUBLISHED") await revalidatePortal();
+  if (opts.status === "PUBLISHED") {
+    await revalidatePortal(["/", "/articles", "/hub", "/techIP", "/media"]);
+  }
   return { ok: true, count: result.count };
 }
 

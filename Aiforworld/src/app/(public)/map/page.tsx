@@ -18,7 +18,7 @@ export default async function MapPage() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8 lg:px-12">
       <h1 className="text-3xl font-bold text-slate-900">知识地图</h1>
       <p className="mt-2 text-slate-600">可视化技术体系，块状布局展示领域与技术节点</p>
 

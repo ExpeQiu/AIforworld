@@ -218,16 +218,32 @@ export const resumeSchema = z
     }
   });
 
-export const aiforworldSchema = z.object({
-  title: z.string().min(1),
-  slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
-  collection: z.enum(PORTAL_COLLECTIONS),
-  summary: z.string().optional().default(""),
-  subtitle: z.string().optional(),
-  image: z.string().optional(),
-  group: z.enum(["hub", "tech-ip"]).optional(),
-  order: z.coerce.number().int().optional().default(0),
-});
+export const aiforworldSchema = z
+  .object({
+    title: z.string().min(1),
+    slug: z.string().min(1).regex(/^[a-z0-9-]+$/),
+    collection: z.enum(PORTAL_COLLECTIONS),
+    summary: z.string().optional().default(""),
+    subtitle: z.string().optional(),
+    image: z.string().optional(),
+    group: z.enum(["hub", "tech-ip"]).optional(),
+    order: z.coerce.number().int().optional().default(0),
+    tech_ips: z.array(z.string().min(1)).optional().default([]),
+    series: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    part: z.coerce.number().int().optional(),
+    published_at: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/, "published_at 需为 YYYY-MM-DD")
+      .optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.collection === "articles" && !data.series) {
+      ctx.addIssue({ code: "custom", path: ["series"], message: "articles 需要 series" });
+    }
+    if (data.collection === "articleSeries" && data.series) {
+      ctx.addIssue({ code: "custom", path: ["series"], message: "articleSeries 不应设置 series" });
+    }
+  });
 
 export const SITE_SCHEMAS = {
   aiforworld: aiforworldSchema,
@@ -280,7 +296,7 @@ export function describeSiteSchema(siteId: string) {
     optional: resume
       ? ["按集合校验：profile / stages / boards / skills / products / projects"]
       : portal
-      ? ["summary", "subtitle", "image", "group", "order"]
+      ? ["summary", "subtitle", "image", "group", "order", "tech_ips", "series", "part", "published_at"]
       : [
           "related",
           "tags",

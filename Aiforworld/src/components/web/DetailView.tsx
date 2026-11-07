@@ -50,7 +50,7 @@ export function DetailView({
   listLabel,
 }: DetailViewProps) {
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-7xl px-4 py-12 sm:px-8 lg:px-12">
       <nav className="mb-4 text-sm text-slate-500" aria-label="面包屑">
         <Link href="/" className="hover:underline">
           首页

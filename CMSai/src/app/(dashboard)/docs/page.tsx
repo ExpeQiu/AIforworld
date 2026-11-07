@@ -5,6 +5,7 @@ import { DocsTable } from "@/components/admin/DocsTable";
 import { prisma } from "@/lib/prisma";
 import { getCurrentSiteId } from "@/lib/site-context";
 import { listCollections } from "@/lib/content-path";
+import { getSiteDef } from "@/lib/sites-config";
 import { asRecord, str } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
@@ -17,6 +18,9 @@ export default async function DocsPage({
   searchParams: Promise<{ status?: string; collection?: string; q?: string; page?: string }>;
 }) {
   const siteId = await getCurrentSiteId();
+  const kind = getSiteDef(siteId)?.kind;
+  const isPortal = kind === "portal";
+  const isResume = kind === "resume";
   const params = await searchParams;
   const page = Math.max(1, Number(params.page || 1) || 1);
   const q = (params.q || "").trim();
@@ -63,6 +67,8 @@ export default async function DocsPage({
         status={params.status || ""}
         collection={params.collection || ""}
         collections={listCollections(siteId)}
+        labelCollections={isPortal || isResume}
+        labelKind={isResume ? "resume" : "portal"}
       />
       <DocsTable
         rows={docs.map((doc) => ({
@@ -72,7 +78,7 @@ export default async function DocsPage({
           collection: doc.collection,
           status: doc.status,
           updatedAt: doc.updatedAt.toISOString().slice(0, 10),
-          type: str(asRecord(doc.frontmatter).type),
+          type: str(asRecord(doc.frontmatter).type || asRecord(doc.frontmatter).line),
         }))}
       />
       <div className="flex items-center gap-3 text-sm text-zinc-500">

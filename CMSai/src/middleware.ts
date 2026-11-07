@@ -5,5 +5,5 @@ export default withAuth({
 });
 
 export const config = {
-  matcher: ["/((?!login|api/auth|api/health|api/public|_next|favicon.ico).*)"],
+  matcher: ["/((?!login|api/auth|api/health|api/public|api/agent|_next|favicon.ico).*)"],
 };

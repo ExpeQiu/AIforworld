@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { normalizeMediaKind } from "@/lib/media-kinds";
 
 export function mediaPublicPath(id: string): string {
   return `/api/public/media/${id}`;
@@ -8,12 +9,13 @@ export async function listSiteMedia(siteId: string) {
   const rows = await prisma.mediaAsset.findMany({
     where: { siteId },
     orderBy: { createdAt: "desc" },
-    take: 80,
+    take: 120,
   });
   return rows.map((row) => ({
     id: row.id,
     filename: row.filename,
     mime: row.mime,
+    kind: normalizeMediaKind(row.kind),
     size: row.size,
     url: mediaPublicPath(row.id),
     createdAt: row.createdAt.toISOString(),

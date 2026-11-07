@@ -59,9 +59,9 @@ fi
 SMOKE_DIR="$ROOT/logs/cmsai-cli-smoke"
 mkdir -p "$SMOKE_DIR"
 npx tsx src/cli/index.ts --help >"$SMOKE_DIR/help.txt"
-npx tsx src/cli/index.ts health --format json --demo "${TOKEN_ARGS[@]}" | tee "$SMOKE_DIR/health.json"
-npx tsx src/cli/index.ts schema show --site ai-wiki --format json --demo "${TOKEN_ARGS[@]}" | tee "$SMOKE_DIR/schema.json"
-npx tsx src/cli/index.ts docs validate --site ai-wiki --demo --format json "${TOKEN_ARGS[@]}" | tee "$SMOKE_DIR/validate.json"
+npx tsx src/cli/index.ts health --format json --demo ${TOKEN_ARGS[@]+"${TOKEN_ARGS[@]}"} | tee "$SMOKE_DIR/health.json"
+npx tsx src/cli/index.ts schema show --site ai-wiki --format json --demo ${TOKEN_ARGS[@]+"${TOKEN_ARGS[@]}"} | tee "$SMOKE_DIR/schema.json"
+npx tsx src/cli/index.ts docs validate --site ai-wiki --demo --format json ${TOKEN_ARGS[@]+"${TOKEN_ARGS[@]}"} | tee "$SMOKE_DIR/validate.json"
 node -e '
 const fs = require("fs");
 const dir = process.argv[1];
@@ -71,6 +71,11 @@ for (const name of ["health.json", "schema.json", "validate.json"]) {
   if (!d.ok) { console.error("cmsai smoke fail", f, d); process.exit(1); }
 }
 ' "$SMOKE_DIR"
+
+echo "[verify] agent gateway smoke"
+AGENT_SMOKE="$ROOT/logs/cmsai-agent-smoke"
+mkdir -p "$AGENT_SMOKE"
+npx tsx scripts/agent-smoke.ts "$AGENT_SMOKE"
 
 if [[ "$MODE" == "full" ]]; then
   echo "[verify] build"

@@ -41,9 +41,23 @@ check "/hub"
 check "/hub/agent-systems"
 check "/techIP"
 check "/techIP/coding-agents"
+check "/techIP/personal-agent"
+check "/articles"
+check "/articles/personal-agent-os"
+check "/articles/personal-agent-os/why-personal-agent"
+check "/archive/space"
 check "/map"
 check "/media"
 check "/media/brand-kit"
+
+# /space 已替换为 /articles，应重定向
+space_code="$(curl -s -o /dev/null -w "%{http_code}" "$BASE_URL/space" || true)"
+if [[ "$space_code" != "307" && "$space_code" != "308" && "$space_code" != "302" && "$space_code" != "301" ]]; then
+  echo "[verify] FAIL /space expected redirect, got ${space_code}" >&2
+  fail=1
+else
+  echo "[verify] ok /space redirect (${space_code})"
+fi
 
 HOME_HTML="$(curl -sf "$BASE_URL/")"
 if ! grep -q "AI改变所有" <<<"$HOME_HTML"; then

@@ -25,10 +25,12 @@ export function exitForCode(code?: string): ExitCode {
   switch (code) {
     case "validation":
     case "conflict":
+    case "forbidden":
       return EXIT.VALIDATION;
     case "not_found":
       return EXIT.NOT_FOUND;
     case "token":
+    case "not_configured":
       return EXIT.TOKEN;
     case "export":
       return EXIT.EXPORT;
@@ -55,7 +57,7 @@ export function emitFail(
   io: CliIo,
   command: string,
   error: string,
-  code: ServiceCode | "token" | "export" | "unknown" = "unknown",
+  code: ServiceCode | "token" | "export" | "forbidden" | "not_configured" | "accepted" | "unknown" = "unknown",
   data?: unknown
 ) {
   const payload: Record<string, unknown> = { ok: false, command, error, code };

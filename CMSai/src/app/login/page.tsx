@@ -16,11 +16,11 @@ export default function LoginPage() {
   const [pending, setPending] = useState(false);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-100 p-6">
-      <Card className="w-full max-w-sm space-y-4">
+    <div className="flex min-h-screen items-center justify-center bg-[var(--sidebar)] p-6">
+      <Card className="w-full max-w-sm space-y-4 border-white/10 bg-[var(--card)]">
         <div>
-          <p className="text-xs uppercase tracking-wide text-zinc-400">CMSai</p>
-          <h1 className="text-xl font-semibold">登录内容后台</h1>
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[var(--muted)]">CMSai</p>
+          <h1 className="text-xl font-semibold tracking-tight text-[var(--foreground)]">登录内容后台</h1>
         </div>
         <form
           className="space-y-3"

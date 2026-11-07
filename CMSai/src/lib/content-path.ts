@@ -9,7 +9,14 @@ export const TYPE_TO_DIR: Record<string, string> = {
   glossary: "glossary",
 };
 
-export const PORTAL_COLLECTIONS = ["hub", "techIP", "media", "docs"] as const;
+export const PORTAL_COLLECTIONS = [
+  "hub",
+  "techIP",
+  "media",
+  "docs",
+  "articleSeries",
+  "articles",
+] as const;
 export type PortalCollection = (typeof PORTAL_COLLECTIONS)[number];
 
 export const RESUME_COLLECTIONS = ["profile", "stages", "boards", "skills", "products", "projects"] as const;
@@ -35,8 +42,21 @@ export function typeFromCollection(collection: string): string | undefined {
   return found?.[0];
 }
 
-export function exportRelPath(collection: string, slug: string): string {
+export function exportRelPath(
+  collection: string,
+  slug: string,
+  opts?: { series?: string }
+): string {
   if (collection === "profile") return "profile.md";
+  if (collection === "articleSeries") return `articles/series/${slug}.md`;
+  if (collection === "articles") {
+    const series = (opts?.series || "").trim();
+    if (!series) throw new Error(`articles/${slug}: 缺少 series，无法导出路径`);
+    if (series.includes("..") || series.includes("/") || series.includes("\\")) {
+      throw new Error(`articles/${slug}: 非法 series=${series}`);
+    }
+    return `articles/${series}/${slug}.md`;
+  }
   return `${collection}/${slug}.md`;
 }
 
@@ -49,17 +69,35 @@ export function inferResumeCollection(filePath: string): string | undefined {
   return undefined;
 }
 
-export function parseContentRelPath(relPath: string): { collection: string; slug: string } | null {
+export type ContentRelPath = {
+  collection: string;
+  slug: string;
+  /** articles 正文所属系列 */
+  series?: string;
+};
+
+export function parseContentRelPath(relPath: string): ContentRelPath | null {
   const normalized = relPath.replace(/\\/g, "/").replace(/^\.?\//, "");
   const parts = normalized.split("/");
   if (parts.length === 1 && parts[0] === "profile.md") {
     return { collection: "profile", slug: "profile" };
   }
-  if (parts.length < 2) return null;
   const file = parts[parts.length - 1];
-  if (!file.endsWith(".md")) return null;
+  if (!file?.endsWith(".md")) return null;
   const slug = file.replace(/\.md$/, "");
+  if (!slug) return null;
+
+  // articles/series/{slug}.md
+  if (parts.length === 3 && parts[0] === "articles" && parts[1] === "series") {
+    return { collection: "articleSeries", slug };
+  }
+  // articles/{series}/{slug}.md
+  if (parts.length === 3 && parts[0] === "articles" && parts[1] !== "series") {
+    return { collection: "articles", slug, series: parts[1] };
+  }
+
+  if (parts.length < 2) return null;
   const collection = parts[0];
-  if (!collection || !slug) return null;
+  if (!collection) return null;
   return { collection, slug };
 }

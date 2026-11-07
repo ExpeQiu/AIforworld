@@ -62,6 +62,35 @@ describe("parseFrontmatter", () => {
     });
     expect(result.success).toBe(true);
   });
+
+  it("接受 articles 系列与正文", () => {
+    const series = parseFrontmatter("aiforworld", {
+      title: "Personal Agent OS",
+      slug: "personal-agent-os",
+      collection: "articleSeries",
+      summary: "系列",
+      tech_ips: ["personal-agent"],
+      order: 1,
+    });
+    expect(series.success).toBe(true);
+
+    const post = parseFrontmatter("aiforworld", {
+      title: "为什么需要 Personal Agent",
+      slug: "why-personal-agent",
+      collection: "articles",
+      series: "personal-agent-os",
+      part: 1,
+      tech_ips: ["personal-agent"],
+    });
+    expect(post.success).toBe(true);
+
+    const missingSeries = parseFrontmatter("aiforworld", {
+      title: "缺系列",
+      slug: "missing-series",
+      collection: "articles",
+    });
+    expect(missingSeries.success).toBe(false);
+  });
 });
 
 describe("resume schema", () => {

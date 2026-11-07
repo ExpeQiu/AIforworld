@@ -96,6 +96,8 @@ model MediaAsset {
   site      Site     @relation(fields: [siteId], references: [id], onDelete: Cascade)
   filename  String
   mime      String
+  /// cover | illustration | brand | screenshot | other
+  kind      String   @default("other")
   path      String
   size      Int      @default(0)
   width     Int?
@@ -104,6 +106,7 @@ model MediaAsset {
   updatedAt DateTime @updatedAt
 
   @@index([siteId, createdAt])
+  @@index([siteId, kind])
   @@map("media_assets")
 }
 

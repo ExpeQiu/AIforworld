@@ -5,7 +5,7 @@ export const SITE_NAME = "Aiforworld";
 export const SITE_SLOGAN = "AI改变所有";
 
 export const SITE_DESCRIPTION =
-  "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、Fanc Wiki，提供知识枢纽、知识体系与知识地图。";
+  "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、Fanc Wiki，提供知识枢纽、系列内容与知识地图。";
 
 export const SITE_KEYWORDS = [
   "Aiforworld",
@@ -48,14 +48,24 @@ export function getSiteUrl(): string {
   return process.env.NEXT_PUBLIC_SITE_URL || "https://www.aiforworld.cn";
 }
 
-/** 顶栏 about me：指向 personal 履历首页 */
-export function getAboutMeHref(): string {
+/** personal 履历站根地址 */
+export function getResumeOrigin(): string {
   if (process.env.NEXT_PUBLIC_RESUME_URL) {
-    return process.env.NEXT_PUBLIC_RESUME_URL;
+    return process.env.NEXT_PUBLIC_RESUME_URL.replace(/\/$/, "");
   }
   return process.env.NODE_ENV === "development"
     ? "http://127.0.0.1:3011"
     : "https://qiubin.aiforworld.cn";
+}
+
+/** 顶栏 about me：指向 personal 履历首页 */
+export function getAboutMeHref(): string {
+  return getResumeOrigin();
+}
+
+/** 顶栏产品：指向 personal 产品目录 */
+export function getProductsHref(): string {
+  return `${getResumeOrigin()}/products`;
 }
 
 function applyWikiEnv(links: CmsWikiLink[]): CmsWikiLink[] {
@@ -78,7 +88,7 @@ export function defaultSiteSettings(): CmsSite {
     keywords: [...SITE_KEYWORDS],
     heroCtas: [
       { label: "进入知识枢纽", href: "/hub" },
-      { label: "知识体系", href: "/space" },
+      { label: "内容", href: "/articles" },
       { label: "知识地图", href: "/map" },
     ],
     wikiLinks: applyWikiEnv(WIKI_LINKS),

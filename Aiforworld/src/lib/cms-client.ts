@@ -22,6 +22,10 @@ export type CmsDoc = {
   image: string;
   group?: string;
   order: number;
+  tech_ips?: string[];
+  series?: string;
+  part?: number;
+  published_at?: string;
   body: string;
   status: string;
   updatedAt: string;

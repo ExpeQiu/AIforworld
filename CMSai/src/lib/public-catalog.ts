@@ -22,6 +22,10 @@ export type PublicDoc = {
   image: string;
   group?: string;
   order: number;
+  tech_ips?: string[];
+  series?: string;
+  part?: number;
+  published_at?: string;
   body: string;
   status: string;
   updatedAt: string;
@@ -47,6 +51,9 @@ export function toPublicDoc(doc: {
   updatedAt: Date;
 }): PublicDoc {
   const fm = asRecord(doc.frontmatter);
+  const techIps = Array.isArray(fm.tech_ips)
+    ? fm.tech_ips.map((item) => String(item).trim()).filter(Boolean)
+    : [];
   return {
     slug: doc.slug,
     collection: doc.collection,
@@ -56,6 +63,10 @@ export function toPublicDoc(doc: {
     image: String(fm.image ?? ""),
     group: fm.group ? String(fm.group) : undefined,
     order: Number(fm.order ?? 0),
+    tech_ips: techIps,
+    series: fm.series ? String(fm.series) : undefined,
+    part: fm.part != null && fm.part !== "" ? Number(fm.part) : undefined,
+    published_at: fm.published_at ? String(fm.published_at).slice(0, 10) : undefined,
     body: doc.body,
     status: doc.status,
     updatedAt: doc.updatedAt.toISOString(),

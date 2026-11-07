@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
       cmsImagePattern(),
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/space",
+        destination: "/articles",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

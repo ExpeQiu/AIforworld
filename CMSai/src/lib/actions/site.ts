@@ -13,6 +13,6 @@ export async function setCurrentSiteAction(siteId: string) {
   }
   const jar = await cookies();
   jar.set(SITE_COOKIE, siteId, { path: "/", httpOnly: true, sameSite: "lax" });
-  revalidatePath("/");
+  revalidatePath("/", "layout");
   return { ok: true };
 }

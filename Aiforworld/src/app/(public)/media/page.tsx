@@ -5,7 +5,7 @@ import { listContent } from "@/lib/content";
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: "素材中心",
+  title: "创意中心",
   description: "品牌视觉素材、演示与技术文档的统一入口。",
 };
 
@@ -13,16 +13,16 @@ export default async function MediaPage() {
   const [mediaItems, docs] = await Promise.all([listContent("media"), listContent("docs")]);
 
   return (
-    <article className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+    <article className="mx-auto max-w-7xl px-4 py-12 sm:px-8 lg:px-12">
       <header>
         <nav className="mb-4 text-sm text-slate-500" aria-label="面包屑">
           <Link href="/" className="hover:underline">
             首页
           </Link>
           {" / "}
-          <span>素材中心</span>
+          <span>创意中心</span>
         </nav>
-        <h1 className="text-3xl font-bold text-slate-900">素材中心</h1>
+        <h1 className="text-3xl font-bold text-slate-900">创意中心</h1>
         <p className="mt-2 text-slate-600">品牌视觉素材、演示视频与技术文档的统一发布入口</p>
       </header>
 

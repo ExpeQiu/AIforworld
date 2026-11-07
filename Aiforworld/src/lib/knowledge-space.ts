@@ -66,7 +66,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     {
       id: "portal",
       name: "门户层",
-      role: "品牌入口、知识枢纽、知识地图、知识体系。",
+      role: "品牌入口、知识枢纽、系列内容、知识地图；原体系页已归档。",
       site_ids: ["aiforworld"],
     },
     {
@@ -100,8 +100,8 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
       port: 3010,
       public_url: "https://www.aiforworld.cn",
       local_url: "http://127.0.0.1:3010",
-      role: "品牌门户与知识体系入口",
-      collections: ["hub", "techIP", "media", "docs"],
+      role: "品牌门户与系列内容入口",
+      collections: ["hub", "techIP", "media", "docs", "articleSeries", "articles"],
       map_domains: [
         { key: "domain-agent", name: "Agent 工程" },
         { key: "domain-knowledge", name: "知识与检索" },

@@ -8,6 +8,7 @@ import { requireAdminSession } from "@/lib/session";
 import { getCurrentSiteId } from "@/lib/site-context";
 import { log } from "@/lib/logger";
 import { mediaPublicPath } from "@/lib/media-list";
+import { normalizeMediaKind } from "@/lib/media-kinds";
 
 const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/svg+xml"]);
 const MAX_BYTES = 8 * 1024 * 1024;
@@ -16,6 +17,7 @@ export async function uploadMediaAction(formData: FormData) {
   const session = await requireAdminSession();
   const siteId = await getCurrentSiteId();
   const file = formData.get("file");
+  const kind = normalizeMediaKind(formData.get("kind"));
   if (!(file instanceof File) || file.size === 0) {
     return { ok: false as const, error: "请选择文件" };
   }
@@ -33,6 +35,7 @@ export async function uploadMediaAction(formData: FormData) {
       siteId,
       filename: safeName,
       mime: file.type,
+      kind,
       path: "",
       size: bytes.length,
     },
@@ -45,13 +48,14 @@ export async function uploadMediaAction(formData: FormData) {
       actor: session.user.name || session.user.id,
       action: "media_upload",
       siteId,
-      detail: `${safeName} ${asset.id}`,
+      detail: `${kind} ${safeName} ${asset.id}`,
     },
   });
-  log("info", "media_upload", { siteId, mediaId: asset.id, mime: file.type, size: bytes.length });
+  log("info", "media_upload", { siteId, mediaId: asset.id, kind, mime: file.type, size: bytes.length });
   revalidatePath("/media");
+  revalidatePath("/creative");
   revalidatePath("/docs");
-  return { ok: true as const, id: asset.id, url: mediaPublicPath(asset.id) };
+  return { ok: true as const, id: asset.id, url: mediaPublicPath(asset.id), kind };
 }
 
 export async function deleteMediaAction(id: string) {
@@ -72,5 +76,6 @@ export async function deleteMediaAction(id: string) {
   });
   log("info", "media_delete", { siteId, mediaId: id });
   revalidatePath("/media");
+  revalidatePath("/creative");
   return { ok: true as const };
 }

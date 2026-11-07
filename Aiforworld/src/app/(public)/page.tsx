@@ -22,9 +22,9 @@ export default async function HomePage() {
     "fanc-wiki": { eyebrow: "FINANCE", tags: ["宏观经济", "资产定价", "配置框架"], icon: AudioLines, className: "af-world-finance" },
   };
   const paths = [
-    { href: "/space", icon: Layers3, title: "建立全局视角", description: "从知识体系出发，看见领域之间的联系。", label: "知识体系" },
+    { href: "/articles", icon: Layers3, title: "阅读系列长文", description: "从 Personal Agent 等能力 IP 出发，按系列深入。", label: "内容" },
     { href: "/map", icon: Compass, title: "找到你的坐标", description: "沿知识地图探索，让好奇心带你走得更远。", label: "知识地图" },
-    { href: "/media", icon: BookOpen, title: "把想法变成作品", description: "浏览素材与文档，为下一次创作积累灵感。", label: "素材中心" },
+    { href: "/media", icon: BookOpen, title: "把想法变成作品", description: "浏览素材与文档，为下一次创作积累灵感。", label: "创意中心" },
   ];
   return (
     <div className="af-home">

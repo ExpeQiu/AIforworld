@@ -7,6 +7,7 @@ export type ParsedDoc = {
   relPath: string;
   collection: string;
   slug: string;
+  series?: string;
   body: string;
   data: Record<string, unknown>;
 };
@@ -34,12 +35,20 @@ export function readMarkdownFile(contentRoot: string, fullPath: string): ParsedD
   const raw = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(raw);
   const slug = String((data as { slug?: string }).slug || parsed.slug);
+  const series =
+    parsed.series ||
+    (typeof (data as { series?: unknown }).series === "string"
+      ? String((data as { series: string }).series)
+      : undefined);
+  const merged: Record<string, unknown> = { ...(data as Record<string, unknown>), slug };
+  if (series) merged.series = series;
   return {
     relPath: rel,
     collection: parsed.collection,
     slug,
+    series,
     body: content.replace(/^\s+/, ""),
-    data: { ...(data as Record<string, unknown>), slug },
+    data: merged,
   };
 }
 

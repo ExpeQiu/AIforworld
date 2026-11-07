@@ -5,11 +5,21 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
-const mainNav = [
+type NavItem = {
+  href: string;
+  label: string;
+  matchPaths?: string[];
+  external?: boolean;
+};
+
+const internalNav: NavItem[] = [
   { href: "/hub", label: "知识枢纽" },
-  { href: "/space", label: "知识体系" },
+  { href: "/articles", label: "内容" },
+];
+
+const afterProductsNav: NavItem[] = [
+  { href: "/media", label: "创意", matchPaths: ["/media"] },
   { href: "/map", label: "知识地图" },
-  { href: "/media", label: "素材中心", matchPaths: ["/media"] },
 ];
 
 function isActive(pathname: string, href: string, matchPaths?: string[]) {
@@ -22,12 +32,19 @@ function isActive(pathname: string, href: string, matchPaths?: string[]) {
 export function Header({
   siteName,
   aboutMeHref,
+  productsHref,
 }: {
   siteName: string;
   aboutMeHref: string;
+  productsHref: string;
 }) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const mainNav: NavItem[] = [
+    ...internalNav,
+    { href: productsHref, label: "产品", external: true },
+    ...afterProductsNav,
+  ];
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#111c1b]/95 backdrop-blur-md">
@@ -47,17 +64,31 @@ export function Header({
           aria-label="主导航"
         >
           {mainNav.map((item) => {
-            const active = isActive(pathname, item.href, item.matchPaths);
+            const active = !item.external && isActive(pathname, item.href, item.matchPaths);
+            const className = `relative py-1 text-xs transition-colors ${
+              active
+                ? "font-medium text-[#d2f59a]"
+                : "text-[#aebcb1] hover:text-white"
+            }`;
+            if (item.external) {
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={className}
+                >
+                  {item.label}
+                </a>
+              );
+            }
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative py-1 text-xs transition-colors ${
-                  active
-                    ? "font-medium text-[#d2f59a]"
-                    : "text-[#aebcb1] hover:text-white"
-                }`}
+                className={className}
               >
                 {item.label}
                 {active && (
@@ -101,14 +132,26 @@ export function Header({
           <ul className="space-y-3">
             {mainNav.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="block rounded px-1 py-2 text-sm text-white/90 hover:text-[#d2f59a]"
-                  aria-current={isActive(pathname, item.href, item.matchPaths) ? "page" : undefined}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </Link>
+                {item.external ? (
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block rounded px-1 py-2 text-sm text-white/90 hover:text-[#d2f59a]"
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link
+                    href={item.href}
+                    className="block rounded px-1 py-2 text-sm text-white/90 hover:text-[#d2f59a]"
+                    aria-current={isActive(pathname, item.href, item.matchPaths) ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                )}
               </li>
             ))}
             <li>

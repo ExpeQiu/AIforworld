@@ -25,6 +25,7 @@
     "lifecycle:verify": "bash scripts/verify.sh"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@prisma/client": "^5.22.0",
     "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
@@ -33,11 +34,15 @@
     "gray-matter": "^4.0.3",
     "js-yaml": "^4.1.0",
     "lucide-react": "^0.577.0",
+    "marked": "^18.1.3",
     "next": "^15.5.2",
     "next-auth": "^4.24.13",
     "prisma": "^5.22.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1",
     "tailwind-merge": "^3.5.0",
     "zod": "^3.25.76"
   },

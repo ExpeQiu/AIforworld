@@ -32,6 +32,10 @@ function dumpFrontmatter(siteId: string, raw: Record<string, unknown>) {
     if (raw.image) out.image = raw.image;
     if (raw.group) out.group = raw.group;
     if (raw.order != null) out.order = raw.order;
+    if (Array.isArray(raw.tech_ips) && raw.tech_ips.length) out.tech_ips = raw.tech_ips;
+    if (raw.series) out.series = raw.series;
+    if (raw.part != null) out.part = raw.part;
+    if (raw.published_at) out.published_at = raw.published_at;
     return out;
   }
   if (siteId === "resume" && raw.collection === "profile") {
@@ -111,7 +115,11 @@ export async function exportSiteDocuments(opts: {
         def.kind === "wiki"
           ? collectionFromType(String((parsed.data as { type?: string }).type ?? doc.collection))
           : doc.collection;
-      const rel = exportRelPath(collection, doc.slug);
+      const series =
+        collection === "articles"
+          ? String((parsed.data as { series?: string }).series ?? fm.series ?? "")
+          : undefined;
+      const rel = exportRelPath(collection, doc.slug, { series });
       if (rel.includes("..")) throw new Error(`${doc.slug}: 非法导出路径`);
       const body = serializeMarkdown(dumpFrontmatter(opts.siteId, asRecord(parsed.data)), doc.body);
       prepared.push({ rel, body, slug: doc.slug });

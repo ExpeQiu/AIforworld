@@ -87,7 +87,7 @@ body
   it("Fanc 扫资产目录，不扫产品与人物", () => {
     const root = fs.mkdtempSync(path.join(os.tmpdir(), "vault-"));
     writePage(
-      path.join(root, "资产"),
+      path.join(root, "07_个股档案"),
       "gold.md",
       `---
 title: 黄金
@@ -123,7 +123,7 @@ x
     );
     const { pages } = collectVaultPages("fanc-wiki", root);
     expect(pages.map((p) => p.slug)).toEqual(["gold"]);
-    expect(pages[0].frontmatter.vault_source).toBe("资产/gold.md");
+    expect(pages[0].frontmatter.vault_source).toBe("07_个股档案/gold.md");
   });
 
   it("显式 --root 优先于环境变量", () => {

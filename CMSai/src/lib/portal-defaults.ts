@@ -38,11 +38,11 @@ export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
   name: "Aiforworld",
   slogan: "AI改变所有",
   description:
-    "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、Fanc Wiki，提供知识枢纽、知识体系与知识地图。",
+    "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、Fanc Wiki，提供知识枢纽、系列内容与知识地图。",
   keywords: ["Aiforworld", "AI改变所有", "AI Wiki", "知识地图", "Agent", "GEO"],
   heroCtas: [
     { label: "进入知识枢纽", href: "/hub" },
-    { label: "知识体系", href: "/space" },
+    { label: "系列内容", href: "/articles" },
     { label: "知识地图", href: "/map" },
   ],
   hubSections: DEFAULT_HUB_SECTIONS,
@@ -243,9 +243,20 @@ export const DEFAULT_MAP_DOMAINS: MapSeedDomain[] = [
   },
 ];
 
-export function portalHref(collection: string, slug: string): string {
+export function portalHref(
+  collection: string,
+  slug: string,
+  opts?: { series?: string }
+): string {
   if (collection === "hub") return `/hub/${slug}`;
   if (collection === "techIP") return `/techIP/${slug}`;
   if (collection === "media") return `/media/${slug}`;
+  if (collection === "docs") return `/media#docs`;
+  if (collection === "articleSeries") return `/articles/${slug}`;
+  if (collection === "articles") {
+    const series = (opts?.series || "").trim();
+    if (series) return `/articles/${series}/${slug}`;
+    return `/articles`;
+  }
   return `/media`;
 }

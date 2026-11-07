@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { HubHome } from "@/components/web/HubHome";
 import { catalogToCards } from "@/lib/catalog";
-import { getSiteSettings } from "@/lib/site";
+import { getProductsHref, getSiteSettings } from "@/lib/site";
 
 export const revalidate = 60;
 
@@ -24,9 +24,10 @@ export default async function HubPage() {
     .map((s) => ({ title: s.title, cards: cardsByGroup[s.group] ?? [] }));
   const moreLinks = [
     { label: "能力 IP", href: "/techIP" },
-    { label: "知识体系", href: "/space" },
+    { label: "内容", href: "/articles" },
+    { label: "产品", href: getProductsHref() },
+    { label: "创意", href: "/media" },
     { label: "知识地图", href: "/map" },
-    { label: "素材中心", href: "/media" },
     ...site.wikiLinks.map((w) => ({ label: w.label, href: w.href })),
   ];
 

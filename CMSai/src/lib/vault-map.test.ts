@@ -1,5 +1,3 @@
-import fs from "fs";
-import os from "os";
 import path from "path";
 import { describe, expect, it } from "vitest";
 import { loadVaultMap, resolveVaultMapPath, describeVaultBinding, resolveVaultRoot } from "@/lib/vault-map";
@@ -12,7 +10,7 @@ describe("vault-map", () => {
     expect(map.sites["ai-wiki"].vault_rel).toBe("wiki");
     expect(map.sites["ai-wiki"].folders.map((f) => f.vault)).toEqual(["概念", "产品", "对比", "指南", "主题"]);
     expect(map.sites["autocar-wiki"].vault_rel).toBe("autocar-wiki");
-    expect(map.sites["fanc-wiki"].folders.map((f) => f.vault)).toContain("资产");
+    expect(map.sites["fanc-wiki"].folders.map((f) => f.vault)).toContain("07_个股档案");
     expect(map.sites["fanc-wiki"].folders.map((f) => f.vault)).not.toContain("产品");
     expect(map.ignore_dirs).toEqual(expect.arrayContaining(["来源摘要", "人物"]));
   });

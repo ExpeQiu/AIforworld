@@ -7,6 +7,26 @@
     "install": "npm install && chmod +x bin/cmsai",
     "verify": "./scripts/verify.sh"
   },
+  "transports": {
+    "cli": {
+      "command": "cmsai",
+      "notes": "本机 Bash；未配置 CMS_CLI_TOKEN 则本机信任"
+    },
+    "http": {
+      "base_path": "/api/agent/v1",
+      "manifest": "GET /api/agent/v1/manifest",
+      "commands": "POST /api/agent/v1/commands/{name}",
+      "jobs": "GET /api/agent/v1/jobs/{id}",
+      "auth": "Bearer CMS_AGENT_TOKEN 或 X-CMS-Agent-Token",
+      "actor_header": "X-CMS-Actor"
+    },
+    "mcp": {
+      "stdio": "cmsai mcp",
+      "http": "POST|GET /api/agent/v1/mcp",
+      "auth_http": "Bearer CMS_AGENT_TOKEN",
+      "notes": "工具名与 commands[].name 一致；写操作需 confirm=true"
+    }
+  },
   "commands": [
     {
       "name": "health",
@@ -98,7 +118,9 @@
       "timeout_sec": 30,
       "params": {
         "site": { "type": "string" },
-        "file": { "type": "string", "description": "含 frontmatter 的 Markdown 路径" }
+        "file": { "type": "string", "description": "含 frontmatter 的 Markdown 路径（本机）" },
+        "markdown": { "type": "string", "description": "内联 Markdown（远程推荐）" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"], "default": "DRAFT" }
       },
       "output": { "format": "json" },
       "exit_codes": { "0": "success", "2": "validation" }
@@ -112,8 +134,10 @@
       "timeout_sec": 60,
       "params": {
         "site": { "type": "string" },
-        "file": { "type": "string" },
-        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"], "default": "DRAFT" }
+        "file": { "type": "string", "description": "本机文件路径" },
+        "markdown": { "type": "string", "description": "内联 Markdown（远程推荐）" },
+        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"], "default": "DRAFT" },
+        "confirm": { "type": "boolean", "description": "HTTP/MCP 写操作必填 true" }
       },
       "output": { "format": "json" },
       "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
@@ -261,8 +285,10 @@
       "description": "从本机 Vault 导入 Wiki 草稿，默认 dry-run",
       "cli_template": "cmsai vault import --site {site} --format json",
       "agent_safe": "write_with_confirm",
+      "local_only": true,
       "interactive": false,
       "timeout_sec": 180,
+      "reason": "依赖本机 Vault 路径，仅 CLI",
       "params": {
         "site": { "type": "string", "enum": ["ai-wiki", "autocar-wiki", "fanc-wiki"] },
         "root": { "type": "string" },

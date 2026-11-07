@@ -29,7 +29,15 @@ export function publishedExportRels(docs: CheckDoc[]): Set<string> {
     const fm = asRecord(doc.frontmatter);
     const type = String(fm.type || "");
     const collection = type ? collectionFromType(type) : doc.collection;
-    rels.add(exportRelPath(collection, doc.slug));
+    // articles 集合的导出路径依赖 series（articles/<series>/<slug>.md），
+    // 与 export-content 保持一致，否则 check 会误报「缺少 series」。
+    const series =
+      collection === "articles" ? String(fm.series ?? "").trim() : "";
+    try {
+      rels.add(exportRelPath(collection, doc.slug, { series }));
+    } catch {
+      // 单篇缺 series 不应让整站 check 失败；该篇会在缺失导出检查里以 warn 呈现
+    }
   }
   return rels;
 }

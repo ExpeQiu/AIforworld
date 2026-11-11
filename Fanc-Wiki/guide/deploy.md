@@ -83,9 +83,14 @@ chown -R www:www "${WEBROOT}/.well-known"
 
 ## 4. 日常更新
 
+`PFwiki/fanc-wiki/`（沉淀镜像，唯一落点）经 `fanc-wiki-daily-publish.py publish` 同步进 `content/` 后：
+
 ```bash
+# 可选：export SSHPASS='...'
 bash deploy.sh
 ```
+
+> 🚫 边界（2026-11-11 老板明确）：自动管道只做到「本地构建 + 待发布清单」，**不执行** deploy.sh / rsync / ssh / git push。上线是后续独立动作，须老板明确批准后由 PMO 手动执行 `fanc-wiki-daily-publish.py deploy --confirm-publish`。本管道也不写 `Document/wiki/`（Obsidian 知识库）与 `openclaw/千岛湖团队/理财团队/`（理财团队库）。
 
 ## 5. 验收
 

@@ -17,7 +17,6 @@ const RESUME_LINKS = [
   { href: "/profile", label: "档案" },
   { href: "/timeline", label: "时间轴" },
   { href: "/skills", label: "技能" },
-  { href: "/products", label: "产品" },
   { href: "/projects", label: "项目" },
   { href: "/media", label: "媒体库" },
 ] as const;
@@ -99,6 +98,7 @@ export default async function OverviewPage() {
 
   const isPortal = kind === "portal";
   const isResume = kind === "resume";
+  const isProduct = kind === "product";
 
   let linkGaps: string[] = [];
   if (isResume) {
@@ -119,19 +119,21 @@ export default async function OverviewPage() {
 
   const collectionLabel = isPortal
     ? portalCollectionLabel
-    : isResume
+    : isResume || isProduct
       ? resumeCollectionLabel
       : (c: string) => c;
   const collectionHref = isPortal
     ? portalCollectionHref
     : isResume
       ? resumeCollectionHref
-      : (c: string) => `/docs?collection=${c}`;
+      : isProduct
+        ? (c: string) => (c === "products" ? "/products" : `/docs?collection=${c}`)
+        : (c: string) => `/docs?collection=${c}`;
 
   return (
     <div className="space-y-6">
       <h2 className="text-2xl font-semibold">
-        {isPortal ? "门户概览" : isResume ? "履历概览" : "站点概览"}
+        {isPortal ? "门户概览" : isResume ? "履历概览" : isProduct ? "产品概览" : "站点概览"}
       </h2>
       <div className="grid gap-4 md:grid-cols-3">
         <Card>
@@ -215,6 +217,10 @@ export default async function OverviewPage() {
               {item.label}
             </Link>
           ))
+        ) : kind === "product" ? (
+          <Link className="text-[#2f5d3a] hover:underline" href="/products">
+            产品
+          </Link>
         ) : (
           <>
             <Link className="text-[#2f5d3a] hover:underline" href="/docs">

@@ -18,7 +18,7 @@ const domainSchema = z.object({
 const siteSchema = z.object({
   id: z.string().min(1),
   name: z.string().min(1),
-  kind: z.enum(["cms", "portal", "wiki", "resume"]),
+  kind: z.enum(["cms", "portal", "wiki", "resume", "product"]),
   dir: z.string().min(1),
   port: z.number().int(),
   public_url: z.string().optional(),
@@ -64,7 +64,7 @@ export const knowledgeSpaceSchema = z.object({
 
 export type KnowledgeSpace = z.infer<typeof knowledgeSpaceSchema>;
 
-const REQUIRED_SITE_IDS = ["cmsai", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"] as const;
+const REQUIRED_SITE_IDS = ["cmsai", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume", "products"] as const;
 
 export function resolveKnowledgeSpacePath(): string {
   if (process.env.KNOWLEDGE_SPACE_PATH) {

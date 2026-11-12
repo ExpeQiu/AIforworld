@@ -12,12 +12,20 @@ export function resumeCollectionLabel(collection: string): string {
   return RESUME_COLLECTION_LABELS[collection] || collection;
 }
 
+export function productPublicPath(slug: string) {
+  return `/${slug}`;
+}
+
+export function productPublicUrl(slug: string) {
+  const base = (process.env.PRODUCT_PUBLIC_URL || "https://pd.aiforworld.cn").replace(/\/$/, "");
+  return `${base}/${slug}`;
+}
+
 /** 专页入口；docs 兜底 */
 export function resumeCollectionHref(collection: string): string {
   if (collection === "profile") return "/profile";
   if (collection === "stages") return "/timeline";
   if (collection === "skills") return "/skills";
-  if (collection === "products") return "/products";
   if (collection === "boards" || collection === "projects") return "/projects";
   return `/docs?collection=${collection}`;
 }
@@ -28,7 +36,6 @@ export function resumePublicPath(collection: string, slug: string): string {
   if (collection === "stages") return `/stages/${slug}`;
   if (collection === "boards") return `/boards/${slug}`;
   if (collection === "skills") return `/skills/${slug}`;
-  if (collection === "products") return `/products/${slug}`;
   if (collection === "projects") return `/projects/${slug}`;
   return "/";
 }

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { formatPeriod, getProfile, getTimeline, listBoardsWithProjects, listFeaturedProjects, listSkillNodes } from "@/lib/timeline";
 import { showcases } from "@/lib/product-showcase";
+import { productPublicHref } from "@/lib/product-origin";
 import "./home.css";
 
 const problems = [
@@ -42,10 +43,10 @@ export default function HomePage() {
           {problems.map(problem => <Link href={problem.href} key={problem.number}><span className="home-eyebrow">{problem.number} / {problem.link}</span><h2>{problem.title}</h2><p>{problem.text}</p><span className="problem-arrow" aria-hidden="true">↗</span></Link>)}
         </section>
         <section className="home-work" id="work">
-          <div className="home-section-heading"><div><p className="home-eyebrow">SELECTED PRODUCTS / 自研产品</p><h2>想法的另一种形态。</h2></div><Link className="home-text-link" href="/products">进入产品展厅 ↗</Link></div>
+          <div className="home-section-heading"><div><p className="home-eyebrow">SELECTED PRODUCTS / 自研产品</p><h2>想法的另一种形态。</h2></div><a className="home-text-link" href={productPublicHref()}>进入产品展厅 ↗</a></div>
           <p className="home-section-intro">围绕创作、知识与能力复用，探索工具怎样进入实际工作。</p>
           <div className="home-product-grid">
-            {Object.entries(showcases).map(([slug, product], index) => <Link href={`/products/${slug}`} className={`home-product home-product-${product.theme}`} key={slug}>
+            {Object.entries(showcases).map(([slug, product], index) => <a href={productPublicHref(slug)} className={`home-product home-product-${product.theme}`} key={slug}>
               <div className="home-product-top"><span className="home-eyebrow">0{index + 1} / {product.category}</span><span aria-hidden="true">↗</span></div>
               <div className="home-product-art" aria-hidden="true">
                 {slug === "writing-agent" ? <div className="home-manuscript"><span>从一页空白开始</span><strong>构思。起草。<br /><em>再向前一步。</em></strong><div className="manuscript-rule" /><small>01 规划　 /　02 起草　 /　03 修订</small></div>
@@ -54,7 +55,7 @@ export default function HomePage() {
                   : <div className="home-cockpit-art"><span>一个问题，一条理解的路径。</span><strong>问有所据。</strong><small>场景问题 → 领域知识 → 参考来源</small></div>}
               </div>
               <div className="home-product-description"><h3>{product.name}</h3><p>{product.description}</p><span>{slug === "knowledge-space" ? "主题探索" : "交互示例"} <span aria-hidden="true">→</span></span></div>
-            </Link>)}
+            </a>)}
           </div>
         </section>
         {featured.length > 0 && <section className="home-cases" id="featured-cases">
@@ -74,7 +75,7 @@ export default function HomePage() {
           <div className="home-career"><span className="home-eyebrow">近期阶段</span>{stages.map(stage => <Link href={`/stages/${stage.slug}`} key={stage.slug}><time>{formatPeriod(stage.period_start, stage.period_end)}</time><h3>{stage.title}<span aria-hidden="true">↗</span></h3></Link>)}</div>
         </section>
         <section className="home-domains" aria-label="领域入口"><p className="home-eyebrow">持续探索的领域</p><div>{boards.map(board => <Link href={`/boards/${board.slug}`} key={board.slug}>{board.title} ↗</Link>)}</div></section>
-        <footer className="home-footer"><Link href="/" className="home-wordmark">qiubin<span>邱斌</span></Link><p>以行业理解连接技术，以产品实践回应问题。</p><Link href="/products">继续探索产品 ↗</Link></footer>
+        <footer className="home-footer"><Link href="/" className="home-wordmark">qiubin<span>邱斌</span></Link><p>以行业理解连接技术，以产品实践回应问题。</p><a href={productPublicHref()}>继续探索产品 ↗</a></footer>
       </div>
     </div>
   );

@@ -35,7 +35,7 @@ export async function importSiteContent(siteId: string, overwrite = false) {
   let skipped = 0;
   const files = walkMarkdown(contentRoot);
   for (const full of files) {
-    const doc = readMarkdownFile(contentRoot, full);
+    const doc = readMarkdownFile(contentRoot, full, siteId);
     if (!doc) continue;
     const existing = await prisma.document.findUnique({
       where: { siteId_collection_slug: { siteId, collection: doc.collection, slug: doc.slug } },
@@ -51,7 +51,7 @@ export async function importSiteContent(siteId: string, overwrite = false) {
       title: String(doc.data.title ?? (doc.collection === "profile" ? doc.data.name : doc.slug) ?? doc.slug),
       slug: doc.slug,
     }) as Record<string, unknown>;
-    if (def.kind === "portal" || def.kind === "resume") {
+    if (def.kind === "portal" || def.kind === "resume" || def.kind === "product") {
       frontmatter.collection = doc.collection;
     }
     if (def.kind === "portal") {
@@ -66,7 +66,7 @@ export async function importSiteContent(siteId: string, overwrite = false) {
       frontmatter.title = String(frontmatter.name);
       frontmatter.slug = "profile";
     }
-    if (def.kind === "resume") {
+    if (def.kind === "resume" || def.kind === "product") {
       const parsed = parseFrontmatter(siteId, frontmatter);
       if (!parsed.success) {
         throw new Error(`${doc.relPath}: ${parsed.error}`);

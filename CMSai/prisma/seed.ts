@@ -3,6 +3,7 @@ import bcrypt from "bcryptjs";
 import { prisma } from "../src/lib/prisma";
 import { SITE_DEFS, resolveSitePaths } from "../src/lib/sites-config";
 import { importAllSites } from "../src/lib/import-content";
+import { migrateResumeProducts } from "../src/lib/services/sites";
 import { ensurePortalMap, ensurePortalSettings } from "../src/lib/ensure-portal";
 
 async function main() {
@@ -41,10 +42,11 @@ async function main() {
     });
   }
 
+  const migrated = await migrateResumeProducts();
   const results = await importAllSites(false);
   await ensurePortalSettings("aiforworld");
   await ensurePortalMap("aiforworld");
-  console.log("[seed] admin + sites + import + portal defaults", JSON.stringify(results));
+  console.log("[seed] admin + sites + import + portal defaults", JSON.stringify({ migrated, results }));
 }
 
 main()

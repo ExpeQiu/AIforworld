@@ -66,6 +66,50 @@ describe("dispatchAgentCommand", () => {
     expect(result.code).toBe("forbidden");
   });
 
+  it("media-list demo ok", async () => {
+    const result = await dispatchAgentCommand(
+      "media-list",
+      { site: "aiforworld" },
+      { channel: "http", actor: "agent:http", demo: true }
+    );
+    expect(result.ok).toBe(true);
+    expect(Array.isArray(result.data)).toBe(true);
+  });
+
+  it("media-upload 远程需 confirm", async () => {
+    const denied = await dispatchAgentCommand(
+      "media-upload",
+      { site: "aiforworld", content_base64: "aaaa", filename: "x.png", mime: "image/png" },
+      { channel: "http", actor: "agent:http", demo: true }
+    );
+    expect(denied.ok).toBe(false);
+    expect(denied.error).toMatch(/confirm/);
+
+    const ok = await dispatchAgentCommand(
+      "media-upload",
+      {
+        site: "aiforworld",
+        confirm: true,
+        content_base64: "aaaa",
+        filename: "x.png",
+        mime: "image/png",
+        kind: "cover",
+      },
+      { channel: "mcp", actor: "agent:mcp", demo: true, confirm: true }
+    );
+    expect(ok.ok).toBe(true);
+  });
+
+  it("media-delete 远程默认 forbidden", async () => {
+    const result = await dispatchAgentCommand(
+      "media-delete",
+      { site: "aiforworld", id: "x", confirm: true, force: true },
+      { channel: "http", actor: "agent:http", demo: true, confirm: true }
+    );
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe("forbidden");
+  });
+
   it("inline markdown validate demo", async () => {
     const result = await dispatchAgentCommand(
       "docs-validate",

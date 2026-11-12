@@ -5,7 +5,7 @@ import { getSiteDef } from "@/lib/sites-config";
 import { prisma } from "@/lib/prisma";
 import { listSiteMedia } from "@/lib/media-list";
 import { loadPortalDocOptions } from "@/lib/portal-doc-options";
-import { loadResumeDocOptions } from "@/lib/resume-doc-options";
+import { loadProductDocOptions, loadResumeDocOptions } from "@/lib/resume-doc-options";
 
 export const dynamic = "force-dynamic";
 
@@ -34,7 +34,11 @@ export default async function NewDocPage({
     }),
     listSiteMedia(siteId),
     def.kind === "portal" ? loadPortalDocOptions(siteId) : Promise.resolve({ seriesOptions: [], techIpOptions: [] }),
-    def.kind === "resume" ? loadResumeDocOptions(siteId) : Promise.resolve(EMPTY_RESUME),
+    def.kind === "resume"
+      ? loadResumeDocOptions(siteId)
+      : def.kind === "product"
+        ? loadProductDocOptions(siteId)
+        : Promise.resolve(EMPTY_RESUME),
   ]);
 
   return (

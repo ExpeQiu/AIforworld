@@ -274,7 +274,7 @@ cmd_verify() {
   space_log "registry ids=${yml_ids}"
   python3 -c 'import json,sys
 cli=json.loads(sys.argv[1])
-need=["cmsai","aiforworld","ai-wiki","autocar-wiki","fanc-wiki","resume"]
+need=["cmsai","aiforworld","ai-wiki","autocar-wiki","fanc-wiki","resume","products"]
 missing=[i for i in need if i not in cli]
 if missing:
     raise SystemExit("登记表/CLI 缺少: "+", ".join(missing))

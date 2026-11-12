@@ -9,7 +9,6 @@ const nav = [
   { href: "/", label: "首页" },
   { href: "/timeline", label: "经历" },
   { href: "/skills", label: "技能" },
-  { href: "/products", label: "产品" },
   { href: "/boards/auto", label: "汽车" },
   { href: "/boards/strategy", label: "战略" },
   { href: "/boards/ai-product", label: "AI全链路" },

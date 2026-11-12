@@ -25,3 +25,19 @@ export async function loadResumeDocOptions(siteId: string) {
   ]);
   return { skillOptions, boardOptions, productOptions, stageOptions };
 }
+
+export async function loadProductDocOptions(siteId: string) {
+  const [skillOptions, productOptions] = await Promise.all([
+    prisma.document.findMany({
+      where: { siteId: "resume", collection: "skills" },
+      select: { slug: true, title: true },
+      orderBy: { slug: "asc" },
+    }),
+    prisma.document.findMany({
+      where: { siteId, collection: "products" },
+      select: { slug: true, title: true },
+      orderBy: { slug: "asc" },
+    }),
+  ]);
+  return { skillOptions, boardOptions: [], productOptions, stageOptions: [] };
+}

@@ -19,14 +19,17 @@ export const PORTAL_COLLECTIONS = [
 ] as const;
 export type PortalCollection = (typeof PORTAL_COLLECTIONS)[number];
 
-export const RESUME_COLLECTIONS = ["profile", "stages", "boards", "skills", "products", "projects"] as const;
+export const RESUME_COLLECTIONS = ["profile", "stages", "boards", "skills", "projects"] as const;
 export type ResumeCollection = (typeof RESUME_COLLECTIONS)[number];
+
+export const PRODUCT_COLLECTIONS = ["products"] as const;
 
 const RESUME_DIRS = new Set<string>(RESUME_COLLECTIONS.filter((id) => id !== "profile"));
 
 export function listCollections(siteId: string): string[] {
   if (siteId === "aiforworld") return [...PORTAL_COLLECTIONS];
   if (siteId === "resume") return [...RESUME_COLLECTIONS];
+  if (siteId === "products") return [...PRODUCT_COLLECTIONS];
   if (siteId === "fanc-wiki") {
     return ["topics", "concepts", "assets", "compare", "guides", "threads", "glossary"];
   }
@@ -45,8 +48,9 @@ export function typeFromCollection(collection: string): string | undefined {
 export function exportRelPath(
   collection: string,
   slug: string,
-  opts?: { series?: string }
+  opts?: { series?: string; siteId?: string }
 ): string {
+  if (opts?.siteId === "products") return `${slug}.md`;
   if (collection === "profile") return "profile.md";
   if (collection === "articleSeries") return `articles/series/${slug}.md`;
   if (collection === "articles") {
@@ -76,7 +80,7 @@ export type ContentRelPath = {
   series?: string;
 };
 
-export function parseContentRelPath(relPath: string): ContentRelPath | null {
+export function parseContentRelPath(relPath: string, siteId?: string): ContentRelPath | null {
   const normalized = relPath.replace(/\\/g, "/").replace(/^\.?\//, "");
   const parts = normalized.split("/");
   if (parts.length === 1 && parts[0] === "profile.md") {
@@ -86,6 +90,9 @@ export function parseContentRelPath(relPath: string): ContentRelPath | null {
   if (!file?.endsWith(".md")) return null;
   const slug = file.replace(/\.md$/, "");
   if (!slug) return null;
+  if (siteId === "products" && parts.length === 1) {
+    return { collection: "products", slug };
+  }
 
   // articles/series/{slug}.md
   if (parts.length === 3 && parts[0] === "articles" && parts[1] === "series") {

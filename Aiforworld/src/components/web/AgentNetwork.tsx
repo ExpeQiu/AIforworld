@@ -9,7 +9,6 @@ import styles from "./AgentNetwork.module.css";
 
 type Hit = { id: string; x: number; y: number; z: number; radius: number };
 const byId = new Map(networkNodes.map((node) => [node.id, node]));
-const stageNames = { 基础: "基础能力", 规划: "接入规划", 愿景: "长期愿景" };
 const anchors = networkNodes.filter((node) => node.hub);
 const featured = new Set(["iphone", "desktop", "openclaw", "hermes", "wiki", "esp32", "dreamina", "autodl"]);
 const TAU = Math.PI * 2;
@@ -263,10 +262,7 @@ export function AgentNetwork() {
       />
     </div>
     <div className={styles.detail} aria-live="polite" aria-atomic="true">
-      <div><strong>{node.name}</strong><span>{networkGroups[node.group]} · {stageNames[node.stage]}</span></div>
       <p>{selected === "ac" ? "一个意图，连接终端、智能体与真实世界。" : node.role}</p>
-    </div>
-    <div className={styles.toolbar}>
       <div className={styles.controls}>
         <button type="button" aria-label="缩小三维网络" onClick={() => zoom(1 / 1.15)}>−</button>
         <button type="button" aria-label="放大三维网络" onClick={() => zoom(1.15)}>+</button>

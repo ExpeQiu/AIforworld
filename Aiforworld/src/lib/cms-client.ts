@@ -111,10 +111,25 @@ export function cmsApiUrl(): string {
   return (process.env.CMS_API_URL || "http://127.0.0.1:3020").replace(/\/$/, "");
 }
 
+/** 浏览器 / next/image 用的公网媒体根，如 https://www.aiforworld.cn/cmsai */
+export function cmsMediaPublicOrigin(): string {
+  const explicit = (process.env.CMS_MEDIA_PUBLIC_ORIGIN || "").replace(/\/$/, "");
+  if (explicit) return explicit;
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  if (site.startsWith("https://") && !/127\.0\.0\.1|localhost/i.test(site)) {
+    return `${site}/cmsai`;
+  }
+  return cmsApiUrl();
+}
+
 export function resolveCmsMediaUrl(src: string): string {
   if (!src) return src;
-  if (src.startsWith("/api/public/media/")) return `${cmsApiUrl()}${src}`;
-  return src;
+  let rel = src.trim();
+  if (rel.startsWith("/cmsai/api/public/media/")) {
+    rel = rel.slice("/cmsai".length);
+  }
+  if (!rel.startsWith("/api/public/media/")) return src;
+  return `${cmsMediaPublicOrigin()}${rel}`;
 }
 
 async function cmsFetch<T>(path: string, init?: RequestInit): Promise<T> {

@@ -17,8 +17,11 @@ metadata:
     - check
     - space-show
     - vault-map
+    - media-list
+    - media-get
   human_required_commands:
     - docs-delete
+    - media-delete
     - restore
 ---
 
@@ -64,7 +67,7 @@ npx tsx src/cli/index.ts space show --format json
 npx tsx src/cli/index.ts schema show --site ai-wiki --format json
 ```
 
-- 参数：`--site` = `aiforworld` | `ai-wiki` | `autocar-wiki` | `fanc-wiki` | `resume`
+- 参数：`--site` = `aiforworld` | `ai-wiki` | `autocar-wiki` | `fanc-wiki` | `resume` | `products`
 - 输出字段：`data.required`, `data.optional`, `data.types`, `data.domains`
 
 列出 / 读取文档（agent_safe: true）：
@@ -85,7 +88,7 @@ npx tsx src/cli/index.ts docs validate --site ai-wiki --file /tmp/draft.md --for
 
 - 退出码：0 成功 / 2 schema 或 related 失败
 
-内容检查（agent_safe: true）：校验已发布 related 与导出清单过期文件，不写库。
+内容检查（agent_safe: true）：校验已发布 related、产品站 `skills`/`wiki`，以及导出清单过期文件，不写库。
 
 ```bash
 npx tsx src/cli/index.ts check --format json
@@ -94,12 +97,24 @@ npx tsx src/cli/index.ts check --site ai-wiki --format json
 
 - 退出码：0 通过 / 2 有错误（过期导出或 related 断裂）
 
+媒体库（agent_safe: list/get；upload/publish 需 confirm；delete 需人工）：
+
+```bash
+npx tsx src/cli/index.ts media list --site aiforworld --format json --demo
+npx tsx src/cli/index.ts media upload --site aiforworld --file /tmp/cover.png --kind cover --format json
+# HTTP/MCP：content_base64 + filename + confirm=true
+npx tsx src/cli/index.ts media publish-creative --site aiforworld --id <mediaId> --format json
+```
+
+- 公开读：`GET /api/public/media/{id}`（写入 frontmatter / Markdown 用该路径）
+
 查看 Vault 目录对应（agent_safe: true）：
 
 ```bash
 npx tsx src/cli/index.ts vault map --format json
 npx tsx src/cli/index.ts vault map --site ai-wiki --format json
 ```
+
 
 - 输出字段：`data.sites[]` 或单站 `data.folders[]`（`vault` / `default_type` / `content` / `urls`）、`data.vault_rel`、`data.env_keys`
 - 映射真源：`architecture/vault-map.json`

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { projectsListedOnBoard, type BoardWithProjects } from "@/lib/timeline";
+import { productPublicHref } from "@/lib/product-origin";
 
 export function BoardCard({ board }: { board: BoardWithProjects }) {
   const listed = projectsListedOnBoard(board, board.projects);
@@ -39,9 +40,9 @@ export function BoardCard({ board }: { board: BoardWithProjects }) {
           {products.map((product, index) => (
             <span key={product.slug}>
               {index > 0 ? " · " : null}
-              <Link href={`/products/${product.slug}`} className="hover:text-sky-800">
+              <a href={productPublicHref(product.slug)} className="hover:text-sky-800">
                 {product.title}
-              </Link>
+              </a>
             </span>
           ))}
         </p>

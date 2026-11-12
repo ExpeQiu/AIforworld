@@ -57,6 +57,8 @@ if (!fs.existsSync(CONTENT_DIR)) {
 
 /** @type {Set<string>} */
 const allSlugs = new Set();
+/** @type {Map<string, string[]>} */
+const slugOwners = new Map();
 
 for (const folder of fs.readdirSync(CONTENT_DIR)) {
   const folderPath = path.join(CONTENT_DIR, folder);
@@ -66,6 +68,17 @@ for (const folder of fs.readdirSync(CONTENT_DIR)) {
     const raw = fs.readFileSync(path.join(folderPath, file), 'utf8');
     const { data } = matter(raw);
     allSlugs.add(data.slug);
+    const id = `${folder}/${file}`;
+    if (!slugOwners.has(data.slug)) slugOwners.set(data.slug, []);
+    slugOwners.get(data.slug).push(id);
+  }
+}
+
+// 重复 slug 守卫：astro 按目录顺序静默覆盖后写者，
+// 会让前一个目录的页面从 dist 消失（rsync --delete 上线后直接 404）。
+for (const [slug, ids] of slugOwners) {
+  if (ids.length > 1) {
+    err(`slug 重复: "${slug}" 同时存在于 ${ids.join(' / ')} —— 只能保留一份，否则 astro 会覆盖且旧目录页面不生成`);
   }
 }
 

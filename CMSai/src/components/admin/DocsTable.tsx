@@ -15,9 +15,15 @@ export type DocRow = {
   status: string;
   updatedAt: string;
   type: string;
+  /** 标题点击目标；默认 `/docs/:id` */
+  href?: string;
 };
 
-export function DocsTable({ rows }: { rows: DocRow[] }) {
+export function DocsTable({
+  rows,
+}: {
+  rows: DocRow[];
+}) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [selected, setSelected] = useState<string[]>([]);
@@ -102,7 +108,7 @@ export function DocsTable({ rows }: { rows: DocRow[] }) {
                   <input type="checkbox" checked={selected.includes(doc.id)} onChange={() => toggle(doc.id)} />
                 </td>
                 <td className="px-4 py-2">
-                  <Link className="hover:underline" href={`/docs/${doc.id}`}>
+                  <Link className="hover:underline" href={doc.href || `/docs/${doc.id}`}>
                     {doc.title}
                   </Link>
                 </td>

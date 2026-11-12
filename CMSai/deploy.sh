@@ -15,7 +15,7 @@ SSH=(ssh "${SSH_OPTS[@]}" "${USER}@${HOST}")
 RSYNC_RSH="ssh ${SSH_OPTS[*]}"
 
 echo "==> 同步源码 → ${USER}@${HOST}:${REMOTE_PATH}"
-"${SSH[@]}" "mkdir -p ${REMOTE_PATH} ${SITES_PATH}/{aiforworld,ai-wiki,autocar-wiki,fanc-wiki,resume}/content ${ARCH_PATH} /var/log/cmsai"
+"${SSH[@]}" "mkdir -p ${REMOTE_PATH} ${SITES_PATH}/{aiforworld,ai-wiki,autocar-wiki,fanc-wiki,resume}/content /opt/products/content ${ARCH_PATH} /var/log/cmsai"
 
 rsync -az --delete \
   -e "$RSYNC_RSH" \
@@ -46,6 +46,8 @@ rsync -az --delete -e "$RSYNC_RSH" \
   "${SPACE}/Fanc-Wiki/content/" "${USER}@${HOST}:${SITES_PATH}/fanc-wiki/content/"
 rsync -az --delete -e "$RSYNC_RSH" \
   "${SPACE}/personal/content/" "${USER}@${HOST}:${SITES_PATH}/resume/content/"
+rsync -az --delete -e "$RSYNC_RSH" \
+  "${SPACE}/products/content/" "${USER}@${HOST}:/opt/products/content/"
 
 AGENT_TOKEN_FILE="${ROOT}/logs/cloud-agent-token.txt"
 mkdir -p "${ROOT}/logs"

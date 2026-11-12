@@ -61,6 +61,7 @@ export default async function CreativePage() {
             status: doc.status,
             updatedAt: doc.updatedAt.toISOString().slice(0, 10),
             type: str(asRecord(doc.frontmatter).subtitle),
+            href: `/creative/view/${doc.id}`,
           }))}
         />
       </section>
@@ -83,6 +84,7 @@ export default async function CreativePage() {
             status: doc.status,
             updatedAt: doc.updatedAt.toISOString().slice(0, 10),
             type: "",
+            href: `/creative/view/${doc.id}`,
           }))}
         />
       </section>

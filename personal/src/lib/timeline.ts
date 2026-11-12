@@ -342,8 +342,16 @@ export function getSkill(slug: string): SkillDim | null {
   return listSkills().find((s) => s.slug === slug) ?? null;
 }
 
+function productContentDir() {
+  const configured = process.env.PRODUCT_CONTENT_ROOT?.replace(/\/$/, "");
+  if (configured && fs.existsSync(configured)) return configured;
+  const sibling = path.resolve(process.cwd(), "../products/content");
+  if (fs.existsSync(sibling)) return sibling;
+  return path.join(CONTENT_ROOT, "products");
+}
+
 function listProductsRaw(): Product[] {
-  const dir = path.join(CONTENT_ROOT, "products");
+  const dir = productContentDir();
   if (!fs.existsSync(dir)) {
     logResume("warn", "products_missing", { dir });
     return [];

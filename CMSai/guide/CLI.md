@@ -14,18 +14,22 @@ npm run cmsai -- health --format json --demo
 | 命令 | 说明 |
 |------|------|
 | `health` | 库与登记表站点路径 |
-| `sites list` | 内容站点（门户、三 Wiki、个人履历 `resume`） |
+| `sites list` | 内容站点（门户、三 Wiki、个人履历 `resume`、产品 `products`） |
 | `space show` | 知识空间分层、六站与跨站桥 |
-| `schema show --site` | 该站 frontmatter 字段 |
+| `schema show --site` | 该站 frontmatter 字段。产品站必填含 `line`、`skills`、`page` |
 | `docs list/get/validate` | 只读；validate/upsert 支持 `--file` 或 `--markdown` |
 | `docs upsert` | 按集合 + slug 创建或更新 |
 | `docs publish/unpublish` | 改状态 |
 | `docs delete --force` | 只删库 |
 | `versions list/restore` | 版本 |
 | `export` / `import` | 导出到仓 / 从仓导入。`export --include-draft` 为预览；`export --rollback` 回滚上一成功版本 |
-| `check [--site]` | related 与 `.cms-manifest.json` 过期文件；有错误退出 2 |
+| `check [--site]` | related、产品站 `skills`/`wiki`，以及 `.cms-manifest.json` 过期文件；有错误退出 2 |
 | `vault map [--site]` | Obsidian 中文目录 ↔ CMS type ↔ Wiki `content/` |
 | `vault import --site` | 从本机 Vault 导入 Wiki，默认 dry-run，`--apply` 写草稿，冲突需 `--overwrite`（仅本机） |
+| `media list/get` | 媒体库只读；可按 `kind` 筛 |
+| `media upload` | 上传图片；本机 `--file`，远程/Agent 用 `--content-base64` + `--filename` |
+| `media delete --force` | 删库记录与文件 |
+| `media publish-creative` | 门户：素材 → 创意 `media` 文档草稿 |
 | `backup [--out]` | SQLite `.backup`、媒体与登记表 |
 | `restore --from --target` | 恢复到隔离目录，拒绝覆盖业务根 |
 | `mcp` | 启动 MCP stdio（供 Codex / Cursor） |

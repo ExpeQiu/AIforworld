@@ -25,7 +25,40 @@ export async function ensureSite(def: SiteDef) {
   });
 }
 
+/** 履历里的产品稿改挂到产品站。目标 slug 已存在则跳过，避免唯一键冲突。 */
+export async function migrateResumeProducts() {
+  const docs = await prisma.document.findMany({
+    where: { siteId: "resume", collection: "products" },
+    select: { id: true, collection: true, slug: true },
+  });
+  let moved = 0;
+  let skipped = 0;
+  for (const doc of docs) {
+    const clash = await prisma.document.findUnique({
+      where: {
+        siteId_collection_slug: { siteId: "products", collection: doc.collection, slug: doc.slug },
+      },
+      select: { id: true },
+    });
+    if (clash) {
+      skipped += 1;
+      continue;
+    }
+    await prisma.document.update({ where: { id: doc.id }, data: { siteId: "products" } });
+    moved += 1;
+  }
+  if (moved || skipped) {
+    log("info", "products_site_migrated", { moved, skipped });
+  }
+  return { moved, skipped };
+}
+
 export async function ensureSites() {
+  const product = SITE_DEFS.find((def) => def.id === "products");
+  if (product) {
+    await ensureSite(product);
+    await migrateResumeProducts();
+  }
   const ids = SITE_DEFS.map((def) => def.id);
   const count = await prisma.site.count({ where: { id: { in: ids } } });
   if (count >= ids.length) {

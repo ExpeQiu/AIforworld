@@ -138,7 +138,7 @@ chown -R www:www "${WEBROOT}/.well-known"
 
 ## 4. 日常更新
 
-Document/wiki 或 `content/` 有更新后：
+`PFwiki/AI-wiki/`（沉淀镜像）经 `ai-wiki-daily-publish.py publish` 同步进 `content/` 后：
 
 ```bash
 # 可选：export SSHPASS='...'

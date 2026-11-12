@@ -87,6 +87,7 @@ export function DocumentForm({
   defaultCollection,
   aside,
 }: Props) {
+  const catalogKind = kind === "resume" || kind === "product";
   const router = useRouter();
   const bodyRef = useRef<HTMLTextAreaElement>(null);
   const [pending, start] = useTransition();
@@ -124,11 +125,11 @@ export function DocumentForm({
     String(
       fm.collection ??
         defaultCollection ??
-        (kind === "resume" ? "projects" : options.collections[0] ?? "hub")
+        (catalogKind ? (kind === "product" ? "products" : "projects") : options.collections[0] ?? "hub")
     )
   );
   const [frontmatterYaml, setFrontmatterYaml] = useState(
-    kind === "resume" ? resumeExtraYaml(fm, String(fm.collection ?? defaultCollection ?? "projects")) : ""
+    catalogKind ? resumeExtraYaml(fm, String(fm.collection ?? defaultCollection ?? (kind === "product" ? "products" : "projects"))) : ""
   );
   const [headline, setHeadline] = useState(String(fm.headline ?? ""));
   const [focus, setFocus] = useState(String(fm.focus ?? ""));
@@ -209,7 +210,7 @@ export function DocumentForm({
   }
 
   function buildFrontmatter(): Record<string, unknown> | null {
-    if (kind === "resume") {
+    if (catalogKind) {
       let extra: unknown = {};
       if (frontmatterYaml.trim()) {
         try {
@@ -499,7 +500,7 @@ export function DocumentForm({
 
   const metaFields = (
     <div className="space-y-4">
-      <Field label={kind === "resume" && collection === "profile" ? "姓名" : "标题"}>
+      <Field label={catalogKind && collection === "profile" ? "姓名" : "标题"}>
         <Input value={title} onChange={(e) => setTitle(e.target.value)} required />
       </Field>
       <Field label="Slug">
@@ -554,7 +555,7 @@ export function DocumentForm({
             disabled={Boolean(initial)}
             onChange={(e) => {
               const next = e.target.value;
-              if (kind === "resume") {
+              if (catalogKind) {
                 switchResumeCollection(next);
                 return;
               }
@@ -568,7 +569,7 @@ export function DocumentForm({
               <option key={c} value={c}>
                 {kind === "portal"
                   ? portalCollectionLabel(c)
-                  : kind === "resume"
+                  : catalogKind
                     ? resumeCollectionLabel(c)
                     : c}
               </option>
@@ -577,7 +578,7 @@ export function DocumentForm({
         </Field>
       )}
 
-      {kind === "resume" ? (
+      {catalogKind ? (
         resumeFields
       ) : kind === "portal" ? (
         <>

@@ -19,11 +19,18 @@ import { importVault, resolveVaultRoot } from "@/lib/services/vault-import";
 import { describeAllVaultBindings, describeVaultBinding } from "@/lib/vault-map";
 import { describeKnowledgeSpace } from "@/lib/knowledge-space";
 import { healthCheck, listSites, requireSite } from "@/lib/services/sites";
+import {
+  deleteMedia,
+  getMedia,
+  listMedia,
+  publishMediaToCreative,
+  uploadMedia,
+} from "@/lib/services/media";
 import fs from "fs";
 import { appendAgentAudit } from "./audit";
 import { agentAllowDestructive } from "./auth";
 import { appendCliAudit } from "./cli-audit";
-import { DEMO_DOC_LIST, DEMO_WIKI_DOC } from "./demo";
+import { DEMO_DOC_LIST, DEMO_MEDIA_LIST, DEMO_WIKI_DOC } from "./demo";
 import { createAgentJob, runAgentJobInBackground } from "./jobs";
 import { parseMarkdownDocument } from "./markdown";
 import { findManifestCommand } from "./manifest";
@@ -482,6 +489,138 @@ async function executeCommand(
         added: result.added,
         updated: result.updated,
       });
+      return okResult(command, result);
+    }
+    case "media-list": {
+      const siteId = str(params, "site");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (ctx.demo) return okResult(command, DEMO_MEDIA_LIST);
+      const kind = str(params, "kind");
+      const limitRaw = params.limit;
+      const limit =
+        typeof limitRaw === "number"
+          ? limitRaw
+          : limitRaw != null
+            ? Number(limitRaw)
+            : undefined;
+      const rows = await listMedia({
+        siteId: siteId!,
+        kind,
+        limit: Number.isFinite(limit) ? limit : undefined,
+      });
+      return okResult(command, rows);
+    }
+    case "media-get": {
+      const siteId = str(params, "site");
+      const id = str(params, "id");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (!id) return failResult(command, "缺少 id", "validation");
+      if (ctx.demo) {
+        const item = DEMO_MEDIA_LIST.find((m) => m.id === id) || DEMO_MEDIA_LIST[0];
+        return okResult(command, item);
+      }
+      const found = await getMedia(siteId!, id);
+      if (!found.ok) return failResult(command, found.error, found.code);
+      return okResult(command, found.item);
+    }
+    case "media-upload": {
+      const siteId = str(params, "site");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      const dryRun = bool(params, "dryRun") || bool(params, "dry_run");
+      if (ctx.demo) {
+        return okResult(command, {
+          id: "demo-media-upload",
+          url: "/api/public/media/demo-media-upload",
+          kind: str(params, "kind") || "cover",
+          size: 0,
+          dryRun: true,
+        });
+      }
+
+      const file = str(params, "file");
+      const contentBase64 = str(params, "content_base64") || str(params, "contentBase64");
+      let filename = str(params, "filename") || "";
+      let mime = str(params, "mime") || "";
+      let bytes: Buffer;
+
+      try {
+        if (file) {
+          if (!fs.existsSync(file)) {
+            return failResult(command, `文件不存在：${file}`, "validation");
+          }
+          bytes = fs.readFileSync(file);
+          if (!filename) filename = path.basename(file);
+        } else if (contentBase64) {
+          bytes = Buffer.from(contentBase64, "base64");
+          if (!filename) filename = "upload.bin";
+        } else {
+          return failResult(command, "需要 file 或 content_base64", "validation");
+        }
+      } catch (err) {
+        return failResult(command, err instanceof Error ? err.message : String(err), "validation");
+      }
+
+      const result = await uploadMedia({
+        siteId: siteId!,
+        actor: ctx.actor,
+        filename,
+        mime,
+        kind: str(params, "kind"),
+        bytes,
+        dryRun,
+      });
+      if (!result.ok) return failResult(command, result.error, result.code);
+      auditWrite(ctx, { command, siteId, id: result.id, kind: result.kind, dryRun });
+      return okResult(command, result);
+    }
+    case "media-delete": {
+      const siteId = str(params, "site");
+      const id = str(params, "id");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (!id) return failResult(command, "缺少 id", "validation");
+      const dryRun = bool(params, "dryRun") || bool(params, "dry_run");
+      if (ctx.demo) return okResult(command, { id, dryRun: true });
+      const force = bool(params, "force");
+      if (ctx.channel === "cli" && !force && !dryRun) {
+        return failResult(command, "删除需 --force", "validation");
+      }
+      const result = await deleteMedia({
+        siteId: siteId!,
+        actor: ctx.actor,
+        id,
+        dryRun,
+      });
+      if (!result.ok) return failResult(command, result.error, result.code);
+      auditWrite(ctx, { command, siteId, id, dryRun });
+      return okResult(command, result);
+    }
+    case "media-publish-creative": {
+      const siteId = str(params, "site");
+      const id = str(params, "id");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (!id) return failResult(command, "缺少 id", "validation");
+      const dryRun = bool(params, "dryRun") || bool(params, "dry_run");
+      if (ctx.demo) {
+        return okResult(command, {
+          documentId: "demo-doc",
+          slug: "demo-media",
+          title: "demo",
+          dryRun: true,
+        });
+      }
+      const result = await publishMediaToCreative({
+        siteId: siteId!,
+        actor: ctx.actor,
+        id,
+        dryRun,
+      });
+      if (!result.ok) return failResult(command, result.error, result.code);
+      auditWrite(ctx, { command, siteId, id, slug: result.slug, dryRun });
       return okResult(command, result);
     }
     case "backup": {

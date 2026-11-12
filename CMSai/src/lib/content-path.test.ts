@@ -48,7 +48,13 @@ describe("content-path", () => {
     expect(listCollections("aiforworld")).toContain("hub");
     expect(listCollections("aiforworld")).toContain("articleSeries");
     expect(listCollections("aiforworld")).toContain("articles");
-    expect(listCollections("resume")).toEqual(["profile", "stages", "boards", "skills", "products", "projects"]);
+    expect(listCollections("resume")).toEqual(["profile", "stages", "boards", "skills", "projects"]);
+    expect(listCollections("products")).toEqual(["products"]);
+    expect(exportRelPath("products", "writing-agent", { siteId: "products" })).toBe("writing-agent.md");
+    expect(parseContentRelPath("writing-agent.md", "products")).toEqual({
+      collection: "products",
+      slug: "writing-agent",
+    });
     expect(listCollections("fanc-wiki")).toContain("assets");
     expect(listCollections("fanc-wiki")).not.toContain("products");
   });

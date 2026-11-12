@@ -143,6 +143,134 @@ const resumeSkillSchema = z
   })
   .passthrough();
 
+const demoLinkSchema = z
+  .object({
+    label: textField,
+    href: z.string().min(1).optional(),
+    resumePath: z.string().min(1).optional(),
+  })
+  .passthrough()
+  .superRefine((link, ctx) => {
+    if (!link.href && !link.resumePath) {
+      ctx.addIssue({ code: "custom", message: "链接需要 href 或 resumePath" });
+    }
+  });
+
+const guideSchema = z
+  .object({
+    label: textField,
+    title: textField,
+    items: z.array(z.object({ title: textField, text: textField }).passthrough()).min(1),
+    questions: z.array(z.object({ q: textField, a: textField }).passthrough()).min(1),
+  })
+  .passthrough();
+
+const writingDemoSchema = z
+  .object({
+    kind: z.literal("writing"),
+    manuscriptTitle: textField,
+    manuscriptNote: textField,
+    chapters: z
+      .array(
+        z.object({ name: textField, title: textField, text: textField, detail: textField }).passthrough()
+      )
+      .min(1),
+  })
+  .passthrough();
+
+const knowledgeDemoSchema = z
+  .object({
+    kind: z.literal("knowledge"),
+    topics: z
+      .array(
+        z
+          .object({
+            name: textField,
+            label: textField,
+            title: textField,
+            text: textField,
+            links: z.array(demoLinkSchema).optional(),
+            useReferences: z.boolean().optional(),
+          })
+          .passthrough()
+      )
+      .min(1),
+  })
+  .passthrough();
+
+const skillsDemoSchema = z
+  .object({
+    kind: z.literal("skills"),
+    tasks: z
+      .array(
+        z
+          .object({
+            name: textField,
+            code: textField,
+            title: textField,
+            steps: z.array(z.object({ title: textField, text: textField }).passthrough()).min(1),
+          })
+          .passthrough()
+      )
+      .min(1),
+  })
+  .passthrough();
+
+const cockpitDemoSchema = z
+  .object({
+    kind: z.literal("cockpit"),
+    questions: z.array(z.object({ prompt: textField, answer: textField }).passthrough()).min(1),
+  })
+  .passthrough();
+
+const showcasePageSchema = z
+  .object({
+    featured: z.number().finite(),
+    mark: textField,
+    category: textField,
+    headline: textField,
+    description: textField,
+    action: textField,
+    theme: z.enum(["writing", "knowledge", "skills", "cockpit"]),
+    note: textField,
+    principle: textField,
+    explanation: textField,
+    badge: textField,
+    exploreNav: textField,
+    guide: guideSchema,
+    demo: z.discriminatedUnion("kind", [
+      writingDemoSchema,
+      knowledgeDemoSchema,
+      skillsDemoSchema,
+      cockpitDemoSchema,
+    ]),
+  })
+  .passthrough();
+
+const practiceStepSchema = z
+  .object({
+    title: textField,
+    owner: textField,
+    input: textField,
+    action: textField,
+    output: textField,
+    check: textField,
+  })
+  .passthrough();
+
+const practicePageSchema = z
+  .object({
+    mark: textField,
+    theme: z.enum(["crm", "erp", "scrm"]),
+    category: textField,
+    headline: textField,
+    description: textField,
+    journey: textField,
+    context: textField,
+    steps: z.array(practiceStepSchema).min(1),
+  })
+  .passthrough();
+
 const resumeProductSchema = z
   .object({
     collection: z.literal("products"),
@@ -162,8 +290,29 @@ const resumeProductSchema = z
     related: requiredStrings,
     skills: requiredStrings.min(1),
     wiki: z.array(resumeWikiLink).optional(),
+    page: z.unknown(),
   })
-  .passthrough();
+  .passthrough()
+  .superRefine((data, ctx) => {
+    const pageSchema = data.line === "self" ? showcasePageSchema : practicePageSchema;
+    const parsed = pageSchema.safeParse(data.page);
+    if (parsed.success) return;
+    if (data.page == null) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["page"],
+        message: data.line === "self" ? "自研产品需要落地页 page" : "企业实践需要落地页 page",
+      });
+      return;
+    }
+    for (const issue of parsed.error.issues) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["page", ...issue.path],
+        message: issue.message,
+      });
+    }
+  });
 
 const resumeProjectSchema = z
   .object({
@@ -194,7 +343,6 @@ export const resumeSchema = z
     resumeStageSchema,
     resumeBoardSchema,
     resumeSkillSchema,
-    resumeProductSchema,
     resumeProjectSchema,
   ])
   .superRefine((data, ctx) => {
@@ -245,12 +393,15 @@ export const aiforworldSchema = z
     }
   });
 
+export const productsSchema = resumeProductSchema;
+
 export const SITE_SCHEMAS = {
   aiforworld: aiforworldSchema,
   "ai-wiki": aiWikiSchema,
   "autocar-wiki": autocarWikiSchema,
   "fanc-wiki": fancWikiSchema,
   resume: resumeSchema,
+  products: productsSchema,
 } as const;
 
 export type SiteSchemaId = keyof typeof SITE_SCHEMAS;
@@ -288,13 +439,42 @@ export function describeSiteSchema(siteId: string) {
   const options = siteFieldOptions(siteId as SiteId);
   const portal = siteId === "aiforworld";
   const resume = siteId === "resume";
+  const product = siteId === "products";
   return {
     siteId,
-    required: portal || resume
+    required: portal
       ? ["title", "slug", "collection"]
-      : ["title", "slug", "type", "domain", "core_takeaway", "last_updated"],
-    optional: resume
-      ? ["按集合校验：profile / stages / boards / skills / products / projects"]
+      : resume
+        ? ["title", "slug", "collection"]
+        : product
+          ? [
+              "title",
+              "slug",
+              "collection",
+              "line",
+              "vendor",
+              "order",
+              "stance",
+              "period",
+              "role",
+              "audience",
+              "summary",
+              "modules",
+              "boundary",
+              "contribution",
+              "related",
+              "skills",
+              "page",
+            ]
+          : ["title", "slug", "type", "domain", "core_takeaway", "last_updated"],
+    optional: product
+      ? [
+          "wiki",
+          "page（line=self）：featured, mark, category, headline, description, action, theme, note, principle, explanation, badge, exploreNav, guide, demo",
+          "page（line=sap|scrm）：mark, theme, category, headline, description, journey, context, steps",
+        ]
+      : resume
+      ? ["按集合校验：profile / stages / boards / skills / projects"]
       : portal
       ? ["summary", "subtitle", "image", "group", "order", "tech_ips", "series", "part", "published_at"]
       : [
@@ -351,6 +531,16 @@ export function siteFieldOptions(siteId: SiteId) {
         domains: [] as string[],
         collections: [...RESUME_COLLECTIONS],
         schemaTypes: [] as string[],
+      };
+    case "products":
+      return {
+        types: [] as string[],
+        domains: [] as string[],
+        collections: ["products"],
+        schemaTypes: [] as string[],
+        lines: ["self", "sap", "scrm"],
+        stances: ["owned", "contributed"],
+        themes: ["writing", "knowledge", "skills", "cockpit", "crm", "erp", "scrm"],
       };
   }
 }

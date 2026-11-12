@@ -70,6 +70,39 @@ describe("cmsai demo", () => {
     expect(parsed.data.errorCount).toBe(0);
   });
 
+  it("media list --demo 返回示例素材", async () => {
+    const cap = capture();
+    const code = await runCli(["media", "list", "--site", "aiforworld", "--demo", "--format", "json"], cap.io);
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.command).toBe("media-list");
+    expect(parsed.data[0].url).toContain("/api/public/media/");
+  });
+
+  it("media upload --demo 不写盘", async () => {
+    const cap = capture();
+    const code = await runCli(
+      ["media", "upload", "--site", "aiforworld", "--demo", "--kind", "cover", "--format", "json"],
+      cap.io
+    );
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.command).toBe("media-upload");
+    expect(parsed.data.dryRun).toBe(true);
+  });
+
+  it("media publish-creative --demo 不写库", async () => {
+    const cap = capture();
+    const code = await runCli(
+      ["media", "publish-creative", "--site", "aiforworld", "--id", "demo-media-1", "--demo", "--format", "json"],
+      cap.io
+    );
+    expect(code).toBe(0);
+    const parsed = JSON.parse(cap.stdout);
+    expect(parsed.command).toBe("media-publish-creative");
+    expect(parsed.data.dryRun).toBe(true);
+  });
+
   it("vault map --demo 输出三站目录对应", async () => {
     const cap = capture();
     const code = await runCli(["vault", "map", "--demo", "--format", "json"], cap.io);

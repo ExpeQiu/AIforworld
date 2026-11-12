@@ -37,8 +37,8 @@ export function prepareDocumentPayload(siteId: string, input: DocumentInput): Pr
   if (def.kind === "portal") {
     fm.collection = String(fm.collection || "hub");
   }
-  if (def.kind === "resume") {
-    fm.collection = String(fm.collection || "projects");
+  if (def.kind === "resume" || def.kind === "product") {
+    fm.collection = String(fm.collection || (def.kind === "product" ? "products" : "projects"));
     if (fm.collection === "profile") {
       fm.slug = "profile";
       fm.name = String(fm.name || input.title);
@@ -66,7 +66,7 @@ async function siblingSlugs(
   const siblings = await prisma.document.findMany({
     where: {
       siteId,
-      ...(siteId === "resume" && collection ? { collection } : {}),
+      ...( (siteId === "resume" || siteId === "products") && collection ? { collection } : {}),
       ...(excludeId ? { NOT: { id: excludeId } } : {}),
     },
     select: { slug: true },

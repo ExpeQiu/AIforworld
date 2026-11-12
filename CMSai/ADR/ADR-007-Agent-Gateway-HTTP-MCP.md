@@ -89,3 +89,4 @@ curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \
 - 审计：HTTP/MCP → `logs/agent.log`；CLI → `logs/cli.log`。
 - 后台与 Agent 均在公网 `/cmsai` 下；登录靠账号口令，Agent 靠独立 Token。
 - 生产门户已接真源：`CMS_MOCK_MODE=false`，`CMS_API_URL=http://127.0.0.1:3020/cmsai` + `CMS_API_TOKEN`（与 Agent Token 不同）。本地 verify 仍可用 Mock。
+- 媒体库命令：`media-list` / `media-get` / `media-upload` / `media-delete` / `media-publish-creative`（与 CLI、HTTP、MCP 同构）。

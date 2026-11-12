@@ -63,9 +63,11 @@ export function getAboutMeHref(): string {
   return getResumeOrigin();
 }
 
-/** 顶栏产品：指向 personal 产品目录 */
+/** 顶栏产品：指向独立产品站 */
 export function getProductsHref(): string {
-  return `${getResumeOrigin()}/products`;
+  const configured = process.env.NEXT_PUBLIC_PRODUCT_URL || process.env.PRODUCT_PUBLIC_URL;
+  if (configured) return configured.replace(/\/$/, "");
+  return process.env.NODE_ENV === "development" ? "http://127.0.0.1:3012" : "https://pd.aiforworld.cn";
 }
 
 function applyWikiEnv(links: CmsWikiLink[]): CmsWikiLink[] {

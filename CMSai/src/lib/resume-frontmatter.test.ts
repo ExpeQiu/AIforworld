@@ -3,7 +3,7 @@ import {
   buildResumeFrontmatter,
   resumeExtraYaml,
 } from "@/lib/resume-frontmatter";
-import { resumeCollectionHref, resumePublicPath } from "@/lib/resume-labels";
+import { productPublicPath, resumeCollectionHref, resumePublicPath } from "@/lib/resume-labels";
 
 describe("buildResumeFrontmatter", () => {
   it("profile 用 title 作 name，写入 headline/focus", () => {
@@ -103,7 +103,8 @@ describe("resume labels", () => {
   it("集合入口与前台路径", () => {
     expect(resumeCollectionHref("boards")).toBe("/projects");
     expect(resumeCollectionHref("stages")).toBe("/timeline");
-    expect(resumePublicPath("products", "writing-agent")).toBe("/products/writing-agent");
+    expect(resumePublicPath("projects", "skill-platform")).toBe("/projects/skill-platform");
+    expect(productPublicPath("writing-agent")).toBe("/writing-agent");
     expect(resumePublicPath("profile", "profile")).toBe("/");
   });
 });

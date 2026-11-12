@@ -9,6 +9,7 @@ import { walkMarkdown } from "@/lib/md-io";
 import {
   missingExportIssues,
   publishedExportRels,
+  productLinkIssues,
   relatedIssues,
   staleExportIssues,
   type CheckDoc,
@@ -52,6 +53,22 @@ export async function checkSiteContent(siteId: string): Promise<{
   ).map(toCheckDoc);
 
   const issues = relatedIssues(siteId, docs);
+  if (siteId === "products") {
+    const refs = await prisma.document.findMany({
+      where: {
+        status: "PUBLISHED",
+        siteId: { in: ["resume", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"] },
+      },
+      select: { siteId: true, collection: true, slug: true, status: true },
+    });
+    const linkIssues = productLinkIssues(docs, refs);
+    issues.push(...linkIssues);
+    log("info", "product_link_check", {
+      siteId,
+      refs: refs.length,
+      issues: linkIssues.length,
+    });
+  }
   const { contentRoot } = resolveSitePaths(def);
   if (!contentRoot || !fs.existsSync(contentRoot)) {
     skipped.push("content-dir");
@@ -59,7 +76,7 @@ export async function checkSiteContent(siteId: string): Promise<{
     return { siteId, issues, skipped };
   }
 
-  const publishedRels = publishedExportRels(docs);
+  const publishedRels = publishedExportRels(docs, siteId);
   const onDisk = existingRels(contentRoot);
   const manifest = readManifest(contentRoot);
   const managed = manifest ? Object.keys(manifest.files) : [];

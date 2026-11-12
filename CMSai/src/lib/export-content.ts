@@ -6,7 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { log } from "@/lib/logger";
 import { collectionFromType, exportRelPath } from "@/lib/content-path";
 import { missingRelated, parseFrontmatter } from "@/lib/schema/registry";
-import { relatedSlugSet } from "@/lib/services/content-check";
+import { productLinkIssues, relatedSlugSet, type CheckDoc } from "@/lib/services/content-check";
 import { getSiteDef, resolveSitePaths } from "@/lib/sites-config";
 import { asRecord } from "@/lib/utils";
 import {
@@ -96,6 +96,27 @@ export async function exportSiteDocuments(opts: {
     });
     const prepared: Array<{ rel: string; body: string; slug: string }> = [];
 
+    if (opts.siteId === "products") {
+      const refs = await prisma.document.findMany({
+        where: {
+          status: "PUBLISHED",
+          siteId: { in: ["resume", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"] },
+        },
+        select: { siteId: true, collection: true, slug: true, status: true },
+      });
+      const linkDocs: CheckDoc[] = docs.map((doc) => ({
+        slug: doc.slug,
+        collection: doc.collection,
+        status: doc.status,
+        frontmatter: asRecord(doc.frontmatter),
+      }));
+      const linkIssues = productLinkIssues(linkDocs, refs, { publishedOnly: !opts.includeDraft });
+      if (linkIssues.length) {
+        throw new Error(linkIssues.map((issue) => `${issue.slug}: ${issue.message}`).join("；"));
+      }
+      log("info", "product_link_check", { siteId: opts.siteId, refs: refs.length, issues: 0 });
+    }
+
     for (const doc of docs) {
       const fm = asRecord(doc.frontmatter);
       const payload =
@@ -119,7 +140,7 @@ export async function exportSiteDocuments(opts: {
         collection === "articles"
           ? String((parsed.data as { series?: string }).series ?? fm.series ?? "")
           : undefined;
-      const rel = exportRelPath(collection, doc.slug, { series });
+      const rel = exportRelPath(collection, doc.slug, { series, siteId: opts.siteId });
       if (rel.includes("..")) throw new Error(`${doc.slug}: 非法导出路径`);
       const body = serializeMarkdown(dumpFrontmatter(opts.siteId, asRecord(parsed.data)), doc.body);
       prepared.push({ rel, body, slug: doc.slug });

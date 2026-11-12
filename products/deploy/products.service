@@ -1,0 +1,23 @@
+[Unit]
+Description=Aiforworld products (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/products
+EnvironmentFile=-/opt/products/.env
+Environment=NODE_ENV=production
+Environment=PORT=3012
+Environment=HOSTNAME=127.0.0.1
+ExecStart=/usr/local/bin/node server.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillMode=mixed
+LimitNOFILE=65536
+StandardOutput=append:/var/log/products/app.log
+StandardError=append:/var/log/products/app-error.log
+
+[Install]
+WantedBy=multi-user.target

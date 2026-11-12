@@ -14,7 +14,7 @@ export type SpaceDomain = {
 export type SpaceSite = {
   id: string;
   name: string;
-  kind: "cms" | "portal" | "wiki" | "resume";
+  kind: "cms" | "portal" | "wiki" | "resume" | "product";
   dir: string;
   port: number;
   public_url?: string;

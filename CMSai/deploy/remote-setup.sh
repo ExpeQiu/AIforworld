@@ -26,6 +26,7 @@ SITE_AI_WIKI_ROOT="${SITES_PATH}/ai-wiki"
 SITE_AUTOCAR_WIKI_ROOT="${SITES_PATH}/autocar-wiki"
 SITE_FANC_WIKI_ROOT="${SITES_PATH}/fanc-wiki"
 SITE_RESUME_ROOT="${SITES_PATH}/resume"
+SITE_PRODUCTS_ROOT="/opt/products"
 KNOWLEDGE_SPACE_PATH="${ARCH_PATH}/knowledge-space.yml"
 CMS_CLI_ACTOR="cli:cloud"
 CMS_AGENT_TOKEN="${TOKEN}"
@@ -33,6 +34,7 @@ CMS_AGENT_ALLOW_DESTRUCTIVE=false
 CMS_API_TOKEN="${API_TOKEN}"
 PORTAL_PUBLIC_URL="https://www.aiforworld.cn"
 RESUME_PUBLIC_URL="https://qiubin.aiforworld.cn"
+PRODUCT_PUBLIC_URL="https://pd.aiforworld.cn"
 NEXT_DIST_DIR=.next-prod
 EOF
   echo "${TOKEN}" > /root/cmsai-agent-token.txt
@@ -152,6 +154,12 @@ snippet = """
 # 去掉旧的 agent / cmsai-health 块，再插入统一片段
 text = re.sub(
     r"\n    location \^~ /api/agent/ \{.*?\n    \}\n",
+    "\n",
+    text,
+    flags=re.S,
+)
+text = re.sub(
+    r"\n    location \^~ /api/auth/ \{.*?\n    \}\n",
     "\n",
     text,
     flags=re.S,

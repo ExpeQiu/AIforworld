@@ -20,8 +20,12 @@ layers:
     site_ids: [ai-wiki, autocar-wiki, fanc-wiki]
   - id: person
     name: 履历层
-    role: 履历时间轴与一人公司技能、产品与主题板块，项目挂接技能/产品并外链百科。
+    role: 履历时间轴与一人公司技能、主题板块，项目挂接技能/产品并外链百科。
     site_ids: [resume]
+  - id: catalog
+    name: 产品层
+    role: 自研产品与企业实践展厅，独立于履历站。
+    site_ids: [products]
 
 sites:
   - id: cmsai
@@ -118,8 +122,20 @@ sites:
     port: 3011
     public_url: https://qiubin.aiforworld.cn
     local_url: http://127.0.0.1:3011
-    role: 个人时间轴串联职业履历；技能对齐一人公司六维；产品收 SAP / SCRM / 自研；项目分汽车 / 战略 / AI 产品并外链 Wiki
-    collections: [profile, stages, boards, projects, skills, products]
+    role: 个人时间轴串联职业履历；技能对齐一人公司六维；项目分汽车 / 战略 / AI 产品并外链产品站与 Wiki
+    collections: [profile, stages, boards, projects, skills]
+    start: bash scripts/start.sh
+    stop: bash scripts/stop.sh
+    verify: bash scripts/verify.sh
+  - id: products
+    name: 产品
+    kind: product
+    dir: products
+    port: 3012
+    public_url: https://pd.aiforworld.cn
+    local_url: http://127.0.0.1:3012
+    role: 自研产品与企业实践展厅
+    collections: [products]
     start: bash scripts/start.sh
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh

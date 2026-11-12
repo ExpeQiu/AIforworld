@@ -52,9 +52,6 @@ check "/projects/skill-platform"
 check "/projects/dealer-crm"
 check "/skills"
 check "/skills/judgment"
-check "/products"
-check "/products/sap-crm"
-check "/products/auto-scrm"
 check "/boards/auto"
 check "/boards/strategy"
 check "/boards/ai-product"
@@ -126,31 +123,14 @@ else
   log "ok skills product label"
 fi
 
-PRODUCT_HTML="$(curl -sf "$BASE_URL/products/sap-crm")"
-if ! grep -q "产品边界" <<<"$PRODUCT_HTML"; then
-  log "FAIL product template missing boundary"
+PRODUCT_REDIRECT="$(curl -s -o /dev/null -w "%{http_code} %{redirect_url}" "$BASE_URL/products/sap-crm" || true)"
+if [[ "$PRODUCT_REDIRECT" != 308* && "$PRODUCT_REDIRECT" != 301* ]] || [[ "$PRODUCT_REDIRECT" != *"/sap-crm"* ]]; then
+  log "FAIL /products/sap-crm redirect=${PRODUCT_REDIRECT}"
   fail=1
 else
-  log "ok product boundary"
+  log "ok product redirect ${PRODUCT_REDIRECT}"
 fi
-if ! grep -q "我的一段" <<<"$PRODUCT_HTML"; then
-  log "FAIL product template missing contribution"
-  fail=1
-else
-  log "ok product contribution"
-fi
-if ! grep -q "过往参与" <<<"$PRODUCT_HTML"; then
-  log "FAIL product template missing stance"
-  fail=1
-else
-  log "ok product stance"
-fi
-if ! grep -q "客户主数据" <<<"$PRODUCT_HTML"; then
-  log "FAIL product template missing module"
-  fail=1
-else
-  log "ok product module"
-fi
+
 if ! node "$ROOT/scripts/check-skills.mjs" >>"$LOG" 2>&1; then
   log "FAIL skill url resolve"
   fail=1

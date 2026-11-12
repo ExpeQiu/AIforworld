@@ -28,9 +28,9 @@ export function walkMarkdown(contentRoot: string): string[] {
   return out;
 }
 
-export function readMarkdownFile(contentRoot: string, fullPath: string): ParsedDoc | null {
+export function readMarkdownFile(contentRoot: string, fullPath: string, siteId?: string): ParsedDoc | null {
   const rel = path.relative(contentRoot, fullPath);
-  const parsed = parseContentRelPath(rel);
+  const parsed = parseContentRelPath(rel, siteId);
   if (!parsed) return null;
   const raw = fs.readFileSync(fullPath, "utf8");
   const { data, content } = matter(raw);

@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { lineLabel, LINE_TONE, type ProductLine } from "@/lib/labels";
+import { productPublicHref } from "@/lib/product-origin";
 import { cn } from "@/lib/utils";
 
 type ProductCardData = {
@@ -27,9 +27,9 @@ export function ProductCard({ product, projectCount }: { product: ProductCardDat
         </span>
       </div>
       <h2 className="mt-3 pl-2 text-xl font-semibold text-slate-900">
-        <Link href={`/products/${product.slug}`} className="hover:text-sky-800">
+        <a href={productPublicHref(product.slug)} className="hover:text-sky-800">
           {product.title}
-        </Link>
+        </a>
       </h2>
       <p className="mt-1 pl-2 font-mono text-xs text-slate-400">
         {product.period} · {product.role}

@@ -9,7 +9,8 @@ import { setCurrentSiteAction } from "@/lib/actions/site";
 import { getSiteDef, type SiteKind } from "@/lib/sites-config";
 
 const PORTAL_ONLY = ["/hub", "/content", "/creative", "/map"];
-const RESUME_ONLY = ["/profile", "/timeline", "/skills", "/products", "/projects"];
+const RESUME_ONLY = ["/profile", "/timeline", "/skills", "/projects"];
+const PRODUCT_ONLY = ["/products"];
 
 function kindOf(siteId: string): SiteKind {
   return getSiteDef(siteId)?.kind ?? "wiki";
@@ -21,13 +22,18 @@ function matchesPrefix(pathname: string, prefixes: string[]) {
 
 /** 切换站点组时，离开对方专属路由则回概览 */
 function nextPath(pathname: string, nextKind: SiteKind) {
-  if (nextKind === "portal") {
-    return matchesPrefix(pathname, RESUME_ONLY) ? "/" : pathname;
+  const foreign = (kind: SiteKind) => {
+    const blocked = [
+      ...(kind === "portal" ? [] : PORTAL_ONLY),
+      ...(kind === "resume" ? [] : RESUME_ONLY),
+      ...(kind === "product" ? [] : PRODUCT_ONLY),
+    ];
+    return matchesPrefix(pathname, blocked) ? "/" : pathname;
+  };
+  if (nextKind === "portal" || nextKind === "resume" || nextKind === "product") {
+    return foreign(nextKind);
   }
-  if (nextKind === "resume") {
-    return matchesPrefix(pathname, PORTAL_ONLY) ? "/" : pathname;
-  }
-  if (matchesPrefix(pathname, PORTAL_ONLY) || matchesPrefix(pathname, RESUME_ONLY)) {
+  if (matchesPrefix(pathname, [...PORTAL_ONLY, ...RESUME_ONLY, ...PRODUCT_ONLY])) {
     return "/";
   }
   return pathname;

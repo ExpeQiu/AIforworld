@@ -20,7 +20,7 @@ export default async function DocsPage({
   const siteId = await getCurrentSiteId();
   const kind = getSiteDef(siteId)?.kind;
   const isPortal = kind === "portal";
-  const isResume = kind === "resume";
+  const isResume = kind === "resume" || kind === "product";
   const params = await searchParams;
   const page = Math.max(1, Number(params.page || 1) || 1);
   const q = (params.q || "").trim();

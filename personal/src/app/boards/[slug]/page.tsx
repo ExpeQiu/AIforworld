@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getBoardWithProjects, groupProjectsByDomain, listBoards, projectsListedOnBoard } from "@/lib/timeline";
 import { renderMarkdown } from "@/lib/markdown";
 import { boardPresentations } from "@/lib/board-presentation";
+import { productPublicHref } from "@/lib/product-origin";
 import { SectionHero, SectionShell } from "@/components/sections/SectionShell";
 import { ProjectRows } from "@/components/sections/ProjectRows";
 export function generateStaticParams() { return listBoards().map(board => ({ slug: board.slug })); }
@@ -31,6 +32,6 @@ export default async function BoardPage({ params }: { params: Promise<{ slug: st
       {subskills.length > 0 && <section className="domain-group" id="supporting-practice"><div className="domain-group-title"><h2>专题实践</h2><span>{subskills.length} 项记录</span></div><ProjectRows projects={subskills} /></section>}
     </div></div>
     {board.body && <section className="domain-perspective" id="perspective"><div><p className="section-eyebrow">PERSPECTIVE</p><h2>关于这个领域</h2></div><div>{renderMarkdown(board.body)}</div></section>}
-    {products.length > 0 && <section className="domain-products"><div><p className="section-eyebrow">PRODUCT CONNECTIONS</p><h2>继续探索相关产品</h2></div><div>{products.map(product => <Link href={`/products/${product.slug}`} key={product.slug}><span>{product.line === "self" ? "自研产品" : "企业实践"}</span><strong>{product.title}</strong><span>↗</span></Link>)}</div></section>}
+    {products.length > 0 && <section className="domain-products"><div><p className="section-eyebrow">PRODUCT CONNECTIONS</p><h2>继续探索相关产品</h2></div><div>{products.map(product => <a href={productPublicHref(product.slug)} key={product.slug}><span>{product.line === "self" ? "自研产品" : "企业实践"}</span><strong>{product.title}</strong><span>↗</span></a>)}</div></section>}
   </SectionShell>;
 }

@@ -120,6 +120,42 @@ export function checkPersonalContent(contentRoot, options = {}) {
     return out;
   }
 
+  function loadFlat(dir, label) {
+    const docs = [];
+    const bySlug = new Map();
+    for (const name of listMd(dir)) {
+      const rel = `${label}/${name}`;
+      let doc;
+      try {
+        doc = readDoc(path.join(dir, name));
+      } catch (err) {
+        fail(rel, "frontmatter", `无法解析：${err instanceof Error ? err.message : String(err)}`);
+        continue;
+      }
+      const slug = doc.data.slug;
+      if (typeof slug !== "string" || !slug.trim()) {
+        fail(rel, "slug", "应为非空字符串");
+      } else if (bySlug.has(slug)) {
+        fail(rel, "slug", `与 ${bySlug.get(slug)} 重复`);
+        fail(bySlug.get(slug), "slug", `与 ${rel} 重复`);
+      } else {
+        bySlug.set(slug.trim(), rel);
+      }
+      docs.push({ rel, ...doc });
+    }
+    return { docs, slugs: new Set(bySlug.keys()) };
+  }
+
+  function loadProducts() {
+    const local = path.join(contentRoot, "products");
+    if (listMd(local).length) return loadCollection("products");
+    const configured = process.env.PRODUCT_CONTENT_ROOT;
+    const sibling = path.resolve(contentRoot, "../../products/content");
+    const dir = [configured, sibling].find((item) => item && listMd(item).length);
+    if (!dir) return { docs: [], slugs: new Set() };
+    return loadFlat(dir, "products");
+  }
+
   function loadCollection(kind) {
     const dir = path.join(contentRoot, kind);
     const docs = [];
@@ -266,7 +302,7 @@ export function checkPersonalContent(contentRoot, options = {}) {
     requireNumber(doc.rel, doc.data, "order");
   }
 
-  const products = loadCollection("products");
+  const products = loadProducts();
   for (const doc of products.docs) {
     const slug = typeof doc.data.slug === "string" ? doc.data.slug : "";
     requireText(doc.rel, doc.data, "title");

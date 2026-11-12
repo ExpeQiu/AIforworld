@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { loadKnowledgeSpace, resolveKnowledgeSpacePath } from "@/lib/knowledge-space";
 
 describe("knowledge-space", () => {
-  it("读到六站与跨站桥", () => {
+  it("读到七站与跨站桥", () => {
     const filePath = resolveKnowledgeSpacePath();
     expect(path.basename(filePath)).toBe("knowledge-space.yml");
     const space = loadKnowledgeSpace(filePath);
@@ -15,8 +15,10 @@ describe("knowledge-space", () => {
       "autocar-wiki",
       "fanc-wiki",
       "resume",
+      "products",
     ]);
-    expect(space.layers.map((l) => l.id)).toEqual(["ops", "portal", "wiki", "person"]);
+    expect(space.layers.map((l) => l.id)).toEqual(["ops", "portal", "wiki", "person", "catalog"]);
+    expect(space.sites.find((s) => s.id === "products")?.public_url).toBe("https://pd.aiforworld.cn");
     expect(space.sites.find((s) => s.id === "resume")?.kind).toBe("resume");
     expect(space.sites.find((s) => s.id === "resume")?.dir).toBe("personal");
     expect(space.bridges.length).toBeGreaterThanOrEqual(8);

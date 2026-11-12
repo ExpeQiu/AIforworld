@@ -43,8 +43,10 @@ export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://www.aiforworld.cn}"
 export NEXT_PUBLIC_AI_WIKI_URL="${NEXT_PUBLIC_AI_WIKI_URL:-https://aiwiki.aiforworld.cn}"
 export NEXT_PUBLIC_AUTOCAR_WIKI_URL="${NEXT_PUBLIC_AUTOCAR_WIKI_URL:-https://autocar.aiforworld.cn}"
 export NEXT_PUBLIC_FANC_WIKI_URL="${NEXT_PUBLIC_FANC_WIKI_URL:-https://fanc.aiforworld.cn}"
+export NEXT_PUBLIC_RESUME_URL="${NEXT_PUBLIC_RESUME_URL:-https://qiubin.aiforworld.cn}"
+export NEXT_PUBLIC_PRODUCT_URL="${NEXT_PUBLIC_PRODUCT_URL:-https://pd.aiforworld.cn}"
 
-echo "==> 生产构建 DIST=${DIST} SITE_URL=${NEXT_PUBLIC_SITE_URL} build_MOCK=${CMS_MOCK_MODE} (runtime uses remote .env)"
+echo "==> 生产构建 DIST=${DIST} SITE_URL=${NEXT_PUBLIC_SITE_URL} PRODUCT_URL=${NEXT_PUBLIC_PRODUCT_URL} build_MOCK=${CMS_MOCK_MODE} (runtime uses remote .env)"
 rm -rf "$DIST"
 npx next build
 
@@ -122,12 +124,15 @@ PORT=3010
 HOSTNAME=127.0.0.1
 CMS_MOCK_MODE=false
 CMS_API_URL=http://127.0.0.1:3020/cmsai
+CMS_MEDIA_PUBLIC_ORIGIN=https://www.aiforworld.cn/cmsai
 CMS_API_TOKEN=\${API_TOKEN}
 REVALIDATE_SECRET=\${REVALIDATE_SECRET_VALUE}
 NEXT_PUBLIC_SITE_URL=https://www.aiforworld.cn
 NEXT_PUBLIC_AI_WIKI_URL=https://aiwiki.aiforworld.cn
 NEXT_PUBLIC_AUTOCAR_WIKI_URL=https://autocar.aiforworld.cn
 NEXT_PUBLIC_FANC_WIKI_URL=https://fanc.aiforworld.cn
+NEXT_PUBLIC_RESUME_URL=https://qiubin.aiforworld.cn
+NEXT_PUBLIC_PRODUCT_URL=https://pd.aiforworld.cn
 ENV
 chmod 600 "\${REMOTE_PATH}/.env"
 # 同步 CMSai 发布后刷新门户

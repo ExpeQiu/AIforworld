@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 
 export function SiteFrame({ children }: { children: React.ReactNode; }) {
   const path = usePathname();
-  const independent = path === "/" || path === "/timeline" || path === "/skills" || path.startsWith("/boards/") || path === "/products" || path.startsWith("/products/");
+  const independent = path === "/" || path === "/timeline" || path === "/skills" || path.startsWith("/boards/");
   if (independent) return <main id="main-content">{children}</main>;
   return <div className="flex min-h-screen flex-col bg-[var(--background)]">
     <Header />

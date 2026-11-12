@@ -268,6 +268,68 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .option("--overwrite", "覆盖 CMS 已有同 slug")
     .action(async (opts) => done(await run(io, program, "vault-import", opts)));
 
+  const media = program.command("media").description("媒体库（图片资产）");
+  media
+    .command("list")
+    .requiredOption("--site <siteId>", "站点 id")
+    .option("--kind <kind>", "cover | illustration | brand | screenshot | other")
+    .option("--limit <n>", "条数上限", (v) => Number(v))
+    .action(async (opts) => done(await run(io, program, "media-list", opts)));
+  media
+    .command("get")
+    .requiredOption("--site <siteId>", "站点 id")
+    .requiredOption("--id <id>", "素材 id")
+    .action(async (opts) => done(await run(io, program, "media-get", opts)));
+  media
+    .command("upload")
+    .requiredOption("--site <siteId>", "站点 id")
+    .option("--file <path>", "本机图片路径")
+    .option("--content-base64 <b64>", "远程/内联用 base64 内容")
+    .option("--filename <name>", "配合 content-base64 的文件名")
+    .option("--mime <mime>", "mime，缺省按扩展名推断")
+    .option("--kind <kind>", "cover | illustration | brand | screenshot | other", "cover")
+    .option("--dry-run", "只校验不写库")
+    .action(
+      async (opts: {
+        site: string;
+        file?: string;
+        contentBase64?: string;
+        filename?: string;
+        mime?: string;
+        kind?: string;
+        dryRun?: boolean;
+      }) => {
+        if (!opts.file && !opts.contentBase64 && !demoOf(program)) {
+          return done(emitFail(io, "media-upload", "需要 --file 或 --content-base64", "validation"));
+        }
+        done(
+          await run(io, program, "media-upload", {
+            site: opts.site,
+            file: opts.file,
+            content_base64: opts.contentBase64,
+            filename: opts.filename,
+            mime: opts.mime,
+            kind: opts.kind,
+            dryRun: opts.dryRun,
+          })
+        );
+      }
+    );
+  media
+    .command("delete")
+    .requiredOption("--site <siteId>", "站点 id")
+    .requiredOption("--id <id>", "素材 id")
+    .option("--force", "确认删除")
+    .option("--dry-run", "只预览不写库")
+    .action(async (opts) => done(await run(io, program, "media-delete", opts)));
+  media
+    .command("publish-creative")
+    .description("门户：将素材生成为创意 media 文档草稿")
+    .requiredOption("--site <siteId>", "站点 id（须为 aiforworld）")
+    .requiredOption("--id <id>", "素材 id")
+    .option("--dry-run", "只预览不写库")
+    .action(async (opts) => done(await run(io, program, "media-publish-creative", opts)));
+
   program
     .command("backup")
     .description("备份 SQLite、媒体与登记表")

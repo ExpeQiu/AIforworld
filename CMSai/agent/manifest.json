@@ -299,6 +299,96 @@
       "exit_codes": { "0": "success", "2": "validation" }
     },
     {
+      "name": "media-list",
+      "description": "列出站点媒体库素材",
+      "cli_template": "cmsai media list --site {site} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": {
+          "type": "string",
+          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"]
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["cover", "illustration", "brand", "screenshot", "other"]
+        },
+        "limit": { "type": "integer", "minimum": 1 }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "media-get",
+      "description": "按 id 获取媒体库素材元数据",
+      "cli_template": "cmsai media get --site {site} --id {id} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 15,
+      "params": {
+        "site": { "type": "string" },
+        "id": { "type": "string" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "3": "not_found" }
+    },
+    {
+      "name": "media-upload",
+      "description": "上传图片到媒体库；本机用 file，远程用 content_base64",
+      "cli_template": "cmsai media upload --site {site} --file {file} --kind {kind} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": { "type": "string" },
+        "file": { "type": "string", "description": "本机路径（CLI）" },
+        "content_base64": { "type": "string", "description": "远程推荐：图片 base64" },
+        "filename": { "type": "string" },
+        "mime": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["cover", "illustration", "brand", "screenshot", "other"],
+          "default": "cover"
+        },
+        "confirm": { "type": "boolean", "description": "HTTP/MCP 写操作必填 true" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation" }
+    },
+    {
+      "name": "media-delete",
+      "description": "删除媒体库素材（文件+库记录）",
+      "cli_template": "cmsai media delete --site {site} --id {id} --force --format json",
+      "agent_safe": false,
+      "interactive": false,
+      "human_required": true,
+      "reason": "破坏性删除媒体文件，禁止 Agent 自动调用",
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string" },
+        "id": { "type": "string" },
+        "force": { "type": "boolean" },
+        "confirm": { "type": "boolean" }
+      },
+      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+    },
+    {
+      "name": "media-publish-creative",
+      "description": "门户：将媒体库素材发布为创意 media 文档草稿",
+      "cli_template": "cmsai media publish-creative --site aiforworld --id {id} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 30,
+      "params": {
+        "site": { "type": "string", "enum": ["aiforworld"] },
+        "id": { "type": "string" },
+        "confirm": { "type": "boolean" }
+      },
+      "output": { "format": "json" },
+      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+    },
+    {
       "name": "backup",
       "description": "备份 SQLite、媒体与登记表",
       "cli_template": "cmsai backup --format json",

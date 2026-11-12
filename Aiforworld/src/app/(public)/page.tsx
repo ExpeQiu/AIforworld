@@ -34,13 +34,6 @@ export default async function HomePage() {
             <p className="af-eyebrow af-hero-eyebrow"><span className="af-status-dot" /> AIFORWORLD · OPEN KNOWLEDGE SPACE</p>
             <h1 id="home-title">{site.slogan}<span>让知识，连接世界。</span></h1>
             <p className="af-hero-description">在技术、出行与经济的交汇处，<br className="af-desktop-break" />理解变化，连接新知，探索 AI 时代的更多可能。</p>
-            <div className="af-hero-actions">
-              {site.heroCtas.map((cta, index) => (
-                <Link key={`${cta.href}-${cta.label}`} href={cta.href} className={index === 0 ? "af-button af-button-primary" : "af-button af-button-quiet"}>
-                  {cta.label}{index === 0 ? <ArrowUpRight size={18} /> : <ArrowRight size={16} />}
-                </Link>
-              ))}
-            </div>
             <div className="af-hero-footnote"><span className="af-tiny-orbit" aria-hidden="true" /><span>跨越领域的边界，让每一个想法都有回响。</span></div>
           </div>
           <AgentNetwork />

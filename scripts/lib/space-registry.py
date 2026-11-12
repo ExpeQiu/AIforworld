@@ -17,6 +17,7 @@ REQUIRED_SITE_IDS = [
     "autocar-wiki",
     "fanc-wiki",
     "resume",
+    "products",
 ]
 REQUIRED_LAYER_IDS = ["ops", "portal", "wiki", "person"]
 DEFAULT_START_LAYERS = ["ops", "portal"]

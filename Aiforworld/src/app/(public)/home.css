@@ -14,20 +14,15 @@
 .af-eyebrow > span:first-child { color: #7a847b; }
 .af-hero { overflow: hidden; position: relative; color: #f2f4ed; background: #111c1b; }
 .af-hero::before { position: absolute; inset: 0; content: ""; pointer-events: none; background-image: linear-gradient(#a4c1ab04 1px, transparent 1px), linear-gradient(90deg, #a4c1ab04 1px, transparent 1px); background-size: 64px 64px; mask-image: linear-gradient(90deg, transparent, #000); }
-.af-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; min-height: 650px; gap: 12px; }
-.af-hero-copy { position: relative; z-index: 2; padding-block: 70px 66px; }
+.af-hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: stretch; min-height: 650px; gap: 12px; }
+.af-hero-grid > figure { align-self: center; }
+.af-hero-copy { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: center; min-height: 100%; padding-block: 56px 28px; }
 .af-hero-eyebrow { color: #aebfb1; font-size: 9px; letter-spacing: .15em; }
 .af-status-dot { display: inline-block; width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--af-lime); box-shadow: 0 0 12px #d2f59a50; }
-.af-hero h1 { margin-top: 31px; font-size: clamp(52px, 5.65vw, 79px); line-height: 1.18; font-weight: 550; letter-spacing: -.055em; }
-.af-hero h1 > span { display: block; margin-top: 16px; color: var(--af-lime); font-size: clamp(31px, 3.65vw, 50px); letter-spacing: -.065em; font-weight: 400; line-height: 1.5; }
-.af-hero-description { margin-top: 25px; color: #aab5af; font-size: 15px; font-weight: 400; line-height: 2; letter-spacing: .025em; }
-.af-hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; margin-top: 33px; }
-.af-button { display: inline-flex; align-items: center; justify-content: center; gap: 20px; min-height: 46px; font-size: 12px; font-weight: 500; transition: background .2s, color .2s, transform .2s; }
-.af-button-primary { padding: 0 19px; color: #18251c; background: var(--af-lime); border: 1px solid var(--af-lime); border-radius: 4px; }
-.af-button-primary:hover { transform: translateY(-2px); background: #e1ffb5; }
-.af-button-quiet { gap: 9px; color: #c8d1cb; }
-.af-button-quiet:hover { color: var(--af-lime); }
-.af-hero-footnote { display: flex; align-items: center; gap: 10px; margin-top: 42px; color: #91a096; font-size: 10px; letter-spacing: .045em; }
+.af-hero h1 { margin-top: 28px; font-size: clamp(52px, 5.65vw, 79px); line-height: 1.12; font-weight: 550; letter-spacing: -.055em; }
+.af-hero h1 > span { display: block; margin-top: 18px; color: var(--af-lime); font-size: clamp(31px, 3.65vw, 50px); letter-spacing: -.065em; font-weight: 400; line-height: 1.35; }
+.af-hero-description { margin-top: 28px; max-width: 26em; color: #aab5af; font-size: 15px; font-weight: 400; line-height: 1.9; letter-spacing: .025em; }
+.af-hero-footnote { display: flex; align-items: center; gap: 10px; margin-top: 36px; color: #91a096; font-size: 10px; letter-spacing: .045em; }
 .af-tiny-orbit { width: 24px; height: 13px; display: block; border: 1px solid #91a09680; border-radius: 50%; transform: rotate(-25deg); }
 .af-tiny-orbit::after { content: ""; display: block; width: 9px; height: 9px; border: 1px solid #91a09680; border-radius: 50%; margin: 1px auto; }
 .af-hero-baseline { display: flex; align-items: center; justify-content: space-between; gap: 20px; position: relative; border-top: 1px solid #ffffff15; padding-block: 21px; color: #8a9b91; font-size: 10px; }
@@ -123,8 +118,6 @@
   .af-hero h1 { font-size: 62px; }
   .af-hero h1 > span { font-size: 38px; }
   .af-hero-eyebrow { font-size: 8px; letter-spacing: .08em; }
-  .af-hero-actions { gap: 12px 16px; }
-  .af-button { font-size: 11px; }
   .af-orbit { height: 480px; }
   .af-orbit-sphere { top: 15px; width: 120%; left: -10%; }
   .af-orbit-label-top { top: 110px; }
@@ -139,21 +132,17 @@
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .af-hero-grid { grid-template-columns: 1fr; gap: 0; min-height: auto; }
-  .af-hero-copy { padding-top: 64px; padding-bottom: 0; }
+  .af-hero-copy { min-height: 0; padding-top: 56px; padding-bottom: 8px; justify-content: flex-start; }
 }
 @media (max-width: 767px) {
   .af-shell { width: calc(100% - 40px); }
   .af-hero-grid { grid-template-columns: 1fr; gap: 0; min-height: auto; }
-  .af-hero-copy { padding-top: 52px; padding-bottom: 0; }
+  .af-hero-copy { min-height: 0; padding-top: 48px; padding-bottom: 4px; justify-content: flex-start; }
   .af-hero-eyebrow { font-size: 8px; }
-  .af-hero h1 { font-size: clamp(43px, 10vw, 66px); margin-top: 26px; }
+  .af-hero h1 { font-size: clamp(43px, 10vw, 66px); margin-top: 22px; }
   .af-hero h1 > span { font-size: clamp(27px, 6.3vw, 40px); margin-top: 12px; }
-  .af-hero-description { font-size: 12px; margin-top: 20px; }
-  .af-hero-actions { gap: 10px 20px; margin-top: 24px; }
-  .af-button { font-size: 11px; min-height: 44px; }
-  .af-button-primary { padding-inline: 14px; gap: 13px; }
-  .af-button-quiet { gap: 6px; }
-  .af-hero-footnote { margin-top: 24px; font-size: 9px; }
+  .af-hero-description { font-size: 12px; margin-top: 18px; }
+  .af-hero-footnote { margin-top: 22px; font-size: 9px; }
   .af-orbit { height: min(112vw, 510px); width: min(100%, 470px); margin: 16px auto 12px; }
   .af-orbit-sphere { top: -26px; width: 110%; left: -5%; }
   .af-orbit-coordinate { top: 10px; font-size: 6px; }

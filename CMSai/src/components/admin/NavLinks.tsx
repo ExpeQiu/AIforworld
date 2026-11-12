@@ -55,7 +55,6 @@ const RESUME_NAV: NavItem[] = [
   { href: "/profile", label: "档案", icon: UserRound, match: ["/profile"] },
   { href: "/timeline", label: "时间轴", icon: Clock, match: ["/timeline"] },
   { href: "/skills", label: "技能", icon: Wrench, match: ["/skills"] },
-  { href: "/products", label: "产品", icon: Package, match: ["/products"] },
   { href: "/projects", label: "项目", icon: Briefcase, match: ["/projects"] },
   { href: "/docs", label: "全部文档", icon: FileText, match: ["/docs"] },
   { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
@@ -68,6 +67,18 @@ const NAV_BY_KIND: Record<SiteKind, { title: string; items: NavItem[] }> = {
   portal: { title: "门户入口", items: PORTAL_NAV },
   wiki: { title: "Wiki 入口", items: WIKI_NAV },
   resume: { title: "履历入口", items: RESUME_NAV },
+  product: {
+    title: "产品入口",
+    items: [
+      { href: "/", label: "概览", icon: Home },
+      { href: "/products", label: "产品", icon: Package, match: ["/products"] },
+      { href: "/docs", label: "全部文档", icon: FileText, match: ["/docs"] },
+      { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
+      { href: "/export", label: "导出 / 校验", icon: Upload },
+      { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
+      { href: "/audit", label: "审计", icon: ScrollText },
+    ],
+  },
 };
 
 function isActive(pathname: string, item: NavItem) {

@@ -151,6 +151,35 @@ describe("describeSiteSchema", () => {
     expect(desc?.collections).toContain("projects");
     expect(desc?.collections).toContain("profile");
   });
+
+  it("产品站必填含落地页与业务字段", () => {
+    const desc = describeSiteSchema("products");
+    expect(desc?.required).toEqual(
+      expect.arrayContaining(["line", "vendor", "skills", "page", "summary"])
+    );
+    expect(desc?.required).not.toContain("wiki");
+    expect(desc?.lines).toEqual(["self", "sap", "scrm"]);
+    expect(desc?.themes).toContain("writing");
+  });
+});
+
+describe("products schema", () => {
+  it("现有产品 Markdown 能通过 schema", () => {
+    const root = path.resolve(process.cwd(), "../products/content");
+    expect(fs.existsSync(root)).toBe(true);
+    const errors: string[] = [];
+    for (const name of fs.readdirSync(root)) {
+      if (!name.endsWith(".md")) continue;
+      const parsed = matter(fs.readFileSync(path.join(root, name), "utf8"));
+      const data = normalizeFrontmatter(parsed.data) as Record<string, unknown>;
+      data.collection = "products";
+      data.slug = String(data.slug || name.replace(/\.md$/, ""));
+      data.title = String(data.title || "");
+      const result = parseFrontmatter("products", data);
+      if (!result.success) errors.push(`${name}: ${result.error}`);
+    }
+    expect(errors).toEqual([]);
+  });
 });
 
 describe("missingRelated", () => {

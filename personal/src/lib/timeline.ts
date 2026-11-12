@@ -85,6 +85,8 @@ export type Project = {
   period: string;
   highlight: boolean;
   featuredOrder: number | null;
+  /** 板块分组内的展示顺序，数字越小越靠前；未设置时仍按重点项目优先。 */
+  listOrder: number | null;
   contributionRole: string;
   deliverables: string[];
   outcome: string;
@@ -424,6 +426,16 @@ export function listProductsByGroup(): { key: string; label: string; products: P
   })).filter((group) => group.products.length > 0);
 }
 
+function parseListOrder(value: unknown, slug: string): number | null {
+  if (value == null || value === "") return null;
+  const order = Number(value);
+  if (!Number.isFinite(order)) {
+    logResume("warn", "list_order_invalid", { slug, value });
+    return null;
+  }
+  return order;
+}
+
 function listProjectsRaw(): Omit<Project, "resolvedSkills" | "resolvedProducts">[] {
   const dir = path.join(CONTENT_ROOT, "projects");
   return listMd(dir).map((f) => {
@@ -436,6 +448,7 @@ function listProjectsRaw(): Omit<Project, "resolvedSkills" | "resolvedProducts">
       period: String(data.period ?? ""),
       highlight: Boolean(data.highlight),
       featuredOrder: Number.isFinite(Number(data.featured_order)) ? Number(data.featured_order) : null,
+      listOrder: parseListOrder(data.list_order, String(data.slug ?? f)),
       contributionRole: String(data.role ?? "").trim(),
       deliverables: parseStringList(data.deliverables, `${String(data.slug ?? f)}.deliverables`),
       outcome: String(data.outcome ?? "").trim(),

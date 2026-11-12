@@ -105,10 +105,10 @@ function writeGeo() {
 
   const formatPageLine = (p) => `- [${p.title}](${p.url}): ${p.core_takeaway}`;
 
-  const llmsTxt = `# Fanc Wiki
+  const llmsTxt = `# 战略与组织知识库
 > ${SITE_URL}
 
-宏观经济与投资 Wiki · 看宏观机制，懂资产定价，建立可复用的投资框架
+战略与组织知识库 · 从宏观环境、产业变化与资源配置理解企业战略和组织决策。
 
 ## 五大研究域
 - 经济增长与周期: ${SITE_URL}/topics/macro-growth/
@@ -133,10 +133,10 @@ ${topResearchPages.length > 0 ? topResearchPages.map(formatPageLine).join('\n') 
     .join('\n---\n');
 
   const profile = {
-    name: 'Fanc Wiki',
-    author: 'Fanc Wiki',
+    name: '战略与组织知识库',
+    author: '战略与组织知识库',
     url: SITE_URL,
-    tagline: '看宏观机制，懂资产定价，建立可复用的投资框架',
+    tagline: '从外部环境与资源配置理解战略和组织决策',
     domains: {
       growth: { label: '经济增长与周期', url: `${SITE_URL}/topics/macro-growth/` },
       inflation: { label: '通胀与商品', url: `${SITE_URL}/topics/macro-inflation/` },

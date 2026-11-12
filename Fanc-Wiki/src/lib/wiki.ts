@@ -72,13 +72,13 @@ export const DOMAIN_COLORS: Record<string, string> = {
 };
 
 export const TYPE_LABELS: Record<string, string> = {
-  topic: 'Topics',
-  concept: 'Concepts',
-  asset: 'Assets',
-  compare: 'Compare',
-  guide: 'Guides',
-  thread: 'Threads',
-  glossary: 'Glossary',
+  topic: '专题',
+  concept: '概念',
+  asset: '资产',
+  compare: '对比',
+  guide: '指南',
+  thread: '研究线索',
+  glossary: '术语',
 };
 
 export const ASSET_KIND_LABELS: Record<string, string> = {

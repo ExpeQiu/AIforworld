@@ -6,11 +6,11 @@ short: AI全链路
 summary: 从业务问题出发，连接数据与知识、模型选型、AI 产品自研、系统集成和应用落地，将实践经验沉淀为企业平台能力。
 domains:
   - { key: llm-local, name: 大模型本地化部署 }
-  - { key: enterprise-fde, name: 企业 AI FDE }
-  - { key: ai-fullstack, name: AI 全栈开发 }
+  - { key: knowledge, name: 知识检索, card: false }
+  - { key: ai-fullstack, name: AI 智能体平台开发 }
+  - { key: enterprise-fde, name: 企业数字员工 }
   - { key: agent, name: Agent, card: false, show: false }
   - { key: skill-runtime, name: 技能中台, card: false, show: false }
-  - { key: knowledge, name: 知识检索, card: false }
   - { key: geo, name: GEO 发布, card: false }
 ---
 

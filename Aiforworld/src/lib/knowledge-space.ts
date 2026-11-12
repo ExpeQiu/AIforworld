@@ -110,7 +110,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     },
     {
       id: "ai-wiki",
-      name: "AI Wiki",
+      name: "人工智能知识库",
       kind: "wiki",
       dir: "AI-Wiki",
       port: 4321,
@@ -124,7 +124,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     },
     {
       id: "autocar-wiki",
-      name: "Autocar Wiki",
+      name: "新能源汽车知识库",
       kind: "wiki",
       dir: "Autocar-Wiki",
       port: 4322,
@@ -141,12 +141,12 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     },
     {
       id: "fanc-wiki",
-      name: "Fanc Wiki",
+      name: "战略与组织知识库",
       kind: "wiki",
       dir: "Fanc-Wiki",
       port: 4323,
       public_url: "https://fanc.aiforworld.cn",
-      role: "看宏观机制，懂资产定价",
+      role: "从外部环境与资源配置理解战略和组织决策",
       zones: ["研究专区", "资产专区"],
       domains: [
         { key: "growth", name: "经济增长与周期", topic: "macro-growth" },
@@ -255,10 +255,17 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     },
     {
       id: "resume-geo",
-      title: "GEO 结构化发布",
-      from: { site: "resume", ref: "projects/geo-publishing-pipeline" },
+      title: "技术发布平台",
+      from: { site: "resume", ref: "projects/geo-tech-platform" },
       to: { site: "aiforworld", ref: "hub/geo-publishing" },
       note: "履历项目外链 GEO 发布",
+    },
+    {
+      id: "resume-geo-ops",
+      title: "GEO分析与运营",
+      from: { site: "resume", ref: "projects/geo-analysis-ops" },
+      to: { site: "aiforworld", ref: "hub/geo-publishing" },
+      note: "履历项目外链 GEO 分析与运营",
     },
     {
       id: "resume-physical-horizon",

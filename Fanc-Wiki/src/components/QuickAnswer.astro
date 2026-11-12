@@ -6,7 +6,7 @@ interface Props {
 const { text } = Astro.props;
 ---
 
-<div class="mt-4 rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 dark:border-blue-900 dark:bg-blue-950/40">
-  <p class="text-sm font-medium text-blue-900 dark:text-blue-100">快速结论</p>
-  <p class="mt-1 text-base text-blue-800 dark:text-blue-200">{text}</p>
+<div class="wiki-summary">
+  <p class="text-sm font-medium">要点摘要</p>
+  <p class="mt-1 text-base">{text}</p>
 </div>

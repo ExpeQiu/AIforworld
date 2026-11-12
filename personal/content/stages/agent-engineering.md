@@ -1,5 +1,5 @@
 ---
-title: 自主 AI 创业·全链路能力与融合探索
+title: OPC·全链路能力与融合探索
 slug: agent-engineering
 period_start: "2024-07"
 period_end: "2025-07"

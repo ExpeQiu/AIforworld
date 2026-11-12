@@ -15,9 +15,9 @@ export const TYPE_TO_PATH: Record<string, string> = {
 };
 
 export const DOMAIN_LABELS: Record<string, string> = {
-  fundamentals: 'AI 基础概念',
-  products: 'AI 产品洞察',
-  enterprise: 'AI 企业中应用',
+  fundamentals: '基础概念',
+  products: '产品洞察',
+  enterprise: '企业应用',
 };
 
 export const DOMAIN_COLORS: Record<string, string> = {
@@ -27,13 +27,13 @@ export const DOMAIN_COLORS: Record<string, string> = {
 };
 
 export const TYPE_LABELS: Record<string, string> = {
-  concept: 'Concepts',
-  product: 'Products',
-  compare: 'Compare',
-  guide: 'Guides',
-  thread: 'Threads',
-  topic: 'Topics',
-  glossary: 'Glossary',
+  concept: '概念',
+  product: '产品',
+  compare: '对比',
+  guide: '指南',
+  thread: '研究线索',
+  topic: '专题',
+  glossary: '术语',
 };
 
 export const SECTION_CONFIG: Record<string, { type: string; title: string }> = {

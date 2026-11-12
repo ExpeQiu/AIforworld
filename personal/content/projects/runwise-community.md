@@ -13,7 +13,7 @@ evidence:
   - { title: "任职阶段 · Runwise", href: "/stages/runwise" }
 products: []
 boards: [strategy]
-domain: dealer
+domain: industry
 skills: [distribution, venture]
 summary: 负责 Runwise 的社区运营，沉淀高价值 B 端用户并做转化。
 ---

@@ -3,12 +3,17 @@ import Link from "next/link";
 import { formatPeriod, getTimeline } from "@/lib/timeline";
 import { SectionHero, SectionShell } from "@/components/sections/SectionShell";
 import { ProjectRows } from "@/components/sections/ProjectRows";
+
+function orderStageProjects<T extends { listOrder: number | null }>(projects: T[]) {
+  if (!projects.length || projects.some((project) => project.listOrder == null)) return projects;
+  return [...projects].sort((a, b) => (a.listOrder ?? 0) - (b.listOrder ?? 0));
+}
 export const metadata: Metadata = {
   title: "经历", description: "从汽车行业与数字化实践，到 AI 产品自研与平台能力建设。", alternates: { canonical: "/timeline" },
 };
 export default function TimelinePage() {
   const employment = getTimeline().filter(stage => stage.period_end !== "非任职")
-    .map(stage => ({ ...stage, projects: stage.projects.filter(project => project.home && project.timeline) }));
+    .map(stage => ({ ...stage, projects: orderStageProjects(stage.projects.filter(project => project.home && project.timeline)) }));
   return <SectionShell active="/timeline" theme="timeline">
     <SectionHero label="EXPERIENCE / 经历" title={"从行业现场，\n走向 AI 产品实践。"} description="沿着业务、数字化与 AI 的路径，理解每一段经历中的问题、角色与具体工作。" aside={<><span className="section-eyebrow">READ THE JOURNEY</span><p>从最近的实践向前回看。每个阶段连接对应项目，帮助理解能力如何积累。</p><a href="#career">浏览经历 ↓</a></>} />
     <nav className="section-jumps" aria-label="经历阶段导航">{employment.map(stage => <a key={stage.slug} href={`#stage-${stage.slug}`}>{stage.org || stage.title}</a>)}</nav>

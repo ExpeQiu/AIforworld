@@ -30,7 +30,7 @@ export const resourceBoards: ResourceBoard[] = [
   },
   {
     slug: "skills",
-    title: "技能",
+    title: "Skill技能仓",
     summary: "推荐可复用的开源 Agent Skills 资源包。",
     items: [
       {
@@ -49,7 +49,7 @@ export const resourceBoards: ResourceBoard[] = [
   },
   {
     slug: "github",
-    title: "项目",
+    title: "我的开源项目",
     summary: "Qbin在 GitHub 上维护的项目，涵盖 Agent 编排、桌面工作台、知识库和内容工程。",
     items: [
       { name: "AgentCenter", text: "OpenClaw 与 Hermes 的跨设备任务编排。", href: `${githubProfile}/Magentcenter`, action: "查看仓库" },

@@ -98,5 +98,5 @@ sales_rank_snapshot: 2026-06
 - 核心技术底座：[刀片电池（BYD Blade Battery）](/products/byd-blade-battery/) — 磷酸铁锂 LFP，热稳定性好，针刺不起火
 - 动力系统：[八合一电驱（BYD 8-in-1 Drive）](/products/byd-eight-in-one-drive/) — 电机、电控、减速器等高度集成，效率提升
 - 平台架构：e 平台 3.0 — 纯电专属平台，八合一电驱 + 刀片电池 + 热泵空调协同设计
-- 智能网联：[DiLink 智能座舱](/products/byd-dilot/) — 可旋转大屏 + 智能语音
-- 智能驾驶：[DiPilot 辅助驾驶](/products/byd-dilot/) — L2+ 级别辅助，含车道保持、自动紧急制动等功能
+- 智能网联：[DiLink 智能座舱](/products/brand-byd/) — 可旋转大屏 + 智能语音
+- 智能驾驶：[DiPilot 辅助驾驶](/products/brand-byd/) — L2+ 级别辅助，含车道保持、自动紧急制动等功能

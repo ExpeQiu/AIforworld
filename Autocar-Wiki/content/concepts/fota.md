@@ -1,9 +1,7 @@
 ---
 title: FOTA 整车固件升级
 slug: fota
-core_takeaway: >-
-  FOTA 是软件定义汽车的迭代基座——它打通了云端到整车核心 ECU 的升级通道，使车企能在交付后持续优化安全、性能与功能；但硬件天花板是 OTA
-  无法突破的边界。
+core_takeaway: '>-'
 last_updated: '2026-07-16'
 geo_publish: true
 related:
@@ -22,7 +20,7 @@ schema_type: TechArticle
 
 FOTA（Firmware Over-The-Air）通过无线网络对车辆核心 ECU 固件进行远程升级，是软件定义汽车实现「交付≠终点」的关键能力。
 
-> 注意：当前页面为概念页，系统性术语定义可参阅 [[FOTA]] 词条。
+> 注意：当前页面为概念页，系统性术语定义可参阅 [FOTA](/concepts/fota/) 词条。
 
 ---
 

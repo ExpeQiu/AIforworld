@@ -3,7 +3,7 @@ import IndexLayout from '../layouts/IndexLayout.astro';
 ---
 
 <IndexLayout title="搜索">
-  <h1 class="mb-6 text-3xl font-bold">搜索 Wiki</h1>
+  <h1 class="mb-6 text-3xl font-bold">搜索知识库</h1>
   <div id="search"></div>
   <div id="search-results" class="mt-6"></div>
 </IndexLayout>
@@ -16,6 +16,17 @@ import IndexLayout from '../layouts/IndexLayout.astro';
       new window.PagefindUI({
         element: '#search',
         showImages: false,
+        translations: {
+          placeholder: '搜模型、产品或应用场景…',
+          clear_search: '清除',
+          searching: '正在搜索「[SEARCH_TERM]」…',
+          alt_search: '未找到「[SEARCH_TERM]」，以下是「[DIFFERENT_TERM]」的搜索结果。',
+          load_more: '加载更多',
+          search_label: '搜索知识库',
+          zero_results: '未找到「[SEARCH_TERM]」',
+          many_results: '找到 [COUNT] 条结果',
+          one_result: '找到 1 条结果',
+        },
       });
     }
   });
@@ -23,8 +34,9 @@ import IndexLayout from '../layouts/IndexLayout.astro';
 
 <style>
   #search {
-    --pagefind-ui-primary: #2563eb;
-    --pagefind-ui-text: inherit;
-    --pagefind-ui-background: transparent;
+    --pagefind-ui-primary: var(--wiki-link);
+    --pagefind-ui-text: var(--wiki-ink);
+    --pagefind-ui-background: var(--wiki-panel);
+    --pagefind-ui-border: var(--wiki-line);
   }
 </style>

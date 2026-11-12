@@ -50,25 +50,23 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
 ---
 
 <IndexLayout>
-  <div class="mb-10">
-    <h1 class="text-4xl font-bold tracking-tight">Autocar Wiki</h1>
-    <p class="mt-3 text-lg text-zinc-600 dark:text-zinc-400">
-      概念讲清 → 技术选型 → 体系落地
-    </p>
-    <p class="mt-2 text-sm text-zinc-500">
-      新能源汽车技术 Wiki · {published.length} 公开页 · 更新于 {lastUpdated}
-    </p>
-  </div>
+  <header class="wiki-hero">
+    <a class="wiki-portal-link" href="https://www.aiforworld.cn/hub">知识枢纽 <span aria-hidden="true">↗</span></a>
+    <h1>新能源汽车知识库</h1>
+    <p>从智能驾驶、动力电池到智能座舱，查阅技术原理、汽车品牌和车型资料。</p>
+    <a class="wiki-search-link" href="/search/">搜索知识库 <span aria-hidden="true">→</span></a>
+    <p class="wiki-hero-meta">{published.length} 篇公开条目 · 更新于 {lastUpdated}</p>
+  </header>
 
-  <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">技术专区</h2>
-    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+  <section class="wiki-home-topics mb-12">
+    <h2>技术专题</h2>
+    <div class="wiki-topic-grid">
       {domainCards.map(({ id, slug }) => (
         <a
           href={`/topics/${slug}/`}
-          class="rounded-xl border border-zinc-200 p-5 hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-500"
+          class="wiki-topic-card"
         >
-          <h3 class="font-semibold">{DOMAIN_LABELS[id]}</h3>
+          <h3 class="font-semibold">{DOMAIN_LABELS[id]}<span aria-hidden="true">↗</span></h3>
           <p class="mt-2 text-sm text-zinc-500">{filterTechDomainPages(published, id).length} 页</p>
         </a>
       ))}
@@ -94,7 +92,7 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
       ))}
     </div>
 
-    <h3 class="mb-3 text-base font-medium text-zinc-700 dark:text-zinc-300">销量 Top20 车型（2026-06）</h3>
+    <h3 class="mb-3 text-base font-medium text-zinc-700 dark:text-zinc-300">销量前二十车型（2026 年 6 月）</h3>
     <div class="overflow-x-auto">
       <table class="w-full border-collapse text-sm">
         <thead>
@@ -122,7 +120,7 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">Threads（线索）</h2>
+    <h2 class="mb-4 text-xl font-semibold">线索</h2>
     <ul class="space-y-2">
       {byType('thread').map((p) => (
         <li>
@@ -137,7 +135,7 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">Concepts（概念）</h2>
+    <h2 class="mb-4 text-xl font-semibold">概念</h2>
     <div class="overflow-x-auto">
       <table class="w-full border-collapse text-sm">
         <thead>
@@ -165,7 +163,7 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">Guides（指南）</h2>
+    <h2 class="mb-4 text-xl font-semibold">指南</h2>
     <ul class="space-y-2">
       {byType('guide').map((p) => (
         <li>
@@ -180,7 +178,7 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">Glossary（术语）</h2>
+    <h2 class="mb-4 text-xl font-semibold">术语</h2>
     <ul class="space-y-2">
       {byType('glossary').map((p) => (
         <li>
@@ -195,7 +193,7 @@ const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, id]) => ({ id, slu
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">Compare（对比）</h2>
+    <h2 class="mb-4 text-xl font-semibold">对比</h2>
     <ul class="space-y-2">
       {byType('compare').map((p) => (
         <li>

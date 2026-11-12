@@ -11,7 +11,7 @@ export type WritingDemo = {
   kind: "writing";
   manuscriptTitle: string;
   manuscriptNote: string;
-  chapters: { name: string; title: string; text: string; detail: string }[];
+  chapters: { name: string; title: string; text: string; detail: string; links?: DemoLink[] }[];
 };
 
 export type KnowledgeDemo = {
@@ -28,12 +28,13 @@ export type KnowledgeDemo = {
 
 export type SkillsDemo = {
   kind: "skills";
-  tasks: { name: string; code: string; title: string; steps: { title: string; text: string }[] }[];
+  tasks: { name: string; code: string; title: string; steps: { title: string; text: string }[]; links?: DemoLink[] }[];
 };
 
 export type CockpitDemo = {
   kind: "cockpit";
   questions: { prompt: string; answer: string }[];
+  links?: DemoLink[];
 };
 
 export type DemoCopy = WritingDemo | KnowledgeDemo | SkillsDemo | CockpitDemo;
@@ -128,6 +129,7 @@ function parseDemo(value: unknown): DemoCopy | null {
         title: text(row.title),
         text: text(row.text),
         detail: text(row.detail),
+        links: parseLinks(row.links),
       }))
       .filter((row) => row.name && row.title && row.text && row.detail);
     const demo: WritingDemo = {
@@ -162,6 +164,7 @@ function parseDemo(value: unknown): DemoCopy | null {
         steps: rows(row.steps)
           .map((step) => ({ title: text(step.title), text: text(step.text) }))
           .filter((step) => step.title && step.text),
+        links: parseLinks(row.links),
       }))
       .filter((row) => row.name && row.code && row.title && row.steps.length);
     if (!tasks.length) return null;
@@ -172,7 +175,7 @@ function parseDemo(value: unknown): DemoCopy | null {
       .map((row) => ({ prompt: text(row.prompt), answer: text(row.answer) }))
       .filter((row) => row.prompt && row.answer);
     if (!questions.length) return null;
-    return { kind: "cockpit", questions };
+    return { kind: "cockpit", questions, links: parseLinks(raw.links) };
   }
   return null;
 }

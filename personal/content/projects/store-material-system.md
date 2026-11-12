@@ -4,6 +4,7 @@ slug: store-material-system
 stage: agent-engineering
 period: 2024-07 至 2025-07
 highlight: false
+list_order: 3
 role: 工作流设计
 deliverables:
   - 门店物料申请、审批、出库与盘点的主路径

@@ -21,9 +21,9 @@ export type ResolvedSkill = WikiSkill & {
 
 const SITE_NAMES: Record<WikiSiteId, string> = {
   aiforworld: "Aiforworld",
-  "ai-wiki": "AI Wiki",
-  "autocar-wiki": "Autocar Wiki",
-  "fanc-wiki": "Fanc Wiki",
+  "ai-wiki": "人工智能知识库",
+  "autocar-wiki": "新能源汽车知识库",
+  "fanc-wiki": "战略与组织知识库",
 };
 
 const FALLBACK_SITES: Record<WikiSiteId, { local_url: string; public_url: string }> = {

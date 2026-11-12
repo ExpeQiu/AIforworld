@@ -12,7 +12,7 @@ outcome: 在吉利汽车推进 AI 创作平台。效果数据未公开，不以�
 updated_at: "2026-09-29"
 evidence:
   - { title: "任职阶段 · 吉利汽车", href: "/stages/geely-ai" }
-products: []
+products: [knowledge-space]
 boards: [ai-product]
 domain: ai-fullstack
 skills: [product, distribution]

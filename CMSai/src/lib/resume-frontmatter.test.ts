@@ -8,7 +8,7 @@ import { productPublicPath, resumeCollectionHref, resumePublicPath } from "@/lib
 describe("buildResumeFrontmatter", () => {
   it("profile 用 title 作 name，写入 headline/focus", () => {
     const fm = buildResumeFrontmatter({
-      title: "邱斌",
+      title: "Qbin",
       slug: "x",
       collection: "profile",
       headline: "专家",
@@ -16,8 +16,8 @@ describe("buildResumeFrontmatter", () => {
     });
     expect(fm).toMatchObject({
       slug: "profile",
-      name: "邱斌",
-      title: "邱斌",
+      name: "Qbin",
+      title: "Qbin",
       headline: "专家",
       focus: "落地",
       collection: "profile",

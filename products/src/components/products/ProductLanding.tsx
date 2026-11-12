@@ -86,7 +86,7 @@ export function ProductLanding({ node, page }: { node: ProductNode; page: Showca
         </section>
         <section className="creator-note">
           <span className="eyebrow">BEHIND THE PRODUCT</span>
-          <h2>设计与构建 / 邱斌</h2>
+          <h2>设计与构建 / Qbin</h2>
           <p>{node.product.contribution}</p>
           <a href={resumeHref("/")}>了解我的工作与实践 ↗</a>
         </section>

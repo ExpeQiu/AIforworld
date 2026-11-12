@@ -98,8 +98,8 @@ describe("resume schema", () => {
     const result = parseFrontmatter("resume", {
       collection: "profile",
       slug: "profile",
-      title: "邱斌",
-      name: "邱斌",
+      title: "Qbin",
+      name: "Qbin",
       headline: "从汽车服务到 AI 推广",
       focus: "汽车与 AI",
     });

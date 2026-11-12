@@ -28,5 +28,16 @@ const fullTitle = title === 'AI For World Wiki' ? title : `${title} | AI For Wor
   </head>
   <body class="min-h-screen flex flex-col">
     <slot />
+    <link rel="stylesheet" href="/avatar.css?v=2" />
+    <script
+      src="/avatar.js?v=2"
+      data-aw-avatar="1"
+      data-site="ai-wiki"
+      data-api={import.meta.env.PUBLIC_AVATAR_API_URL ||
+        (import.meta.env.DEV
+          ? "http://127.0.0.1:3010/api/avatar/chat"
+          : "https://www.aiforworld.cn/api/avatar/chat")}
+      defer
+    ></script>
   </body>
 </html>

@@ -37,6 +37,7 @@ if lsof -iTCP:3012 -sTCP:LISTEN >/dev/null 2>&1; then
 fi
 
 echo "==> 生产构建 DIST=${DIST} SITE_URL=${NEXT_PUBLIC_SITE_URL}"
+find "$ROOT" -name '._*' -delete 2>/dev/null || true
 rm -rf "$DIST"
 npx next build
 

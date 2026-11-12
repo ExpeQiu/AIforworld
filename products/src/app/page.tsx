@@ -5,7 +5,7 @@ import { ProductFooter, ProductNav } from "@/components/products/ProductChrome";
 
 export const metadata: Metadata = {
   title: "产品与实践",
-  description: "邱斌的 AI 产品、企业数字化实践和开发资源。",
+  description: "Qbin的 AI 产品、企业数字化实践和开发资源。",
   alternates: { canonical: "/" },
 };
 

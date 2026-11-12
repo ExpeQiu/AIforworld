@@ -78,7 +78,7 @@ export function ProductFooter({ practice = false }: { practice?: boolean }) {
   return (
     <footer className="product-footer">
       <div>
-        <strong>{practice ? "邱斌 · 企业数字化实践" : "由邱斌构建"}</strong>
+        <strong>{practice ? "Qbin · 企业数字化实践" : "由Qbin构建"}</strong>
         <p>
           {practice
             ? "连接业务需求、系统协同与实际交付。"

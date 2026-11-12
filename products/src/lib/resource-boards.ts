@@ -50,7 +50,7 @@ export const resourceBoards: ResourceBoard[] = [
   {
     slug: "github",
     title: "项目",
-    summary: "邱斌在 GitHub 上维护的项目，涵盖 Agent 编排、桌面工作台、知识库和内容工程。",
+    summary: "Qbin在 GitHub 上维护的项目，涵盖 Agent 编排、桌面工作台、知识库和内容工程。",
     items: [
       { name: "AgentCenter", text: "OpenClaw 与 Hermes 的跨设备任务编排。", href: `${githubProfile}/Magentcenter`, action: "查看仓库" },
       { name: "TPDHermes", text: "统一多模型路由、MCP 工具和知识库检索。", href: `${githubProfile}/TPDHermes`, action: "查看仓库" },

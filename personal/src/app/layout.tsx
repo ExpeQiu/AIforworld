@@ -17,14 +17,14 @@ const mono = IBM_Plex_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "邱斌 | AI 企业解决方案专家",
-    template: "%s | 邱斌",
+    default: "Qbin | AI 企业解决方案专家",
+    template: "%s | Qbin",
   },
   description: "以行业理解和 AI 应用全链路能力帮助企业解决业务问题，连接业务诊断、方案设计、产品自研、系统集成与落地。",
   metadataBase: new URL(getSiteUrl()),
   alternates: { canonical: "/" },
   openGraph: {
-    title: "邱斌 | AI 企业解决方案专家",
+    title: "Qbin | AI 企业解决方案专家",
     description: "以行业理解和 AI 应用全链路能力帮助企业解决业务问题，连接业务诊断、方案设计、产品自研、系统集成与落地。",
     locale: "zh_CN",
     type: "website",

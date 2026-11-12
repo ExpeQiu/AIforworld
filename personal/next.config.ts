@@ -1,3 +1,4 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 function productOrigin() {
@@ -9,6 +10,9 @@ function productOrigin() {
 const products = productOrigin();
 
 const nextConfig: NextConfig = {
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  output: "standalone",
+  outputFileTracingRoot: path.join(__dirname),
   async redirects() {
     return [
       { source: "/products", destination: `${products}/`, permanent: true },

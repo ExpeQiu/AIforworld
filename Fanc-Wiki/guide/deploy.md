@@ -23,7 +23,7 @@
 ## 2. 本地环境
 
 ```bash
-cd "/Users/expeqiu/Library/Mobile Documents/com~apple~CloudDocs/workspace/Fanc-Wiki"
+cd "/Users/qiubin/gitcom/AIforworldspace/Fanc-Wiki"
 cp .env.example .env   # 已有则跳过
 npm install --cache ./.npm-cache
 ```
@@ -83,7 +83,8 @@ chown -R www:www "${WEBROOT}/.well-known"
 
 ## 4. 日常更新
 
-`PFwiki/fanc-wiki/`（沉淀镜像，唯一落点）经 `fanc-wiki-daily-publish.py publish` 同步进 `content/` 后：
+`PFwiki/OS-wiki/`（沉淀镜像，唯一落点）经 `fanc-wiki-daily-publish.py publish` 同步进 `content/` 后：
+（构建前另有 `scripts/sync-os-content.sh` 从 `OS-Wiki/content` 覆盖同步，确保发布的是 OS 内容）：
 
 ```bash
 # 可选：export SSHPASS='...'

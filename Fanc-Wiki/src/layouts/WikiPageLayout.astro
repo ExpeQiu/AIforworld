@@ -5,7 +5,7 @@ import QuickAnswer from '../components/QuickAnswer.astro';
 import RelatedPages from '../components/RelatedPages.astro';
 import FAQBlock from '../components/FAQBlock.astro';
 import JsonLd from '../components/JsonLd.astro';
-import { getPageZoneLabel, parseFaqs, TYPE_LABELS, TYPE_TO_PATH } from '../lib/wiki';
+import { parseFaqs, TYPE_LABELS, TYPE_TO_PATH } from '../lib/wiki';
 import { render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 
@@ -18,8 +18,6 @@ const { title, slug, type, domain, core_takeaway, last_updated, schema_type, rel
 const { Content, headings } = await render(entry);
 const chapters = headings.filter(({ depth, text }) => depth === 2 && !/^(FAQ|常见问题)$/i.test(text));
 const faqs = parseFaqs(entry.body ?? '');
-const zoneLabel = getPageZoneLabel(entry.data);
-const pagefindZone = `专区:${zoneLabel}`;
 ---
 
 <IndexLayout title={title} description={core_takeaway}>
@@ -31,12 +29,7 @@ const pagefindZone = `专区:${zoneLabel}`;
     dateModified={last_updated}
     faqs={faqs}
   />
-  <article
-    class="wiki-page"
-    data-pagefind-body
-    data-pagefind-filter={pagefindZone}
-    data-pagefind-meta={pagefindZone}
-  >
+  <article class="wiki-page" data-pagefind-body>
     <header class="wiki-article-header">
       <nav class="wiki-breadcrumb" aria-label="当前位置">
         <a href="/">知识总览</a>

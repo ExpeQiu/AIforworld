@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import IndexLayout from '../../layouts/IndexLayout.astro';
-import { ASSET_KIND_LABELS, DOMAIN_LABELS, SECTION_CONFIG, filterAssetPages, pageUrl } from '../../lib/wiki';
+import { DOMAIN_LABELS, SECTION_CONFIG, pageUrl } from '../../lib/wiki';
 
 export async function getStaticPaths() {
   return Object.keys(SECTION_CONFIG).map((section) => ({ params: { section } }));
@@ -10,13 +10,9 @@ export async function getStaticPaths() {
 const { section } = Astro.params;
 const config = SECTION_CONFIG[section!];
 const pages = await getCollection('wiki');
-const published = pages.filter((p) => p.data.geo_publish !== false);
-
-const isAssets = section === 'assets';
-const items = isAssets
-  ? filterAssetPages(published).sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'))
-  : published.filter((p) => p.data.type === config.type).sort((a, b) => a.data.title.localeCompare(b.data.title, 'zh-CN'));
-const thirdColLabel = isAssets ? '分类' : '研究域';
+const items = pages.filter(
+  (p) => p.data.type === config.type && p.data.geo_publish !== false,
+);
 ---
 
 <IndexLayout title={config.title}>
@@ -27,7 +23,7 @@ const thirdColLabel = isAssets ? '分类' : '研究域';
         <tr class="border-b border-zinc-200 dark:border-zinc-700">
           <th class="py-2 text-left">页面</th>
           <th class="py-2 text-left">一句话</th>
-          <th class="py-2 text-left">{thirdColLabel}</th>
+          <th class="py-2 text-left">域</th>
         </tr>
       </thead>
       <tbody>
@@ -39,7 +35,7 @@ const thirdColLabel = isAssets ? '分类' : '研究域';
               </a>
             </td>
             <td class="py-2 text-zinc-600 dark:text-zinc-400">{p.data.core_takeaway}</td>
-            <td class="py-2">{isAssets ? ASSET_KIND_LABELS[p.data.asset_kind ?? ''] ?? '—' : DOMAIN_LABELS[p.data.domain]}</td>
+            <td class="py-2">{DOMAIN_LABELS[p.data.domain]}</td>
           </tr>
         ))}
       </tbody>

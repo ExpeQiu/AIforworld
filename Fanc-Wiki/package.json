@@ -11,10 +11,11 @@
     "build:astro": "astro build",
     "build:geo": "node scripts/build-geo.mjs",
     "build:search": "pagefind --site dist --output-path dist/pagefind",
-    "build": "bash ../scripts/wiki-site-build.sh",
+    "build": "bash scripts/sync-os-content.sh && bash ../scripts/wiki-site-build.sh",
     "preview": "astro preview",
     "verify": "bash verify.sh",
-    "astro": "astro"
+    "astro": "astro",
+    "sync:os": "bash scripts/sync-os-content.sh"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.2.0",

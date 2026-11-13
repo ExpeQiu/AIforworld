@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
-import { getPageZone, ZONE_LABELS } from './wiki-zone.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -25,12 +24,15 @@ const env = { ...loadEnv(), ...process.env };
 const SITE_URL = (env.SITE_URL || 'https://fanc.aiforworld.cn').replace(/\/$/, '');
 
 const TYPE_TO_PATH = {
-  topic: 'topics',
   concept: 'concepts',
-  asset: 'assets',
+  framework: 'frameworks',
+  playbook: 'playbooks',
+  case: 'cases',
+  person: 'people',
   compare: 'compare',
   guide: 'guides',
   thread: 'threads',
+  topic: 'topics',
   glossary: 'glossary',
 };
 
@@ -52,18 +54,15 @@ function collectPages() {
     const folderPath = path.join(CONTENT_DIR, folder);
     if (!fs.statSync(folderPath).isDirectory()) continue;
     for (const file of fs.readdirSync(folderPath)) {
-      if (!file.endsWith('.md') || file.startsWith('._')) continue;
+      if (!file.endsWith('.md')) continue;
       const raw = fs.readFileSync(path.join(folderPath, file), 'utf8');
       const { data, content } = matter(raw);
-      if (data.geo_publish === false) continue;
       const section = TYPE_TO_PATH[data.type] || folder;
       pages.push({
         slug: data.slug,
         title: data.title,
         type: data.type,
         domain: data.domain,
-        asset_kind: data.asset_kind ?? null,
-        zone: getPageZone(data),
         url: `${SITE_URL}/${section}/${data.slug}/`,
         textPreview: stripMarkdown(content),
         related: data.related || [],
@@ -81,47 +80,22 @@ function writeGeo() {
   }
 
   const pages = collectPages();
-  const assetPages = pages.filter((p) => p.zone === 'asset');
-  const researchPages = pages.filter((p) => p.zone === 'research');
+  const priority = (p) => (p.type === 'compare' || p.type === 'guide' ? 0 : 1);
+  const topPages = [...pages].sort((a, b) => priority(a) - priority(b)).slice(0, 20);
 
-  const researchPriority = (p) => {
-    if (p.type === 'compare' || p.type === 'guide') return 0;
-    if (p.type === 'concept') return 1;
-    return 3;
-  };
-
-  const topAssetPages = [...assetPages]
-    .sort((a, b) => {
-      const kindOrder = (p) => (p.asset_kind === 'asset_class' ? 0 : p.asset_kind === 'index' ? 1 : 2);
-      const byKind = kindOrder(a) - kindOrder(b);
-      if (byKind !== 0) return byKind;
-      return String(a.title).localeCompare(String(b.title), 'zh-CN');
-    })
-    .slice(0, 12);
-
-  const topResearchPages = [...researchPages]
-    .sort((a, b) => researchPriority(a) - researchPriority(b))
-    .slice(0, 12);
-
-  const formatPageLine = (p) => `- [${p.title}](${p.url}): ${p.core_takeaway}`;
-
-  const llmsTxt = `# 战略与组织知识库
+  const llmsTxt = `# OS Wiki
 > ${SITE_URL}
 
-战略与组织知识库 · 从宏观环境、产业变化与资源配置理解企业战略和组织决策。
+组织看得懂 → 战略拆得开 → 人才留得住 → 企业活得久
 
-## 五大研究域
-- 经济增长与周期: ${SITE_URL}/topics/macro-growth/
-- 通胀与商品: ${SITE_URL}/topics/macro-inflation/
-- 货币与财政政策: ${SITE_URL}/topics/macro-policy/
-- 利率、信用与流动性: ${SITE_URL}/topics/macro-credit/
-- 估值与资产配置: ${SITE_URL}/topics/macro-allocation/
+## 三域
+- 组织 (organization): ${SITE_URL}/topics/organization/
+- 战略 (strategy): ${SITE_URL}/topics/strategy/
+- 人才 (talent): ${SITE_URL}/topics/talent/
+- 企业 (company): ${SITE_URL}/topics/company/
 
-## 资产专区核心页面
-${topAssetPages.length > 0 ? topAssetPages.map(formatPageLine).join('\n') : '- （待补充）'}
-
-## 研究专区核心页面
-${topResearchPages.length > 0 ? topResearchPages.map(formatPageLine).join('\n') : '- （待补充）'}
+## 核心页面
+${topPages.map((p) => `- [${p.title}](${p.url}): ${p.core_takeaway}`).join('\n')}
 
 ## API
 - profile: ${SITE_URL}/api/profile.json
@@ -133,30 +107,24 @@ ${topResearchPages.length > 0 ? topResearchPages.map(formatPageLine).join('\n') 
     .join('\n---\n');
 
   const profile = {
-    name: '战略与组织知识库',
-    author: '战略与组织知识库',
+    name: 'OS Wiki',
+    author: 'AI For World',
     url: SITE_URL,
-    tagline: '从外部环境与资源配置理解战略和组织决策',
+    tagline: '组织看得懂 → 战略拆得开 → 人才留得住 → 企业活得久',
     domains: {
-      growth: { label: '经济增长与周期', url: `${SITE_URL}/topics/macro-growth/` },
-      inflation: { label: '通胀与商品', url: `${SITE_URL}/topics/macro-inflation/` },
-      policy: { label: '货币与财政政策', url: `${SITE_URL}/topics/macro-policy/` },
-      credit: { label: '利率、信用与流动性', url: `${SITE_URL}/topics/macro-credit/` },
-      allocation: { label: '估值与资产配置', url: `${SITE_URL}/topics/macro-allocation/` },
-    },
-    assetZone: {
-      label: `${ZONE_LABELS.asset}专区`,
-      url: `${SITE_URL}/assets/`,
-      pageCount: assetPages.length,
-    },
-    researchZone: {
-      label: `${ZONE_LABELS.research}专区`,
-      pageCount: researchPages.length,
+      organization: { label: '组织', url: `${SITE_URL}/topics/organization/` },
+      strategy: { label: '战略', url: `${SITE_URL}/topics/strategy/` },
+      talent: { label: '人才', url: `${SITE_URL}/topics/talent/` },
+      company: { label: '企业', url: `${SITE_URL}/topics/company/` },
     },
     coreConcepts: pages
       .filter((p) => p.type === 'concept')
       .slice(0, 6)
       .map((p) => ({ title: p.title, url: p.url })),
+    rivers: [
+      { name: '大话AI', platform: '公众号' },
+      { name: 'AI企业数字化', platform: '公众号' },
+    ],
     pageCount: pages.length,
     lastBuilt: new Date().toISOString(),
   };
@@ -170,7 +138,6 @@ ${topResearchPages.length > 0 ? topResearchPages.map(formatPageLine).join('\n') 
   const robotsPath = path.join(ROOT, 'public', 'robots.txt');
   if (fs.existsSync(robotsPath)) {
     let robots = fs.readFileSync(robotsPath, 'utf8');
-    robots = robots.replace(/https:\/\/fanc\.aiforworld\.cn/g, SITE_URL);
     if (!robots.includes('LLMS:')) {
       robots += `\nLLMS: ${SITE_URL}/llms.txt\n`;
     }

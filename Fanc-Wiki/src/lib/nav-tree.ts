@@ -1,5 +1,10 @@
 import type { CollectionEntry } from 'astro:content';
-import { DOMAIN_LABELS, TOPIC_DOMAINS, TYPE_LABELS, filterAssetPages, pageUrl } from './wiki';
+import {
+  DOMAIN_LABELS,
+  TOPIC_DOMAINS,
+  TYPE_LABELS,
+  pageUrl,
+} from './wiki';
 
 export type NavItem = {
   title: string;
@@ -26,18 +31,13 @@ export function buildNavSections(pages: CollectionEntry<'wiki'>[]): NavSection[]
         href: pageUrl(p.data.type, p.data.slug),
       }));
 
-  const assetNavItems = filterAssetPages(published).map((p) => ({
-    title: p.data.title,
-    href: pageUrl(p.data.type, p.data.slug),
-  }));
-
   return [
     {
       id: 'topics',
       label: '专题',
-      href: '/topics/macro-growth/',
-      items: Object.keys(TOPIC_DOMAINS).map((slug) => ({
-        title: DOMAIN_LABELS[TOPIC_DOMAINS[slug]],
+      href: '/topics/organization/',
+      items: Object.entries(TOPIC_DOMAINS).map(([slug, domain]) => ({
+        title: DOMAIN_LABELS[domain],
         href: `/topics/${slug}/`,
       })),
     },
@@ -48,22 +48,28 @@ export function buildNavSections(pages: CollectionEntry<'wiki'>[]): NavSection[]
       items: byType('concept'),
     },
     {
-      id: 'assets',
-      label: TYPE_LABELS.asset,
-      href: '/assets/',
-      items: assetNavItems,
+      id: 'frameworks',
+      label: TYPE_LABELS.framework,
+      href: '/frameworks/',
+      items: byType('framework'),
     },
     {
-      id: 'guides',
-      label: TYPE_LABELS.guide,
-      href: '/guides/',
-      items: byType('guide'),
+      id: 'playbooks',
+      label: TYPE_LABELS.playbook,
+      href: '/playbooks/',
+      items: byType('playbook'),
     },
     {
-      id: 'compare',
-      label: TYPE_LABELS.compare,
-      href: '/compare/',
-      items: byType('compare'),
+      id: 'cases',
+      label: TYPE_LABELS.case,
+      href: '/cases/',
+      items: byType('case'),
+    },
+    {
+      id: 'people',
+      label: TYPE_LABELS.person,
+      href: '/people/',
+      items: byType('person'),
     },
     {
       id: 'glossary',
@@ -81,11 +87,11 @@ export function buildNavSections(pages: CollectionEntry<'wiki'>[]): NavSection[]
 }
 
 export function isNavActive(href: string, currentPath: string): boolean {
-  const norm = (p: string) => (p.slice(-1) === '/' ? p : `${p}/`);
+  const norm = (p: string) => (p.endsWith('/') ? p : `${p}/`);
   const h = norm(href);
   const c = norm(currentPath);
   if (h === c) return true;
-  if (h !== '/' && c.slice(0, h.length) === h && h.split('/').filter(Boolean).length >= 2) {
+  if (h !== '/' && c.startsWith(h) && h.split('/').filter(Boolean).length >= 2) {
     return true;
   }
   return false;

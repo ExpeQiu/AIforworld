@@ -1,102 +1,48 @@
 ---
 import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
 import IndexLayout from '../layouts/IndexLayout.astro';
-import {
-  ASSET_KIND_LABELS,
-  DOMAIN_LABELS,
-  TOPIC_DOMAINS,
-  filterAssetDomainPages,
-  filterAssetPages,
-  filterResearchDomainPages,
-  pageUrl,
-} from '../lib/wiki';
-
-type WikiEntry = CollectionEntry<'wiki'>;
+import { DOMAIN_LABELS, TYPE_TO_PATH, pageUrl } from '../lib/wiki';
 
 const pages = await getCollection('wiki');
-const published: WikiEntry[] = pages.filter((p: WikiEntry) => p.data.geo_publish !== false);
+const published = pages.filter((p) => p.data.geo_publish !== false);
 const lastUpdated = published
   .map((p) => p.data.last_updated)
   .sort()
   .reverse()[0] ?? '—';
 
-const byType = (type: string): WikiEntry[] => published.filter((p: WikiEntry) => p.data.type === type);
-const assets: WikiEntry[] = filterAssetPages(published).sort((a, b) =>
-  a.data.title.localeCompare(b.data.title, 'zh-CN'),
-);
-const assetKinds = ['asset_class', 'index', 'strategy'];
-const assetSections = assetKinds.map((kind) => ({
-  kind,
-  label: ASSET_KIND_LABELS[kind],
-  items: assets.filter((p: WikiEntry) => p.data.asset_kind === kind),
-}));
-const domainCards = Object.keys(TOPIC_DOMAINS).map((slug) => ({ slug, domain: TOPIC_DOMAINS[slug] }));
+const byDomain = (domain: string) => published.filter((p) => p.data.domain === domain);
+const byType = (type: string) => published.filter((p) => p.data.type === type);
+
+const domainCards = [
+  { id: 'organization', slug: 'organization' },
+  { id: 'strategy', slug: 'strategy' },
+  { id: 'talent', slug: 'talent' },
+  { id: 'company', slug: 'company' },
+];
 ---
 
 <IndexLayout>
   <header class="wiki-hero">
     <a class="wiki-portal-link" href="https://www.aiforworld.cn/hub">知识枢纽 <span aria-hidden="true">↗</span></a>
-    <h1>战略与组织知识库</h1>
-    <p>从宏观环境、产业变化与资源配置理解企业战略和组织决策。</p>
+    <h1>组织 · 战略 · 人才 · 企业知识库</h1>
+    <p>沉淀组织、战略、人才、企业四大主题的高价值认知：组织设计与变革、战略框架与落地、人才机制与盘点、企业案例与治理。</p>
     <a class="wiki-search-link" href="/search/">搜索知识库 <span aria-hidden="true">→</span></a>
     <p class="wiki-hero-meta">{published.length} 篇公开条目 · 更新于 {lastUpdated}</p>
   </header>
 
   <section class="wiki-home-topics mb-12">
-    <h2>研究专题</h2>
+    <h2>按专题浏览</h2>
     <div class="wiki-topic-grid">
-      {domainCards.map(({ domain, slug }) => (
+      {domainCards.map(({ id, slug }) => (
         <a
           href={`/topics/${slug}/`}
           class="wiki-topic-card"
         >
-          <h3 class="font-semibold">{DOMAIN_LABELS[domain]}<span aria-hidden="true">↗</span></h3>
-          <p class="mt-2 text-sm text-zinc-500">
-            研究页 {filterResearchDomainPages(published, domain).length} · 资产页 {filterAssetDomainPages(published, domain).length}
-          </p>
+          <h3 class="font-semibold">{DOMAIN_LABELS[id]}<span aria-hidden="true">↗</span></h3>
+          <p class="mt-2 text-sm text-zinc-500">{byDomain(id).length} 页</p>
         </a>
       ))}
     </div>
-  </section>
-
-  <section class="mb-12">
-    <div class="mb-4 flex items-baseline justify-between gap-4">
-      <h2 class="text-xl font-semibold">资产专区</h2>
-      <a href="/assets/" class="text-sm text-blue-600 dark:text-blue-400">全部资产 →</a>
-    </div>
-    {assetSections.map((section) => (
-      <div class="mb-8">
-        <h3 class="mb-3 text-base font-medium text-zinc-700 dark:text-zinc-300">{section.label}</h3>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {section.items.map((p) => (
-            <a
-              href={pageUrl(p.data.type, p.data.slug)}
-              class="rounded-xl border border-zinc-200 p-4 hover:border-zinc-400 dark:border-zinc-700 dark:hover:border-zinc-500"
-            >
-              <h4 class="font-semibold">{p.data.title}</h4>
-              <p class="mt-1 text-sm text-zinc-500 line-clamp-2">{p.data.core_takeaway}</p>
-            </a>
-          ))}
-          {section.items.length === 0 && <p class="text-sm text-zinc-500">待补充</p>}
-        </div>
-      </div>
-    ))}
-  </section>
-
-  <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">线索</h2>
-    <ul class="space-y-2">
-      {byType('thread').map((p) => (
-        <li>
-          <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
-            {p.data.title}
-          </a>
-          <span class="ml-2 text-sm text-zinc-500">- {p.data.core_takeaway}</span>
-        </li>
-      ))}
-      {byType('thread').length === 0 && <li class="text-zinc-500">待补充</li>}
-    </ul>
   </section>
 
   <section class="mb-12">
@@ -128,48 +74,43 @@ const domainCards = Object.keys(TOPIC_DOMAINS).map((slug) => ({ slug, domain: TO
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">指南</h2>
+    <h2 class="mb-4 text-xl font-semibold">框架</h2>
     <ul class="space-y-2">
-      {byType('guide').map((p) => (
+      {byType('framework').map((p) => (
         <li>
           <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
             {p.data.title}
           </a>
-          <span class="ml-2 text-sm text-zinc-500">- {p.data.core_takeaway}</span>
+          <span class="ml-2 text-sm text-zinc-500">— {p.data.core_takeaway}</span>
         </li>
       ))}
-      {byType('guide').length === 0 && <li class="text-zinc-500">待补充</li>}
+      {byType('framework').length === 0 && <li class="text-zinc-500">待补充</li>}
     </ul>
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">术语</h2>
+    <h2 class="mb-4 text-xl font-semibold">实操</h2>
     <ul class="space-y-2">
-      {byType('glossary').map((p) => (
+      {byType('playbook').map((p) => (
         <li>
           <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
             {p.data.title}
           </a>
-          <span class="ml-2 text-sm text-zinc-500">- {p.data.core_takeaway}</span>
+          <span class="ml-2 text-sm text-zinc-500">— {p.data.core_takeaway}</span>
         </li>
       ))}
-      {byType('glossary').length === 0 && <li class="text-zinc-500">待补充</li>}
+      {byType('playbook').length === 0 && <li class="text-zinc-500">待补充</li>}
     </ul>
   </section>
 
   <section class="mb-12">
-    <h2 class="mb-4 text-xl font-semibold">对比</h2>
-    <ul class="space-y-2">
-      {byType('compare').map((p) => (
-        <li>
-          <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
-            {p.data.title}
-          </a>
-          <span class="ml-2 text-sm text-zinc-500">- {p.data.core_takeaway}</span>
-        </li>
-      ))}
-      {byType('compare').length === 0 && <li class="text-zinc-500">待补充</li>}
+    <h2 class="mb-4 text-xl font-semibold">统计</h2>
+    <ul class="text-sm text-zinc-600 dark:text-zinc-400">
+      <li>公开页：{published.length}</li>
+      <li>组织域：{byDomain('organization').length} 页</li>
+      <li>战略域：{byDomain('strategy').length} 页</li>
+      <li>人才域：{byDomain('talent').length} 页</li>
+      <li>企业域：{byDomain('company').length} 页</li>
     </ul>
   </section>
-
 </IndexLayout>

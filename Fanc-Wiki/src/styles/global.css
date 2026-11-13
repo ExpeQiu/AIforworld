@@ -182,5 +182,3 @@ body { background: var(--wiki-paper); color: var(--wiki-ink); }
   html { scroll-behavior: auto; }
   .wiki-sidebar-mobile { transition: none; }
 }
-
-:root:not(.dark) { --wiki-tint: #eee5ed; }

@@ -1,6 +1,4 @@
 ---
-import { inlineMarkdownToHtml } from '../lib/wiki';
-
 interface Props {
   faqs: Array<{ question: string; answer: string }>;
 }
@@ -14,10 +12,7 @@ const { faqs } = Astro.props;
     {faqs.map((faq) => (
       <details class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
         <summary class="cursor-pointer font-medium">{faq.question}</summary>
-        <p
-          class="mt-2 text-sm text-zinc-600 dark:text-zinc-400"
-          set:html={inlineMarkdownToHtml(faq.answer)}
-        />
+        <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">{faq.answer}</p>
       </details>
     ))}
   </div>

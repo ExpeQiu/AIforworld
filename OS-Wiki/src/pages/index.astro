@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import IndexLayout from '../layouts/IndexLayout.astro';
+import { DOMAIN_LABELS, TYPE_TO_PATH, pageUrl } from '../lib/wiki';
+
+const pages = await getCollection('wiki');
+const published = pages.filter((p) => p.data.geo_publish !== false);
+const lastUpdated = published
+  .map((p) => p.data.last_updated)
+  .sort()
+  .reverse()[0] ?? '—';
+
+const byDomain = (domain: string) => published.filter((p) => p.data.domain === domain);
+const byType = (type: string) => published.filter((p) => p.data.type === type);
+
+const domainCards = [
+  { id: 'organization', slug: 'organization' },
+  { id: 'strategy', slug: 'strategy' },
+  { id: 'talent', slug: 'talent' },
+  { id: 'company', slug: 'company' },
+];
+---
+
+<IndexLayout>
+  <header class="wiki-hero">
+    <a class="wiki-portal-link" href="https://www.aiforworld.cn/hub">知识枢纽 <span aria-hidden="true">↗</span></a>
+    <h1>组织 · 战略 · 人才 · 企业知识库</h1>
+    <p>沉淀组织、战略、人才、企业四大主题的高价值认知：组织设计与变革、战略框架与落地、人才机制与盘点、企业案例与治理。</p>
+    <a class="wiki-search-link" href="/search/">搜索知识库 <span aria-hidden="true">→</span></a>
+    <p class="wiki-hero-meta">{published.length} 篇公开条目 · 更新于 {lastUpdated}</p>
+  </header>
+
+  <section class="wiki-home-topics mb-12">
+    <h2>按专题浏览</h2>
+    <div class="wiki-topic-grid">
+      {domainCards.map(({ id, slug }) => (
+        <a
+          href={`/topics/${slug}/`}
+          class="wiki-topic-card"
+        >
+          <h3 class="font-semibold">{DOMAIN_LABELS[id]}<span aria-hidden="true">↗</span></h3>
+          <p class="mt-2 text-sm text-zinc-500">{byDomain(id).length} 页</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">概念</h2>
+    <div class="overflow-x-auto">
+      <table class="w-full border-collapse text-sm">
+        <thead>
+          <tr class="border-b border-zinc-200 dark:border-zinc-700">
+            <th class="py-2 text-left">概念</th>
+            <th class="py-2 text-left">一句话</th>
+            <th class="py-2 text-left">域</th>
+          </tr>
+        </thead>
+        <tbody>
+          {byType('concept').map((p) => (
+            <tr class="border-b border-zinc-100 dark:border-zinc-800">
+              <td class="py-2">
+                <a href={pageUrl(p.data.type, p.data.slug)} class="font-medium text-blue-600 dark:text-blue-400">
+                  {p.data.title}
+                </a>
+              </td>
+              <td class="py-2 text-zinc-600 dark:text-zinc-400">{p.data.core_takeaway}</td>
+              <td class="py-2">{DOMAIN_LABELS[p.data.domain]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">框架</h2>
+    <ul class="space-y-2">
+      {byType('framework').map((p) => (
+        <li>
+          <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
+            {p.data.title}
+          </a>
+          <span class="ml-2 text-sm text-zinc-500">— {p.data.core_takeaway}</span>
+        </li>
+      ))}
+      {byType('framework').length === 0 && <li class="text-zinc-500">待补充</li>}
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">实操</h2>
+    <ul class="space-y-2">
+      {byType('playbook').map((p) => (
+        <li>
+          <a href={pageUrl(p.data.type, p.data.slug)} class="text-blue-600 dark:text-blue-400">
+            {p.data.title}
+          </a>
+          <span class="ml-2 text-sm text-zinc-500">— {p.data.core_takeaway}</span>
+        </li>
+      ))}
+      {byType('playbook').length === 0 && <li class="text-zinc-500">待补充</li>}
+    </ul>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="mb-4 text-xl font-semibold">统计</h2>
+    <ul class="text-sm text-zinc-600 dark:text-zinc-400">
+      <li>公开页：{published.length}</li>
+      <li>组织域：{byDomain('organization').length} 页</li>
+      <li>战略域：{byDomain('strategy').length} 页</li>
+      <li>人才域：{byDomain('talent').length} 页</li>
+      <li>企业域：{byDomain('company').length} 页</li>
+    </ul>
+  </section>
+</IndexLayout>

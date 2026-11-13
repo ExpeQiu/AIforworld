@@ -1,0 +1,183 @@
+---
+import { getCollection } from 'astro:content';
+import { buildNavSections, isNavActive, sectionIsActive } from '../lib/nav-tree';
+
+const currentPath = Astro.url.pathname;
+const pages = await getCollection('wiki');
+const sections = buildNavSections(pages);
+---
+
+<aside
+  id="wiki-sidebar"
+  class="wiki-sidebar hidden w-64 shrink-0 border-r border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50 lg:block"
+  aria-label="知识目录"
+>
+  <div class="sticky top-14 flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden">
+    <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
+      <a
+        href="/" aria-current={currentPath === "/" ? "page" : undefined}
+        class:list={[
+          'mb-4 block rounded-md px-2 py-1.5 font-medium transition-colors',
+          currentPath === '/' || currentPath === '/index.html'
+            ? 'bg-zinc-200 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100'
+            : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/80',
+        ]}
+      >
+        知识总览
+      </a>
+
+      {sections.map((section) => {
+        const open = sectionIsActive(section, currentPath);
+        return (
+          <details class="nav-section mb-1 group" open={open}>
+            <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 font-semibold text-zinc-800 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800/80 [&::-webkit-details-marker]:hidden">
+              {section.href ? (
+                <a
+                  href={section.href}
+                  class="flex-1 hover:underline"
+                  onclick="event.stopPropagation()"
+                >
+                  {section.label}
+                </a>
+              ) : (
+                <span>{section.label}</span>
+              )}
+              <svg
+                class="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-open:rotate-90"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </summary>
+            <ul class="mt-0.5 space-y-0.5 border-l border-zinc-200 pl-2 ml-2 dark:border-zinc-700">
+              {section.items.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={isNavActive(item.href, currentPath) ? "page" : undefined}
+                    class:list={[
+                      'block rounded-md px-2 py-1 leading-snug transition-colors',
+                      isNavActive(item.href, currentPath)
+                        ? 'bg-blue-100 font-medium text-blue-900 dark:bg-blue-950/60 dark:text-blue-200'
+                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-200',
+                    ]}
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        );
+      })}
+    </nav>
+
+    <div class="border-t border-zinc-200 px-3 py-3 dark:border-zinc-800">
+      <a
+        href="/search/"
+        class:list={[
+          'block rounded-md px-2 py-1.5 text-sm transition-colors',
+          isNavActive('/search/', currentPath)
+            ? 'bg-zinc-200 font-medium dark:bg-zinc-800'
+            : 'text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800/80',
+        ]}
+      >
+        搜索
+      </a>
+      <a
+        href="https://aiforworld.cn"
+        class="mt-1 block rounded-md px-2 py-1.5 text-sm text-zinc-500 hover:text-zinc-800 dark:hover:text-zinc-200"
+        target="_blank"
+        rel="noopener"
+      >
+        返回知识门户 ↗
+      </a>
+    </div>
+  </div>
+</aside>
+
+<!-- 移动端抽屉 -->
+<aside
+  id="wiki-sidebar-mobile"
+  class="wiki-sidebar-mobile fixed inset-y-0 left-0 z-50 w-72 -translate-x-full border-r border-zinc-200 bg-zinc-50 shadow-xl transition-transform dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
+  aria-label="知识目录（移动端）"
+  aria-hidden="true"
+  inert
+>
+  <div class="flex h-full flex-col pt-14">
+    <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
+      <a href="/" aria-current={currentPath === "/" ? "page" : undefined} class="mb-4 block rounded-md px-2 py-1.5 font-medium text-zinc-700 dark:text-zinc-300">
+        知识总览
+      </a>
+      <a href="/search/" class="mb-4 block px-2 py-1.5">搜索知识库</a>
+      {sections.map((section) => (
+        <details class="nav-section mb-1 group" open={sectionIsActive(section, currentPath)}>
+          <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 font-semibold text-zinc-800 dark:text-zinc-200 [&::-webkit-details-marker]:hidden">
+            <span>{section.label}</span>
+          </summary>
+          <ul class="mt-0.5 space-y-0.5 border-l border-zinc-200 pl-2 ml-2 dark:border-zinc-700">
+            {section.href && section.id !== "topics" && <li><a class="block px-2 py-1" href={section.href}>查看全部{section.label}</a></li>}
+            {section.items.map((item) => (
+              <li>
+                <a href={item.href}
+                    aria-current={isNavActive(item.href, currentPath) ? "page" : undefined} class="block rounded-md px-2 py-1 text-zinc-600 dark:text-zinc-400">
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ))}
+    </nav>
+  </div>
+</aside>
+<div
+  id="sidebar-backdrop"
+  class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
+  aria-hidden="true"
+/>
+
+<script>
+  const toggle = document.getElementById('sidebar-toggle');
+  const mobile = document.getElementById('wiki-sidebar-mobile');
+  const backdrop = document.getElementById('sidebar-backdrop');
+
+  function closeMobile() {
+    mobile?.classList.add('-translate-x-full');
+    backdrop?.classList.add('hidden');
+    mobile?.setAttribute('aria-hidden', 'true');
+    mobile?.setAttribute('inert', '');
+    toggle?.setAttribute('aria-expanded', 'false');
+  }
+
+  function openMobile() {
+    mobile?.classList.remove('-translate-x-full');
+    backdrop?.classList.remove('hidden');
+    mobile?.setAttribute('aria-hidden', 'false');
+    mobile?.removeAttribute('inert');
+    toggle?.setAttribute('aria-expanded', 'true');
+  }
+
+  toggle?.addEventListener('click', () => {
+    if (mobile?.classList.contains('-translate-x-full')) openMobile();
+    else closeMobile();
+  });
+
+  backdrop?.addEventListener('click', closeMobile);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      closeMobile();
+      toggle.focus();
+    }
+  });
+
+  mobile?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMobile);
+  });
+</script>

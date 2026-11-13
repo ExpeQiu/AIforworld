@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import { DOMAIN_LABELS, SECTION_CONFIG, pageUrl } from '../../lib/wiki';
+
+export async function getStaticPaths() {
+  return Object.keys(SECTION_CONFIG).map((section) => ({ params: { section } }));
+}
+
+const { section } = Astro.params;
+const config = SECTION_CONFIG[section!];
+const pages = await getCollection('wiki');
+const items = pages.filter(
+  (p) => p.data.type === config.type && p.data.geo_publish !== false,
+);
+---
+
+<IndexLayout title={config.title}>
+  <h1 class="mb-6 text-3xl font-bold">{config.title}</h1>
+  <div class="overflow-x-auto">
+    <table class="w-full border-collapse text-sm">
+      <thead>
+        <tr class="border-b border-zinc-200 dark:border-zinc-700">
+          <th class="py-2 text-left">页面</th>
+          <th class="py-2 text-left">一句话</th>
+          <th class="py-2 text-left">域</th>
+        </tr>
+      </thead>
+      <tbody>
+        {items.map((p) => (
+          <tr class="border-b border-zinc-100 dark:border-zinc-800">
+            <td class="py-2">
+              <a href={pageUrl(p.data.type, p.data.slug)} class="font-medium text-blue-600 dark:text-blue-400">
+                {p.data.title}
+              </a>
+            </td>
+            <td class="py-2 text-zinc-600 dark:text-zinc-400">{p.data.core_takeaway}</td>
+            <td class="py-2">{DOMAIN_LABELS[p.data.domain]}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  {items.length === 0 && <p class="text-zinc-500">暂无页面</p>}
+</IndexLayout>

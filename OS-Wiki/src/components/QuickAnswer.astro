@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+---
+
+<div class="wiki-summary">
+  <p class="text-sm font-medium">要点摘要</p>
+  <p class="mt-1 text-base">{text}</p>
+</div>

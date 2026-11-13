@@ -88,7 +88,7 @@ function writeGeo() {
 
 组织看得懂 → 战略拆得开 → 人才留得住 → 企业活得久
 
-## 三域
+## 四域
 - 组织 (organization): ${SITE_URL}/topics/organization/
 - 战略 (strategy): ${SITE_URL}/topics/strategy/
 - 人才 (talent): ${SITE_URL}/topics/talent/

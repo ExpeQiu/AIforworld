@@ -147,13 +147,12 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
       port: 4323,
       public_url: "https://fanc.aiforworld.cn",
       role: "从外部环境与资源配置理解战略和组织决策",
-      zones: ["研究专区", "资产专区"],
+      zones: ["组织与治理", "战略与决策", "人才与组织", "企业与经营"],
       domains: [
-        { key: "growth", name: "经济增长与周期", topic: "macro-growth" },
-        { key: "inflation", name: "通胀与商品", topic: "macro-inflation" },
-        { key: "policy", name: "货币与财政政策", topic: "macro-policy" },
-        { key: "credit", name: "利率信用与流动性", topic: "macro-credit" },
-        { key: "allocation", name: "估值与资产配置", topic: "macro-allocation" },
+        { key: "organization", name: "组织与治理", topic: "organization" },
+        { key: "strategy", name: "战略与决策", topic: "strategy" },
+        { key: "talent", name: "人才与组织", topic: "talent" },
+        { key: "company", name: "企业与经营", topic: "company" },
       ],
     },
     {
@@ -208,7 +207,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
       id: "ai-capex",
       title: "AI 资本开支与资产定价",
       from: { site: "ai-wiki", ref: "products" },
-      to: { site: "fanc-wiki", ref: "allocation" },
+      to: { site: "fanc-wiki", ref: "company" },
       note: "算力周期进入宏观与配置",
     },
     {
@@ -229,7 +228,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
       id: "resume-capex",
       title: "算力开支笔记",
       from: { site: "resume", ref: "projects/compute-capex-notes" },
-      to: { site: "fanc-wiki", ref: "ai-capex-and-rates" },
+      to: { site: "fanc-wiki", ref: "ai-hybrid-pricing-subscription-plus-service" },
       note: "履历项目外链算力开支与利率",
     },
     {
@@ -250,7 +249,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
       id: "resume-value-chain",
       title: "AI 价值链拆解",
       from: { site: "resume", ref: "projects/ai-value-chain-map" },
-      to: { site: "fanc-wiki", ref: "ai-value-chain" },
+      to: { site: "fanc-wiki", ref: "vertical-agent-structural-traps" },
       note: "履历项目外链 AI 产业链",
     },
     {

@@ -23,7 +23,7 @@ describe("knowledge-space", () => {
     expect(space.sites.find((s) => s.id === "resume")?.dir).toBe("personal");
     expect(space.bridges.length).toBeGreaterThanOrEqual(8);
     expect(space.sites.find((s) => s.id === "fanc-wiki")?.domains?.map((d) => d.key)).toContain(
-      "allocation"
+      "organization"
     );
     expect(space.sites.find((s) => s.id === "ai-wiki")?.vault_rel).toBe("wiki");
     expect(space.sites.find((s) => s.id === "autocar-wiki")?.vault_rel).toBe("autocar-wiki");

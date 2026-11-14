@@ -5,7 +5,7 @@ type: concept
 domain: company
 geo_publish: true
 schema_type: Article
-core_takeaway: "纯订阅在 AI 时代会被算力成本击穿，可行结构是保留基础订阅承接高频轻量使用，把高消耗与可直接交付结果的需求拆成按服务收费，并把定价锚点从成本锚换成被替代工作的价值锚。"
+core_takeaway: "纯订阅会被算力成本击穿：基础订阅承接高频轻量使用，高消耗与可交付结果的需求拆成按服务收费，定价锚点从成本锚换成工作价值锚。"
 last_updated: "2026-11-14"
 related: [company, strategy, ai-innovation-studio-system, vertical-deep-water-70-30-selection]
 tags: ["AI商业化", "定价", "Token成本", "单位经济", "订阅制"]

@@ -9,7 +9,7 @@ core_takeaway: "纯应用公司招算法团队常是虚荣配置；用「基模�
 last_updated: "2026-11-14"
 related: [talent, organization, vertical-agent-structural-traps, ai-innovation-studio-system]
 tags: ["人才招聘", "算法团队", "虚荣决策", "基模外溢", "创业自省"]
-sources: ["04_创业与商业/AI创始人虚荣心装愚昧之巅.md"]
+sources: ["04_创业与商业/AI创始人虚荣心装愚昧之巅.md", "04_创业与商业/2026-11-12-所有AI应用创业者都该听的年度干货播客（美图吴欣鸿）.md"]
 ---
 
 # 纯应用公司该不该自招算法团队

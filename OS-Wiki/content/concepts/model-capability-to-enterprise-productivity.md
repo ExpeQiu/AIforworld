@@ -5,7 +5,7 @@ type: concept
 domain: organization
 geo_publish: true
 schema_type: Article
-core_takeaway: "企业的最小原子单元是工作流而不是知识工作者；局部效率提高十倍，若关键约束没变，整体收益仍可能很有限——AI 落地的杠杆在业务生产力飞轮与瓶颈重设。"
+core_takeaway: "企业的最小原子单元是工作流不是知识工作者；局部效率提高十倍，若关键约束没变，整体收益仍可能有限——AI 落地的杠杆在生产力飞轮与瓶颈重设。"
 last_updated: "2026-11-14"
 related: [organization, strategy, company]
 tags: ["企业AI", "工作流", "瓶颈", "智能扩散", "Palantir"]

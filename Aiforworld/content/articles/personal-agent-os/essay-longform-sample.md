@@ -1,14 +1,16 @@
 ---
 title: 公众号体长文样例
-subtitle: H1 + 副标题 + 封面 + 多章节 + 配图
 summary: 用于 Mock 验收的自由结构样例，不替代系列主线论述。
+subtitle: H1 + 副标题 + 封面 + 多章节 + 配图
+image: >-
+  https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80
+order: 0
+tech_ips:
+  - personal-agent
 series: personal-agent-os
 part: 99
-tech_ips: [personal-agent]
-published_at: 2026-11-07
-image: https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80
+published_at: '2026-11-07'
 ---
-
 开场不绑定固定模板。这一篇只验证门户能否正确渲染公众号常见结构。
 
 ## 第一章：从对话到工作台

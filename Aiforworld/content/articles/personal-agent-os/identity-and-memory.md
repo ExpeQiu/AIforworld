@@ -1,12 +1,13 @@
 ---
 title: 身份与长期记忆
 summary: 身份是常量，记忆是带版本的提案写回。
+order: 0
+tech_ips:
+  - personal-agent
 series: personal-agent-os
 part: 2
-tech_ips: [personal-agent]
-published_at: 2026-09-11
+published_at: '2026-09-11'
 ---
-
 ## 身份
 
 身份回答「为谁服务」：价值观、写作语气、默认质量标准、禁忌与权限。它变更应稀少且可审计。

@@ -141,7 +141,7 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     },
     {
       id: "fanc-wiki",
-      name: "战略与组织知识库",
+      name: "系统与组织知识库",
       kind: "wiki",
       dir: "Fanc-Wiki",
       port: 4323,

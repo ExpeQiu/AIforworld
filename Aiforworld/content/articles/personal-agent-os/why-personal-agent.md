@@ -1,12 +1,13 @@
 ---
 title: 为什么需要 Personal Agent
 summary: 聊天窗口装不下跨天、跨端、可纠偏的个人工作流。
+order: 0
+tech_ips:
+  - personal-agent
 series: personal-agent-os
 part: 1
-tech_ips: [personal-agent]
-published_at: 2026-09-04
+published_at: '2026-09-04'
 ---
-
 ## 问题
 
 多数人与 AI 的交互停在单次对话：上下文随窗口关闭而丢，偏好无法沉淀，工具调用也难以跨应用延续。结果是每次都在重新解释「我是谁、我在做什么、什么叫完成」。

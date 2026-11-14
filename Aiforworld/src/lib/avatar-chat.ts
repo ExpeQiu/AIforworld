@@ -57,7 +57,7 @@ export function mockReply(path: string): string {
   return `我在 ${path}。说下去。`;
 }
 
-export function useMock(env: AvatarEnv): boolean {
+export function mockEnabled(env: AvatarEnv): boolean {
   if (env.mockMode === "true") return true;
   return !(env.baseUrl || "").trim();
 }
@@ -82,7 +82,7 @@ export async function replyToAvatar(
   fetchImpl: typeof fetch = fetch,
 ): Promise<AvatarResult> {
   const requestId = crypto.randomUUID();
-  if (useMock(env)) {
+  if (mockEnabled(env)) {
     return { status: 200, reply: mockReply(input.path), requestId, upstream: "mock" };
   }
 

@@ -40,15 +40,31 @@ export const autocarWikiSchema = z.object({
 
 export const fancWikiSchema = z.object({
   ...wikiBase,
-  type: z.enum(["topic", "concept", "asset", "compare", "guide", "thread", "glossary"]),
+  type: z.enum([
+    "topic",
+    "concept",
+    "framework",
+    "person",
+    "playbook",
+    "asset",
+    "compare",
+    "guide",
+    "thread",
+    "glossary",
+  ]),
   domain: z.enum([
+    // OS 四域：2026-11-14 Fanc 站内容源切到 OS-Wiki
+    "organization",
+    "strategy",
+    "talent",
+    "company",
+    // 财经旧域保留，历史稿可回滚重发
     "growth",
     "inflation",
     "policy",
     "credit",
     "allocation",
     "industry",
-    "company",
   ]),
   schema_type: z.enum(["Article", "FAQPage", "HowTo"]).default("Article"),
   asset_kind: z.enum(["asset_class", "index", "strategy", "stock", "etf", "fund"]).optional(),
@@ -520,8 +536,30 @@ export function siteFieldOptions(siteId: SiteId) {
       };
     case "fanc-wiki":
       return {
-        types: ["topic", "concept", "asset", "compare", "guide", "thread", "glossary"],
-        domains: ["growth", "inflation", "policy", "credit", "allocation"],
+        types: [
+          "topic",
+          "concept",
+          "framework",
+          "person",
+          "playbook",
+          "asset",
+          "compare",
+          "guide",
+          "thread",
+          "glossary",
+        ],
+        domains: [
+          "organization",
+          "strategy",
+          "talent",
+          "company",
+          "growth",
+          "inflation",
+          "policy",
+          "credit",
+          "allocation",
+          "industry",
+        ],
         collections: [] as string[],
         schemaTypes: ["Article", "FAQPage", "HowTo"],
       };

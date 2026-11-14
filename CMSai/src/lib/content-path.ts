@@ -7,6 +7,9 @@ export const TYPE_TO_DIR: Record<string, string> = {
   thread: "threads",
   topic: "topics",
   glossary: "glossary",
+  framework: "frameworks",
+  person: "people",
+  playbook: "playbooks",
 };
 
 export const PORTAL_COLLECTIONS = [
@@ -31,7 +34,7 @@ export function listCollections(siteId: string): string[] {
   if (siteId === "resume") return [...RESUME_COLLECTIONS];
   if (siteId === "products") return [...PRODUCT_COLLECTIONS];
   if (siteId === "fanc-wiki") {
-    return ["topics", "concepts", "assets", "compare", "guides", "threads", "glossary"];
+    return ["topics", "concepts", "frameworks", "people", "playbooks", "assets", "compare", "guides", "threads", "glossary"];
   }
   return ["concepts", "products", "compare", "guides", "threads", "topics", "glossary"];
 }

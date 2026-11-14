@@ -38,7 +38,7 @@ export const SITE_DEFS: SiteDef[] = [
   },
   {
     id: "fanc-wiki",
-    name: "战略与组织知识库",
+    name: "系统与组织知识库",
     kind: "wiki",
     envRoot: "SITE_FANC_WIKI_ROOT",
     contentRel: "content",

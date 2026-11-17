@@ -1,0 +1,41 @@
+---
+title: 长安 山海L8
+slug: changan-l8
+core_takeaway: 山海L9同平台6座版本；综合续航超1100km；1.5T插混+大电池
+last_updated: '2026-11-09'
+geo_publish: true
+related:
+  - brand-changan
+  - electric-drive
+  - electric-control-inverter
+  - domain-controller
+sources:
+  - 'intel:id-124'
+type: product
+domain: edrive
+schema_type: TechArticle
+product_kind: model
+brand_slug: brand-changan
+---
+# 长安 山海L8
+## 核心信息
+
+- **品牌**: 长安
+- **车型**: 山海L8
+- **来源表**: intel_post_launch
+- **Row ID**: 124
+- **数据质量**: ok
+
+## 亮点分级
+
+- **S 级亮点**: 山海L9同平台6座版本；综合续航超1100km；1.5T插混+大电池
+- **A 级亮点**: 中大型插混6座SUV；与L9共享动力平台；更具性价比
+- **B 级亮点**: 6座布局；山海品牌旗舰插混
+
+## 核心技术
+
+- **平台**: 山海插混平台（同L9）
+- **底盘**: 前麦弗逊+后多连杆独立悬架
+- **座舱**: 6座大空间；智能座舱；中控大屏；对外放电
+- **智驾**: L2级智驾；ICC智能巡航
+- **电池**: 三元锂电池；纯电续航100km+

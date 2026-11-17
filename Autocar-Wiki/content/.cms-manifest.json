@@ -1,5 +1,5 @@
 {
-  "version": "cmwcti7m200hdmfmrgred5ima",
+  "version": "cmwkir6bu0001ykz0s39ksmdl",
   "siteId": "autocar-wiki",
   "kind": "publish",
   "files": {
@@ -414,7 +414,463 @@
     "topics/tech-safety.md": {
       "rel": "topics/tech-safety.md",
       "sha256": "74610aaecebb241a4ee6724e91543a5c3da84bf79d095d89bdcdff664c9c693a"
+    },
+    "products/byd-05-dm-i.md": {
+      "rel": "products/byd-05-dm-i.md",
+      "sha256": "b178bbc4d2584c71c39e6d74216636c7b072bed307364678fad61e1626d77abf"
+    },
+    "products/byd-05.md": {
+      "rel": "products/byd-05.md",
+      "sha256": "e7e91f0c19004f78e699552ae6905b7587bd0c2ec555a6a23001f6e9a8a6dad6"
+    },
+    "products/byd-06-dm-i.md": {
+      "rel": "products/byd-06-dm-i.md",
+      "sha256": "1611096f4e012585f4e95b1bf38abd62e0c2e63a52cedc4c0bb54d342543ed4b"
+    },
+    "products/byd-06.md": {
+      "rel": "products/byd-06.md",
+      "sha256": "d777bc6a4a083d3ad94bcf19be2a18e2fea223a7e24133bdba3142898e796d6a"
+    },
+    "products/byd-06ev.md": {
+      "rel": "products/byd-06ev.md",
+      "sha256": "0bcaf27247d001af96c34f8d39be2ae986edeb37f455f3cefd44d3043450391b"
+    },
+    "products/byd-07-dm-i.md": {
+      "rel": "products/byd-07-dm-i.md",
+      "sha256": "8f89c3f90a0718f8164f13dff6a038271247d5b75337bc98687d3778a756611d"
+    },
+    "products/byd-07-ev.md": {
+      "rel": "products/byd-07-ev.md",
+      "sha256": "9577ccebfe7174fd19f3bde77e3e6aab54e638849546314548010daf48208491"
+    },
+    "products/byd-08-dm.md": {
+      "rel": "products/byd-08-dm.md",
+      "sha256": "f64e0bb919345eaaa54721c46045bcb80bc99b665890279bed1822452aa135e2"
+    },
+    "products/byd-08-ev.md": {
+      "rel": "products/byd-08-ev.md",
+      "sha256": "51efbc257a2aae6bfcb98cd18830b4f2dc88cae15b8f7eb49f8e48862a5e9a42"
+    },
+    "products/byd-08.md": {
+      "rel": "products/byd-08.md",
+      "sha256": "49ee0c84b3a9cb49615e48db1b18b7467792fad2ba579bbabdd0bd19e660e70a"
+    },
+    "products/byd-202606dm-i.md": {
+      "rel": "products/byd-202606dm-i.md",
+      "sha256": "6590e459316a9d05fb8bcece82fca35e9102374a7fcf26aeacb6330a325e8140"
+    },
+    "products/byd-d9-dm-i.md": {
+      "rel": "products/byd-d9-dm-i.md",
+      "sha256": "2054e0df088e01b01e1312a74313e95c53246540b130db7391dedce89d8d54b8"
+    },
+    "products/byd-dm-i.md": {
+      "rel": "products/byd-dm-i.md",
+      "sha256": "10b637ca9a89bf5cb01a3019d0b2dca4c95bd565f25b1fe732c3c776fbabec78"
+    },
+    "products/byd-ev.md": {
+      "rel": "products/byd-ev.md",
+      "sha256": "b703fbf13762c1cc3ce71df52c186379e8e365ebe1cf1294f1cd2cf8224690bb"
+    },
+    "products/byd-g-dm-i.md": {
+      "rel": "products/byd-g-dm-i.md",
+      "sha256": "67a7e8bf6519f6b324d2ac463ff7d64ebda52e62368dcf74a873f4e619d3ffe0"
+    },
+    "products/byd-l-dm-i.md": {
+      "rel": "products/byd-l-dm-i.md",
+      "sha256": "402b11e86221e2a0871f583f9545f80a11ef58bac26e9f13d0ddc08acc12e42d"
+    },
+    "products/byd-l-ev.md": {
+      "rel": "products/byd-l-ev.md",
+      "sha256": "fce15b6abe55daee75297f232adbb3a0126d641bcb497236562d8be8e8972b92"
+    },
+    "products/byd-n7.md": {
+      "rel": "products/byd-n7.md",
+      "sha256": "3e67b3a6b643260f0c3d61c7b4367d93bcc391ba39647b1d817a28e5554584d7"
+    },
+    "products/byd-n8l.md": {
+      "rel": "products/byd-n8l.md",
+      "sha256": "e05084861ec490866f55020616e8526dffc6df1ffaf009b91422dc1e65d63314"
+    },
+    "products/byd-plus-dm-i.md": {
+      "rel": "products/byd-plus-dm-i.md",
+      "sha256": "861d46e27db552351d064e48e08b56f61cf59ec6e198d7c8ebe4ad1cb54702c0"
+    },
+    "products/byd-plus-ev.md": {
+      "rel": "products/byd-plus-ev.md",
+      "sha256": "9b84a501ccd6fc23f30b71ff396cb1337abe08a75aeae8c009981d5a3fa9b382"
+    },
+    "products/byd-plus.md": {
+      "rel": "products/byd-plus.md",
+      "sha256": "94fdcec6b42c3a82368af28ba28931dd21038ba67b9ee85f06041859e8b42bf5"
+    },
+    "products/byd-pro-dm-i.md": {
+      "rel": "products/byd-pro-dm-i.md",
+      "sha256": "1264d244442e85172ca638a16a6794fd04d8022e7a71cb09cfb412732c21a73d"
+    },
+    "products/byd-u7.md": {
+      "rel": "products/byd-u7.md",
+      "sha256": "161a7d99568b23ce8b8378682f0ba769ec86f94dcaf1c5111becdb3b2a3a0646"
+    },
+    "products/byd-u8.md": {
+      "rel": "products/byd-u8.md",
+      "sha256": "747c9fa410ae3c2a8031ac79248ad3c0ee8f7142dc742dcb7723bf1b5d8f386b"
+    },
+    "products/byd-u8l.md": {
+      "rel": "products/byd-u8l.md",
+      "sha256": "a1cd0d19657d0f8776f55013a222e2761b20fda938bcb1fcf7c55300b3b6e1b4"
+    },
+    "products/byd-u9.md": {
+      "rel": "products/byd-u9.md",
+      "sha256": "1109c26c0565de64ef36358a2c36ceb6c47e358dff478a0c40dcfef843e8758d"
+    },
+    "products/byd-ultra-dm-i.md": {
+      "rel": "products/byd-ultra-dm-i.md",
+      "sha256": "8b70997fdc308145eed99ca2962c983d9876ce2bb87d220838cc26cba71a6365"
+    },
+    "products/byd-ultra-ev.md": {
+      "rel": "products/byd-ultra-ev.md",
+      "sha256": "2e90b9df204e209579aa1b747524aee4f32319b070acf0ef1c10af259eb9dc54"
+    },
+    "products/byd-unknown.md": {
+      "rel": "products/byd-unknown.md",
+      "sha256": "165448c93ad37d63a622a4d3740ab5a4175e105cde49f93c7413549af0c726cc"
+    },
+    "products/byd-up.md": {
+      "rel": "products/byd-up.md",
+      "sha256": "7583f0fc18cdc3997915e26f0fbb9efa630546d1ba4c7c5de1344363392ccd50"
+    },
+    "products/byd-z9-gt.md": {
+      "rel": "products/byd-z9-gt.md",
+      "sha256": "6fad607d2e9d9e11ebe924cdd4ed5ab34a2b45b35b79277696740860e06ee5cc"
+    },
+    "products/changan-11.md": {
+      "rel": "products/changan-11.md",
+      "sha256": "e181d40c7ceeeadbe751cc875a114d5e7f30200e7a63f52ba9b9b1b4f7bd3eaa"
+    },
+    "products/changan-12.md": {
+      "rel": "products/changan-12.md",
+      "sha256": "da66b1e476fdf271ac6dad478b395f5e79b197a870abb632d629442564f0e96a"
+    },
+    "products/changan-5-c-dm.md": {
+      "rel": "products/changan-5-c-dm.md",
+      "sha256": "f1d90e06962cd3dbdb98e9fafac3bc93234f92cc7bfd759ad669e586799125af"
+    },
+    "products/changan-5x.md": {
+      "rel": "products/changan-5x.md",
+      "sha256": "0368a37ab4d443b0e3ac921e819750c166a8de4505dcc8782ce4c1747cc315d5"
+    },
+    "products/changan-8-c-dm.md": {
+      "rel": "products/changan-8-c-dm.md",
+      "sha256": "69a278656b2c40c50e0a6170b31da7761b44ef4d6d1e744c3d557cabf867590b"
+    },
+    "products/changan-9-c-dm.md": {
+      "rel": "products/changan-9-c-dm.md",
+      "sha256": "6c7631a97326e39cdc4090a5aa6e6931dca84354d38c035e66cd086f67493553"
+    },
+    "products/changan-a8.md": {
+      "rel": "products/changan-a8.md",
+      "sha256": "81a6e08dbfcc5f9c6071577d168436d7740266e970a68312326594b08e63d065"
+    },
+    "products/changan-cs35plus.md": {
+      "rel": "products/changan-cs35plus.md",
+      "sha256": "af3c18c341dbaf2c655f02c4b0a8aa47d03decc07ad7f78c83b6ff47570f2f40"
+    },
+    "products/changan-cs55plus.md": {
+      "rel": "products/changan-cs55plus.md",
+      "sha256": "b165141d7808119aa2d251f545564cc39dc27534a1d29cda34959cafbb9d9342"
+    },
+    "products/changan-cs75plus.md": {
+      "rel": "products/changan-cs75plus.md",
+      "sha256": "87236e78c36348ce75061e5c001f4166cc027ab60c291dc8b329981aa959687e"
+    },
+    "products/changan-es.md": {
+      "rel": "products/changan-es.md",
+      "sha256": "dc5b6087d54febbdc1327fb2d3e4e2ad7b55b383018919bd7fc19cdb314d5944"
+    },
+    "products/changan-et.md": {
+      "rel": "products/changan-et.md",
+      "sha256": "580acc95dc0a039fd825b2690dc4fefdaf92b65447d54196ac35bf616d56a3f3"
+    },
+    "products/changan-icar-03.md": {
+      "rel": "products/changan-icar-03.md",
+      "sha256": "38f13c3edf1051e241b7fe79a8cdd9c23cdbfdaee056b9f76db426608f81abec"
+    },
+    "products/changan-icar-v23.md": {
+      "rel": "products/changan-icar-v23.md",
+      "sha256": "0c786fb089182e35378072904b12449a29303a41ebd60bb5a0a952720d0671b6"
+    },
+    "products/changan-k50-2026.md": {
+      "rel": "products/changan-k50-2026.md",
+      "sha256": "9be5ac290fe04b376a974d2f1230613a942d21bc44b87e602aaddf19be0d9a6b"
+    },
+    "products/changan-l07.md": {
+      "rel": "products/changan-l07.md",
+      "sha256": "ca4fbf63e1975566a4a76c8d29f87cf5a5f9f1aabd2b3913f2e8354acb12d2cf"
+    },
+    "products/changan-l7.md": {
+      "rel": "products/changan-l7.md",
+      "sha256": "d67cbd9917ab710a5ac19d1cb099ad13584b48521be03074558b2dab9712e3f6"
+    },
+    "products/changan-l8.md": {
+      "rel": "products/changan-l8.md",
+      "sha256": "0c207e9616c82893d144aea97328ffb458bd0aa2c35a5677533afb0a53cb060c"
+    },
+    "products/changan-l9.md": {
+      "rel": "products/changan-l9.md",
+      "sha256": "07e7e60261e053fda19832b3a790cc3043e98faff2c0bf1428427731b6f7215c"
+    },
+    "products/changan-lumin.md": {
+      "rel": "products/changan-lumin.md",
+      "sha256": "58f38c23637c45881d9143a29d6514a8fccfdc1385bad6252b8b97556ca8e2ec"
+    },
+    "products/changan-plus.md": {
+      "rel": "products/changan-plus.md",
+      "sha256": "b3163c8e898f1c3f656a922624a49d9cf0c350dfb1accb3356c7c43cad030efa"
+    },
+    "products/changan-s05.md": {
+      "rel": "products/changan-s05.md",
+      "sha256": "07eb15efbe5359f1b9e3a15c9ddf6ebbdea6943feab8e120703a2554025a9202"
+    },
+    "products/changan-s07.md": {
+      "rel": "products/changan-s07.md",
+      "sha256": "a13d96029800bd1df8b98e3f63cf34ec99e4cc470e971c39dcc3533b08f61c8d"
+    },
+    "products/changan-s09.md": {
+      "rel": "products/changan-s09.md",
+      "sha256": "dc5f63a88e90060d59833cce029255a175da96b180148aad7523e3b9ac26e875"
+    },
+    "products/changan-sl03.md": {
+      "rel": "products/changan-sl03.md",
+      "sha256": "4caf6422853fccf2eefe42e30b1bd98468a27dc4415d1ce5529d52df3fb87aa1"
+    },
+    "products/changan-t10.md": {
+      "rel": "products/changan-t10.md",
+      "sha256": "085670835b8aa396b681954907ccac95c9c705b956621b94d4d18cca690737cf"
+    },
+    "products/changan-t11.md": {
+      "rel": "products/changan-t11.md",
+      "sha256": "e0c2532a39219ee9124a860b5238c5d9ab9550af49d9016b3c4881961eb4d996"
+    },
+    "products/changan-t2.md": {
+      "rel": "products/changan-t2.md",
+      "sha256": "fe3dc7dca6d1e483c3e82d9251673bb836a9345cb0db5a8163f4a4e01d4885ab"
+    },
+    "products/changan-uni-k-idd.md": {
+      "rel": "products/changan-uni-k-idd.md",
+      "sha256": "5e2164f4b299672e681fc2efa78caec97f7fce0d3f993eef06ee6af0649be31c"
+    },
+    "products/changan-uni-k.md": {
+      "rel": "products/changan-uni-k.md",
+      "sha256": "16c870a6bb5fd9f96b7638f0a70600e376d5d0e656f76b1dacca7e6e4fe37838"
+    },
+    "products/changan-uni-t.md": {
+      "rel": "products/changan-uni-t.md",
+      "sha256": "d20848c15f6ba0010543f4a689c4fba1ff45ef491eea9e5de7f524bb3ef8e157"
+    },
+    "products/changan-uni-v-idd.md": {
+      "rel": "products/changan-uni-v-idd.md",
+      "sha256": "5b3dcd2d98fce18f4bdb4f0db4dc6e3128671a99a2f904af3b72a76d11de2cab"
+    },
+    "products/changan-uni-v.md": {
+      "rel": "products/changan-uni-v.md",
+      "sha256": "a9b6a8016e58f02507db7ac328ead4fbcce0d16eada29b462d335f3765d7fa0a"
+    },
+    "products/changan-uni-z.md": {
+      "rel": "products/changan-uni-z.md",
+      "sha256": "c208dc83cdc5ae30b4888a1d7cb9a2276fac782ac03149789293632f696ef2d2"
+    },
+    "products/changan-unknown.md": {
+      "rel": "products/changan-unknown.md",
+      "sha256": "ab40fefcd86c04e61a913218822e8cbcd83cf7a1487fa0a2319e2e6795864198"
+    },
+    "products/geely-10-10.md": {
+      "rel": "products/geely-10-10.md",
+      "sha256": "b6c06fb21a87189f2356d1ab6691c6bf6a102edbe2d6f0406341b7b77d1638de"
+    },
+    "products/geely-7-max.md": {
+      "rel": "products/geely-7-max.md",
+      "sha256": "7fc529875930771838f0a163b9544d3a37a224ae66da4f55da5f6550addd1993"
+    },
+    "products/geely-700.md": {
+      "rel": "products/geely-700.md",
+      "sha256": "358d2281d390ea8a0342c6acc840c7daa1431b6347d652d066ec6cb94dc7a27f"
+    },
+    "products/geely-e5.md": {
+      "rel": "products/geely-e5.md",
+      "sha256": "eefd5da17d068936615823c8ab2a2805979aea1a85e2e4b9df4e90665525636b"
+    },
+    "products/geely-e8.md": {
+      "rel": "products/geely-e8.md",
+      "sha256": "5c2ddf63f19ce2821a7e046ca351e958affd85bb63aa50cdcde8a3a57ba56cb7"
+    },
+    "products/geely-i-hev.md": {
+      "rel": "products/geely-i-hev.md",
+      "sha256": "23619f62b87036b4a1309422ff0ef19cc3380fedce6d6a6bcd9901f44ec30001"
+    },
+    "products/geely-icon.md": {
+      "rel": "products/geely-icon.md",
+      "sha256": "607dda8c3f9e475bb9f995f728352007522a3004814372c51f58eba26efc0c48"
+    },
+    "products/geely-l-hip.md": {
+      "rel": "products/geely-l-hip.md",
+      "sha256": "388973b57e7fc1ee7bddf321dcdbc3125156b7a14d18fcd1e6c26dece3e68ab5"
+    },
+    "products/geely-l6.md": {
+      "rel": "products/geely-l6.md",
+      "sha256": "d797058ceb1e18658eb069e8c4e2cad20387e24567994f8f6925cfc8fb95c03f"
+    },
+    "products/geely-l7.md": {
+      "rel": "products/geely-l7.md",
+      "sha256": "e4c21222af3181fb24d5a568345f36cb33d8f4741ec09baece973575bc33604d"
+    },
+    "products/geely-l9.md": {
+      "rel": "products/geely-l9.md",
+      "sha256": "505669f9892136ba1eec550e5e14c04f73414e0f19df054cf7aa11cbbb32c548"
+    },
+    "products/geely-mini.md": {
+      "rel": "products/geely-mini.md",
+      "sha256": "169204ae99f4332662b7e5377f236c045aabd01be7865316093a102922655373"
+    },
+    "products/geely-tt-ultra.md": {
+      "rel": "products/geely-tt-ultra.md",
+      "sha256": "b02c8a6e22fcae5d1ac5812c4da1fa108bf68d1a312aabd9b8dc9f2fa6c0d377"
+    },
+    "products/geely-tt.md": {
+      "rel": "products/geely-tt.md",
+      "sha256": "19870b4381ae3b7cc3b6cdfee59efc0a379198f1143283f6013855ece6b8430f"
+    },
+    "products/geely-unknown.md": {
+      "rel": "products/geely-unknown.md",
+      "sha256": "e7840359e03ac32f13fc7b85348df5c2f9fa5215f2d1617471f466fd201e51c5"
+    },
+    "products/huawei-ads-5.md": {
+      "rel": "products/huawei-ads-5.md",
+      "sha256": "9d3a1ae192f905660e07a9c1ba44ca5d3c74c362030b625400b469744fbe46df"
+    },
+    "products/huawei-g9.md": {
+      "rel": "products/huawei-g9.md",
+      "sha256": "a39dde1e8aabe2f4c08b1e15a4e70d051348efbf745f57453295d82173b85493"
+    },
+    "products/huawei-m6.md": {
+      "rel": "products/huawei-m6.md",
+      "sha256": "cc84af242be2950f5e1a6d98370573fea2341a1db6c005912697ef8bf9ccad6d"
+    },
+    "products/huawei-m8.md": {
+      "rel": "products/huawei-m8.md",
+      "sha256": "38bfae124274c955a911629ea420351425487c5ae9c0ce3fb10200ff5ec139e1"
+    },
+    "products/huawei-m9-ultra.md": {
+      "rel": "products/huawei-m9-ultra.md",
+      "sha256": "5bdde8168320e786f47fdcca955792b7e62f9b03acf3011db002d13839bd5b14"
+    },
+    "products/huawei-m9.md": {
+      "rel": "products/huawei-m9.md",
+      "sha256": "3bb7ac376dc595d07ef0e3a8a25409cf321d5829151e908ba08c91615653362d"
+    },
+    "products/huawei-m92026.md": {
+      "rel": "products/huawei-m92026.md",
+      "sha256": "430063eb15107b171d3b3e5c74249289ffb39d6a46253f0bd5626dddad8a8356"
+    },
+    "products/huawei-m9m8.md": {
+      "rel": "products/huawei-m9m8.md",
+      "sha256": "5052deba09f9860b85bece88a918160b5bbf60daae3a431d71dc6d1dbb3e9251"
+    },
+    "products/huawei-r7.md": {
+      "rel": "products/huawei-r7.md",
+      "sha256": "9cd59d41aa14bf273815ee0687d3cecc845f3a05bf51ecea0c0dd0deedeb2ad2"
+    },
+    "products/huawei-s800-grand-design.md": {
+      "rel": "products/huawei-s800-grand-design.md",
+      "sha256": "f42af57b19ab1c6ce7c1718838d6e27b8dbc6b93f789f1c9c952311df854d39b"
+    },
+    "products/huawei-s9s9t.md": {
+      "rel": "products/huawei-s9s9t.md",
+      "sha256": "c598380c6a96e44d945254413ae0bf48b71f7e949e16fa20e862f0c1d2a567bd"
+    },
+    "products/huawei-v9.md": {
+      "rel": "products/huawei-v9.md",
+      "sha256": "665f7f3ac73dca02a5956f3aec42493226a4db3fbd26e72ca099068451670b52"
+    },
+    "products/leapmotor-b10.md": {
+      "rel": "products/leapmotor-b10.md",
+      "sha256": "47fd663041e48d1ec374678a6b08e1f524e9dfa30705a163a35cc9a44cc2536b"
+    },
+    "products/leapmotor-c10-2027.md": {
+      "rel": "products/leapmotor-c10-2027.md",
+      "sha256": "e8183ccfc96ce78addaf67a6e781d71d15544ce835809e429c25eccca9e74815"
+    },
+    "products/leapmotor-c11-2027.md": {
+      "rel": "products/leapmotor-c11-2027.md",
+      "sha256": "598c913ffb87067011729cf7c3ee8ceb8580c76b58b63a223109544c10e63c76"
+    },
+    "products/leapmotor-c16-2027.md": {
+      "rel": "products/leapmotor-c16-2027.md",
+      "sha256": "847989147e83046db6adfc903981679d34de65ed8bb25ef579d8474f57cd6a25"
+    },
+    "products/leapmotor-d19.md": {
+      "rel": "products/leapmotor-d19.md",
+      "sha256": "53f41eb95f35a404107a8b2dd61798e37719b40c7d8f00f0f110a75264c9b984"
+    },
+    "products/leapmotor-d99.md": {
+      "rel": "products/leapmotor-d99.md",
+      "sha256": "091a222f30c27de4253e85e348cec531e6455b4078058f7d5d31cab150eb508b"
+    },
+    "products/li-auto-i8.md": {
+      "rel": "products/li-auto-i8.md",
+      "sha256": "5a5d9584fc2df00653a8a7aa547b0f328324a39970a715a9ebd1b73a27d2fb56"
+    },
+    "products/li-auto-l6.md": {
+      "rel": "products/li-auto-l6.md",
+      "sha256": "c7dc6b1dd13b7d7099a3e03724f7d4578d3be7a6772592649c0e22247a89e8b7"
+    },
+    "products/li-auto-l7.md": {
+      "rel": "products/li-auto-l7.md",
+      "sha256": "c7314ba15cfd9478cc817cc0e9a943b83d6c0a47d81ed1af28af66d8fb89c999"
+    },
+    "products/li-auto-l8.md": {
+      "rel": "products/li-auto-l8.md",
+      "sha256": "eee25857552323136dc0eddc763df51e82c6579d4ec589e6471ca2261b1be8f8"
+    },
+    "products/li-auto-l9.md": {
+      "rel": "products/li-auto-l9.md",
+      "sha256": "b1ab41da24247a019f5e6c6c2adb3eaf9e18921b536286188b28eca73265964c"
+    },
+    "products/li-auto-mega.md": {
+      "rel": "products/li-auto-mega.md",
+      "sha256": "4a7a7f5b0a083663daefbd72af41439d81bb154a6ceb02e23657b7cd04d23a54"
+    },
+    "products/other-mg-4x.md": {
+      "rel": "products/other-mg-4x.md",
+      "sha256": "cfcb7ca05197957773cce4c3e879748b6668e29d6f573871386082332bbebb2c"
+    },
+    "products/other-pro.md": {
+      "rel": "products/other-pro.md",
+      "sha256": "9158c6f4482ace445889c8e8cce91d5b41e8aec83e01be38e0782d1a60d56ee8"
+    },
+    "products/other-unknown.md": {
+      "rel": "products/other-unknown.md",
+      "sha256": "44bb4d5a45161653db488ac1d40e2094017439739ab4ad9d0e87a75a3880e699"
+    },
+    "products/xiaomi-su7-2026.md": {
+      "rel": "products/xiaomi-su7-2026.md",
+      "sha256": "58ee6e1597f765abcb93a3b5281150435be9c0fa14156129a944f8e98f757994"
+    },
+    "products/xiaomi-su7-ultra.md": {
+      "rel": "products/xiaomi-su7-ultra.md",
+      "sha256": "6c3ca8a77d5daaf18b675f501f09db02402739271082610565290ab9444bca57"
+    },
+    "products/xiaomi-unknown.md": {
+      "rel": "products/xiaomi-unknown.md",
+      "sha256": "56c72c66c2db7ffa8e28c93242591645c5751ac4c19f93cdc702907a5b26f18a"
+    },
+    "products/xiaomi-yu7-gt.md": {
+      "rel": "products/xiaomi-yu7-gt.md",
+      "sha256": "68a5fc1f0b654bf0f916dfa8668d126d3ed4a6fbb5828949da02e72aee72bf78"
+    },
+    "products/xiaomi-yu7-ultra.md": {
+      "rel": "products/xiaomi-yu7-ultra.md",
+      "sha256": "b916fc7616de1565dfec838e1e11723196fd5d4d5378909572fac5e18667f6d7"
     }
   },
-  "createdAt": "2026-11-12T00:36:37.552Z"
+  "createdAt": "2026-11-17T09:57:49.478Z"
 }

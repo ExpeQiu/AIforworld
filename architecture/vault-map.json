@@ -19,14 +19,15 @@
     "autocar-wiki": {
       "vault_rel": "autocar-wiki",
       "env_keys": ["VAULT_AUTOCAR_WIKI_ROOT"],
+      "_comment": "2026-11-17: 原映射指向中文数字目录 (01-发布入口/02-技术演进/...), 但 Autocar-Wiki 行业库实际结构是英文目录 (products/topics/threads/...), 导致 vault import 扫到 0 个文件。改为英文目录平铺映射。",
       "folders": [
-        { "vault": "01-发布入口", "default_type": "topic", "types": ["topic"] },
-        { "vault": "02-技术演进", "default_type": "thread", "types": ["thread"] },
-        { "vault": "03-知识图谱", "default_type": "concept", "types": ["concept", "glossary"] },
-        { "vault": "05-行业洞察", "default_type": "thread", "types": ["thread", "topic"] },
-        { "vault": "07-竞品监测", "default_type": "guide", "types": ["guide", "compare"] },
-        { "vault": "09-情报中心", "default_type": "guide", "types": ["guide"] },
-        { "vault": "11-模板库", "default_type": "guide", "types": ["guide"] }
+        { "vault": "products", "default_type": "product", "types": ["product"] },
+        { "vault": "topics", "default_type": "topic", "types": ["topic"] },
+        { "vault": "threads", "default_type": "thread", "types": ["thread"] },
+        { "vault": "concepts", "default_type": "concept", "types": ["concept"] },
+        { "vault": "compare", "default_type": "compare", "types": ["compare"] },
+        { "vault": "glossary", "default_type": "glossary", "types": ["glossary"] },
+        { "vault": "guides", "default_type": "guide", "types": ["guide"] }
       ]
     },
     "fanc-wiki": {

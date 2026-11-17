@@ -29,13 +29,42 @@ export const aiWikiSchema = z.object({
 export const autocarWikiSchema = z.object({
   ...wikiBase,
   type: z.enum(["concept", "product", "compare", "guide", "thread", "topic", "glossary"]),
-  domain: z.enum(["adas", "battery", "edrive", "cockpit", "safety"]),
+  // 2026-11-17: 扩展 domain 枚举 — 纳入 Autocar-Wiki ETL v1.9 的行业库 domain
+  // 原 5 域 (adas/battery/edrive/cockpit/safety) 是 GEOweb 技术五域
+  // ETL 产物用的是内容域 (brand_map/tech_trend/marketing_plan/product_intel)
+  // 两者语义不同, 不能互相映射 (会丢信息), 故并列扩展
+  domain: z.enum([
+    // GEOweb 技术五域 (原)
+    "adas", "battery", "edrive", "cockpit", "safety",
+    // Autocar-Wiki ETL 内容域 (2026-11-17 新增)
+    "brand_map",      // 品牌/车型条目
+    "tech_trend",     // 技术趋势/日报条目
+    "marketing_plan", // 营销日历/机会窗口
+    "product_intel",  // 产品情报/新车上市
+  ]),
   schema_type: z.enum(["TechArticle", "FAQPage", "HowTo"]).default("TechArticle"),
   applicable_series: stringList,
-  product_kind: z.enum(["brand", "model", "tech"]).optional(),
+  // 2026-11-17: product_kind 扩展 — ETL 用 focus_model 标记重点监测车型
+  product_kind: z.enum(["brand", "model", "tech", "focus_model"]).optional(),
   tech_tags: stringList,
   brand_slug: z.string().optional(),
   sales_rank_snapshot: z.string().optional(),
+  // 2026-11-17: ETL 新增字段 — 保留行业库元信息
+  monitoring_scope: z.string().optional(),
+  vehicle_type: z.string().optional(),
+  price: z.string().optional(),
+  powertrain: z.string().optional(),
+  publish_type: z.string().optional(),
+  publish_date: z.string().optional(),
+  expected_date: z.string().optional(),
+  added_date: z.string().optional(),
+  analyst: z.string().optional(),
+  analysis_status: z.string().optional(),
+  source_url: z.string().optional(),
+  data_quality: z.string().optional(),
+  report_kind: z.string().optional(),
+  report_date: z.string().optional(),
+  report_section: z.string().optional(),
 });
 
 export const fancWikiSchema = z.object({

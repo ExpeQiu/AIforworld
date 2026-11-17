@@ -1,6 +1,6 @@
 # cms-content — 发布前内容区 (git 版本化)
 
-**生成时间**: 2026-11-17 13:03:38
+**生成时间**: 2026-11-17 13:10:20
 **来源**: CMSai (SQLite `CMSai/storage/cmsai.db`) · site `autocar-wiki`
 **导入命令**: `cmsai vault import --site autocar-wiki --apply`
 **导出命令**: `cmsai export --site autocar-wiki --include-draft`

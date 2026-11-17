@@ -1,5 +1,5 @@
 {
-  "version": "cmwk8dlsi0001o2zztotp4qlc",
+  "version": "content-b928619eb549be06",
   "siteId": "autocar-wiki",
   "kind": "preview",
   "files": {
@@ -2176,5 +2176,5 @@
       "sha256": "f0277f17d5dd35eacb5b8543dd5d4fb8d68e38d76ff0433bdd1e7d9a33d9f317"
     }
   },
-  "createdAt": "2026-11-17T05:07:20.598Z"
+  "createdAt": "normalized-by-content-hash"
 }

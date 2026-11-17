@@ -1,6 +1,6 @@
 ---
-title: 其他 五菱扬光Pro
-slug: other-pro
+title: 五菱 扬光Pro
+slug: wuling-yangguang-pro
 core_takeaway: 提供纯电、增程双动力形式可选，瞄准城配物流场景
 last_updated: '2026-11-09'
 geo_publish: true
@@ -17,7 +17,7 @@ schema_type: TechArticle
 product_kind: model
 brand_slug: brand-wuling
 ---
-# 其他 五菱扬光Pro
+# 五菱 扬光Pro
 ## 核心信息
 
 - **品牌**: 其他

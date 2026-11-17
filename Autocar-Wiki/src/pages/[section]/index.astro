@@ -23,7 +23,9 @@ const brandTitleBySlug = new Map(
 function brandLabel(p: (typeof published)[number]): string {
   if (p.data.product_kind === 'brand') return p.data.title;
   if (p.data.brand_slug) return brandTitleBySlug.get(p.data.brand_slug) ?? p.data.brand_slug;
-  return '—';
+  // 无品牌页的车型：标题统一为「品牌 型号」，取首段作品牌
+  const head = p.data.title.split(/\s+/)[0];
+  return head && head !== p.data.title ? head : '—';
 }
 
 const items = isProducts

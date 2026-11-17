@@ -1,6 +1,6 @@
 ---
-title: 其他 MG 4X
-slug: other-mg-4x
+title: MG 4X
+slug: mg-4x
 core_takeaway: 权益价9.28-10.98万元，510km和610km双续航版本
 last_updated: '2026-11-09'
 geo_publish: true
@@ -17,7 +17,7 @@ schema_type: TechArticle
 product_kind: model
 brand_slug: brand-mg
 ---
-# 其他 MG 4X
+# MG 4X
 ## 核心信息
 
 - **品牌**: 其他

@@ -1,6 +1,6 @@
 ---
-title: 其他 五菱星光L
-slug: other-unknown
+title: 五菱 星光L
+slug: wuling-xingguang-l
 core_takeaway: 10.98万起权益价；中大型6座SUV/轴距2950mm；综合续航1260km；3C快充
 last_updated: '2026-11-17'
 geo_publish: true
@@ -17,7 +17,7 @@ schema_type: TechArticle
 product_kind: model
 brand_slug: brand-wuling
 ---
-# 其他 五菱星光L
+# 五菱 星光L
 ## 核心信息
 
 - **品牌**: 其他

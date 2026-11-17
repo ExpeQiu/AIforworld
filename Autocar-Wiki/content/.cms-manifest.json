@@ -1,5 +1,5 @@
 {
-  "version": "cmwkir6bu0001ykz0s39ksmdl",
+  "version": "cmwkjdk4f0001kyo2p11izw8c",
   "siteId": "autocar-wiki",
   "kind": "publish",
   "files": {
@@ -377,7 +377,7 @@
     },
     "products/xpeng-mona-m03.md": {
       "rel": "products/xpeng-mona-m03.md",
-      "sha256": "0da66e40fbf1e7e422adb599b89df837fab1f126f2cdbc63f558196f702919a2"
+      "sha256": "c79b0bbca233c3bb5cc3634e518ab365e537a594caa8de5fc6c2e34f93544de2"
     },
     "threads/from-adas-to-robotaxi.md": {
       "rel": "threads/from-adas-to-robotaxi.md",
@@ -839,18 +839,6 @@
       "rel": "products/li-auto-mega.md",
       "sha256": "4a7a7f5b0a083663daefbd72af41439d81bb154a6ceb02e23657b7cd04d23a54"
     },
-    "products/other-mg-4x.md": {
-      "rel": "products/other-mg-4x.md",
-      "sha256": "cfcb7ca05197957773cce4c3e879748b6668e29d6f573871386082332bbebb2c"
-    },
-    "products/other-pro.md": {
-      "rel": "products/other-pro.md",
-      "sha256": "9158c6f4482ace445889c8e8cce91d5b41e8aec83e01be38e0782d1a60d56ee8"
-    },
-    "products/other-unknown.md": {
-      "rel": "products/other-unknown.md",
-      "sha256": "44bb4d5a45161653db488ac1d40e2094017439739ab4ad9d0e87a75a3880e699"
-    },
     "products/xiaomi-su7-2026.md": {
       "rel": "products/xiaomi-su7-2026.md",
       "sha256": "58ee6e1597f765abcb93a3b5281150435be9c0fa14156129a944f8e98f757994"
@@ -870,7 +858,271 @@
     "products/xiaomi-yu7-ultra.md": {
       "rel": "products/xiaomi-yu7-ultra.md",
       "sha256": "b916fc7616de1565dfec838e1e11723196fd5d4d5378909572fac5e18667f6d7"
+    },
+    "products/aiva-origin.md": {
+      "rel": "products/aiva-origin.md",
+      "sha256": "915e9177a8e4691780b13ef4726efeadd15121c31db715a2a74a390edad5103d"
+    },
+    "products/arcfox-t7.md": {
+      "rel": "products/arcfox-t7.md",
+      "sha256": "f095e7a9092d7ccf03d8fb2a7f156439b3dbcf262fe31fee19385b05f4690aa2"
+    },
+    "products/audi-a6l.md": {
+      "rel": "products/audi-a6l.md",
+      "sha256": "e64069c3a311e70863451794cb0416f46a6bc1144d69f3710104dbfa0d6b8e02"
+    },
+    "products/audi-e7x.md": {
+      "rel": "products/audi-e7x.md",
+      "sha256": "a0bd24672a7e8e5fd95bddeedf6c875d24e58acff9bd20fa65448cfa49d73099"
+    },
+    "products/avatr-07-l.md": {
+      "rel": "products/avatr-07-l.md",
+      "sha256": "24645673bb4942be2e7277544e919dd006a50a105eb578fa35c3bc3ddb7724c3"
+    },
+    "products/benz-glc.md": {
+      "rel": "products/benz-glc.md",
+      "sha256": "3518e9788fe2793995cc196d070683fe42729b02f199d6a029b0cc06e1ccb6bd"
+    },
+    "products/bj-offroad-700.md": {
+      "rel": "products/bj-offroad-700.md",
+      "sha256": "c7f7a86e93b4b7f08c5d8f6b3b631a7b7fd232d5a5f0200eab47b1525b9138d2"
+    },
+    "products/bj-offroad-bj30.md": {
+      "rel": "products/bj-offroad-bj30.md",
+      "sha256": "83128b4b2db5e66d7fdd1baadbfae17fb4cfce5655402cbb699df2a39a5e5652"
+    },
+    "products/bmw-x5-ix5.md": {
+      "rel": "products/bmw-x5-ix5.md",
+      "sha256": "97074ec89c352b1d46696cd48ceb0e64f3618550d447350bc7ea69ad616793d6"
+    },
+    "products/buick-e7.md": {
+      "rel": "products/buick-e7.md",
+      "sha256": "f2668f784325a734e07b265138f8ac6574d439e45640939f79327f6e5f412633"
+    },
+    "products/chery-8-pluspro.md": {
+      "rel": "products/chery-8-pluspro.md",
+      "sha256": "d31914e88d9f04a1d06d828bc557e3b034e487b80092881e9a45f7eb4ae3de39"
+    },
+    "products/chery-a10.md": {
+      "rel": "products/chery-a10.md",
+      "sha256": "377e581ad243c0bedf390021db9413c0bb594bea5036679876082a101e54bd87"
+    },
+    "products/chery-a9.md": {
+      "rel": "products/chery-a9.md",
+      "sha256": "08ae51294d2676103a897764b99f8111036b38c557dfae86795e3c3afb073ca1"
+    },
+    "products/denza-d9.md": {
+      "rel": "products/denza-d9.md",
+      "sha256": "72a281f59674642171d9509f7a5abcda3e0ffcad61ffd27f5c2fea8f93d00a1c"
+    },
+    "products/dongfeng-yipai-m8.md": {
+      "rel": "products/dongfeng-yipai-m8.md",
+      "sha256": "d8704e867ffcf1405ea48cdfde3990c650a05b91606785e92bff0e68eb0697e2"
+    },
+    "products/exeed-es-2027.md": {
+      "rel": "products/exeed-es-2027.md",
+      "sha256": "dae706cb1f042735d3ba3798768f17c8f2ba69087c1f077bbf36c3be380be129"
+    },
+    "products/faw-08.md": {
+      "rel": "products/faw-08.md",
+      "sha256": "8de2db8a6d22c43b5f762d663b2d46402aebe4381a883a25f0e28229dc6947bb"
+    },
+    "products/fengyun-t9l.md": {
+      "rel": "products/fengyun-t9l.md",
+      "sha256": "379fd1ca11736eb4dc09022ea22263a9866424f8debd9b6105137edadb4ae67f"
+    },
+    "products/gac-toyota-3x.md": {
+      "rel": "products/gac-toyota-3x.md",
+      "sha256": "84f7732d3de09a2d98ae4c9f8d4d6feef5e9c03d211928a08d6b1780adb64265"
+    },
+    "products/gwm-300300l.md": {
+      "rel": "products/gwm-300300l.md",
+      "sha256": "05b4d854d6a3543e53feea4e1c1218d709b0eaa8d07e99c055239fc3c609798e"
+    },
+    "products/gwm-h10.md": {
+      "rel": "products/gwm-h10.md",
+      "sha256": "08e44ba727bf5dbea921e9754f4a11ecbe620577cf42e4791863edded52f58a0"
+    },
+    "products/gwm-hi4-t.md": {
+      "rel": "products/gwm-hi4-t.md",
+      "sha256": "bb405f5eba7a21e8d15d9503c43a2177c5cf374e25efed401b6d81c09439abb4"
+    },
+    "products/hongqi-08-670-max.md": {
+      "rel": "products/hongqi-08-670-max.md",
+      "sha256": "a2d77dd3e07c11a6c0ba40f4fba471ffd0df6b84b588f3062b8fdc112c8d4b37"
+    },
+    "products/hongqi-h7-phev.md": {
+      "rel": "products/hongqi-h7-phev.md",
+      "sha256": "434ccaff61236049bcc69c392b6bdf623c08f8496c35f33d03f3df86c297a4c2"
+    },
+    "products/hongqi-hs6-phev-152.md": {
+      "rel": "products/hongqi-hs6-phev-152.md",
+      "sha256": "f604c0f5eb73b6ea0d11614f6b84fc8bb6ea71b6bd3868364bc57614f1ca57a6"
+    },
+    "products/landrover-freelander8.md": {
+      "rel": "products/landrover-freelander8.md",
+      "sha256": "dfa6451a7145d2fd776b4a18f3bebd4945c38c75099040a5edf70ca100c5dc76"
+    },
+    "products/lantu-x8.md": {
+      "rel": "products/lantu-x8.md",
+      "sha256": "f2af43d861ffa367044ba36918af393a7925cea2f52106d636dec364176c79ec"
+    },
+    "products/lantu-zhuiguang-s.md": {
+      "rel": "products/lantu-zhuiguang-s.md",
+      "sha256": "576b31a54e9af90378e92929c46e395eaeaa76a281d77f638cbac272ab918540"
+    },
+    "products/lynkco-06-em-p.md": {
+      "rel": "products/lynkco-06-em-p.md",
+      "sha256": "9647375d2dcbf5ab6ad0b0da8ae01446af9bc66dab9d5a805e5cf17e8384ebd2"
+    },
+    "products/lynkco-07-em-p.md": {
+      "rel": "products/lynkco-07-em-p.md",
+      "sha256": "51e223192204d5377a641de44a676e36ec4560212b452749648d98c9ec4fe50d"
+    },
+    "products/lynkco-07gt.md": {
+      "rel": "products/lynkco-07gt.md",
+      "sha256": "092c0f58d5ea88233fcdda29dfa4ffebc3fde039e920f5ca4c759ea8f894e925"
+    },
+    "products/lynkco-08-em-p.md": {
+      "rel": "products/lynkco-08-em-p.md",
+      "sha256": "19e42892d7575e5c2793b779f87ebcd897a532eb3bcec8cc15090f9b7900e884"
+    },
+    "products/lynkco-09-em-p.md": {
+      "rel": "products/lynkco-09-em-p.md",
+      "sha256": "fbd66a8ef28d2951836a3d9088a7dd34a8b9e5c2c8cf328e401084d2070e1d1e"
+    },
+    "products/lynkco-10.md": {
+      "rel": "products/lynkco-10.md",
+      "sha256": "32a8968e5d1bc5cb3cc9e2aed083c4eccdf9026e2646a7334a77dce2f28c70c1"
+    },
+    "products/lynkco-900.md": {
+      "rel": "products/lynkco-900.md",
+      "sha256": "32086de0846d089fb83aed23c33b79d753310831bedd8e16b84998d9658bb404"
+    },
+    "products/lynkco-z10.md": {
+      "rel": "products/lynkco-z10.md",
+      "sha256": "ffdbf6706f13049033ccf776bd90e6644364f942829ee95e63b2690b82ba0ac3"
+    },
+    "products/lynkco-z20.md": {
+      "rel": "products/lynkco-z20.md",
+      "sha256": "5dfe2fc5dcb9413b5f8577eb5125dbfb505ee6cfbf8c9deb3cd71ec643be5d98"
+    },
+    "products/maextro-v680.md": {
+      "rel": "products/maextro-v680.md",
+      "sha256": "931cdfa929b59ac6281b099a94c11daea24406c562b695dca45ac0a67710800c"
+    },
+    "products/mengshi-m817.md": {
+      "rel": "products/mengshi-m817.md",
+      "sha256": "e1bdd3df6c282440dacd7896d5f5283e9be99767b095e4fd26b293475da081df"
+    },
+    "products/mg-4x.md": {
+      "rel": "products/mg-4x.md",
+      "sha256": "ef3281f78746336ecacea3e59843eb60dae691f7d583239178fbd2dc0f897802"
+    },
+    "products/nio-es6ec6-2026.md": {
+      "rel": "products/nio-es6ec6-2026.md",
+      "sha256": "b628c385043c00cd41ab09cce3afd7aa10fe9a535daa64216db4b094e7b64aac"
+    },
+    "products/nio-es8.md": {
+      "rel": "products/nio-es8.md",
+      "sha256": "abdfcb9bc75a3dccc43033294eeed868a88fef0ca717a9954e9bffb798aa409d"
+    },
+    "products/nio-es9.md": {
+      "rel": "products/nio-es9.md",
+      "sha256": "1e89a0be3fa7bc93c467301e245be91683f283a1f35a1bd652f5c5d816c30207"
+    },
+    "products/nio-halo.md": {
+      "rel": "products/nio-halo.md",
+      "sha256": "7b158671a77a3a90a13670fd259a0b2d42381973868033bd8cd252535e8d4995"
+    },
+    "products/nio-l60.md": {
+      "rel": "products/nio-l60.md",
+      "sha256": "c96cbd46fcc629fa040fa047cb602d166a642499cb515d87a847237104bb9023"
+    },
+    "products/nissan-nx8.md": {
+      "rel": "products/nissan-nx8.md",
+      "sha256": "9fec04a7dec3460233f7527294e3275f2d49c24d3e02d860a173662579631e0d"
+    },
+    "products/qijing-gt7.md": {
+      "rel": "products/qijing-gt7.md",
+      "sha256": "dbe6d3e6eab0b1a2fc5815fd81205127573ed5d02f04162d4d1d2b195badc939"
+    },
+    "products/smart6-ehd.md": {
+      "rel": "products/smart6-ehd.md",
+      "sha256": "b736b2dc0c5e325d5d463666fb28daa68c793fcbe343db8e052bcd93244264af"
+    },
+    "products/tank-300-2026-hi4-z.md": {
+      "rel": "products/tank-300-2026-hi4-z.md",
+      "sha256": "62cee40551ece350729dc2a663fcbc9d81c28d47d97cddc419481aa78bf9957c"
+    },
+    "products/tank-300-2026.md": {
+      "rel": "products/tank-300-2026.md",
+      "sha256": "c5687919f9f2378fb076dd26978fd57b4c93f720d7dddadee0b3248208f517e1"
+    },
+    "products/toyota-grivelvia.md": {
+      "rel": "products/toyota-grivelvia.md",
+      "sha256": "c684c0ab071264293870816e24554114fc2fedce0d903f92a7c2e71fff83604b"
+    },
+    "products/trumpchi-m8-phev-l.md": {
+      "rel": "products/trumpchi-m8-phev-l.md",
+      "sha256": "2bdbe611625a2de00594abaa26b477a71ffcc6704c70de5b3196d2baa6f94574"
+    },
+    "products/vw-idpolo.md": {
+      "rel": "products/vw-idpolo.md",
+      "sha256": "48afaaca2fb3e3ed49e35833795a3db64d5409f1e61c00cead440f954ba4184f"
+    },
+    "products/wuling-xingguang-l.md": {
+      "rel": "products/wuling-xingguang-l.md",
+      "sha256": "0fe680b9d109255e3a05aacbd43b625ca91bf7e7b157ac6009ad018a2b1faec6"
+    },
+    "products/wuling-yangguang-pro.md": {
+      "rel": "products/wuling-yangguang-pro.md",
+      "sha256": "ddbdd86291d2c3d69050938b62568f3fe98719f0d9f698cba993843cccc5224d"
+    },
+    "products/xpeng-g6.md": {
+      "rel": "products/xpeng-g6.md",
+      "sha256": "f09649acf2d985a91170dc645eea6f1a5c052740573b85693e194fcadc07bdcc"
+    },
+    "products/xpeng-gx.md": {
+      "rel": "products/xpeng-gx.md",
+      "sha256": "e3ae64ab8a9c275dc4055149ffe153bb4edc329e453b7d68d941d9c1ae77fe78"
+    },
+    "products/xpeng-mona-l03.md": {
+      "rel": "products/xpeng-mona-l03.md",
+      "sha256": "f1d429eea311acda67b4755ac0ae54bf35edf4289468fbf4cf893006c44a6d42"
+    },
+    "products/xpeng-p7-max.md": {
+      "rel": "products/xpeng-p7-max.md",
+      "sha256": "17b30691c3b8bbb9587d5cba2c9ae9765c18514c3c0b3e738a41536773e2610e"
+    },
+    "products/zeekr-001.md": {
+      "rel": "products/zeekr-001.md",
+      "sha256": "aabacece7358b78557b356bf0a93917debd46b3f72bfcf24ef65bf5b8c521ad9"
+    },
+    "products/zeekr-007-gt.md": {
+      "rel": "products/zeekr-007-gt.md",
+      "sha256": "eea3d1a9b7ef9cdcf2d902c2e5f97a304635bef5e13b3e869adf2a0a83315b57"
+    },
+    "products/zeekr-007.md": {
+      "rel": "products/zeekr-007.md",
+      "sha256": "039fd114374696afdc2dc8a9ad4038661300fb05a5650f231e9449b50e43dc12"
+    },
+    "products/zeekr-009.md": {
+      "rel": "products/zeekr-009.md",
+      "sha256": "ae8384bfde05f6a6518533f2ab5e1b40871cbba56d6ff12bb5a6a13941affafe"
+    },
+    "products/zeekr-9x.md": {
+      "rel": "products/zeekr-9x.md",
+      "sha256": "68c995ad3378856fadd41e616a1b186407d8f9af46c85012fd33fa1543484a69"
+    },
+    "products/zeekr-mix.md": {
+      "rel": "products/zeekr-mix.md",
+      "sha256": "9cb6c6d76fb88f93ab4aa24ee25c532f2e25194594eb4fcbc8e683f85a2d319e"
+    },
+    "products/zeekr-x.md": {
+      "rel": "products/zeekr-x.md",
+      "sha256": "59fb39f83f61ccc29d9662eb1d9b265298782964529e02ad540e35662988f197"
     }
   },
-  "createdAt": "2026-11-17T09:57:49.478Z"
+  "createdAt": "2026-11-17T10:15:13.800Z"
 }

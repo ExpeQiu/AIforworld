@@ -1,0 +1,41 @@
+---
+title: 大众 迈腾 PHEV
+slug: brand-vw
+core_takeaway: 大众 迈腾 PHEV — 待补充核心信息
+last_updated: '2026-11-09'
+geo_publish: true
+related: []
+tags:
+  - 大众
+  - 迈腾 PHEV
+sources:
+  - 'intel:id-202'
+vault_source: products/brand-vw.md
+type: product
+domain: brand_map
+schema_type: TechArticle
+product_kind: model
+vehicle_type: 轿车
+price: 17.49-19.99万（预售）
+powertrain: 插混
+added_date: '2025-06-16'
+data_quality: warn
+---
+# 大众 迈腾 PHEV
+
+> ⚠️ **自动生成** (data_quality: warn) — 内容待人工 review 与扩充。
+
+## 核心信息
+
+- **品牌**: 大众
+- **车型**: 迈腾 PHEV
+- **来源表**: intel_focus_vehicles
+- **Row ID**: 202
+- **数据质量**: warn
+
+## 车型档案
+
+- **车型类型**: 轿车
+- **价格**: 17.49-19.99万（预售）
+- **动力类型**: 插混
+- **核心亮点**: 【即将上市】6月25日上市。1.5T插混+骁龙8155+IQ.Pilot高阶智驾，CLTC纯电127km/综合1510km

@@ -1121,7 +1121,7 @@
     },
     "products/geely-700.md": {
       "rel": "products/geely-700.md",
-      "sha256": "62ba95a12737dd6c5cddec41bdbc42acaa78a3205e91e06b5a40684ca684d3c6"
+      "sha256": "e2b7f9dcfb7d91fd14f580cdae1f8c5632c7fe93c7c2ed36682c622b78c04fa4"
     },
     "products/geely-700-focus.md": {
       "rel": "products/geely-700-focus.md",
@@ -1209,7 +1209,7 @@
     },
     "products/geely-tt-ultra.md": {
       "rel": "products/geely-tt-ultra.md",
-      "sha256": "4e5b23470803e89f1226390cf0ff78e5f59bd1b969f344f29755bfea1fc6ed32"
+      "sha256": "7619e9de505966b132abf9037471f7cb1eba747a3c6d0788fc1f2da7656ea904"
     },
     "products/geely-tt-ultra-focus.md": {
       "rel": "products/geely-tt-ultra-focus.md",
@@ -1381,7 +1381,7 @@
     },
     "products/lantu-unknown.md": {
       "rel": "products/lantu-unknown.md",
-      "sha256": "476de86294950a5804a6f7a7aaf17c2f5a5d9ce2a818d1b770f4c5f686a6ccd0"
+      "sha256": "872731a97b07cff586c83a6a151466f6360f5752ba5950c2187108419a40a7bb"
     },
     "products/lantu-unknown-focus.md": {
       "rel": "products/lantu-unknown-focus.md",
@@ -1577,7 +1577,7 @@
     },
     "products/lynkco-07gt.md": {
       "rel": "products/lynkco-07gt.md",
-      "sha256": "2a5ae60f6b5d804bae3bce40d8488879c26b5f04a1fbd6db6ea6dfd90d9fc9ab"
+      "sha256": "4832410f791ef3432b4e36726d3f2b844b6e4cf82a794700d4b5bf9373cf6161"
     },
     "products/lynkco-07gt-focus.md": {
       "rel": "products/lynkco-07gt-focus.md",
@@ -1677,7 +1677,7 @@
     },
     "products/nio-halo.md": {
       "rel": "products/nio-halo.md",
-      "sha256": "131759e521e14cf123f194feecab014c8df70522adea936e3af924aab89ad25c"
+      "sha256": "24219c40079a3962bdd87565aedd37db1fbaa18bc417e73cce5718a0528de9e6"
     },
     "products/nio-halo-focus.md": {
       "rel": "products/nio-halo-focus.md",
@@ -1721,7 +1721,7 @@
     },
     "products/other-300-2026.md": {
       "rel": "products/other-300-2026.md",
-      "sha256": "f829783307f621577be4983c87dc4e82337fec4528236093534d3baf62a3e392"
+      "sha256": "9d81ae200172013140d845889e2204501ceb6ac4af21fe318198fcec203bc637"
     },
     "products/other-300-2026-hi4-z.md": {
       "rel": "products/other-300-2026-hi4-z.md",
@@ -1733,7 +1733,7 @@
     },
     "products/other-700.md": {
       "rel": "products/other-700.md",
-      "sha256": "59434be9b2aa15b81ce3493e4cc78271356b294724524037a923a3a19f22f66c"
+      "sha256": "6f201b5a2ba3fbac175960c13076438029099e6b6e8a6657e9846b5b1e3cac54"
     },
     "products/other-8-pluspro.md": {
       "rel": "products/other-8-pluspro.md",
@@ -1785,7 +1785,7 @@
     },
     "products/other-h10.md": {
       "rel": "products/other-h10.md",
-      "sha256": "f7689c9e497ae053413bc94ea0fe03537b6c752c6b4b7244a2a7a6bb63362350"
+      "sha256": "adf988300f04a84e75edd7a71425d4cfb5af3e5da5e00ac650e52eca586aa60e"
     },
     "products/other-h7-phev.md": {
       "rel": "products/other-h7-phev.md",
@@ -1793,11 +1793,11 @@
     },
     "products/other-hs6-phev-152.md": {
       "rel": "products/other-hs6-phev-152.md",
-      "sha256": "81247bacc425b3f99d88b5f1c6528292c5efaf82278a1ce25e156d7648536c5d"
+      "sha256": "b53d84903c7a04edacbbe22696a2947a4fe29a52c9259c20e01f856834c34c34"
     },
     "products/other-m8.md": {
       "rel": "products/other-m8.md",
-      "sha256": "a699d75e3da7f92f22f81f586a7d015e4b67e2ad3150ff90fce671364ddaa691"
+      "sha256": "ac20d79c1e3f88264fb7c5c8da5cec3c802481da7be98a89302fe3c9a36197c7"
     },
     "products/other-m8-phev-l.md": {
       "rel": "products/other-m8-phev-l.md",
@@ -1833,7 +1833,7 @@
     },
     "products/other-unknown.md": {
       "rel": "products/other-unknown.md",
-      "sha256": "521d3d817897622a3ee8a7951990da0c85c41b37b811285353e715d316f12a42"
+      "sha256": "56c9f86c986f3de42df4e0177a6f74dd720f8a2f9e08f46405a7da422c6b0c3e"
     },
     "products/other-v680.md": {
       "rel": "products/other-v680.md",
@@ -2053,7 +2053,7 @@
     },
     "products/xpeng-mona-l03.md": {
       "rel": "products/xpeng-mona-l03.md",
-      "sha256": "3d34308e67b20a329fd06067758f701744f146822b555cadae8249e615a5b555"
+      "sha256": "7d6e859fcf7d66596a63c5eac379accfa65472f1e5f61c8ee22e8826fe30253a"
     },
     "products/xpeng-mona-l03-focus.md": {
       "rel": "products/xpeng-mona-l03-focus.md",

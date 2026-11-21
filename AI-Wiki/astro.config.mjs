@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { remarkStripFaqSection } from './src/lib/remark-strip-faq.mjs';
 import { remarkWikiLinks } from './src/lib/remark-wiki-links.mjs';
-import { SLUG_SECTION_MAP } from './src/lib/slug-section-map.js';
+import { SLUG_SECTION_MAP, ALIAS_SLUG_MAP } from './src/lib/slug-section-map.js';
 
 const site = process.env.SITE_URL || 'https://aiwiki.aiforworld.cn';
 
@@ -17,7 +17,7 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkStripFaqSection],
       rehypePlugins: [
-        [remarkWikiLinks, SLUG_SECTION_MAP],
+        [remarkWikiLinks, SLUG_SECTION_MAP, ALIAS_SLUG_MAP],
       ],
     }),
     shikiConfig: {

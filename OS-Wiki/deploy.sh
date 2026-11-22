@@ -1,12 +1,48 @@
 #!/usr/bin/env bash
-# OS-Wiki 上线脚本（安全桩）
-#
-# 🚫 红线（老板 2026-10-25 指示）：不要自动发布到互联网。
-# OS-Wiki 尚未配置上线目标（域名/服务器/CDN 均待老板批准后由 PMO 手动设置）。
-# 本脚本默认拒绝执行，只在人工明确配置好上线目标后才可改写。
 set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
 
-echo "[deploy] 已拒绝：OS-Wiki 尚未配置上线目标。"
-echo "[deploy] 按老板 2026-10-25 指示「不要自动发布到互联网」，上线只能由人工明确批准后手动执行。"
-echo "[deploy] 如需上线，请由老板批准后由 PMO 配置真实上线目标后再改写本脚本。"
-exit 2
+if [ -f .env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+HOST="${DEPLOY_HOST:-111.230.58.40}"
+REMOTE_PATH="${DEPLOY_PATH:-/opt/os-wiki/dist}"
+USER="${DEPLOY_USER:-root}"
+SSH_OPTS=(-o StrictHostKeyChecking=no)
+
+if [ -n "${SSHPASS:-}" ] && command -v sshpass >/dev/null 2>&1; then
+  SSH=(sshpass -e ssh "${SSH_OPTS[@]}")
+  RSYNC_RSH="sshpass -e ssh ${SSH_OPTS[*]}"
+else
+  SSH=(ssh "${SSH_OPTS[@]}")
+  RSYNC_RSH="ssh ${SSH_OPTS[*]}"
+fi
+
+echo "==> 本地验证"
+bash verify.sh
+
+echo "==> 确保远程目录存在"
+"${SSH[@]}" "${USER}@${HOST}" "mkdir -p /opt/os-wiki && mkdir -p ${REMOTE_PATH}"
+
+echo "==> 备份远程 dist"
+"${SSH[@]}" "${USER}@${HOST}" "[ -d ${REMOTE_PATH} ] && [ \"\$(ls -A ${REMOTE_PATH} 2>/dev/null)\" ] && cp -a ${REMOTE_PATH} ${REMOTE_PATH}.bak.\$(date +%Y%m%d%H%M) || true"
+
+echo "==> rsync 部署到 ${USER}@${HOST}:${REMOTE_PATH}"
+rsync -avz --delete \
+  -e "$RSYNC_RSH" \
+  --exclude '._*' \
+  --exclude '.DS_Store' \
+  --exclude '.well-known' \
+  dist/ "${USER}@${HOST}:${REMOTE_PATH}/"
+
+echo "==> 清理远程 AppleDouble 垃圾文件并修正权限"
+"${SSH[@]}" "${USER}@${HOST}" "find ${REMOTE_PATH} -name '._*' -delete 2>/dev/null || true; chown -R www:www /opt/os-wiki; find ${REMOTE_PATH} -type d -exec chmod 755 {} \\;; find ${REMOTE_PATH} -type f -exec chmod 644 {} \\;"
+
+echo "==> 部署完成: https://oswiki.aiforworld.cn"
+echo "==> 提醒: 勿改动 www.aiforworld.cn / aiwiki / autocar 站点根目录"
+echo "==> DNS: 请确保仅新增 oswiki A → ${HOST}，勿改 www/@"

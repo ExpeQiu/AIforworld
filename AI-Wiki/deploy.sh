@@ -38,6 +38,7 @@ rsync -avz --delete \
   -e "$RSYNC_RSH" \
   --exclude '._*' \
   --exclude '.DS_Store' \
+  --exclude '.well-known' \
   dist/ "${USER}@${HOST}:${REMOTE_PATH}/"
 
 echo "==> 清理远程 AppleDouble 垃圾文件并修正权限"

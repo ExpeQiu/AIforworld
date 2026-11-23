@@ -1,6 +1,6 @@
 # cms-content — 发布前内容区 (git 版本化)
 
-**内容版本**: `content-b928619eb549be06` (CMSai 导出版本)
+**内容版本**: `content-6a56091252ebd6ca` (CMSai 导出版本)
 **导出时间**: normalized-by-content-hash
 **来源**: CMSai (SQLite `CMSai/storage/cmsai.db`) · site `autocar-wiki`
 **导入命令**: `cmsai vault import --site autocar-wiki --apply`

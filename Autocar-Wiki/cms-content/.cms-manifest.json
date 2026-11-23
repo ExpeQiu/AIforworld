@@ -1,5 +1,5 @@
 {
-  "version": "content-b928619eb549be06",
+  "version": "content-6a56091252ebd6ca",
   "siteId": "autocar-wiki",
   "kind": "preview",
   "files": {
@@ -551,6 +551,10 @@
       "rel": "products/byd-08-focus.md",
       "sha256": "3f2747f1ba894aaf039c4c1f3af37744d6551656b9c4ea5ddc52db7b9f09ab8c"
     },
+    "products/byd-08-id478.md": {
+      "rel": "products/byd-08-id478.md",
+      "sha256": "3c10f810cfeca33bc42a93c89dcd2bb9c675ae7746a78ed9e676faa32d46c90a"
+    },
     "products/byd-202606dm-i.md": {
       "rel": "products/byd-202606dm-i.md",
       "sha256": "c5250cf6d4ec26916b44ba3a006ab3a490d1eefeb6afccbbd59d2940eca8fa9b"
@@ -742,6 +746,10 @@
     "products/byd-unknown-focus.md": {
       "rel": "products/byd-unknown-focus.md",
       "sha256": "9f19ff80b018c7af4215a5b22731756f5466666fe4b13ab5e0c825335a1dbea4"
+    },
+    "products/byd-unknown-id490.md": {
+      "rel": "products/byd-unknown-id490.md",
+      "sha256": "4bc1875c0f99b33b47f6a374c7f02a10e69b5ece1a391e14d09e4fa5c638c61d"
     },
     "products/byd-up.md": {
       "rel": "products/byd-up.md",
@@ -1215,6 +1223,18 @@
       "rel": "products/geely-tt-ultra-focus.md",
       "sha256": "81c43280118ecf21231954501710da36f9ccbf9019b3c70ec1c904580b887f55"
     },
+    "products/geely-tt-ultra-id482.md": {
+      "rel": "products/geely-tt-ultra-id482.md",
+      "sha256": "13de7678c58dcef50fe0a82295c6fdc080f9547fd0f8d1e16f2d713147dd0af6"
+    },
+    "products/geely-tt-ultra-id518.md": {
+      "rel": "products/geely-tt-ultra-id518.md",
+      "sha256": "3ae9975bfbd448ba3dc0d31035fa0b56035854f12cf0ce7b30deb22ace1c3a44"
+    },
+    "products/geely-tt-ultra-id826.md": {
+      "rel": "products/geely-tt-ultra-id826.md",
+      "sha256": "2878e338e17b6f7f9f0d0b4ae16f97139b902129c5aa4875f4ced66f28cd8a84"
+    },
     "products/geely-unknown.md": {
       "rel": "products/geely-unknown.md",
       "sha256": "0249af260d10429f20c48d848cd046778573da4b88d17c8dbbc0df5a34728d4d"
@@ -1270,6 +1290,10 @@
     "products/huawei-ads-5-focus.md": {
       "rel": "products/huawei-ads-5-focus.md",
       "sha256": "971b0852bb005518641c53caf5eff79d0642e45e09724111d68bd5e4612b1337"
+    },
+    "products/huawei-ads-5-id530.md": {
+      "rel": "products/huawei-ads-5-id530.md",
+      "sha256": "5b38a395f412697fa2cf9c140350c7b9641a1486a05392d92c4638c8aa5dd81a"
     },
     "products/huawei-driveone.md": {
       "rel": "products/huawei-driveone.md",
@@ -1386,6 +1410,18 @@
     "products/lantu-unknown-focus.md": {
       "rel": "products/lantu-unknown-focus.md",
       "sha256": "a8213fde7e9ebce65603000006387b9aaf9154310571c49c947e4a33c02a484e"
+    },
+    "products/lantu-unknown-id526.md": {
+      "rel": "products/lantu-unknown-id526.md",
+      "sha256": "1d66ec60825827a61648eeb98d9e78b606e27234ed0e0d500e33753a2a54ebee"
+    },
+    "products/lantu-unknown-id840.md": {
+      "rel": "products/lantu-unknown-id840.md",
+      "sha256": "8b26c74c9073b84fdd5da75a9f7f0ebdf25831672c8968648921cdfebeac6d9f"
+    },
+    "products/lantu-unknown-id848.md": {
+      "rel": "products/lantu-unknown-id848.md",
+      "sha256": "34c2c0444fddb275835572cfed0702c7a7c326e84dc63747c6c2060b3d47949a"
     },
     "products/lantu-x8.md": {
       "rel": "products/lantu-x8.md",
@@ -1515,6 +1551,10 @@
       "rel": "products/li-auto-l6-focus.md",
       "sha256": "907448b9c9a7c8540f1b336bb5c3b0f76a82fdf1e908bc0525202d821bad9b54"
     },
+    "products/li-auto-l6-id513.md": {
+      "rel": "products/li-auto-l6-id513.md",
+      "sha256": "a266193c286c0788992b79a39e00681b2e8bc083bad17d6c43b32fb448709b97"
+    },
     "products/li-auto-l7.md": {
       "rel": "products/li-auto-l7.md",
       "sha256": "26690ee2775468bc98c3c2b422ecd815090dedef1703302e052cde650a9a9225"
@@ -1582,6 +1622,14 @@
     "products/lynkco-07gt-focus.md": {
       "rel": "products/lynkco-07gt-focus.md",
       "sha256": "bf82241c2cd91d74add05ccc214b3e93bbcb40a23267917e4583ff6668ef5500"
+    },
+    "products/lynkco-07gt-id831.md": {
+      "rel": "products/lynkco-07gt-id831.md",
+      "sha256": "0b0f6745d3447252b6a100a6bd348923804225a33f15c7ac374e3eb2e7fcbc09"
+    },
+    "products/lynkco-07gt-id841.md": {
+      "rel": "products/lynkco-07gt-id841.md",
+      "sha256": "68d611f409b91c00c0533b23bfc147642d6a1752752b57f23937c82083363431"
     },
     "products/lynkco-08-em-p.md": {
       "rel": "products/lynkco-08-em-p.md",
@@ -1663,6 +1711,10 @@
       "rel": "products/nio-es8-focus.md",
       "sha256": "3203b92adf4b21f6d3328c7ffd44341245611a3c4908007fe32f6ced38f338de"
     },
+    "products/nio-es8-id485.md": {
+      "rel": "products/nio-es8-id485.md",
+      "sha256": "8c894449abc98cd8429ea907b54cb7783830d1a2508acf045cf1e2cf8f7abb5c"
+    },
     "products/nio-es9.md": {
       "rel": "products/nio-es9.md",
       "sha256": "bd0aff1bcfcd1a545acb8073fcbe4f4abb3c6b059e2058eb106c8ea527481f94"
@@ -1711,6 +1763,10 @@
       "rel": "products/other-08-670-max.md",
       "sha256": "67b4317ae3dbe3955c29152ef1d60e1f5fd96edccca3535810d2e77d4419326f"
     },
+    "products/other-08-id484.md": {
+      "rel": "products/other-08-id484.md",
+      "sha256": "1fd694aa9520e3bb858db8215cac317a806e808df7ea358088ba385b1e986f2a"
+    },
     "products/other-2027.md": {
       "rel": "products/other-2027.md",
       "sha256": "d78343edf5759b2a6b024a1731c1b1dd6c6c4af61ae7d2198814f19bed5e5799"
@@ -1727,6 +1783,14 @@
       "rel": "products/other-300-2026-hi4-z.md",
       "sha256": "7f131241411a379200e889b8ed44491a4f1b17a34a1307410357a401eeda5f53"
     },
+    "products/other-300-2026-id529.md": {
+      "rel": "products/other-300-2026-id529.md",
+      "sha256": "6cd17ac7f8abf4a178765b0fcaa78ed242d7aed418350d585e2997e41f991389"
+    },
+    "products/other-300-2026-id844.md": {
+      "rel": "products/other-300-2026-id844.md",
+      "sha256": "c03968839c50dec4d27462b8c4eb7bc0a5bffb1a22212edc3ff096cbfd5e25ad"
+    },
     "products/other-3x.md": {
       "rel": "products/other-3x.md",
       "sha256": "117be651928c943d5eec97f0932b97206f6c97f2a51559d94fbc6ba50bfdc924"
@@ -1734,6 +1798,14 @@
     "products/other-700.md": {
       "rel": "products/other-700.md",
       "sha256": "38cbd2dbe6ba06c019645d7725866a57968de27e9a82ed42ebf1d284fbc227db"
+    },
+    "products/other-700-id519.md": {
+      "rel": "products/other-700-id519.md",
+      "sha256": "a301d75a40fe4065cd79dcf44bc49e2c968f685db6da5a28db781f3b5624b508"
+    },
+    "products/other-700-id827.md": {
+      "rel": "products/other-700-id827.md",
+      "sha256": "00792b5e94b8479dd788a704227999a56a35abad9aac4c287b5f852b85c29a3a"
     },
     "products/other-8-pluspro.md": {
       "rel": "products/other-8-pluspro.md",
@@ -1746,6 +1818,10 @@
     "products/other-a9.md": {
       "rel": "products/other-a9.md",
       "sha256": "1f0f0111d88a167568da1a7b751fbe68665a7d70d0ff1875702d4d4900802e3b"
+    },
+    "products/other-a9-id847.md": {
+      "rel": "products/other-a9-id847.md",
+      "sha256": "4e04160174fe591fb0083c1d3b87fc8dcf616289545efc2acef573883d61c690"
     },
     "products/other-aiva-origin.md": {
       "rel": "products/other-aiva-origin.md",
@@ -1783,9 +1859,21 @@
       "rel": "products/other-gt7-focus.md",
       "sha256": "400f1d7334c534f0e0f9b14c759d01d1efc375f4c451aee7341042245920e8f2"
     },
+    "products/other-gt7-id528.md": {
+      "rel": "products/other-gt7-id528.md",
+      "sha256": "1b2b429f3e46241fb014f7d9f6e23f22cdb16bc2d54cd7714ebc60b1eae27046"
+    },
     "products/other-h10.md": {
       "rel": "products/other-h10.md",
       "sha256": "b996741c539c52a47322d254d6b50f2ac51aa4a5ce452b57f701d81d90cfd7cd"
+    },
+    "products/other-h10-id504.md": {
+      "rel": "products/other-h10-id504.md",
+      "sha256": "122a9a1d038445ffd2691a177a1126dd5cd41e56619449f1ac3047ccea700ddd"
+    },
+    "products/other-h10-id819.md": {
+      "rel": "products/other-h10-id819.md",
+      "sha256": "72e4c855da088be8431b6bd030d9714bd8bb95d7613907b9c103321a2824b5fd"
     },
     "products/other-h7-phev.md": {
       "rel": "products/other-h7-phev.md",
@@ -1799,6 +1887,14 @@
       "rel": "products/other-m8.md",
       "sha256": "9a10ae90ef9cab1c41c3d5514f77f60bb2dec737a1c4a34ac4d80901ccf3e14d"
     },
+    "products/other-m8-id522.md": {
+      "rel": "products/other-m8-id522.md",
+      "sha256": "c450dff8e8dd3ada12d95870df5b85958464304561ae9a5c532accc3cbb43346"
+    },
+    "products/other-m8-id842.md": {
+      "rel": "products/other-m8-id842.md",
+      "sha256": "6d50d698bd19d97f0115828f43f4060f20b39fe0836043324d17587f3c8ec77e"
+    },
     "products/other-m8-phev-l.md": {
       "rel": "products/other-m8-phev-l.md",
       "sha256": "dfaf77f4615fb57f226e4a3c807a26700006c3fe32bd60d0c812431fdce87179"
@@ -1806,6 +1902,10 @@
     "products/other-m817.md": {
       "rel": "products/other-m817.md",
       "sha256": "665b0946a3bb90f7432d938ef9eeda4ba43fa2148d19e9e59fd9360ea769218d"
+    },
+    "products/other-m817-id486.md": {
+      "rel": "products/other-m817-id486.md",
+      "sha256": "60d140615c67afe00525fe4ab2c9dedd0924041dd4edac6c26bea8bf88b1856d"
     },
     "products/other-mg-4x.md": {
       "rel": "products/other-mg-4x.md",
@@ -1838,6 +1938,10 @@
     "products/other-v680.md": {
       "rel": "products/other-v680.md",
       "sha256": "07bb808b5bfd20994535d24d41d9c6539918a7f4383176fa0c379cb14d800d49"
+    },
+    "products/other-v680-id512.md": {
+      "rel": "products/other-v680-id512.md",
+      "sha256": "ff2499ef2ce1202a78f9be960b2ea6faff216d1a02e7c8906e222849dd18aa5e"
     },
     "products/other-x5-ix5.md": {
       "rel": "products/other-x5-ix5.md",
@@ -1994,6 +2098,10 @@
     "products/xiaomi-unknown.md": {
       "rel": "products/xiaomi-unknown.md",
       "sha256": "3c4eb995bd71f1de401986c225e3bd369d017063b89c8171249ee6cf16f5675b"
+    },
+    "products/xiaomi-unknown-id531.md": {
+      "rel": "products/xiaomi-unknown-id531.md",
+      "sha256": "fcef1268f4c5199297996f90f19efe7efceef3dca612bac1e68ecac1072f4cb1"
     },
     "products/xiaomi-yu7.md": {
       "rel": "products/xiaomi-yu7.md",

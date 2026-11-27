@@ -1,8 +1,8 @@
-# aiwiki.aiforworld.cn
+# oswiki.aiforworld.cn
 
-AI For World 个人知识 Wiki — 概念能讲清 → 产品能选型 → 企业能落地
+组织战略人才企业知识库 — 组织 / 战略 / 人才 / 企业
 
-生产域名：https://aiwiki.aiforworld.cn
+生产域名：https://oswiki.aiforworld.cn
 
 ## 快速开始
 
@@ -11,7 +11,7 @@ cp .env.example .env
 npm install --cache ./.npm-cache
 # 内容由 CMS 导出到 content/，构建不访问 Vault
 bash verify.sh    # lint + 失败即停构建 + GEO 校验
-npm run dev       # http://localhost:4321
+npm run dev       # http://localhost:4324
 ```
 
 ## 内容路径

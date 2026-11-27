@@ -9,7 +9,7 @@ core_takeaway: "阿吉翁主张政府建四支柱：产业政策、教育体系�
 last_updated: "2026-11-21"
 related: [company, schumpeterian-growth-paradigm, ai-hybrid-pricing-subscription-plus-service, ai-exclusive-window-and-eval-trap]
 tags: ["AI政策", "产业政策", "熊彼特式增长", "国际合作", "经营环境"]
-sources: ["02_投资与经济/2026-11-05-诺奖得主阿吉翁-AI时代政府应该做什么-熊彼特式增长范式.md"]
+sources: ["05_投资与财富/2026-11-05-诺奖得主阿吉翁-AI时代政府应该做什么-熊彼特式增长范式.md"]
 ---
 
 # AI 时代的经营环境：政府新职能四支柱

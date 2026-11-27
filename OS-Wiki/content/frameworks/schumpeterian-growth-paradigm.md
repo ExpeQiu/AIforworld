@@ -9,7 +9,7 @@ core_takeaway: "阿吉翁认为，AI 既会像电力革命一样抬高潜在 GDP
 last_updated: "2026-11-21"
 related: [strategy, ai-policy-environment-four-pillars, ai-exclusive-window-and-eval-trap, vertical-deep-water-70-30-selection]
 tags: ["熊彼特", "创造性破坏", "生产率", "资本偏向", "创新租金", "阿吉翁"]
-sources: ["02_投资与经济/2026-11-05-诺奖得主阿吉翁-AI时代政府应该做什么-熊彼特式增长范式.md"]
+sources: ["05_投资与财富/2026-11-05-诺奖得主阿吉翁-AI时代政府应该做什么-熊彼特式增长范式.md"]
 ---
 
 # 熊彼特式增长范式下的 AI：增长困境与生产率估算

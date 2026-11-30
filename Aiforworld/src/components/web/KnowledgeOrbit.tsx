@@ -7,7 +7,7 @@ import type { CmsWikiLink } from "@/lib/cms-client";
 const domains = [
   { key: "ai-wiki", label: "人工智能", short: "AI", caption: "理解智能的现在与未来", color: "#d2f59a", tags: ["Agent", "大模型", "知识工程"] },
   { key: "autocar-wiki", label: "智能出行", short: "MOBILITY", caption: "让数字智能走进物理世界", color: "#a5d5f5", tags: ["智能驾驶", "智能座舱", "Physical AI"] },
-  { key: "fanc-wiki", label: "组织战略", short: "OS", caption: "组织、战略、人才与企业", color: "#e5c2f6", tags: ["组织", "战略", "人才", "企业"] },
+  { key: "fanc-wiki", label: "财经", short: "FINANCE", caption: "宏观经济与资产定价", color: "#e5c2f6", tags: ["宏观周期", "资产定价", "配置框架"] },
 ];
 
 // A deterministic Fibonacci sphere keeps the illustration identical during SSR

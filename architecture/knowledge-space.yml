@@ -17,7 +17,7 @@ layers:
   - id: wiki
     name: 百科层
     role: 领域深挖与 GEO 发布。
-    site_ids: [ai-wiki, autocar-wiki, fanc-wiki]
+    site_ids: [ai-wiki, autocar-wiki, fanc-wiki, os-wiki]
   - id: person
     name: 履历层
     role: 履历时间轴与一人公司技能、主题板块，项目挂接技能/产品并外链百科。
@@ -94,27 +94,28 @@ sites:
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh
   - id: fanc-wiki
-    name: 组织战略人才企业知识库
+    name: Fanc Wiki
     kind: wiki
     dir: Fanc-Wiki
     port: 4323
     public_url: https://fanc.aiforworld.cn
     local_url: http://127.0.0.1:4323
-    role: 沉淀组织、战略、人才与企业的高价值认知
-    note: 编辑真源为 CMS；Vault 仅本机 VAULT_FANC_WIKI_ROOT 显式导入
+    role: 宏观经济、资产定价与配置框架
+    note: 编辑真源为 CMS；本站独立发布财经稿，另托管 13 篇 OS 内容
     vault_rel: fanc-wiki
-    zones: [组织与治理, 战略与决策, 人才与组织, 企业与经营]
+    zones: [经济增长与周期, 通胀与商品, 货币与财政政策, 利率与信用, 估值与资产配置]
     domains:
-      - { key: organization, name: 组织与治理, topic: organization }
-      - { key: strategy, name: 战略与决策, topic: strategy }
-      - { key: talent, name: 人才与组织, topic: talent }
-      - { key: company, name: 企业与经营, topic: company }
-    types: [topic, concept, framework, person, playbook]
+      - { key: growth, name: 经济增长与周期, topic: macro-growth }
+      - { key: inflation, name: 通胀与商品, topic: macro-inflation }
+      - { key: policy, name: 货币与财政政策, topic: macro-policy }
+      - { key: credit, name: 利率与信用, topic: macro-credit }
+      - { key: allocation, name: 估值与资产配置, topic: macro-allocation }
+    types: [topic, concept, framework, person, playbook, asset, guide, compare, thread, glossary]
     start: bash scripts/start.sh
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh
   - id: os-wiki
-    name: OS 组织与经营知识库
+    name: 组织战略人才企业知识库
     kind: wiki
     dir: OS-Wiki
     port: 4324

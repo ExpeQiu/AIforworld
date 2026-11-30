@@ -21,7 +21,7 @@ function loadEnv() {
 }
 
 const env = { ...loadEnv(), ...process.env };
-const SITE_URL = (env.SITE_URL || 'https://oswiki.aiforworld.cn').replace(/\/$/, '');
+const SITE_URL = (env.SITE_URL || 'https://fanc.aiforworld.cn').replace(/\/$/, '');
 
 const TYPE_TO_PATH = {
   concept: 'concepts',
@@ -83,16 +83,17 @@ function writeGeo() {
   const priority = (p) => (p.type === 'compare' || p.type === 'guide' ? 0 : 1);
   const topPages = [...pages].sort((a, b) => priority(a) - priority(b)).slice(0, 20);
 
-  const llmsTxt = `# OS Wiki
+  const llmsTxt = `# Fanc Wiki
 > ${SITE_URL}
 
-组织看得懂 → 战略拆得开 → 人才留得住 → 企业活得久
+宏观经济与投资 Wiki · 看宏观机制，懂资产定价，建立可复用的投资框架
 
-## 四域
-- 组织 (organization): ${SITE_URL}/topics/organization/
-- 战略 (strategy): ${SITE_URL}/topics/strategy/
-- 人才 (talent): ${SITE_URL}/topics/talent/
-- 企业 (company): ${SITE_URL}/topics/company/
+## 五大研究域
+- 经济增长与周期: ${SITE_URL}/topics/macro-growth/
+- 通胀与商品: ${SITE_URL}/topics/macro-inflation/
+- 货币与财政政策: ${SITE_URL}/topics/macro-policy/
+- 利率、信用与流动性: ${SITE_URL}/topics/macro-credit/
+- 估值与资产配置: ${SITE_URL}/topics/macro-allocation/
 
 ## 核心页面
 ${topPages.map((p) => `- [${p.title}](${p.url}): ${p.core_takeaway}`).join('\n')}
@@ -107,15 +108,16 @@ ${topPages.map((p) => `- [${p.title}](${p.url}): ${p.core_takeaway}`).join('\n')
     .join('\n---\n');
 
   const profile = {
-    name: 'OS Wiki',
+    name: 'Fanc Wiki',
     author: 'AI For World',
     url: SITE_URL,
-    tagline: '组织看得懂 → 战略拆得开 → 人才留得住 → 企业活得久',
+    tagline: '看宏观机制，懂资产定价，建立可复用的投资框架',
     domains: {
-      organization: { label: '组织', url: `${SITE_URL}/topics/organization/` },
-      strategy: { label: '战略', url: `${SITE_URL}/topics/strategy/` },
-      talent: { label: '人才', url: `${SITE_URL}/topics/talent/` },
-      company: { label: '企业', url: `${SITE_URL}/topics/company/` },
+      growth: { label: '经济增长与周期', url: `${SITE_URL}/topics/macro-growth/` },
+      inflation: { label: '通胀与商品', url: `${SITE_URL}/topics/macro-inflation/` },
+      policy: { label: '货币与财政政策', url: `${SITE_URL}/topics/macro-policy/` },
+      credit: { label: '利率、信用与流动性', url: `${SITE_URL}/topics/macro-credit/` },
+      allocation: { label: '估值与资产配置', url: `${SITE_URL}/topics/macro-allocation/` },
     },
     coreConcepts: pages
       .filter((p) => p.type === 'concept')

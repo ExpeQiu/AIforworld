@@ -11,7 +11,7 @@ if [ -f .env ]; then
 fi
 
 HOST="${DEPLOY_HOST:-111.230.58.40}"
-REMOTE_PATH="${DEPLOY_PATH:-/opt/os-wiki/dist}"
+REMOTE_PATH="${DEPLOY_PATH:-/opt/fanc-wiki/dist}"
 USER="${DEPLOY_USER:-root}"
 SSH_OPTS=(-o StrictHostKeyChecking=no)
 
@@ -45,4 +45,4 @@ echo "==> 清理远程 AppleDouble 垃圾文件并修正权限"
 
 echo "==> 部署完成: https://fanc.aiforworld.cn"
 echo "==> 提醒: 勿改动 www.aiforworld.cn / aiwiki / oswiki / autocar 站点根目录"
-echo "==> DNS: 请确保仅新增 oswiki A → ${HOST}，勿改 www/@"
+echo "==> DNS: 请确保仅新增 fanc A → ${HOST}，勿改 www/@"

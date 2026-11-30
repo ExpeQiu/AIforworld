@@ -42,7 +42,7 @@ export CMS_MOCK_MODE=true
 export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://www.aiforworld.cn}"
 export NEXT_PUBLIC_AI_WIKI_URL="${NEXT_PUBLIC_AI_WIKI_URL:-https://aiwiki.aiforworld.cn}"
 export NEXT_PUBLIC_AUTOCAR_WIKI_URL="${NEXT_PUBLIC_AUTOCAR_WIKI_URL:-https://autocar.aiforworld.cn}"
-export NEXT_PUBLIC_FANC_WIKI_URL="${NEXT_PUBLIC_FANC_WIKI_URL:-https://oswiki.aiforworld.cn}"
+export NEXT_PUBLIC_FANC_WIKI_URL="${NEXT_PUBLIC_FANC_WIKI_URL:-https://fanc.aiforworld.cn}"
 export NEXT_PUBLIC_RESUME_URL="${NEXT_PUBLIC_RESUME_URL:-https://qiubin.aiforworld.cn}"
 export NEXT_PUBLIC_PRODUCT_URL="${NEXT_PUBLIC_PRODUCT_URL:-https://pd.aiforworld.cn}"
 
@@ -132,7 +132,7 @@ REVALIDATE_SECRET=\${REVALIDATE_SECRET_VALUE}
 NEXT_PUBLIC_SITE_URL=https://www.aiforworld.cn
 NEXT_PUBLIC_AI_WIKI_URL=https://aiwiki.aiforworld.cn
 NEXT_PUBLIC_AUTOCAR_WIKI_URL=https://autocar.aiforworld.cn
-NEXT_PUBLIC_FANC_WIKI_URL=https://oswiki.aiforworld.cn
+NEXT_PUBLIC_FANC_WIKI_URL=https://fanc.aiforworld.cn
 NEXT_PUBLIC_RESUME_URL=https://qiubin.aiforworld.cn
 NEXT_PUBLIC_PRODUCT_URL=https://pd.aiforworld.cn
 ENV

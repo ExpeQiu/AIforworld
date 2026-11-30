@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import IndexLayout from '../layouts/IndexLayout.astro';
-import { DOMAIN_LABELS, TYPE_TO_PATH, pageUrl } from '../lib/wiki';
+import { DOMAIN_LABELS, TOPIC_DOMAINS, TYPE_TO_PATH, pageUrl } from '../lib/wiki';
 
 const pages = await getCollection('wiki');
 const published = pages.filter((p) => p.data.geo_publish !== false);
@@ -13,19 +13,14 @@ const lastUpdated = published
 const byDomain = (domain: string) => published.filter((p) => p.data.domain === domain);
 const byType = (type: string) => published.filter((p) => p.data.type === type);
 
-const domainCards = [
-  { id: 'organization', slug: 'organization' },
-  { id: 'strategy', slug: 'strategy' },
-  { id: 'talent', slug: 'talent' },
-  { id: 'company', slug: 'company' },
-];
+const domainCards = Object.entries(TOPIC_DOMAINS).map(([slug, domain]) => ({ slug, domain }));
 ---
 
 <IndexLayout>
   <header class="wiki-hero">
     <a class="wiki-portal-link" href="https://www.aiforworld.cn/hub">知识枢纽 <span aria-hidden="true">↗</span></a>
-    <h1>组织 · 战略 · 人才 · 企业知识库</h1>
-    <p>沉淀组织、战略、人才、企业四大主题的高价值认知：组织设计与变革、战略框架与落地、人才机制与盘点、企业案例与治理。</p>
+    <h1>Fanc Wiki</h1>
+    <p>宏观经济与投资 Wiki · 看宏观机制，懂资产定价，建立可复用的投资框架</p>
     <a class="wiki-search-link" href="/search/">搜索知识库 <span aria-hidden="true">→</span></a>
     <p class="wiki-hero-meta">{published.length} 篇公开条目 · 更新于 {lastUpdated}</p>
   </header>
@@ -33,13 +28,13 @@ const domainCards = [
   <section class="wiki-home-topics mb-12">
     <h2>按专题浏览</h2>
     <div class="wiki-topic-grid">
-      {domainCards.map(({ id, slug }) => (
+      {domainCards.map(({ slug, domain }) => (
         <a
           href={`/topics/${slug}/`}
           class="wiki-topic-card"
         >
-          <h3 class="font-semibold">{DOMAIN_LABELS[id]}<span aria-hidden="true">↗</span></h3>
-          <p class="mt-2 text-sm text-zinc-500">{byDomain(id).length} 页</p>
+          <h3 class="font-semibold">{DOMAIN_LABELS[domain]}<span aria-hidden="true">↗</span></h3>
+          <p class="mt-2 text-sm text-zinc-500">{byDomain(domain).length} 页</p>
         </a>
       ))}
     </div>
@@ -107,10 +102,13 @@ const domainCards = [
     <h2 class="mb-4 text-xl font-semibold">统计</h2>
     <ul class="text-sm text-zinc-600 dark:text-zinc-400">
       <li>公开页：{published.length}</li>
-      <li>组织域：{byDomain('organization').length} 页</li>
-      <li>战略域：{byDomain('strategy').length} 页</li>
-      <li>人才域：{byDomain('talent').length} 页</li>
-      <li>企业域：{byDomain('company').length} 页</li>
+      <li>经济增长与周期：{byDomain('growth').length} 页</li>
+      <li>通胀与商品：{byDomain('inflation').length} 页</li>
+      <li>货币与财政政策：{byDomain('policy').length} 页</li>
+      <li>利率、信用与流动性：{byDomain('credit').length} 页</li>
+      <li>估值与资产配置：{byDomain('allocation').length} 页</li>
+      <li>产业发展：{byDomain('industry').length} 页</li>
+      <li>OS 托管（组织/战略/人才/企业）：{byDomain('organization').length + byDomain('strategy').length + byDomain('talent').length + byDomain('company').length} 页</li>
     </ul>
   </section>
 </IndexLayout>

@@ -11,25 +11,27 @@ const pageTypes = [
   'thread',
   'topic',
   'glossary',
-  // 财经旧域类型（2026-11-30 老板指令：102 篇旧财经稿重新上线）
+  // 财经域类型（2026-11-30 老板指令：fanc.aiforworld.cn 作为独立财经站存在）
   'asset',
   'guide',
   'compare',
 ] as const;
 
-// OS-Wiki 四大主题域：组织 / 战略 / 人才 / 企业
-// OS 四域 + 财经旧域（2026-11-30 老板指令：fanc.aiforworld.cn 同时承载财经旧稿）
+// 本站身份 = 五大财经域 + industry 行业域
+// 另含 4 个 OS 托管域（organization / strategy / talent / company）：
+// 这 13 篇由 scripts/sync-os-content.sh 按清单从 OS-Wiki/content 同步，
+// 完整 OS 站独立运行在 https://oswiki.aiforworld.cn
 const domains = [
-  'organization',
-  'strategy',
-  'talent',
-  'company',
   'growth',
   'inflation',
   'policy',
   'credit',
   'allocation',
   'industry',
+  'organization',
+  'strategy',
+  'talent',
+  'company',
 ] as const;
 
 const wiki = defineCollection({
@@ -50,7 +52,7 @@ const wiki = defineCollection({
     applicable_series: z.array(z.string()).optional(),
     confidence: z.string().optional(),
     sources: z.array(z.string()).optional(),
-    // 财经旧稿字段
+    // 财经域字段
     asset_kind: z
       .enum(['asset_class', 'index', 'strategy', 'stock', 'etf', 'fund'])
       .optional(),

@@ -8,7 +8,7 @@
 title: "页面标题"
 slug: "url-slug"
 type: topic | concept | framework | playbook | case | person | thread | glossary
-domain: organization | strategy | talent | company
+domain: growth | inflation | policy | credit | allocation | industry | organization | strategy | talent | company
 geo_publish: true
 schema_type: Article | FAQPage | HowTo
 core_takeaway: "一句话核心结论"

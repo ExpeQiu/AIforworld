@@ -1,8 +1,9 @@
 # Fanc Wiki
 
-对外发布 **OS-Wiki（组织 / 战略 / 人才 / 企业）** 内容的站点仓库。生产域名：https://oswiki.aiforworld.cn
+对外发布 **财经（宏观 / 资产定价 / 配置）** 内容的独立站点仓库。生产域名：https://fanc.aiforworld.cn
 
-> 2026-11-13 老板指示：本仓库内容由原财经稿整体替换为 OS 内容（四域）。替换前的财经内容与 CMSai 侧遗留见文末「已知遗留」。
+> 2026-11-30 老板指示：**fanc.aiforworld.cn 作为独立的网站存在** —— 本仓库自建品牌与站点身份，不再是 OS-Wiki 的镜像。
+> 本站内容 = 102 篇财经稿 + 13 篇由 `sync-os-content.sh` 托管的 OS 内容；OS 完整站独立运行在 https://oswiki.aiforworld.cn。
 
 ## 内容真源链路
 
@@ -13,23 +14,27 @@ OS-Wiki/content/           (内容真源副本)
    ↓  Fanc-Wiki/scripts/sync-os-content.sh（构建前执行）
 Fanc-Wiki/content/         (本仓库构建镜像)
    ↓  npm run build
-dist/                      → deploy.sh rsync → /opt/os-wiki/dist
+dist/                      → deploy.sh rsync → /opt/fanc-wiki/dist
 ```
 
-- `scripts/sync-os-content.sh`：构建前把 `OS-Wiki/content` rsync --delete 到本仓库 `content/`，
-  保证每次构建都发布 OS 内容，不会被其它流程写回旧稿。
-- **不要在本仓库手改 `content/`**：会被构建前的同步覆盖。要改内容请改 `OS-Wiki/content` 或 vault。
+- `scripts/sync-os-content.sh`：构建前把清单内 13 篇 OS 内容从 `OS-Wiki/content` 同步到本仓库 `content/`，
+  并裁剪 `related` 到本站已有 slug；清单外的财经稿完全不动。
+- **不要在本仓库手改 `content/`**：会被构建前的同步覆盖。要改财经稿请改 CMSai 权威库；要改 OS 托管稿请改 `OS-Wiki/content`。
 
-## 四大主题域
+## 五大财经域（本站身份）
 
 | domain | 含义 | 域入口 |
 |:---|:---|:---|
-| `organization` | 组织：设计、运行与变革 | `/topics/organization/` |
-| `strategy` | 战略：选择、解码与落地 | `/topics/strategy/` |
-| `talent` | 人才：选、育、用、留 | `/topics/talent/` |
-| `company` | 企业：治理、案例与经营 | `/topics/company/` |
+| `growth` | 经济增长与周期 | `/topics/macro-growth/` |
+| `inflation` | 通胀与商品 | `/topics/macro-inflation/` |
+| `policy` | 货币与财政政策 | `/topics/macro-policy/` |
+| `credit` | 利率、信用与流动性 | `/topics/macro-credit/` |
+| `allocation` | 估值与资产配置 | `/topics/macro-allocation/` |
 
-`type: topic` 仅允许这四个域入口 slug；其它主题用 `concept` / `framework` / `playbook` / `case` / `person` / `thread` / `glossary`。
+另有 13 篇 OS 托管内容（`organization` / `strategy` / `talent` / `company` 四域），随本站同步发布，
+但其完整站点在 https://oswiki.aiforworld.cn。
+
+`type: topic` 仅允许上述九个域入口 slug；其它主题用 `concept` / `framework` / `playbook` / `asset` / `guide` / `compare` / `thread` / `glossary`。
 
 ## 技术栈
 
@@ -52,10 +57,9 @@ dist/                      → deploy.sh rsync → /opt/os-wiki/dist
 
 `~/.openclaw/agents/main/scripts/fanc-wiki-daily-publish.py publish`
 
-- 同步源已从 `PFwiki/Fanc-wiki`（财经）切到 `PFwiki/OS-wiki`，domain 映射改为 OS 四域（2026-11-14）。
+- 同步源为 `PFwiki/Fanc-wiki`（财经），domain 映射为 growth/inflation/policy/credit/allocation/industry。
 - 只做本地 commit（不 push），不做 deploy。
-- **DB 锁步当前显式跳过**：CMSai 侧 `fanc-wiki` 站点 schema 仍是财经域（growth/inflation/…），
-  OS 域过不了 `parseFrontmatter` 校验，强行 import 会中途抛错。
+- **DB 锁步**：CMSai 侧 `fanc-wiki` 站点 schema 即财经域，与本站一致，锁步可正常执行。
 
 ## 上线边界
 
@@ -71,6 +75,6 @@ dist/                      → deploy.sh rsync → /opt/os-wiki/dist
 
 ## 已知遗留（待老板决策）
 
-1. **CMSai 站点 `fanc-wiki`** 仍有 102 篇财经旧稿（schema 仍是财经域），OS 四篇未入库。
-   对齐需改 `CMSai/src/lib/schema/registry.ts` 的 fanc-wiki domains + 处理旧稿去留 → 代码 + DB 变更，需批准。
-2. 本仓库 `guide/` 与本文件的历史版本描述的是财经站，已随本次内容替换更新。
+1. **13 篇 OS 托管内容** 仍在本仓库 `content/` 内同步发布。是否从本站移除、只保留在 oswiki.aiforworld.cn，
+   需老板决策（涉及 CMSai 库内 `fanc-wiki` 文档归属）。
+2. 本仓库 `guide/` 与本文件的历史版本描述的是 OS 镜像站，已随 2026-11-30「Fanc 独立站点」指示更新。

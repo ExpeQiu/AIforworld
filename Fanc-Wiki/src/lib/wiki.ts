@@ -1,14 +1,15 @@
 export const TOPIC_DOMAINS: Record<string, string> = {
-  organization: 'organization',
-  strategy: 'strategy',
-  talent: 'talent',
-  company: 'company',
   // 财经 topic 入口（2026-11-30）：slug -> domain
   'macro-growth': 'growth',
   'macro-inflation': 'inflation',
   'macro-policy': 'policy',
   'macro-credit': 'credit',
   'macro-allocation': 'allocation',
+  // OS 托管入口（OS-Wiki 同步进来的 13 篇）
+  organization: 'organization',
+  strategy: 'strategy',
+  talent: 'talent',
+  company: 'company',
 };
 
 export const TYPE_TO_PATH: Record<string, string> = {

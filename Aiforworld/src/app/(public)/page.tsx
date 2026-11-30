@@ -41,7 +41,7 @@ export default async function HomePage() {
   const wikiDetails: Record<string, { eyebrow: string; tags: string[]; icon: typeof Braces; className: string }> = {
     "ai-wiki": { eyebrow: "INTELLIGENCE", tags: ["基础概念", "产品选型", "工程实践"], icon: Braces, className: "af-world-ai" },
     "autocar-wiki": { eyebrow: "MOBILITY", tags: ["智能驾驶", "智能座舱", "物理 AI"], icon: Route, className: "af-world-auto" },
-    "fanc-wiki": { eyebrow: "组织战略", tags: ["组织", "战略", "人才", "企业"], icon: AudioLines, className: "af-world-finance" },
+    "fanc-wiki": { eyebrow: "FINANCE", tags: ["宏观经济", "资产定价", "配置框架"], icon: AudioLines, className: "af-world-finance" },
   };
   const paths = [
     { href: "/articles", icon: Layers3, title: "阅读系列长文", description: "从 Personal Agent 等能力 IP 出发，按系列深入。", label: "内容" },
@@ -55,14 +55,14 @@ export default async function HomePage() {
           <div className="af-hero-copy">
             <p className="af-eyebrow af-hero-eyebrow"><span className="af-status-dot" /> AIFORWORLD · OPEN KNOWLEDGE SPACE</p>
             <h1 id="home-title">{site.slogan}<span>让知识，连接世界。</span></h1>
-            <p className="af-hero-description">在技术、出行与组织的交汇处，<br className="af-desktop-break" />理解变化，连接新知，探索 AI 时代的更多可能。</p>
+            <p className="af-hero-description">在技术、出行与财经的交汇处，<br className="af-desktop-break" />理解变化，连接新知，探索 AI 时代的更多可能。</p>
             <div className="af-hero-footnote"><span className="af-tiny-orbit" aria-hidden="true" /><span>跨越领域的边界，让每一个想法都有回响。</span></div>
           </div>
           <AgentNetwork />
         </div>
         <div className="af-shell af-hero-baseline">
           <span>EXPLORE THE CONNECTIONS</span>
-          <div><span>人工智能</span><i /><span>智能出行</span><i /><span>组织战略</span></div>
+          <div><span>人工智能</span><i /><span>智能出行</span><i /><span>财经</span></div>
           <a href="#knowledge-worlds">向下探索 <ArrowDown size={13} /></a>
         </div>
       </section>

@@ -35,7 +35,7 @@ export function buildNavSections(pages: CollectionEntry<'wiki'>[]): NavSection[]
     {
       id: 'topics',
       label: '专题',
-      href: '/topics/organization/',
+      href: '/topics/macro-growth/',
       items: Object.entries(TOPIC_DOMAINS).map(([slug, domain]) => ({
         title: DOMAIN_LABELS[domain],
         href: `/topics/${slug}/`,

@@ -6,8 +6,8 @@ interface Props {
   description?: string;
 }
 
-const { title, description = '沉淀组织、战略、人才、企业四大主题的高价值认知：拆解组织设计、战略框架、人才机制与企业案例。' } = Astro.props;
-const fullTitle = title === '组织战略人才企业知识库' ? title : `${title} | 组织战略人才企业知识库`;
+const { title, description = 'Fanc Wiki - 宏观经济与投资 Wiki · 看宏观机制，懂资产定价，建立可复用的投资框架' } = Astro.props;
+const fullTitle = title === 'Fanc Wiki' ? title : `${title} | Fanc Wiki`;
 ---
 
 <!doctype html>
@@ -32,7 +32,7 @@ const fullTitle = title === '组织战略人才企业知识库' ? title : `${tit
     <script
       src="/avatar.js?v=2"
       data-aw-avatar="1"
-      data-site="os-wiki"
+      data-site="fanc-wiki"
       data-api={import.meta.env.PUBLIC_AVATAR_API_URL ||
         (import.meta.env.DEV
           ? "http://127.0.0.1:3010/api/avatar/chat"

@@ -1,5 +1,5 @@
 ---
-title: 企业AIGC平台
+title: 企业AIGC创作平台
 slug: knowledge-space
 line: self
 vendor: 自研
@@ -8,13 +8,13 @@ stance: owned
 period: 2025 —
 role: 产品与架构
 audience: 需要被检索和引用的品牌知识
-summary: 创作与内容平台，包含 TPDHermes、cyberspaceAI、autocarwiki。
+summary: 企业AIGC创作平台，包含内容创作助手、图与视频创作平台、企业 Wiki 知识库三个子系统。
 modules:
-  - TPDHermes
-  - cyberspaceAI
-  - autocarwiki
-boundary: TPDHermes 是主控 Agent，统一多模型路由、MCP 工具调用和知识库检索。cyberspaceAI 与 autocarwiki 是同一平台下的另外两个子项目。autocarwiki 对外发布在 autocar.aiforworld.cn。
-contribution: TPDHermes 的说明来自该仓库 QUICKSTART，autocarwiki 的说明来自本工作区 Autocar Wiki。
+  - 内容创作助手
+  - 图与视频创作平台
+  - 企业 Wiki 知识库
+boundary: 内容创作助手负责文案与内容生产，图与视频创作平台负责图片和视频，企业 Wiki 知识库负责把知识整理成可检索、可引用的条目。三者都是企业AIGC创作平台的子系统。
+contribution: 内容创作助手对应 TPDHermes 仓库。企业 Wiki 知识库的站点入口为 https://autocar.aiforworld.cn 。
 related: [skill-platform, writing-agent, cockpit-assistant]
 skills: [product, orchestration, distribution, delivery]
 wiki:
@@ -23,46 +23,46 @@ page:
   featured: 2
   mark: "A /"
   category: CREATION PLATFORM
-  headline: "一个平台，\n三个子项目。"
-  description: 创作与内容平台，包含 TPDHermes、cyberspaceAI、autocarwiki。TPDHermes 统一多模型路由、MCP 工具和知识库检索。autocarwiki 发布新能源汽车技术知识。
-  action: 查看子项目
+  headline: "一个平台，\n三个子系统。"
+  description: 企业AIGC创作平台把内容创作助手、图与视频创作平台和企业 Wiki 知识库放在同一入口。文案、图视频和可引用的知识分开做。
+  action: 查看子系统
   theme: skills
-  note: 三个子项目分别是 TPDHermes、cyberspaceAI、autocarwiki。
-  principle: 子项目分开做，从同一平台进入。
-  explanation: TPDHermes 是主控 Agent，统一管理多模型路由、MCP 工具调用和知识库检索，并提供 Web UI 与 /api/v1。另外两个子项目是 cyberspaceAI 和 autocarwiki。autocarwiki 是新能源汽车技术 Wiki，把概念、技术选型和体系落地发布到 https://autocar.aiforworld.cn 。
-  badge: 三个子项目
+  note: 三个子系统分别负责文案内容、图与视频，以及可检索的企业知识。
+  principle: 子系统分开做，从企业AIGC创作平台进入。
+  explanation: 内容创作助手负责文案与内容生产，图与视频创作平台负责图片和视频，企业 Wiki 知识库负责把知识整理成可检索、可引用的条目。三个子系统从企业AIGC创作平台进入。
+  badge: 三个子系统
   exploreNav: 主题探索
   guide:
-    label: ONE PLATFORM, THREE PROJECTS
-    title: 三个子项目，从同一平台进入。
+    label: ONE PLATFORM, THREE SUBSYSTEMS
+    title: 三个子系统，从企业AIGC创作平台进入。
     items:
-      - { title: TPDHermes, text: 主控 Agent。统一调度 OpenAI、Claude、DeepSeek 等模型，扩展 MCP 工具，并用 Chroma 做知识库检索。 }
-      - { title: cyberspaceAI, text: AIGCplat 的子项目。 }
-      - { title: autocarwiki, text: 新能源汽车技术 Wiki。概念讲清，再进入技术选型和体系落地，发布在 autocar.aiforworld.cn。 }
+      - { title: 内容创作助手, text: 负责文案与内容生产，在企业AIGC创作平台里完成撰写和修改。 }
+      - { title: "图&视频创作平台", text: 负责图片和视频创作，在企业AIGC创作平台里完成视觉内容。 }
+      - { title: 企业wiki知识库, text: 把企业知识整理成可检索、可引用的 Wiki，从企业AIGC创作平台进入。 }
     questions:
-      - { q: TPDHermes 提供什么入口？, a: Web UI 与 FastAPI。本地启动后前端在 3000，后端在 8000，业务 API 前缀是 /api/v1。 }
-      - { q: 另外两个子项目是什么？, a: cyberspaceAI，以及 autocarwiki。autocarwiki 是新能源汽车技术 Wiki，公网地址是 https://autocar.aiforworld.cn 。 }
+      - { q: 内容创作助手做什么？, a: 它是企业AIGC创作平台的子系统，负责文案与内容生产。 }
+      - { q: 另外两个子系统做什么？, a: 图与视频创作平台负责图片和视频。企业 Wiki 知识库负责把知识整理成可检索、可引用的条目，站点入口是 https://autocar.aiforworld.cn 。 }
   demo:
     kind: knowledge
     topics:
-      - name: TPDHermes
-        label: CONTROL AGENT
-        title: 多模型、工具与知识库
-        text: 统一管理多模型路由、MCP 工具调用和知识库检索，提供 Web UI 和 API。
+      - name: 内容创作助手
+        label: CONTENT
+        title: 内容创作助手
+        text: 企业AIGC创作平台的子系统，负责文案与内容生产。
         links:
-          - { label: TPDHermes 仓库, href: https://github.com/ExpeQiu/TPDHermes }
-      - name: cyberspaceAI
-        label: SUBPROJECT
-        title: cyberspaceAI
-        text: AIGCplat 下的子项目。
+          - { label: 页面入口, href: /knowledge-space/content-assistant }
+      - name: "图&视频创作平台"
+        label: IMAGE AND VIDEO
+        title: "图&视频创作平台"
+        text: 企业AIGC创作平台的子系统，负责图片和视频创作。
         links:
-          - { label: 返回平台说明, href: /knowledge-space }
-      - name: autocarwiki
-        label: AUTO WIKI
-        title: 新能源汽车技术 Wiki
-        text: 概念讲清，再进入技术选型和体系落地。公网发布在 autocar.aiforworld.cn。
+          - { label: 页面入口, href: /knowledge-space/image-video }
+      - name: 企业wiki知识库
+        label: ENTERPRISE WIKI
+        title: 企业wiki知识库
+        text: 企业AIGC创作平台的子系统，把知识整理成可检索、可引用的 Wiki。
         links:
-          - { label: Autocar Wiki, href: https://autocar.aiforworld.cn }
+          - { label: 页面入口, href: /knowledge-space/enterprise-wiki }
 ---
 
-AIGCplat 包含 TPDHermes、cyberspaceAI、autocarwiki。TPDHermes 的说明来自仓库 QUICKSTART，autocarwiki 的说明来自 Autocar Wiki。
+企业AIGC创作平台包含内容创作助手、图与视频创作平台、企业 Wiki 知识库三个子系统。内容创作助手对应 TPDHermes 仓库，企业 Wiki 知识库的站点入口为 https://autocar.aiforworld.cn 。

@@ -79,7 +79,7 @@ body {
 
 .portfolio .portfolio-card:hover { text-decoration: none; border-color: var(--highlight); }
 .portfolio-card-top { display: flex; justify-content: space-between; color: var(--soft); font-size: 14px; }
-.portfolio-card h3 { margin: 24px 0 8px; font-size: 24px; }
+.portfolio-card h3 { margin: 24px 0 8px; font-size: 24px; color: var(--ink); }
 .portfolio-card p { color: var(--soft); line-height: 1.8; margin: 0; }
 .portfolio-practices a { grid-template-columns: minmax(128px, 1fr) minmax(0, 3fr) auto; }
 .portfolio-practices a span { color: var(--soft); line-height: 1.6; }

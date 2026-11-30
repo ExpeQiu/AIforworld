@@ -5,12 +5,12 @@ export const SITE_NAME = "Aiforworld";
 export const SITE_SLOGAN = "AI改变所有";
 
 export const SITE_DESCRIPTION =
-  "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、Fanc Wiki，提供知识枢纽、系列内容与知识地图。";
+  "Aiforworld 品牌门户：AI改变所有。连接人工智能wiki、新能源汽车wiki、系统与组织wiki，提供知识枢纽、系列内容与知识地图。";
 
 export const SITE_KEYWORDS = [
   "Aiforworld",
   "AI改变所有",
-  "AI Wiki",
+  "人工智能wiki",
   "知识地图",
   "Agent",
   "GEO",
@@ -19,22 +19,22 @@ export const SITE_KEYWORDS = [
 export const WIKI_LINKS: CmsWikiLink[] = [
   {
     key: "ai-wiki",
-    label: "AI Wiki",
+    label: "人工智能wiki",
     href: process.env.NEXT_PUBLIC_AI_WIKI_URL || "https://aiwiki.aiforworld.cn",
     summary: "通用 AI 概念、产品与工程实践",
   },
   {
     key: "autocar-wiki",
-    label: "Autocar Wiki",
+    label: "新能源汽车wiki",
     href:
       process.env.NEXT_PUBLIC_AUTOCAR_WIKI_URL || "https://autocar.aiforworld.cn",
-    summary: "汽车智能化与物理 AI 知识库",
+    summary: "汽车智能化与物理 AI wiki",
   },
   {
     key: "fanc-wiki",
-    label: "Fanc Wiki",
+    label: "系统与组织wiki",
     href: process.env.NEXT_PUBLIC_FANC_WIKI_URL || "https://fanc.aiforworld.cn",
-    summary: "宏观经济、资产定价与配置框架",
+    summary: "从外部环境与资源配置理解战略和组织决策",
   },
 ];
 
@@ -71,10 +71,15 @@ export function getProductsHref(): string {
 }
 
 function applyWikiEnv(links: CmsWikiLink[]): CmsWikiLink[] {
-  return links.map((link) => ({
-    ...link,
-    href: ENV_HREF[link.key] || link.href,
-  }));
+  return links.map((link) => {
+    const defaults = WIKI_LINKS.find(({ key }) => key === link.key);
+    return {
+      ...link,
+      label: defaults?.label ?? link.label,
+      summary: link.key === "fanc-wiki" ? defaults?.summary ?? link.summary : link.summary,
+      href: ENV_HREF[link.key] || link.href,
+    };
+  });
 }
 
 export const DEFAULT_HUB_SECTIONS: CmsHubSection[] = [

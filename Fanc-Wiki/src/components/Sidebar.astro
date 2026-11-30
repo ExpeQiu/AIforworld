@@ -10,12 +10,12 @@ const sections = buildNavSections(pages);
 <aside
   id="wiki-sidebar"
   class="wiki-sidebar hidden w-64 shrink-0 border-r border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900/50 lg:block"
-  aria-label="Wiki 导航"
+  aria-label="知识目录"
 >
   <div class="sticky top-14 flex h-[calc(100vh-3.5rem)] flex-col overflow-hidden">
     <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
       <a
-        href="/"
+        href="/" aria-current={currentPath === "/" ? "page" : undefined}
         class:list={[
           'mb-4 block rounded-md px-2 py-1.5 font-medium transition-colors',
           currentPath === '/' || currentPath === '/index.html'
@@ -23,7 +23,7 @@ const sections = buildNavSections(pages);
             : 'text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/80',
         ]}
       >
-        Wiki Index
+        知识总览
       </a>
 
       {sections.map((section) => {
@@ -60,6 +60,7 @@ const sections = buildNavSections(pages);
                 <li>
                   <a
                     href={item.href}
+                    aria-current={isNavActive(item.href, currentPath) ? "page" : undefined}
                     class:list={[
                       'block rounded-md px-2 py-1 leading-snug transition-colors',
                       isNavActive(item.href, currentPath)
@@ -109,23 +110,27 @@ const sections = buildNavSections(pages);
 <aside
   id="wiki-sidebar-mobile"
   class="wiki-sidebar-mobile fixed inset-y-0 left-0 z-50 w-72 -translate-x-full border-r border-zinc-200 bg-zinc-50 shadow-xl transition-transform dark:border-zinc-800 dark:bg-zinc-950 lg:hidden"
-  aria-label="Wiki 导航（移动端）"
+  aria-label="知识目录（移动端）"
   aria-hidden="true"
+  inert
 >
   <div class="flex h-full flex-col pt-14">
     <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
-      <a href="/" class="mb-4 block rounded-md px-2 py-1.5 font-medium text-zinc-700 dark:text-zinc-300">
-        Wiki Index
+      <a href="/" aria-current={currentPath === "/" ? "page" : undefined} class="mb-4 block rounded-md px-2 py-1.5 font-medium text-zinc-700 dark:text-zinc-300">
+        知识总览
       </a>
+      <a href="/search/" class="mb-4 block px-2 py-1.5">搜索知识库</a>
       {sections.map((section) => (
         <details class="nav-section mb-1 group" open={sectionIsActive(section, currentPath)}>
           <summary class="flex cursor-pointer list-none items-center justify-between rounded-md px-2 py-1.5 font-semibold text-zinc-800 dark:text-zinc-200 [&::-webkit-details-marker]:hidden">
             <span>{section.label}</span>
           </summary>
           <ul class="mt-0.5 space-y-0.5 border-l border-zinc-200 pl-2 ml-2 dark:border-zinc-700">
+            {section.href && section.id !== "topics" && <li><a class="block px-2 py-1" href={section.href}>查看全部{section.label}</a></li>}
             {section.items.map((item) => (
               <li>
-                <a href={item.href} class="block rounded-md px-2 py-1 text-zinc-600 dark:text-zinc-400">
+                <a href={item.href}
+                    aria-current={isNavActive(item.href, currentPath) ? "page" : undefined} class="block rounded-md px-2 py-1 text-zinc-600 dark:text-zinc-400">
                   {item.title}
                 </a>
               </li>
@@ -151,12 +156,16 @@ const sections = buildNavSections(pages);
     mobile?.classList.add('-translate-x-full');
     backdrop?.classList.add('hidden');
     mobile?.setAttribute('aria-hidden', 'true');
+    mobile?.setAttribute('inert', '');
+    toggle?.setAttribute('aria-expanded', 'false');
   }
 
   function openMobile() {
     mobile?.classList.remove('-translate-x-full');
     backdrop?.classList.remove('hidden');
     mobile?.setAttribute('aria-hidden', 'false');
+    mobile?.removeAttribute('inert');
+    toggle?.setAttribute('aria-expanded', 'true');
   }
 
   toggle?.addEventListener('click', () => {
@@ -165,6 +174,12 @@ const sections = buildNavSections(pages);
   });
 
   backdrop?.addEventListener('click', closeMobile);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      closeMobile();
+      toggle.focus();
+    }
+  });
 
   mobile?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', closeMobile);

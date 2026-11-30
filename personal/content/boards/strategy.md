@@ -7,7 +7,7 @@ summary: 用产业链、周期、转型与客户运营项目，把增长问题�
 domains:
   - { key: dealer, name: 客户运营 }
   - { key: value-chain, name: 产业链, show: false }
-  - { key: industry, name: 产业转型 }
+  - { key: industry, name: 用户增长 }
   - { key: capex, name: 资本开支, show: false }
 ---
 

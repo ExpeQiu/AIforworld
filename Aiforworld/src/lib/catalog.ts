@@ -105,7 +105,7 @@ export const CATALOG: CatalogItem[] = [
     title: "汽车智能化",
     subtitle: "座舱 · 驾驶 · 电子电气",
     summary:
-      "面向车企与供应链的 AI 技术叙事，与 Autocar Wiki 深度联动。",
+      "面向车企与供应链的 AI 技术叙事，与 新能源汽车知识库 深度联动。",
     group: "tech-ip",
     image:
       "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",

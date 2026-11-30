@@ -5,24 +5,23 @@ import Sidebar from '../components/Sidebar.astro';
 
 interface Props {
   title?: string;
+  description?: string;
 }
 
-const { title = 'AI For World Wiki' } = Astro.props;
+const { title = '人工智能知识库', description } = Astro.props;
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} description={description}>
+  <a class="wiki-skip" href="#wiki-content">跳到正文</a>
   <Nav />
   <div class="flex flex-1">
     <Sidebar />
     <div class="flex min-w-0 flex-1 flex-col">
-      <main class="mx-auto w-full max-w-3xl flex-1 px-4 py-8 sm:px-8 lg:max-w-4xl">
+      <main id="wiki-content" tabindex="-1" class="wiki-content mx-auto w-full flex-1 px-4 py-8 sm:px-8">
         <slot />
       </main>
       <footer class="border-t border-zinc-200 py-6 text-center text-sm text-zinc-500 dark:border-zinc-800">
-        <p>
-          <a href="https://aiforworld.cn" class="hover:text-zinc-800 dark:hover:text-zinc-200">AI For World</a>
-          · Wiki 地图层 · 更新于 {new Date().toISOString().slice(0, 10)}
-        </p>
+        <p><a href="https://www.aiforworld.cn/hub">返回知识枢纽 ↗</a></p>
       </footer>
     </div>
   </div>

@@ -4,6 +4,7 @@ slug: enterprise-knowledge-qa
 stage: agent-engineering
 period: 2024-07 至 2025-07
 highlight: true
+list_order: 2
 role: 构建企业知识库，并做小程序端问答助手
 deliverables:
   - 企业知识库的构建

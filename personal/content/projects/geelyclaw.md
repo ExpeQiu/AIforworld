@@ -1,5 +1,5 @@
 ---
-title: 企业级AI平台构建-Geelyclaw
+title: GeelyClaw应用与推广
 slug: geelyclaw
 stage: geely-ai
 period: 2025-07 至今

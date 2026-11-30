@@ -3,6 +3,7 @@ import Link from "next/link";
 import { formatPeriod, getProfile, getTimeline, listBoardsWithProjects, listFeaturedProjects, listSkillNodes } from "@/lib/timeline";
 import { showcases } from "@/lib/product-showcase";
 import { productPublicHref } from "@/lib/product-origin";
+import { SiteWordmark } from "@/components/SiteWordmark";
 import "./home.css";
 
 const problems = [
@@ -21,7 +22,7 @@ export default function HomePage() {
     <div className="personal-home">
       <a className="home-skip" href="#home-main">跳至主要内容</a>
       <header className="home-header">
-        <Link href="/" className="home-wordmark" aria-label="Qbin主页">qiubin<span>Qbin</span></Link>
+        <SiteWordmark className="home-wordmark" />
         <nav aria-label="主页导航"><a href="#work">产品</a><a href="#featured-cases">案例</a><Link href="/skills">能力</Link><Link href="/timeline">关于我</Link></nav>
       </header>
       <div className="home-content" id="home-main">
@@ -75,7 +76,7 @@ export default function HomePage() {
           <div className="home-career"><span className="home-eyebrow">近期阶段</span>{stages.map(stage => <Link href={`/stages/${stage.slug}`} key={stage.slug}><time>{formatPeriod(stage.period_start, stage.period_end)}</time><h3>{stage.title}<span aria-hidden="true">↗</span></h3></Link>)}</div>
         </section>
         <section className="home-domains" aria-label="领域入口"><p className="home-eyebrow">持续探索的领域</p><div>{boards.map(board => <Link href={`/boards/${board.slug}`} key={board.slug}>{board.title} ↗</Link>)}</div></section>
-        <footer className="home-footer"><Link href="/" className="home-wordmark">qiubin<span>Qbin</span></Link><p>以行业理解连接技术，以产品实践回应问题。</p><a href={productPublicHref()}>继续探索产品 ↗</a></footer>
+        <footer className="home-footer"><SiteWordmark className="home-wordmark" /><p>以行业理解连接技术，以产品实践回应问题。</p><a href={productPublicHref()}>继续探索产品 ↗</a></footer>
       </div>
     </div>
   );

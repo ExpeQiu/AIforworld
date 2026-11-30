@@ -11,7 +11,7 @@ const nav = [
   { href: "/skills", label: "技能" },
   { href: "/boards/auto", label: "汽车" },
   { href: "/boards/strategy", label: "运营" },
-  { href: "/boards/ai-product", label: "AI全链路" },
+  { href: "/boards/ai-product", label: "企业AI" },
 ];
 
 export function Header() {

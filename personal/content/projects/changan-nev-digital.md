@@ -1,5 +1,5 @@
 ---
-title: 长安新能源数字化转型
+title: 长安汽车服务数字化咨询
 slug: changan-nev-digital
 stage: runwise
 period: 2021-06 至 2022-06
@@ -8,8 +8,8 @@ role: 创新咨询中的项目实战
 deliverables:
   - 作为 Runwise 项目实战被记入职场履历
 outcome: 导图只写下项目名称，没有写问题、职责细节和效果。页面保持这个边界，不补写转型方案。
-boards: [auto, strategy]
-domain: industry
+boards: [strategy]
+domain: dealer
 skills: [judgment]
 products: []
 summary: Runwise 创新咨询期间的项目实战之一。导图没有展开方案和结果。

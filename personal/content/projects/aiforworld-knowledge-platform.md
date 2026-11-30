@@ -4,6 +4,7 @@ slug: aiforworld-knowledge-platform
 stage: agent-engineering
 period: "2025"
 highlight: false
+list_order: 0
 role: 搭建门户、Wiki 与履历分层的知识平台
 deliverables:
   - AIforworld 知识平台的分层发布

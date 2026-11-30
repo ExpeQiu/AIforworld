@@ -10,6 +10,20 @@ function hrefOf(link: DemoLink) {
   return link.href || "#";
 }
 
+function EntryLinks({ links }: { links?: DemoLink[] }) {
+  if (!links?.length) return null;
+  return (
+    <div className="knowledge-links">
+      {links.map((link) => (
+        <a key={hrefOf(link)} href={hrefOf(link)}>
+          {link.label}
+          <span>↗</span>
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export function ProductDemo({
   slug,
   demo,
@@ -57,6 +71,7 @@ export function ProductDemo({
               <h3>{demo.chapters[index].title}</h3>
               <p>{demo.chapters[index].text}</p>
               <p className="demo-prose">{demo.chapters[index].detail}</p>
+              <EntryLinks links={demo.chapters[index].links} />
               <span className="demo-caption">示意文本 · 用于说明章节推进方式</span>
             </article>
           </div>
@@ -95,6 +110,7 @@ export function ProductDemo({
                 </li>
               ))}
             </ol>
+            <EntryLinks links={demo.tasks[index].links} />
             <span className="demo-caption">编排流程示意 · 不代表已执行任务</span>
           </div>
         )}
@@ -115,7 +131,8 @@ export function ProductDemo({
               </div>
             </article>
             <aside>
-              <span className="eyebrow">继续阅读</span>
+              <span className="eyebrow">页面入口</span>
+              <EntryLinks links={demo.links} />
               {references.map((link) => (
                 <a key={link.href} href={link.href}>
                   {link.label} ↗

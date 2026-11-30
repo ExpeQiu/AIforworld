@@ -38,7 +38,7 @@ export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
   name: "Aiforworld",
   slogan: "AI改变所有",
   description:
-    "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、系统与组织知识库，提供知识枢纽、系列内容与知识地图。",
+    "Aiforworld 品牌门户：AI改变所有。连接 AI Wiki、Autocar Wiki、组织战略人才企业知识库，提供知识枢纽、系列内容与知识地图。",
   keywords: ["Aiforworld", "AI改变所有", "AI Wiki", "知识地图", "Agent", "GEO"],
   heroCtas: [
     { label: "进入知识枢纽", href: "/hub" },
@@ -61,9 +61,9 @@ export const DEFAULT_PORTAL_SETTINGS: PortalSettings = {
     },
     {
       key: "fanc-wiki",
-      label: "系统与组织知识库",
-      href: "https://fanc.aiforworld.cn",
-      summary: "从外部环境与资源配置理解战略和组织决策",
+      label: "组织战略人才企业知识库",
+      href: "https://oswiki.aiforworld.cn",
+      summary: "沉淀组织、战略、人才与企业的高价值认知",
     },
   ],
 };

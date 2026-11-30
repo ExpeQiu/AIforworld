@@ -16,6 +16,7 @@ import { exportSite, importSite } from "@/lib/services/io";
 import { backupCms, restoreCms } from "@/lib/services/backup";
 import { checkAllSites } from "@/lib/services/content-check-run";
 import { importVault, resolveVaultRoot } from "@/lib/services/vault-import";
+import { approveDocument, listPendingReview, rejectDocument } from "@/lib/services/review";
 import { describeAllVaultBindings, describeVaultBinding } from "@/lib/vault-map";
 import { describeKnowledgeSpace } from "@/lib/knowledge-space";
 import { healthCheck, listSites, requireSite } from "@/lib/services/sites";
@@ -313,6 +314,66 @@ async function executeCommand(
       if (!result.ok) return failResult(command, result.error, result.code);
       auditWrite(ctx, { command, siteId, slug, status, dryRun });
       return okResult(command, { ...result, slug, status });
+    }
+    case "review-list": {
+      const siteId = str(params, "site");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (ctx.demo) return okResult(command, { site: siteId, count: 0, docs: [] });
+      const limitRaw = str(params, "limit");
+      const docs = await listPendingReview({
+        siteId: siteId!,
+        limit: limitRaw ? Number(limitRaw) : undefined,
+      });
+      return okResult(command, {
+        site: siteId,
+        count: docs.length,
+        docs: docs.map((doc) => ({
+          slug: doc.slug,
+          collection: doc.collection,
+          title: doc.title,
+          status: doc.status,
+          reviewStatus: doc.reviewStatus,
+          changedSinceReview: doc.changedSinceReview,
+          updatedAt: doc.updatedAt,
+        })),
+      });
+    }
+    case "review-approve": {
+      const siteId = str(params, "site");
+      const slug = str(params, "slug");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (!slug) return failResult(command, "缺少 slug", "validation");
+      if (ctx.demo) return okResult(command, { slug, reviewStatus: "APPROVED", dryRun: true });
+      const result = await approveDocument({
+        siteId: siteId!,
+        slug,
+        collection: str(params, "collection"),
+        actor: ctx.actor,
+        note: str(params, "note"),
+      });
+      if (!result.ok) return failResult(command, result.error, result.code);
+      auditWrite(ctx, { command, siteId, slug });
+      return okResult(command, result);
+    }
+    case "review-reject": {
+      const siteId = str(params, "site");
+      const slug = str(params, "slug");
+      const blocked = guardSite(siteId, command);
+      if (blocked) return blocked;
+      if (!slug) return failResult(command, "缺少 slug", "validation");
+      if (ctx.demo) return okResult(command, { slug, reviewStatus: "REJECTED", dryRun: true });
+      const result = await rejectDocument({
+        siteId: siteId!,
+        slug,
+        collection: str(params, "collection"),
+        actor: ctx.actor,
+        note: str(params, "note"),
+      });
+      if (!result.ok) return failResult(command, result.error, result.code);
+      auditWrite(ctx, { command, siteId, slug });
+      return okResult(command, result);
     }
     case "docs-delete": {
       const siteId = str(params, "site");

@@ -76,7 +76,7 @@ else
   echo "[verify] ok slogan"
 fi
 
-for host in aiwiki.aiforworld.cn autocar.aiforworld.cn fanc.aiforworld.cn; do
+for host in aiwiki.aiforworld.cn autocar.aiforworld.cn oswiki.aiforworld.cn; do
   if ! grep -q "$host" <<<"$HOME_HTML"; then
     echo "[verify] FAIL homepage missing wiki ${host}" >&2
     fail=1

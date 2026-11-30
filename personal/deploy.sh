@@ -38,6 +38,8 @@ export NODE_ENV=production
 export PORT="${PORT:-3011}"
 export NEXT_PUBLIC_SITE_URL="${NEXT_PUBLIC_SITE_URL:-https://qiubin.aiforworld.cn}"
 export NEXT_PUBLIC_PRODUCT_URL="${NEXT_PUBLIC_PRODUCT_URL:-https://pd.aiforworld.cn}"
+# 生产构建必须用公网 wiki 地址：.env.local 里 NEXT_PUBLIC_WIKI_LOCAL=true 会被 Next 在构建期内联，导致线上 wiki 入口渲染成 http://127.0.0.1:432x 死链
+export NEXT_PUBLIC_WIKI_LOCAL=false
 
 if lsof -iTCP:3011 -sTCP:LISTEN >/dev/null 2>&1; then
   echo "==> 检测到本机 :3011，停止履历站 dev"

@@ -1,10 +1,18 @@
 ---
-const navItems = [
-  { label: '概念', href: '/concepts/' },
-  { label: '对比', href: '/compare/' },
-  { label: '指南', href: '/guides/' },
-];
+import { getCollection } from 'astro:content';
+import { SECTION_CONFIG } from '../lib/wiki';
+
 const currentPath = Astro.url.pathname;
+
+// 导航只显示本站真实存在、且有已发布内容的分区。
+// 硬编码清单会在本站没有 compare/guides 等分区时产生 404 死链。
+const pages = await getCollection('wiki');
+const typesWithContent = new Set(
+  pages.filter((p) => p.data.geo_publish !== false).map((p) => p.data.type),
+);
+const navItems = Object.entries(SECTION_CONFIG)
+  .filter(([, config]) => typesWithContent.has(config.type))
+  .map(([section, config]) => ({ label: config.title, href: '/' + section + '/' }));
 ---
 
 <header class="wiki-header sticky top-0 z-50">

@@ -57,7 +57,7 @@ export async function checkSiteContent(siteId: string): Promise<{
     const refs = await prisma.document.findMany({
       where: {
         status: "PUBLISHED",
-        siteId: { in: ["resume", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"] },
+        siteId: { in: ["resume", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "os-wiki"] },
       },
       select: { siteId: true, collection: true, slug: true, status: true },
     });

@@ -88,10 +88,12 @@ export async function exportSiteDocuments(opts: {
   };
 
   try {
+    // publish 模式也要取全部文档：未审核/未发布的文档不能被当成「已删除」而裁掉，
+    // 否则审核模型一旦把页面置为 DRAFT，export 会把它从 content/ 里删掉 —— 线上掉页。
     const docs = await prisma.document.findMany({
       where: {
         siteId: opts.siteId,
-        ...(opts.includeDraft ? {} : { status: "PUBLISHED" }),
+        ...(opts.includeDraft ? {} : { status: { not: "ARCHIVED" } }),
       },
     });
     const prepared: Array<{ rel: string; body: string; slug: string }> = [];
@@ -100,7 +102,7 @@ export async function exportSiteDocuments(opts: {
       const refs = await prisma.document.findMany({
         where: {
           status: "PUBLISHED",
-          siteId: { in: ["resume", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"] },
+          siteId: { in: ["resume", "aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "os-wiki"] },
         },
         select: { siteId: true, collection: true, slug: true, status: true },
       });
@@ -142,6 +144,16 @@ export async function exportSiteDocuments(opts: {
           : undefined;
       const rel = exportRelPath(collection, doc.slug, { series, siteId: opts.siteId });
       if (rel.includes("..")) throw new Error(`${doc.slug}: 非法导出路径`);
+      const approved = doc.reviewStatus === "APPROVED";
+      if (!opts.includeDraft && (doc.status !== "PUBLISHED" || !approved)) {
+        // 未发布或未审核通过：保留磁盘上现有文件，不覆盖、不裁剪。
+        // 这一步是审核闸门的最后一环 —— 未审内容不得写回 content/ 变成线上内容。
+        const existing = path.join(targetRoot, rel);
+        if (fs.existsSync(existing)) {
+          prepared.push({ rel, body: fs.readFileSync(existing, "utf8"), slug: doc.slug });
+        }
+        continue;
+      }
       const body = serializeMarkdown(dumpFrontmatter(opts.siteId, asRecord(parsed.data)), doc.body);
       prepared.push({ rel, body, slug: doc.slug });
     }

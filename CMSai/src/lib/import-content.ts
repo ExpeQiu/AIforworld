@@ -5,6 +5,7 @@ import { log } from "@/lib/logger";
 import { parseCatalogTs, readMarkdownFile, walkMarkdown } from "@/lib/md-io";
 import { resolveSitePaths, SITE_DEFS } from "@/lib/sites-config";
 import { parseFrontmatter } from "@/lib/schema/registry";
+import { computeContentHash, nextReviewStatus } from "@/lib/review";
 import { ensureSite } from "@/lib/services/sites";
 import { normalizeFrontmatter, toFrontmatterText } from "@/lib/utils";
 
@@ -75,15 +76,24 @@ export async function importSiteContent(siteId: string, overwrite = false) {
     }
 
     const title = String(frontmatter.title ?? doc.slug);
+    const frontmatterText = toFrontmatterText(frontmatter);
+    const nextHash = computeContentHash(title, doc.body);
     if (existing) {
+      // 审核模型：导入不再自动 PUBLISHED。
+      // 内容相对「上次批准的指纹」有变 -> 回到待审；已发布的线上页不因内容变更被自动撤下
+      // （否则 export 会把它从 content/ 裁掉，造成线上掉页）。
+      const prevHash = existing.approvedHash ?? computeContentHash(existing.title, existing.body);
+      const reviewStatus = nextReviewStatus(existing, prevHash, nextHash);
       await prisma.document.update({
         where: { id: existing.id },
         data: {
           collection: doc.collection,
           title,
           body: doc.body,
-          frontmatter: toFrontmatterText(frontmatter),
-          status: "PUBLISHED",
+          frontmatter: frontmatterText,
+          ...(reviewStatus === "APPROVED"
+            ? { approvedHash: existing.approvedHash ?? nextHash }
+            : { reviewStatus, reviewedAt: null, reviewedBy: null }),
         },
       });
     } else {
@@ -94,8 +104,9 @@ export async function importSiteContent(siteId: string, overwrite = false) {
           collection: doc.collection,
           title,
           body: doc.body,
-          frontmatter: toFrontmatterText(frontmatter),
-          status: "PUBLISHED",
+          frontmatter: frontmatterText,
+          status: "DRAFT",
+          reviewStatus: "PENDING",
         },
       });
     }

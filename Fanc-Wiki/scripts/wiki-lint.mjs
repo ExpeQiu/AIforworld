@@ -17,10 +17,25 @@ const TYPE_TO_PATH = {
   thread: 'threads',
   topic: 'topics',
   glossary: 'glossary',
+  // 财经旧域类型（2026-11-30）
+  asset: 'assets',
+  guide: 'guides',
+  compare: 'compare',
 };
 
-/** 侧边栏/路由仅识别这四个域入口；其他主题文须用 concept/framework 等 */
-const TOPIC_HUB_SLUGS = new Set(['organization', 'strategy', 'talent', 'company']);
+/** 侧边栏/路由识别的域入口；其他主题文须用 concept/framework 等
+ *  2026-11-30：财经 topic 入口（macro-*）随 102 篇旧财经稿一并恢复 */
+const TOPIC_HUB_SLUGS = new Set([
+  'organization',
+  'strategy',
+  'talent',
+  'company',
+  'macro-growth',
+  'macro-inflation',
+  'macro-policy',
+  'macro-credit',
+  'macro-allocation',
+]);
 
 const REQUIRED = ['title', 'slug', 'type', 'domain', 'core_takeaway', 'last_updated'];
 

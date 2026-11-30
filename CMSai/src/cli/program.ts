@@ -248,6 +248,27 @@ export async function runCli(argv: string[], io: CliIo = defaultIo): Promise<num
     .option("--dry-run", "只统计不写库")
     .action(async (opts) => done(await run(io, program, "import-site", opts)));
 
+  const review = program.command("review").description("审核");
+  review
+    .command("list")
+    .requiredOption("--site <siteId>", "站点 id")
+    .option("--limit <n>", "条数上限", (v) => Number(v))
+    .action(async (opts) => done(await run(io, program, "review-list", opts)));
+  review
+    .command("approve")
+    .requiredOption("--site <siteId>", "站点 id")
+    .requiredOption("--slug <slug>", "文档 slug")
+    .option("--collection <collection>", "集合；slug 跨集合重复时必填")
+    .option("--note <note>", "审核备注")
+    .action(async (opts) => done(await run(io, program, "review-approve", opts)));
+  review
+    .command("reject")
+    .requiredOption("--site <siteId>", "站点 id")
+    .requiredOption("--slug <slug>", "文档 slug")
+    .option("--collection <collection>", "集合；slug 跨集合重复时必填")
+    .option("--note <note>", "驳回理由")
+    .action(async (opts) => done(await run(io, program, "review-reject", opts)));
+
   program
     .command("check")
     .description("校验 related 与导出清单过期文件")

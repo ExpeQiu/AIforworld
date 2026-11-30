@@ -60,10 +60,13 @@ export default async function MediaPage() {
           <ul className="mt-4 space-y-4">
             {docs.map((doc) => (
               <li key={doc.slug}>
-                <div className="rounded-lg border border-slate-200 p-4">
+                <Link
+                  href={`/docs/${doc.slug}`}
+                  className="block rounded-lg border border-slate-200 p-4 transition hover:border-slate-300 hover:bg-white"
+                >
                   <h3 className="font-semibold text-slate-900">{doc.title}</h3>
                   {doc.summary && <p className="mt-1 text-sm text-slate-600">{doc.summary}</p>}
-                </div>
+                </Link>
               </li>
             ))}
           </ul>

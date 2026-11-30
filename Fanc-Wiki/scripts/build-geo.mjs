@@ -21,7 +21,7 @@ function loadEnv() {
 }
 
 const env = { ...loadEnv(), ...process.env };
-const SITE_URL = (env.SITE_URL || 'https://fanc.aiforworld.cn').replace(/\/$/, '');
+const SITE_URL = (env.SITE_URL || 'https://oswiki.aiforworld.cn').replace(/\/$/, '');
 
 const TYPE_TO_PATH = {
   concept: 'concepts',

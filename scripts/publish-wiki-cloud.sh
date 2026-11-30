@@ -22,7 +22,7 @@ LOG="${LOG_DIR}/publish-wiki-$(date +%Y%m%d-%H%M%S).log"
 
 SITES=("AI-Wiki:ai-wiki:aiwiki.aiforworld.cn" \
        "Autocar-Wiki:autocar-wiki:autocar.aiforworld.cn" \
-       "Fanc-Wiki:fanc-wiki:fanc.aiforworld.cn")
+       "Fanc-Wiki:fanc-wiki:oswiki.aiforworld.cn")
 
 DO_SYNC=1
 DO_BUILD=1

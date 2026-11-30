@@ -13,6 +13,7 @@ const DEFAULT_DOMAIN: Record<string, string> = {
   "ai-wiki": "fundamentals",
   "autocar-wiki": "adas",
   "fanc-wiki": "allocation",
+  "os-wiki": "organization",
 };
 
 export type VaultPage = {

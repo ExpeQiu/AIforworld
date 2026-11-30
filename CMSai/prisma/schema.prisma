@@ -120,6 +120,13 @@ model Document {
   body        String            @default("")
   status      String            @default("DRAFT")
   frontmatter String            @default("{}")
+  // 审核模型：PENDING 待审 / APPROVED 已审通过 / REJECTED 已驳回
+  // approvedHash = 审核通过那一刻的内容指纹；内容再变则指纹不符 -> 视为待复审
+  reviewStatus String           @default("PENDING")
+  reviewedAt   DateTime?
+  reviewedBy   String?
+  reviewNote   String?
+  approvedHash String?
   versions    DocumentVersion[]
   createdAt   DateTime          @default(now())
   updatedAt   DateTime          @updatedAt
@@ -128,6 +135,7 @@ model Document {
   @@index([siteId, slug])
   @@index([siteId, status])
   @@index([siteId, collection])
+  @@index([siteId, reviewStatus])
   @@index([updatedAt])
   @@map("documents")
 }

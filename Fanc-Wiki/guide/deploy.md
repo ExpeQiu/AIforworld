@@ -1,6 +1,6 @@
 # Fanc Wiki 腾讯云部署指南
 
-> 生产域名：https://fanc.aiforworld.cn  
+> 生产域名：https://oswiki.aiforworld.cn  
 > 对齐参考：AI-Wiki / Autocar-Wiki（同机静态站 + Let’s Encrypt）
 
 ## 1. 拓扑与边界
@@ -12,13 +12,13 @@
 | 总站 | `www.aiforworld.cn` / `@` | 独立站点 | 不改 |
 | Autocar Wiki | `autocar.aiforworld.cn` | `/opt/autocar-wiki/dist` | 不改 |
 | AI Wiki | `aiwiki.aiforworld.cn` | `/opt/ai-wiki/dist` | 不改 |
-| Fanc Wiki | `fanc.aiforworld.cn` | `/opt/fanc-wiki/dist` | **本仓库** |
+| Fanc Wiki | `oswiki.aiforworld.cn` | `/opt/os-wiki/dist` | **本仓库** |
 
 原则：
 
 - Nginx 按 `server_name` 分流，**只动 Fanc Wiki 的 vhost**
 - 部署产物是静态 `dist/`，不启 Node 常驻进程
-- DNS **只新增** `fanc` A 记录；勿覆盖其他站证书/目录
+- DNS **只新增** `oswiki` A 记录；勿覆盖其他站证书/目录
 
 ## 2. 本地环境
 
@@ -32,9 +32,9 @@ npm install --cache ./.npm-cache
 
 | 变量 | 示例 |
 |:---|:---|
-| `SITE_URL` | `https://fanc.aiforworld.cn` |
+| `SITE_URL` | `https://oswiki.aiforworld.cn` |
 | `DEPLOY_HOST` | `111.230.58.40` |
-| `DEPLOY_PATH` | `/opt/fanc-wiki/dist` |
+| `DEPLOY_PATH` | `/opt/os-wiki/dist` |
 | `DEPLOY_USER` | `root` |
 
 构建验证：
@@ -49,7 +49,7 @@ bash verify.sh
 
 | 主机记录 | 类型 | 记录值 |
 |:---|:---|:---|
-| `fanc` | A | `111.230.58.40` |
+| `oswiki` | A | `111.230.58.40` |
 
 ### 3.2 发布
 
@@ -59,15 +59,15 @@ bash deploy.sh
 
 ### 3.3 Nginx
 
-1. 先放 HTTP 样例：`deploy/nginx-fanc-http.conf` → `/www/server/panel/vhost/nginx/fanc.aiforworld.cn.conf`
+1. 先放 HTTP 样例：`deploy/nginx-fanc-http.conf` → `/www/server/panel/vhost/nginx/oswiki.aiforworld.cn.conf`
 2. `nginx -t && nginx -s reload`
 3. 签发证书后换成 `deploy/nginx-fanc.conf`（80 跳转 + 443）
 
 ### 3.4 HTTPS（acme.sh webroot）
 
 ```bash
-DOMAIN=fanc.aiforworld.cn
-WEBROOT=/opt/fanc-wiki/dist
+DOMAIN=oswiki.aiforworld.cn
+WEBROOT=/opt/os-wiki/dist
 CERT_DIR=/www/server/panel/vhost/cert/${DOMAIN}
 
 mkdir -p "${WEBROOT}/.well-known/acme-challenge" "$CERT_DIR"
@@ -97,7 +97,7 @@ bash deploy.sh
 
 | 检查项 | 预期 |
 |:---|:---|
-| `https://fanc.aiforworld.cn/` | 200 |
+| `https://oswiki.aiforworld.cn/` | 200 |
 | `/llms.txt`、`/api/profile.json` | 200 |
 | `/search/` | 200 |
 | 其他 vhost | 未被覆盖 |
@@ -106,6 +106,6 @@ bash deploy.sh
 
 | 用途 | 路径 |
 |:---|:---|
-| 静态根 | `/opt/fanc-wiki/dist` |
-| Nginx vhost | `/www/server/panel/vhost/nginx/fanc.aiforworld.cn.conf` |
-| 证书 | `/www/server/panel/vhost/cert/fanc.aiforworld.cn/` |
+| 静态根 | `/opt/os-wiki/dist` |
+| Nginx vhost | `/www/server/panel/vhost/nginx/oswiki.aiforworld.cn.conf` |
+| 证书 | `/www/server/panel/vhost/cert/oswiki.aiforworld.cn/` |

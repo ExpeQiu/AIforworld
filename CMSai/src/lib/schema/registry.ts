@@ -73,6 +73,28 @@ export const fancWikiSchema = z.object({
   benchmark: z.string().optional(),
 });
 
+/**
+ * OS-Wiki schema：组织 / 战略 / 人才 / 企业 四域。
+ * 与 fanc-wiki 的差异 —— 不含财经旧域；type 增加 cases（企业案例）。
+ */
+export const osWikiSchema = z.object({
+  ...wikiBase,
+  type: z.enum([
+    "topic",
+    "concept",
+    "framework",
+    "person",
+    "playbook",
+    "case",
+    "compare",
+    "guide",
+    "thread",
+    "glossary",
+  ]),
+  domain: z.enum(["organization", "strategy", "talent", "company"]),
+  schema_type: z.enum(["Article", "FAQPage", "HowTo"]).default("Article"),
+});
+
 const slugField = z.string().min(1).regex(/^[a-z0-9-]+$/);
 const textField = z.string().min(1);
 const requiredStrings = z.array(z.string().min(1));
@@ -416,6 +438,7 @@ export const SITE_SCHEMAS = {
   "ai-wiki": aiWikiSchema,
   "autocar-wiki": autocarWikiSchema,
   "fanc-wiki": fancWikiSchema,
+  "os-wiki": osWikiSchema,
   resume: resumeSchema,
   products: productsSchema,
 } as const;
@@ -560,6 +583,24 @@ export function siteFieldOptions(siteId: SiteId) {
           "allocation",
           "industry",
         ],
+        collections: [] as string[],
+        schemaTypes: ["Article", "FAQPage", "HowTo"],
+      };
+    case "os-wiki":
+      return {
+        types: [
+          "topic",
+          "concept",
+          "framework",
+          "person",
+          "playbook",
+          "case",
+          "compare",
+          "guide",
+          "thread",
+          "glossary",
+        ],
+        domains: ["organization", "strategy", "talent", "company"],
         collections: [] as string[],
         schemaTypes: ["Article", "FAQPage", "HowTo"],
       };

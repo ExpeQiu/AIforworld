@@ -5,6 +5,7 @@ import { getSiteDef } from "@/lib/sites-config";
 import { log } from "@/lib/logger";
 import { portalPathsForCollection, revalidatePortal } from "@/lib/revalidate-portal";
 import { asRecord, toFrontmatterText, type DocumentStatus } from "@/lib/utils";
+import { assertPublishable } from "@/lib/services/review";
 
 export type DocumentInput = {
   id?: string;
@@ -200,6 +201,17 @@ export async function saveDocument(opts: {
       if (!current || current.siteId !== opts.siteId) {
         return { ok: false, error: "文档不存在", code: "not_found" };
       }
+      // 审核闸门：只有「草稿 -> 已发布」这一步需要审核通过。
+      // 已经在线的页面更新正文不拦（否则内容一改就没法同步），
+      // 但会把审核态重置为待审 —— 改过的内容需要复审才能重新发布。
+      if (opts.input.status === "PUBLISHED" && current.status !== "PUBLISHED") {
+        const gate = await assertPublishable(opts.siteId, opts.input.id, opts.input.title, opts.input.body);
+        if (!gate.ok) return { ok: false, error: gate.error, code: gate.code };
+      }
+      const contentChanged = current.body !== opts.input.body || current.title !== opts.input.title;
+      const reviewReset = contentChanged
+        ? { reviewStatus: "PENDING", reviewedAt: null, reviewedBy: null }
+        : {};
       const last = await prisma.documentVersion.aggregate({
         where: { documentId: opts.input.id },
         _max: { version: true },
@@ -209,7 +221,7 @@ export async function saveDocument(opts: {
         return { ok: true, id: opts.input.id, created: false, version, dryRun: true };
       }
       await prisma.$transaction([
-        prisma.document.update({ where: { id: opts.input.id }, data }),
+        prisma.document.update({ where: { id: opts.input.id }, data: { ...data, ...reviewReset } }),
         prisma.documentVersion.create({
           data: {
             documentId: opts.input.id,
@@ -241,6 +253,14 @@ export async function saveDocument(opts: {
       return { ok: true, id: "dry-run", created: true, version: 1, dryRun: true };
     }
 
+    if (opts.input.status === "PUBLISHED") {
+      return {
+        ok: false,
+        error: "新建文档不能直接发布：请先保存草稿，审核通过后再发布",
+        code: "validation",
+      };
+    }
+
     const created = await prisma.document.create({ data });
     await prisma.documentVersion.create({
       data: {
@@ -262,9 +282,7 @@ export async function saveDocument(opts: {
       },
     });
     log("info", "doc_create", { siteId: opts.siteId, documentId: created.id, slug: opts.input.slug, actor: opts.actor });
-    if (opts.input.status === "PUBLISHED") {
-      await revalidatePortal(portalPathsForCollection(prepared.collection));
-    }
+    // 新建路径已在上方闸门拒绝直接 PUBLISHED，因此这里没有 publish 后的门户刷新分支。
     return { ok: true, id: created.id, created: true, version: 1 };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
@@ -313,6 +331,16 @@ export async function setDocumentsStatus(opts: {
       where: { siteId: opts.siteId, id: { in: opts.ids } },
     });
     return { ok: true, count, dryRun: true };
+  }
+  if (opts.status === "PUBLISHED") {
+    const targets = await prisma.document.findMany({
+      where: { siteId: opts.siteId, id: { in: opts.ids } },
+      select: { id: true, title: true, body: true },
+    });
+    for (const target of targets) {
+      const gate = await assertPublishable(opts.siteId, target.id, target.title, target.body);
+      if (!gate.ok) return { ok: false, error: gate.error, code: gate.code };
+    }
   }
   const result = await prisma.document.updateMany({
     where: { siteId: opts.siteId, id: { in: opts.ids } },

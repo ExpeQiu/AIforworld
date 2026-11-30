@@ -11,7 +11,7 @@ if [ -f .env ]; then
 fi
 
 HOST="${DEPLOY_HOST:-111.230.58.40}"
-REMOTE_PATH="${DEPLOY_PATH:-/opt/fanc-wiki/dist}"
+REMOTE_PATH="${DEPLOY_PATH:-/opt/os-wiki/dist}"
 USER="${DEPLOY_USER:-root}"
 SSH_OPTS=(-o StrictHostKeyChecking=no)
 
@@ -28,7 +28,7 @@ echo "==> 本地验证"
 bash verify.sh
 
 echo "==> 确保远程目录存在"
-"${SSH[@]}" "${USER}@${HOST}" "mkdir -p /opt/fanc-wiki && mkdir -p ${REMOTE_PATH}"
+"${SSH[@]}" "${USER}@${HOST}" "mkdir -p ${REMOTE_PATH}"
 
 echo "==> 备份远程 dist"
 "${SSH[@]}" "${USER}@${HOST}" "[ -d ${REMOTE_PATH} ] && [ \"\$(ls -A ${REMOTE_PATH} 2>/dev/null)\" ] && cp -a ${REMOTE_PATH} ${REMOTE_PATH}.bak.\$(date +%Y%m%d%H%M) || true"
@@ -41,8 +41,8 @@ rsync -avz --delete \
   dist/ "${USER}@${HOST}:${REMOTE_PATH}/"
 
 echo "==> 清理远程 AppleDouble 垃圾文件并修正权限"
-"${SSH[@]}" "${USER}@${HOST}" "find ${REMOTE_PATH} -name '._*' -delete 2>/dev/null || true; chown -R www:www /opt/fanc-wiki; find ${REMOTE_PATH} -type d -exec chmod 755 {} \\;; find ${REMOTE_PATH} -type f -exec chmod 644 {} \\;"
+"${SSH[@]}" "${USER}@${HOST}" "find ${REMOTE_PATH} -name '._*' -delete 2>/dev/null || true; chown -R www:www $(dirname ${REMOTE_PATH}); find ${REMOTE_PATH} -type d -exec chmod 755 {} \\;; find ${REMOTE_PATH} -type f -exec chmod 644 {} \\;"
 
 echo "==> 部署完成: https://fanc.aiforworld.cn"
-echo "==> 提醒: 勿改动 www.aiforworld.cn / aiwiki / autocar / wiki 站点根目录"
-echo "==> DNS: 请确保仅新增 fanc A → ${HOST}，勿改 www/@"
+echo "==> 提醒: 勿改动 www.aiforworld.cn / aiwiki / oswiki / autocar 站点根目录"
+echo "==> DNS: 请确保仅新增 oswiki A → ${HOST}，勿改 www/@"

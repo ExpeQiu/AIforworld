@@ -38,5 +38,5 @@ Disallow: /
 
 User-agent: *
 Allow: /
-Sitemap: https://fanc.aiforworld.cn/sitemap-index.xml
-LLMS: https://fanc.aiforworld.cn/llms.txt
+Sitemap: https://oswiki.aiforworld.cn/sitemap-index.xml
+LLMS: https://oswiki.aiforworld.cn/llms.txt

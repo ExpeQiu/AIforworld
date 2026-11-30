@@ -6,7 +6,7 @@ type SiteOption = { id: string; name: string };
 
 const GROUPS: { key: string; label: string; ids: string[] }[] = [
   { key: "portal", label: "门户", ids: ["aiforworld"] },
-  { key: "wiki", label: "Wiki", ids: ["ai-wiki", "autocar-wiki", "fanc-wiki"] },
+  { key: "wiki", label: "Wiki", ids: ["ai-wiki", "autocar-wiki", "fanc-wiki", "os-wiki"] },
   { key: "resume", label: "履历", ids: ["resume"] },
   { key: "product", label: "产品", ids: ["products"] },
 ];

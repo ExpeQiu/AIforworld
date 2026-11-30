@@ -103,7 +103,7 @@ describe("cmsai demo", () => {
     expect(parsed.data.dryRun).toBe(true);
   });
 
-  it("vault map --demo 输出三站目录对应", async () => {
+  it("vault map --demo 输出四站目录对应", async () => {
     const cap = capture();
     const code = await runCli(["vault", "map", "--demo", "--format", "json"], cap.io);
     expect(code).toBe(0);
@@ -113,6 +113,7 @@ describe("cmsai demo", () => {
       "ai-wiki",
       "autocar-wiki",
       "fanc-wiki",
+      "os-wiki",
     ]);
     expect(parsed.data.sites[0].folders.some((f: { vault: string }) => f.vault === "概念")).toBe(true);
   });

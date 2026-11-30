@@ -1,6 +1,6 @@
 # Fanc Wiki
 
-对外发布 **OS-Wiki（组织 / 战略 / 人才 / 企业）** 内容的站点仓库。生产域名：https://fanc.aiforworld.cn
+对外发布 **OS-Wiki（组织 / 战略 / 人才 / 企业）** 内容的站点仓库。生产域名：https://oswiki.aiforworld.cn
 
 > 2026-11-13 老板指示：本仓库内容由原财经稿整体替换为 OS 内容（四域）。替换前的财经内容与 CMSai 侧遗留见文末「已知遗留」。
 
@@ -13,7 +13,7 @@ OS-Wiki/content/           (内容真源副本)
    ↓  Fanc-Wiki/scripts/sync-os-content.sh（构建前执行）
 Fanc-Wiki/content/         (本仓库构建镜像)
    ↓  npm run build
-dist/                      → deploy.sh rsync → /opt/fanc-wiki/dist
+dist/                      → deploy.sh rsync → /opt/os-wiki/dist
 ```
 
 - `scripts/sync-os-content.sh`：构建前把 `OS-Wiki/content` rsync --delete 到本仓库 `content/`，

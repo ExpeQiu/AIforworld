@@ -36,8 +36,14 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {},
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "1": "error", "4": "token" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "1": "error",
+        "4": "token"
+      }
     },
     {
       "name": "sites-list",
@@ -47,8 +53,12 @@
       "interactive": false,
       "timeout_sec": 15,
       "params": {},
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success"
+      }
     },
     {
       "name": "space-show",
@@ -58,8 +68,13 @@
       "interactive": false,
       "timeout_sec": 15,
       "params": {},
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "schema-show",
@@ -71,12 +86,24 @@
       "params": {
         "site": {
           "type": "string",
-          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"],
+          "enum": [
+            "aiforworld",
+            "ai-wiki",
+            "autocar-wiki",
+            "fanc-wiki",
+            "resume",
+            "os-wiki"
+          ],
           "description": "站点 id"
         }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "docs-list",
@@ -86,13 +113,30 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"] },
-        "collection": { "type": "string" },
-        "q": { "type": "string" }
+        "site": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "PUBLISHED"
+          ]
+        },
+        "collection": {
+          "type": "string"
+        },
+        "q": {
+          "type": "string"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "docs-get",
@@ -102,12 +146,24 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "slug": { "type": "string" },
-        "collection": { "type": "string", "description": "履历站 slug 跨集合重复时必填" }
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string",
+          "description": "履历站 slug 跨集合重复时必填"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "3": "not_found" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "3": "not_found"
+      }
     },
     {
       "name": "docs-validate",
@@ -117,13 +173,33 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "file": { "type": "string", "description": "含 frontmatter 的 Markdown 路径（本机）" },
-        "markdown": { "type": "string", "description": "内联 Markdown（远程推荐）" },
-        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"], "default": "DRAFT" }
+        "site": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "含 frontmatter 的 Markdown 路径（本机）"
+        },
+        "markdown": {
+          "type": "string",
+          "description": "内联 Markdown（远程推荐）"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "PUBLISHED"
+          ],
+          "default": "DRAFT"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "docs-upsert",
@@ -133,14 +209,38 @@
       "interactive": false,
       "timeout_sec": 60,
       "params": {
-        "site": { "type": "string" },
-        "file": { "type": "string", "description": "本机文件路径" },
-        "markdown": { "type": "string", "description": "内联 Markdown（远程推荐）" },
-        "status": { "type": "string", "enum": ["DRAFT", "PUBLISHED"], "default": "DRAFT" },
-        "confirm": { "type": "boolean", "description": "HTTP/MCP 写操作必填 true" }
+        "site": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "本机文件路径"
+        },
+        "markdown": {
+          "type": "string",
+          "description": "内联 Markdown（远程推荐）"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "DRAFT",
+            "PUBLISHED"
+          ],
+          "default": "DRAFT"
+        },
+        "confirm": {
+          "type": "boolean",
+          "description": "HTTP/MCP 写操作必填 true"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
     },
     {
       "name": "docs-publish",
@@ -150,10 +250,17 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "slug": { "type": "string" }
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
       },
-      "exit_codes": { "0": "success", "3": "not_found" }
+      "exit_codes": {
+        "0": "success",
+        "3": "not_found"
+      }
     },
     {
       "name": "docs-unpublish",
@@ -163,10 +270,102 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "slug": { "type": "string" }
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
       },
-      "exit_codes": { "0": "success", "3": "not_found" }
+      "exit_codes": {
+        "0": "success",
+        "3": "not_found"
+      }
+    },
+    {
+      "name": "review-list",
+      "description": "列出待审核文档（含审核后又被改动的）",
+      "cli_template": "cmsai review list --site {site} --format json",
+      "agent_safe": true,
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": {
+          "type": "string"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "条数上限"
+        }
+      },
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
+    },
+    {
+      "name": "review-approve",
+      "description": "审核通过（固化内容指纹，之后才可发布）",
+      "cli_template": "cmsai review approve --site {site} --slug {slug} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
+    },
+    {
+      "name": "review-reject",
+      "description": "审核驳回",
+      "cli_template": "cmsai review reject --site {site} --slug {slug} --format json",
+      "agent_safe": "write_with_confirm",
+      "interactive": false,
+      "timeout_sec": 60,
+      "params": {
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "collection": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
     },
     {
       "name": "docs-delete",
@@ -178,10 +377,18 @@
       "reason": "破坏性删除，禁止 Agent 自动调用",
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "slug": { "type": "string" }
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
       },
-      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
     },
     {
       "name": "versions-list",
@@ -191,10 +398,17 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "slug": { "type": "string" }
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        }
       },
-      "exit_codes": { "0": "success", "3": "not_found" }
+      "exit_codes": {
+        "0": "success",
+        "3": "not_found"
+      }
     },
     {
       "name": "versions-restore",
@@ -204,11 +418,21 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "slug": { "type": "string" },
-        "version": { "type": "integer", "minimum": 1 }
+        "site": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        }
       },
-      "exit_codes": { "0": "success", "3": "not_found" }
+      "exit_codes": {
+        "0": "success",
+        "3": "not_found"
+      }
     },
     {
       "name": "export-site",
@@ -218,10 +442,18 @@
       "interactive": false,
       "timeout_sec": 120,
       "params": {
-        "site": { "type": "string" },
-        "includeDraft": { "type": "boolean", "default": false }
+        "site": {
+          "type": "string"
+        },
+        "includeDraft": {
+          "type": "boolean",
+          "default": false
+        }
       },
-      "exit_codes": { "0": "success", "5": "export_failed" }
+      "exit_codes": {
+        "0": "success",
+        "5": "export_failed"
+      }
     },
     {
       "name": "export-site-verify",
@@ -233,9 +465,14 @@
       "spawn_hint": "sessions_spawn | cron",
       "reason": "各站 verify 可能数分钟，禁止 Agent 前台同步等待",
       "params": {
-        "site": { "type": "string" }
+        "site": {
+          "type": "string"
+        }
       },
-      "exit_codes": { "0": "success", "5": "export_or_verify_failed" }
+      "exit_codes": {
+        "0": "success",
+        "5": "export_or_verify_failed"
+      }
     },
     {
       "name": "import-site",
@@ -245,10 +482,18 @@
       "interactive": false,
       "timeout_sec": 180,
       "params": {
-        "site": { "type": "string" },
-        "overwrite": { "type": "boolean", "default": false }
+        "site": {
+          "type": "string"
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        }
       },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "check",
@@ -260,12 +505,24 @@
       "params": {
         "site": {
           "type": "string",
-          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"],
+          "enum": [
+            "aiforworld",
+            "ai-wiki",
+            "autocar-wiki",
+            "fanc-wiki",
+            "resume",
+            "os-wiki"
+          ],
           "description": "可选，缺省各内容站全检"
         }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "vault-map",
@@ -275,10 +532,23 @@
       "interactive": false,
       "timeout_sec": 15,
       "params": {
-        "site": { "type": "string", "enum": ["ai-wiki", "autocar-wiki", "fanc-wiki"] }
+        "site": {
+          "type": "string",
+          "enum": [
+            "ai-wiki",
+            "autocar-wiki",
+            "fanc-wiki",
+            "os-wiki"
+          ]
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "vault-import",
@@ -290,13 +560,34 @@
       "timeout_sec": 180,
       "reason": "依赖本机 Vault 路径，仅 CLI",
       "params": {
-        "site": { "type": "string", "enum": ["ai-wiki", "autocar-wiki", "fanc-wiki"] },
-        "root": { "type": "string" },
-        "apply": { "type": "boolean", "default": false },
-        "overwrite": { "type": "boolean", "default": false }
+        "site": {
+          "type": "string",
+          "enum": [
+            "ai-wiki",
+            "autocar-wiki",
+            "fanc-wiki",
+            "os-wiki"
+          ]
+        },
+        "root": {
+          "type": "string"
+        },
+        "apply": {
+          "type": "boolean",
+          "default": false
+        },
+        "overwrite": {
+          "type": "boolean",
+          "default": false
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "media-list",
@@ -308,16 +599,37 @@
       "params": {
         "site": {
           "type": "string",
-          "enum": ["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "resume"]
+          "enum": [
+            "aiforworld",
+            "ai-wiki",
+            "autocar-wiki",
+            "fanc-wiki",
+            "resume",
+            "os-wiki"
+          ]
         },
         "kind": {
           "type": "string",
-          "enum": ["cover", "illustration", "brand", "screenshot", "other"]
+          "enum": [
+            "cover",
+            "illustration",
+            "brand",
+            "screenshot",
+            "other"
+          ]
         },
-        "limit": { "type": "integer", "minimum": 1 }
+        "limit": {
+          "type": "integer",
+          "minimum": 1
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "media-get",
@@ -327,11 +639,20 @@
       "interactive": false,
       "timeout_sec": 15,
       "params": {
-        "site": { "type": "string" },
-        "id": { "type": "string" }
+        "site": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "3": "not_found" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "3": "not_found"
+      }
     },
     {
       "name": "media-upload",
@@ -341,20 +662,46 @@
       "interactive": false,
       "timeout_sec": 60,
       "params": {
-        "site": { "type": "string" },
-        "file": { "type": "string", "description": "本机路径（CLI）" },
-        "content_base64": { "type": "string", "description": "远程推荐：图片 base64" },
-        "filename": { "type": "string" },
-        "mime": { "type": "string" },
+        "site": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string",
+          "description": "本机路径（CLI）"
+        },
+        "content_base64": {
+          "type": "string",
+          "description": "远程推荐：图片 base64"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "mime": {
+          "type": "string"
+        },
         "kind": {
           "type": "string",
-          "enum": ["cover", "illustration", "brand", "screenshot", "other"],
+          "enum": [
+            "cover",
+            "illustration",
+            "brand",
+            "screenshot",
+            "other"
+          ],
           "default": "cover"
         },
-        "confirm": { "type": "boolean", "description": "HTTP/MCP 写操作必填 true" }
+        "confirm": {
+          "type": "boolean",
+          "description": "HTTP/MCP 写操作必填 true"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     },
     {
       "name": "media-delete",
@@ -366,12 +713,24 @@
       "reason": "破坏性删除媒体文件，禁止 Agent 自动调用",
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string" },
-        "id": { "type": "string" },
-        "force": { "type": "boolean" },
-        "confirm": { "type": "boolean" }
+        "site": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "force": {
+          "type": "boolean"
+        },
+        "confirm": {
+          "type": "boolean"
+        }
       },
-      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
     },
     {
       "name": "media-publish-creative",
@@ -381,12 +740,28 @@
       "interactive": false,
       "timeout_sec": 30,
       "params": {
-        "site": { "type": "string", "enum": ["aiforworld"] },
-        "id": { "type": "string" },
-        "confirm": { "type": "boolean" }
+        "site": {
+          "type": "string",
+          "enum": [
+            "aiforworld",
+            "os-wiki"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "confirm": {
+          "type": "boolean"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation", "3": "not_found" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation",
+        "3": "not_found"
+      }
     },
     {
       "name": "backup",
@@ -396,10 +771,16 @@
       "interactive": false,
       "timeout_sec": 120,
       "params": {
-        "out": { "type": "string" }
+        "out": {
+          "type": "string"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success"
+      }
     },
     {
       "name": "restore",
@@ -411,11 +792,20 @@
       "reason": "写文件系统，仅允许隔离目录",
       "timeout_sec": 120,
       "params": {
-        "from": { "type": "string" },
-        "target": { "type": "string" }
+        "from": {
+          "type": "string"
+        },
+        "target": {
+          "type": "string"
+        }
       },
-      "output": { "format": "json" },
-      "exit_codes": { "0": "success", "2": "validation" }
+      "output": {
+        "format": "json"
+      },
+      "exit_codes": {
+        "0": "success",
+        "2": "validation"
+      }
     }
   ]
 }

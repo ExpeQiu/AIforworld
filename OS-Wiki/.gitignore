@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# env & runtime
+.env
+.dev.pid
+
+# build output
+dist/
+.astro/
+.npm-cache/
+
+# content/ 由 OS-Wiki 信息管道从 PFwiki/OS-wiki 同步而来，
+# 与 Fanc-Wiki 一致：内容进版本库（构建不从 Vault 直读）。
+.cms-staging/
+.cms-releases/
+.cms-preview/
+.cms-export.lock
+
+# logs
+scripts/logs/
+
+# macOS
+**/._*
+.DS_Store
+
+# jetbrains setting folder
+.idea/

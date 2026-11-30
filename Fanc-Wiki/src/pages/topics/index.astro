@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import IndexLayout from '../../layouts/IndexLayout.astro';
+import { DOMAIN_LABELS, TOPIC_DOMAINS } from '../../lib/wiki';
+
+// /topics/ 索引页（2026-11-30 补）
+// 此前四站都缺这一页，线上 /topics/ 直接 403（nginx 命中目录但目录内无 index.html）。
+const pages = await getCollection('wiki');
+const entries = Object.entries(TOPIC_DOMAINS).map(([slug, domain]) => {
+  const count = pages.filter(
+    (p) => p.data.domain === domain && p.data.geo_publish !== false,
+  ).length;
+  return { slug, domain, label: DOMAIN_LABELS[domain] ?? domain, count };
+});
+---
+
+<IndexLayout title="专题导航">
+  <h1 class="mb-2 text-3xl font-bold">专题导航</h1>
+  <p class="mb-8 text-zinc-600 dark:text-zinc-400">
+    共 {entries.length} 个专题域入口。
+  </p>
+  <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {entries.map((e) => (
+      <li class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+        <a
+          href={'/topics/' + e.slug + '/'}
+          class="font-medium text-blue-600 dark:text-blue-400"
+        >
+          {e.label}
+        </a>
+        <p class="mt-1 text-sm text-zinc-500">{e.count} 页</p>
+      </li>
+    ))}
+  </ul>
+</IndexLayout>

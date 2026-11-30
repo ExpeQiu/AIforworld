@@ -25,9 +25,10 @@ const PUBLIC_ORIGINS = [
   "https://aiwiki.aiforworld.cn",
   "https://autocar.aiforworld.cn",
   "https://fanc.aiforworld.cn",
+  "https://oswiki.aiforworld.cn",
 ];
 
-const LOCAL_PORTS = new Set([3010, 3011, 3012, 4321, 4322, 4323]);
+const LOCAL_PORTS = new Set([3010, 3011, 3012, 4321, 4322, 4323, 4324]);
 
 export function isAllowedOrigin(origin: string | null, extra: string[] = []): boolean {
   if (!origin) return true;

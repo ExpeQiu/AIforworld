@@ -94,13 +94,13 @@ sites:
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh
   - id: fanc-wiki
-    name: 系统与组织知识库
+    name: 组织战略人才企业知识库
     kind: wiki
     dir: Fanc-Wiki
     port: 4323
     public_url: https://fanc.aiforworld.cn
     local_url: http://127.0.0.1:4323
-    role: 从外部环境与资源配置理解战略和组织决策
+    role: 沉淀组织、战略、人才与企业的高价值认知
     note: 编辑真源为 CMS；Vault 仅本机 VAULT_FANC_WIKI_ROOT 显式导入
     vault_rel: fanc-wiki
     zones: [组织与治理, 战略与决策, 人才与组织, 企业与经营]
@@ -113,6 +113,26 @@ sites:
     start: bash scripts/start.sh
     stop: bash scripts/stop.sh
     verify: bash scripts/verify.sh
+  - id: os-wiki
+    name: OS 组织与经营知识库
+    kind: wiki
+    dir: OS-Wiki
+    port: 4324
+    public_url: https://oswiki.aiforworld.cn
+    local_url: http://127.0.0.1:4324
+    role: 沉淀组织、战略、人才与企业的高价值认知
+    note: 编辑真源为 CMS；PFwiki 源为 PFwiki/OS-wiki
+    vault_rel: OS-wiki
+    zones: [组织与治理, 战略与决策, 人才与组织, 企业与经营]
+    domains:
+      - { key: organization, name: 组织与治理, topic: organization }
+      - { key: strategy, name: 战略与决策, topic: strategy }
+      - { key: talent, name: 人才与组织, topic: talent }
+      - { key: company, name: 企业与经营, topic: company }
+    types: [topic, concept, framework, person, playbook, case]
+    start: bash scripts/start.sh
+    stop: bash scripts/stop.sh
+    verify: bash verify.sh
   - id: resume
     name: 个人履历
     kind: resume

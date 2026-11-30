@@ -25,6 +25,7 @@ SITE_AIFORWORLD_ROOT="/opt/aiforworld"
 SITE_AI_WIKI_ROOT="${SITES_PATH}/ai-wiki"
 SITE_AUTOCAR_WIKI_ROOT="${SITES_PATH}/autocar-wiki"
 SITE_FANC_WIKI_ROOT="${SITES_PATH}/fanc-wiki"
+SITE_OS_WIKI_ROOT="${SITES_PATH}/os-wiki"
 SITE_RESUME_ROOT="${SITES_PATH}/resume"
 SITE_PRODUCTS_ROOT="/opt/products"
 KNOWLEDGE_SPACE_PATH="${ARCH_PATH}/knowledge-space.yml"
@@ -64,6 +65,25 @@ else
     echo 'NEXTAUTH_URL="https://www.aiforworld.cn/cmsai"' >> .env
   fi
 fi
+
+# 站点根目录：存量 .env 可能早于某个站点的上线（例如 os-wiki 是后注册的），
+# 缺变量会让 resolveSitePaths 拿到空路径 -> 该站 import/export 静默跳过。
+# 这里对每个站做「缺失才补」，不改已存在的取值。
+for pair in \
+  "SITE_AIFORWORLD_ROOT:/opt/aiforworld" \
+  "SITE_AI_WIKI_ROOT:${SITES_PATH}/ai-wiki" \
+  "SITE_AUTOCAR_WIKI_ROOT:${SITES_PATH}/autocar-wiki" \
+  "SITE_FANC_WIKI_ROOT:${SITES_PATH}/fanc-wiki" \
+  "SITE_OS_WIKI_ROOT:${SITES_PATH}/os-wiki" \
+  "SITE_RESUME_ROOT:${SITES_PATH}/resume" \
+  "SITE_PRODUCTS_ROOT:/opt/products"; do
+  key="${pair%%:*}"
+  val="${pair#*:}"
+  if ! grep -q "^${key}=" .env; then
+    echo "${key}=\"${val}\"" >> .env
+    echo "[remote] added ${key}"
+  fi
+done
 
 mkdir -p storage logs
 # 安装时勿带 NODE_ENV=production，否则会跳过 typescript 等 devDependencies

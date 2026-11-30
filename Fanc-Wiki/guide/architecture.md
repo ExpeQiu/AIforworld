@@ -27,7 +27,7 @@ Fanc-Wiki/content/               本仓库构建镜像
    ↓  astro build                -> dist/
    ↓  build-geo.mjs              -> dist/llms.txt, dist/api/*.json
    ↓  pagefind                   -> dist/pagefind/
-   ↓  deploy.sh (rsync)          -> /opt/fanc-wiki/dist -> nginx
+   ↓  deploy.sh (rsync)          -> /opt/os-wiki/dist -> nginx
 ```
 
 **不直接消费 CMSai 导出**：CMSai 侧 `fanc-wiki` 站点的 schema 仍是财经域（growth/inflation/…），

@@ -7,7 +7,7 @@ import { remarkStripFaqSection } from './src/lib/remark-strip-faq.mjs';
 import { remarkWikiLinks } from './src/lib/remark-wiki-links.mjs';
 import { SLUG_SECTION_MAP } from './src/lib/slug-section-map.js';
 
-const site = process.env.SITE_URL || 'https://fanc.aiforworld.cn';
+const site = process.env.SITE_URL || 'https://oswiki.aiforworld.cn';
 
 /** @type {import('astro').AstroUserConfig} */
 export default defineConfig({

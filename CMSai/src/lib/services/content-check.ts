@@ -47,7 +47,7 @@ export function relatedSlugSet(siteId: string, docs: Array<{ slug: string; colle
   return new Set(pool.map((doc) => doc.slug));
 }
 
-const WIKI_SITES = new Set(["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki"]);
+const WIKI_SITES = new Set(["aiforworld", "ai-wiki", "autocar-wiki", "fanc-wiki", "os-wiki"]);
 
 export type DocRef = {
   siteId: string;

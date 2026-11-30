@@ -7,6 +7,7 @@ export const TYPE_TO_DIR: Record<string, string> = {
   thread: "threads",
   topic: "topics",
   glossary: "glossary",
+  case: "cases",
   framework: "frameworks",
   person: "people",
   playbook: "playbooks",
@@ -35,6 +36,9 @@ export function listCollections(siteId: string): string[] {
   if (siteId === "products") return [...PRODUCT_COLLECTIONS];
   if (siteId === "fanc-wiki") {
     return ["topics", "concepts", "frameworks", "people", "playbooks", "assets", "compare", "guides", "threads", "glossary"];
+  }
+  if (siteId === "os-wiki") {
+    return ["topics", "concepts", "frameworks", "people", "playbooks", "cases", "compare", "guides", "threads", "glossary"];
   }
   return ["concepts", "products", "compare", "guides", "threads", "topics", "glossary"];
 }

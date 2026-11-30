@@ -29,7 +29,7 @@ export type VaultFolder = z.infer<typeof folderSchema>;
 export type SiteVaultSpec = z.infer<typeof siteVaultSchema>;
 export type VaultMap = z.infer<typeof vaultMapSchema>;
 
-const WIKI_SITE_IDS = ["ai-wiki", "autocar-wiki", "fanc-wiki"] as const;
+const WIKI_SITE_IDS = ["ai-wiki", "autocar-wiki", "fanc-wiki", "os-wiki"] as const;
 
 export function resolveVaultMapPath(): string {
   if (process.env.VAULT_MAP_PATH) return process.env.VAULT_MAP_PATH;

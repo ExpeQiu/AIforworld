@@ -5,7 +5,7 @@ export const SITE_NAME = "Aiforworld";
 export const SITE_SLOGAN = "AI改变所有";
 
 export const SITE_DESCRIPTION =
-  "Aiforworld 品牌门户：AI改变所有。连接人工智能wiki、新能源汽车wiki、系统与组织知识库，提供知识枢纽、系列内容与知识地图。";
+  "Aiforworld 品牌门户：AI改变所有。连接人工智能wiki、新能源汽车wiki、组织战略人才企业知识库，提供知识枢纽、系列内容与知识地图。";
 
 export const SITE_KEYWORDS = [
   "Aiforworld",
@@ -32,9 +32,9 @@ export const WIKI_LINKS: CmsWikiLink[] = [
   },
   {
     key: "fanc-wiki",
-    label: "系统与组织知识库",
-    href: process.env.NEXT_PUBLIC_FANC_WIKI_URL || "https://fanc.aiforworld.cn",
-    summary: "从外部环境与资源配置理解战略和组织决策",
+    label: "组织战略人才企业知识库",
+    href: process.env.NEXT_PUBLIC_FANC_WIKI_URL || "https://oswiki.aiforworld.cn",
+    summary: "沉淀组织、战略、人才与企业的高价值认知",
   },
 ];
 

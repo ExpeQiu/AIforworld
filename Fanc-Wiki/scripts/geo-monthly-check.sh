@@ -2,7 +2,7 @@
 # 月度 GEO 引用验证清单（手动 + 可对接 GEO 后台）
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SITE="${SITE_URL:-https://fanc.aiforworld.cn}"
+SITE="${SITE_URL:-https://oswiki.aiforworld.cn}"
 
 echo "==> GEO 月度验证 — $(date +%Y-%m)"
 echo "站点: $SITE"

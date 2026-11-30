@@ -141,12 +141,12 @@ export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
     },
     {
       id: "fanc-wiki",
-      name: "系统与组织知识库",
+      name: "组织战略人才企业知识库",
       kind: "wiki",
       dir: "Fanc-Wiki",
       port: 4323,
-      public_url: "https://fanc.aiforworld.cn",
-      role: "从外部环境与资源配置理解战略和组织决策",
+      public_url: "https://oswiki.aiforworld.cn",
+      role: "沉淀组织、战略、人才与企业的高价值认知",
       zones: ["组织与治理", "战略与决策", "人才与组织", "企业与经营"],
       domains: [
         { key: "organization", name: "组织与治理", topic: "organization" },

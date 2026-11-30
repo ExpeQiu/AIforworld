@@ -16,6 +16,7 @@
     "build": "bash ../scripts/wiki-site-build.sh",
     "geo:check": "bash scripts/geo-monthly-check.sh",
     "preview": "astro preview",
+    "mcp": "node bin/mcp-http.mjs",
     "verify": "bash verify.sh",
     "astro": "astro"
   },

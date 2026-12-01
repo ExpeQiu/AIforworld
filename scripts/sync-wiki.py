@@ -6,7 +6,7 @@
 import subprocess, json, os, sys, shutil
 from pathlib import Path
 
-SPACE     = Path("/Users/qiubin/gitcom/AIforworldspace")
+SPACE     = Path("/Users/qiubin/gitcom/AIforworld")
 CMS       = SPACE / "CMSai"
 ENV_FILE  = CMS / ".env.local"
 APPLY     = "--apply" in sys.argv

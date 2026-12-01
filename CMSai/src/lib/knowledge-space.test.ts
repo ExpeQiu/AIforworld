@@ -7,7 +7,7 @@ describe("knowledge-space", () => {
     const filePath = resolveKnowledgeSpacePath();
     expect(path.basename(filePath)).toBe("knowledge-space.yml");
     const space = loadKnowledgeSpace(filePath);
-    expect(space.id).toBe("aiforworldspace");
+    expect(space.id).toBe("aiforworld");
     expect(space.sites.map((s) => s.id)).toEqual([
       "cmsai",
       "aiforworld",

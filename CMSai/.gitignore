@@ -24,3 +24,5 @@ storage/media/
 
 *.tsbuildinfo
 next-env.d.ts
+storage/*.db.bak*
+storage/*.db.bak-*

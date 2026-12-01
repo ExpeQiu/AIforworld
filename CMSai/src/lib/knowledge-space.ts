@@ -105,7 +105,7 @@ export function loadKnowledgeSpace(filePath = resolveKnowledgeSpacePath()): Know
 export function describeKnowledgeSpace(demo = false) {
   if (demo && !fs.existsSync(resolveKnowledgeSpacePath())) {
     return {
-      id: "aiforworldspace",
+      id: "aiforworld",
       name: "AIforworld 知识空间",
       version: "demo",
       sites: REQUIRED_SITE_IDS.map((id) => ({ id })),

@@ -56,7 +56,7 @@ export const resourceBoards: ResourceBoard[] = [
       { name: "TPDHermes", text: "统一多模型路由、MCP 工具和知识库检索。", href: `${githubProfile}/TPDHermes`, action: "查看仓库" },
       { name: "CPclaw", text: "本机桌面工作台，支持聊天、知识库和授权目录内的任务。", href: `${githubProfile}/CPclaw`, action: "查看仓库" },
       { name: "GEOflow", text: "面向 GEO 的内容生成、审核和多站点分发。", href: `${githubProfile}/GEOflow`, action: "查看仓库" },
-      { name: "AIforworldspace", text: "产品站、个人站、Wiki 与内容管理工具所在的工作空间。", href: `${githubProfile}/AIforworldspace`, action: "查看仓库" },
+      { name: "AIforworld", text: "产品站、个人站、Wiki 与内容管理工具所在的工作空间。", href: `${githubProfile}/AIforworld`, action: "查看仓库" },
     ],
   },
 ];

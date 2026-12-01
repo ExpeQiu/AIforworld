@@ -55,7 +55,7 @@ export type KnowledgeSpace = {
 };
 
 export const FALLBACK_KNOWLEDGE_SPACE: KnowledgeSpace = {
-  id: "aiforworldspace",
+  id: "aiforworld",
   name: "AIforworld 知识空间",
   slogan: "AI改变所有",
   version: "1.1",

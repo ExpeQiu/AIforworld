@@ -2,7 +2,7 @@
 # sync-wiki.sh — 同步 Obsidian Vault → CMSai → Wiki content/
 set -eo pipefail
 
-SPACE_ROOT="/Users/qiubin/gitcom/AIforworldspace"
+SPACE_ROOT="/Users/qiubin/gitcom/AIforworld"
 CMS_ROOT="${SPACE_ROOT}/CMSai"
 APPLY=false
 SITE_ID=""

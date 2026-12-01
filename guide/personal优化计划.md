@@ -3,7 +3,7 @@
 初版日期：2026-09-16
 本次重编：2026-09-30
 状态：专业定位与部分本地文案已调整；行业洞察挖掘、旗舰案例深写、能力证明与合作内容待完成。尚未完成生产构建及浏览器验收，未发布。
-适用目录：`/Users/qiubin/gitcom/AIforworldspace/personal/`
+适用目录：`/Users/qiubin/gitcom/AIforworld/personal/`
 关联：[项目改善计划](项目改善计划.md)、[知识架构](知识架构.md)、[CLI](CLI.md)。
 
 ## 一、已确认的方向与成功标准

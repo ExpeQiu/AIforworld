@@ -61,6 +61,7 @@ if [ -d "${DIST}/server/vendor-chunks" ]; then
   mkdir -p "$RELEASE/${DIST}/server/vendor-chunks"
   cp -a "${DIST}/server/vendor-chunks/." "$RELEASE/${DIST}/server/vendor-chunks/"
 fi
+rm -rf "$RELEASE/content"
 cp -a content "$RELEASE/content"
 cp -a deploy/. "$RELEASE/deploy/"
 find "$RELEASE" -name '._*' -delete 2>/dev/null || true

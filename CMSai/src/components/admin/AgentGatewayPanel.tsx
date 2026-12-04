@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import {
   rotateAgentTokenAction,
   saveAgentGatewayAction,
@@ -14,13 +14,24 @@ import { Textarea } from "@/components/ui/textarea";
 export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
   const [pending, start] = useTransition();
   const [view, setView] = useState(initial);
-  const [publicBaseUrl, setPublicBaseUrl] = useState(initial.publicBaseUrl);
+  const [publicBaseUrl, setPublicBaseUrl] = useState(initial.agentBase);
   const [allowDestructive, setAllowDestructive] = useState(initial.allowDestructive);
   const [allowCidrs, setAllowCidrs] = useState(initial.allowCidrs);
   const [manualToken, setManualToken] = useState("");
   const [revealedToken, setRevealedToken] = useState("");
   const [error, setError] = useState("");
   const [ok, setOk] = useState("");
+
+  useEffect(() => {
+    setView(initial);
+    setPublicBaseUrl(initial.agentBase);
+    setAllowDestructive(initial.allowDestructive);
+    setAllowCidrs(initial.allowCidrs);
+    setManualToken("");
+    setRevealedToken("");
+    setError("");
+    setOk("");
+  }, [initial.siteId]); // eslint-disable-line react-hooks/exhaustive-deps -- 仅切换 Wiki 时重置，避免保存后清掉刚显示的 Token
 
   function copy(text: string) {
     void navigator.clipboard.writeText(text);
@@ -30,13 +41,13 @@ export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
   return (
     <div className="space-y-8">
       <section className="rounded-xl border border-zinc-200 bg-white p-5">
-        <h3 className="text-sm font-semibold text-zinc-900">对外接入</h3>
+        <h3 className="text-sm font-semibold text-zinc-900">对外接入 · {view.siteName}</h3>
         <p className="mt-1 text-sm text-zinc-500">
-          Agent 平台（OpenClaw / Hermes / Codex）用 HTTPS + Bearer Token 调用。改 Token 立即生效，无需重启。
+          下面是 {view.siteName} 自己的地址。换到另一座 Wiki 时，路径里的站点名和 Token 都会换成那一站的。
         </p>
         <div className="mt-4 space-y-3">
           <div>
-            <Label className="mb-1 block">Agent Base</Label>
+            <Label className="mb-1 block">本站 Agent Base</Label>
             <div className="flex gap-2">
               <Input value={publicBaseUrl} onChange={(e) => setPublicBaseUrl(e.target.value)} />
               <Button type="button" variant="outline" onClick={() => copy(publicBaseUrl)}>
@@ -44,13 +55,15 @@ export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
               </Button>
             </div>
           </div>
-          <div className="grid gap-3 text-sm text-zinc-600 md:grid-cols-2">
-            <p>
-              Health：{" "}
-              <code className="rounded bg-zinc-100 px-1 text-xs">{view.healthUrl}</code>
-            </p>
-            <p>
+          <div className="space-y-2 text-sm text-zinc-600">
+            <p className="break-all">
               MCP： <code className="rounded bg-zinc-100 px-1 text-xs">{view.mcpUrl}</code>
+            </p>
+            <p className="break-all">
+              命令： <code className="rounded bg-zinc-100 px-1 text-xs">{view.commandsUrl}/&#123;name&#125;</code>
+            </p>
+            <p className="break-all">
+              清单： <code className="rounded bg-zinc-100 px-1 text-xs">{view.manifestUrl}</code>
             </p>
           </div>
         </div>
@@ -60,7 +73,7 @@ export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
         <h3 className="text-sm font-semibold text-zinc-900">授权 Token</h3>
         <p className="mt-1 text-sm text-zinc-500">
           当前：{view.tokenMasked}
-          {view.tokenSource !== "none" ? ` · 来源 ${view.tokenSource === "file" ? "后台配置" : "环境变量"}` : null}
+          {view.tokenConfigured ? " · 仅授权本 Wiki" : " · 未授权，调用会被拒绝"}
         </p>
         {revealedToken ? (
           <div className="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm">
@@ -85,6 +98,7 @@ export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
                   return;
                 }
                 setView(result.view);
+                setPublicBaseUrl(result.view.agentBase);
                 setRevealedToken(result.token);
                 setOk("已轮换 Token");
               });
@@ -112,7 +126,7 @@ export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
             checked={allowDestructive}
             onChange={(e) => setAllowDestructive(e.target.checked)}
           />
-          允许破坏性命令（docs-delete / restore，仍需 confirm）
+          允许本 Wiki 的破坏性命令（docs-delete，仍需 confirm）
         </label>
         <div className="mt-3">
           <Label className="mb-1 block">来源 IP / CIDR 白名单（逗号分隔，空=不限）</Label>
@@ -128,13 +142,13 @@ export function AgentGatewayPanel({ initial }: { initial: AgentGatewayView }) {
       <section className="rounded-xl border border-zinc-200 bg-white p-5">
         <h3 className="text-sm font-semibold text-zinc-900">调用示例</h3>
         <pre className="mt-2 overflow-x-auto rounded-lg bg-zinc-950 p-3 text-xs text-zinc-100">
-{`export CMS_AGENT_TOKEN='<token>'
+{`export CMS_AGENT_TOKEN='<${view.siteId} 的 token>'
 export BASE='${publicBaseUrl}'
 
 curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \\
   -H "Content-Type: application/json" -H "X-CMS-Actor: cli:openclaw" \\
   -d '{"demo":true}' \\
-  "$BASE/commands/health"`}
+  "$BASE/commands/docs-list"`}
         </pre>
       </section>
 
@@ -157,6 +171,7 @@ curl -sS -X POST -H "Authorization: Bearer $CMS_AGENT_TOKEN" \\
                 return;
               }
               setView(result.view);
+              setPublicBaseUrl(result.view.agentBase);
               if (manualToken.trim()) {
                 setRevealedToken(manualToken.trim());
                 setManualToken("");

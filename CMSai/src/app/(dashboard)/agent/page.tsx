@@ -9,12 +9,14 @@ export default async function AgentGatewayPage() {
   return (
     <div className="mx-auto max-w-3xl space-y-4">
       <div>
-        <h2 className="text-2xl font-semibold tracking-tight">Agent 接入</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">MCP管理</h2>
         <p className="mt-1 text-sm text-zinc-500">
-          维护云上 Agent Gateway 的 Base URL 与授权 Token，供 OpenClaw / Hermes / Codex 等内容维护对接。
+          {view.available
+            ? `${view.siteName} 单独配置 Token、来源白名单与破坏性命令。该 Token 不能访问其他 Wiki。`
+            : view.reason}
         </p>
       </div>
-      <AgentGatewayPanel initial={view} />
+      {view.available ? <AgentGatewayPanel key={view.siteId} initial={view} /> : null}
     </div>
   );
 }

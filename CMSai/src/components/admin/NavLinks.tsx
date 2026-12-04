@@ -35,7 +35,7 @@ const PORTAL_NAV: NavItem[] = [
   { href: "/map", label: "知识地图", icon: Map, match: ["/map"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
   { href: "/sites", label: "品牌与外链", icon: Settings },
-  { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
+  { href: "/agent", label: "MCP管理", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 
@@ -45,7 +45,7 @@ const WIKI_NAV: NavItem[] = [
   { href: "/docs", label: "文档", icon: FileText, match: ["/docs"] },
   { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
-  { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
+  { href: "/agent", label: "MCP管理", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 
@@ -59,7 +59,7 @@ const RESUME_NAV: NavItem[] = [
   { href: "/docs", label: "全部文档", icon: FileText, match: ["/docs"] },
   { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
   { href: "/export", label: "导出 / 校验", icon: Upload },
-  { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
+  { href: "/agent", label: "MCP管理", icon: Bot, match: ["/agent"] },
   { href: "/audit", label: "审计", icon: ScrollText },
 ];
 
@@ -75,7 +75,7 @@ const NAV_BY_KIND: Record<SiteKind, { title: string; items: NavItem[] }> = {
       { href: "/docs", label: "全部文档", icon: FileText, match: ["/docs"] },
       { href: "/media", label: "媒体库", icon: Images, match: ["/media"] },
       { href: "/export", label: "导出 / 校验", icon: Upload },
-      { href: "/agent", label: "Agent 接入", icon: Bot, match: ["/agent"] },
+      { href: "/agent", label: "MCP管理", icon: Bot, match: ["/agent"] },
       { href: "/audit", label: "审计", icon: ScrollText },
     ],
   },

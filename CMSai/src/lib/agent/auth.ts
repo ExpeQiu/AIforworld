@@ -1,16 +1,8 @@
-import { timingSafeEqual } from "crypto";
-import {
-  resolvedAgentToken,
-  resolvedAllowCidrs,
-  resolvedAllowDestructive,
-} from "./gateway-config";
+import { matchWikiToken, type WikiTokenMatch } from "./gateway-config";
 
-export function getAgentToken(): string {
-  return resolvedAgentToken();
-}
-
+/** CLI 破坏性开关仍读环境变量。HTTP/MCP 用 Token 对应 Wiki 的配置。 */
 export function agentAllowDestructive(): boolean {
-  return resolvedAllowDestructive();
+  return process.env.CMS_AGENT_ALLOW_DESTRUCTIVE === "true";
 }
 
 export function extractAgentToken(request: Request): string {
@@ -31,39 +23,27 @@ export function extractAgentActor(request: Request, fallback: string): string {
   return fallback;
 }
 
-function tokenMatches(provided: string, expected: string): boolean {
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) return false;
-  return timingSafeEqual(a, b);
-}
-
 export type AgentAuthResult =
-  | { ok: true }
+  | { ok: true; match: WikiTokenMatch }
   | { ok: false; error: string; code: "token" | "not_configured" };
 
-/** HTTP/MCP：必须配置 Token（文件或 CMS_AGENT_TOKEN）且匹配 */
+/** HTTP/MCP：Token 必须命中某一座 Wiki 的独立配置。 */
 export function assertAgentToken(provided: string): AgentAuthResult {
-  const expected = getAgentToken();
-  if (!expected) {
-    return { ok: false, error: "CMS_AGENT_TOKEN 未配置，Agent 入口不可用", code: "not_configured" };
-  }
-  if (!tokenMatches(provided, expected)) {
-    return { ok: false, error: "Agent token 无效或未提供", code: "token" };
-  }
-  return { ok: true };
+  const matched = matchWikiToken(provided);
+  if (!matched.ok) return matched;
+  return { ok: true, match: matched.match };
 }
 
-export function parseAllowCidrs(): string[] {
-  return resolvedAllowCidrs()
+export function parseAllowCidrs(allowCidrs: string): string[] {
+  return allowCidrs
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);
 }
 
 /** 简易 IPv4 精确匹配或前缀；空列表表示不限制 */
-export function clientIpAllowed(ip: string | null): boolean {
-  const rules = parseAllowCidrs();
+export function clientIpAllowed(ip: string | null, allowCidrs: string): boolean {
+  const rules = parseAllowCidrs(allowCidrs);
   if (rules.length === 0) return true;
   if (!ip) return false;
   const normalized = ip.replace(/^::ffff:/, "");

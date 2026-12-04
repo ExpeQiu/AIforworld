@@ -40,7 +40,7 @@ npm run cmsai -- health --format json --demo
 
 ## HTTP JSON（云上）
 
-需配置 `CMS_AGENT_TOKEN`。云上整站挂在 `/cmsai`（任意机器可连）：
+需在对应 Wiki 的「MCP管理」里配置该站 Token（不再使用一把全局 `CMS_AGENT_TOKEN`）。云上整站挂在 `/cmsai`（任意机器可连）：
 
 - 后台：`https://www.aiforworld.cn/cmsai/login`
 - Agent Base：`https://www.aiforworld.cn/cmsai/api/agent/v1`
@@ -48,7 +48,7 @@ npm run cmsai -- health --format json --demo
 - 部署：`bash CMSai/deploy.sh` → `/opt/cmsai` + `CMS_BASE_PATH=/cmsai`
 
 ```bash
-export CMS_AGENT_TOKEN='…'   # 服务器 /root/cmsai-agent-token.txt
+export CMS_AGENT_TOKEN='…'   # 该 Wiki 在 MCP管理 中生成的 Token
 export BASE=https://www.aiforworld.cn/cmsai
 
 curl -sS -H "Authorization: Bearer $CMS_AGENT_TOKEN" \

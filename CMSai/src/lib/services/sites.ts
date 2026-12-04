@@ -60,16 +60,22 @@ export async function ensureSites() {
     await migrateResumeProducts();
   }
   const ids = SITE_DEFS.map((def) => def.id);
-  const count = await prisma.site.count({ where: { id: { in: ids } } });
-  if (count >= ids.length) {
-    const resume = await prisma.site.findUnique({ where: { id: "resume" }, select: { rootPath: true } });
-    const expected = resolveSitePaths(SITE_DEFS.find((def) => def.id === "resume")!).rootPath;
-    if (resume && resume.rootPath === expected) return;
-  }
-  for (const def of SITE_DEFS) {
+  const rows = await prisma.site.findMany({
+    where: { id: { in: ids } },
+    select: { id: true, name: true, rootPath: true },
+  });
+  const byId = new Map(rows.map((row) => [row.id, row]));
+  const pending = SITE_DEFS.filter((def) => {
+    const row = byId.get(def.id);
+    if (!row) return true;
+    const paths = resolveSitePaths(def);
+    return row.name !== def.name || row.rootPath !== paths.rootPath;
+  });
+  if (!pending.length) return;
+  for (const def of pending) {
     await ensureSite(def);
   }
-  log("info", "sites_ensured", { sites: ids.join(",") });
+  log("info", "sites_ensured", { sites: pending.map((def) => def.id).join(",") });
 }
 
 export function listSites() {

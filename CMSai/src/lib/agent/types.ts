@@ -25,6 +25,8 @@ export type AgentDispatchContext = {
   confirm?: boolean;
   /** 是否允许 destructive（docs-delete / restore） */
   allowDestructive?: boolean;
+  /** HTTP/MCP：Token 授权的唯一 Wiki。CLI 不设置。 */
+  authorizedSiteId?: string;
 };
 
 export type AgentParams = Record<string, unknown>;

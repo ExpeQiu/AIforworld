@@ -14,6 +14,7 @@ export type AgentJob = {
   params?: AgentParams;
   actor?: string;
   channel?: string;
+  siteId?: string;
   result?: AgentResult;
   error?: string;
 };
@@ -63,6 +64,7 @@ export function createAgentJob(opts: {
     params: opts.params,
     actor: opts.ctx.actor,
     channel: opts.ctx.channel,
+    siteId: opts.ctx.authorizedSiteId,
   };
   persist(job);
   return job;

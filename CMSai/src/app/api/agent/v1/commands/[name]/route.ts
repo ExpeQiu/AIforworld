@@ -8,8 +8,8 @@ export const dynamic = "force-dynamic";
 type Ctx = { params: Promise<{ name: string }> };
 
 export async function POST(request: Request, ctx: Ctx) {
-  const blocked = guardAgentRequest(request);
-  if (blocked) return blocked;
+  const guard = guardAgentRequest(request);
+  if (!guard.ok) return guard.response;
 
   const { name } = await ctx.params;
   if (!name) {
@@ -39,6 +39,8 @@ export async function POST(request: Request, ctx: Ctx) {
     actor: agentActorFromRequest(request),
     demo,
     confirm: body.confirm === true || body.confirm === "true",
+    authorizedSiteId: guard.siteId,
+    allowDestructive: guard.allowDestructive,
   });
   return jsonAgentResult(result);
 }

@@ -56,6 +56,26 @@ describe("dispatchAgentCommand", () => {
     expect(result.code).toBe("forbidden");
   });
 
+  it("Wiki Token 不能操作其他站", async () => {
+    const result = await dispatchAgentCommand(
+      "docs-list",
+      { site: "os-wiki" },
+      { channel: "mcp", actor: "agent:mcp", demo: true, authorizedSiteId: "fanc-wiki" }
+    );
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe("forbidden");
+  });
+
+  it("Wiki Token 不能备份全库", async () => {
+    const result = await dispatchAgentCommand(
+      "backup",
+      {},
+      { channel: "http", actor: "agent:http", demo: true, authorizedSiteId: "fanc-wiki" }
+    );
+    expect(result.ok).toBe(false);
+    expect(result.code).toBe("forbidden");
+  });
+
   it("破坏性命令默认拒绝", async () => {
     const result = await dispatchAgentCommand(
       "docs-delete",

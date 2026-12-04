@@ -51,9 +51,9 @@ export default async function OverviewPage() {
       <div className="space-y-6">
         <div>
           <h2 className="text-2xl font-semibold">Wiki 组概览</h2>
-          <p className="text-sm text-[var(--muted)]">三站共用维护壳；点击卡片切换当前子站</p>
+          <p className="text-sm text-[var(--muted)]">四座 Wiki 共用维护壳；点击卡片切换当前子站</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {wikiStats.map((w) => (
             <WikiOverviewSwitch key={w.id} siteId={w.id} active={w.id === siteId}>
               <p className="text-sm font-medium">{w.name}</p>

@@ -38,7 +38,7 @@ export const SITE_DEFS: SiteDef[] = [
   },
   {
     id: "fanc-wiki",
-    name: "系统与组织知识库",
+    name: "Fanc Wiki",
     kind: "wiki",
     envRoot: "SITE_FANC_WIKI_ROOT",
     contentRel: "content",
@@ -46,7 +46,7 @@ export const SITE_DEFS: SiteDef[] = [
   },
   {
     id: "os-wiki",
-    name: "OS 组织与经营知识库",
+    name: "OS Wiki",
     kind: "wiki",
     envRoot: "SITE_OS_WIKI_ROOT",
     contentRel: "content",
@@ -74,6 +74,12 @@ export const DEFAULT_SITE_ID: SiteId = "aiforworld";
 
 export function getSiteDef(id: string): SiteDef | undefined {
   return SITE_DEFS.find((s) => s.id === id);
+}
+
+export const WIKI_SITE_IDS = SITE_DEFS.filter((s) => s.kind === "wiki").map((s) => s.id);
+
+export function isWikiSiteId(id: string): id is SiteId {
+  return WIKI_SITE_IDS.includes(id as SiteId);
 }
 
 export function resolveSitePaths(def: SiteDef) {

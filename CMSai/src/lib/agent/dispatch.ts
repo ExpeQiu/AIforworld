@@ -113,7 +113,7 @@ function enforcePolicy(
     if (!allow || !confirm) {
       return failResult(
         command,
-        meta.reason || "破坏性命令默认禁止；需 CMS_AGENT_ALLOW_DESTRUCTIVE=true 且 confirm=true",
+        meta.reason || "破坏性命令默认禁止；需在该 Wiki 的 MCP 配置中放行，且 confirm=true",
         "forbidden"
       );
     }
@@ -732,12 +732,50 @@ async function executeCommand(
  * 统一命令分发。CLI / HTTP / MCP 共用。
  * background_only 在 http/mcp 通道入队异步；cli 通道同步执行。
  */
+const WIKI_UNSCOPED = new Set(["backup", "restore", "sites-list", "space-show"]);
+
+function enforceWikiScope(
+  command: string,
+  params: AgentParams,
+  ctx: AgentDispatchContext
+): AgentResult | null {
+  const allowed = ctx.authorizedSiteId;
+  if (!allowed) return null;
+  if (command === "health" || command === "manifest") return null;
+  if (WIKI_UNSCOPED.has(command)) {
+    return failResult(command, `Token 仅授权 ${allowed}，不能执行 ${command}`, "forbidden");
+  }
+  const requested = str(params, "site");
+  if (!requested) {
+    return failResult(command, `Token 仅授权 ${allowed}，命令必须带 site=${allowed}`, "forbidden");
+  }
+  if (requested !== allowed) {
+    return failResult(command, `Token 仅授权 ${allowed}`, "forbidden");
+  }
+  return null;
+}
+
 export async function dispatchAgentCommand(
   command: string,
   params: AgentParams = {},
   ctx: AgentDispatchContext
 ): Promise<AgentResult> {
   const started = Date.now();
+  const scope = enforceWikiScope(command, params, ctx);
+  if (scope) {
+    if (ctx.channel !== "cli") {
+      appendAgentAudit({
+        command,
+        actor: ctx.actor,
+        channel: ctx.channel,
+        siteId: ctx.authorizedSiteId,
+        ok: false,
+        code: scope.code,
+        ms: Date.now() - started,
+      });
+    }
+    return scope;
+  }
   const policy = enforcePolicy(command, ctx, params);
   if (policy) {
     if (ctx.channel !== "cli") {

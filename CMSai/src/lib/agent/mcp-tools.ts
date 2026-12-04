@@ -58,6 +58,8 @@ function toolDescription(cmd: ManifestCommand): string {
 export function createCmsaiMcpServer(opts: {
   channel: AgentChannel;
   actor: string;
+  authorizedSiteId?: string;
+  allowDestructive?: boolean;
 }): McpServer {
   const server = new McpServer({
     name: "cmsai",
@@ -86,6 +88,8 @@ export function createCmsaiMcpServer(opts: {
           actor: opts.actor,
           demo,
           confirm,
+          authorizedSiteId: opts.authorizedSiteId,
+          allowDestructive: opts.allowDestructive,
         });
         return {
           content: [

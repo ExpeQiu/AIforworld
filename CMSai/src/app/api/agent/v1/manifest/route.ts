@@ -8,8 +8,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request: Request) {
-  const blocked = guardAgentRequest(request);
-  if (blocked) return blocked;
+  const guard = guardAgentRequest(request);
+  if (!guard.ok) return guard.response;
   const actor = agentActorFromRequest(request);
   try {
     const manifest = loadAgentManifest();
